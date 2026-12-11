@@ -8,26 +8,37 @@ export type Metrics = { W: number; keyH: number; numH: number; gap: number; pad:
 export const DEVICES: Obj = { portrait: { W: 500, H: 1083 }, landscape: { W: 1083, H: 500 } };
 
 const num = (s: Record<string, Pref>, k: string, d: number) => (typeof s[k]?.value === 'number' ? s[k].value : d);
-export const metrics = (s: Record<string, Pref>, t: Theme | undefined, W: number): Metrics => ({
-  W,
-  keyH: t?.keyHeightDp ?? num(s, 'key_height', 48),
-  numH: t?.numberRowHeightDp ?? num(s, 'number_row_height', 40),
-  gap: 6 * (t?.keyGapScale ?? num(s, 'key_gap_scale', 1)),      // ASSUMPTION A2: 6 dp base gap
-  pad: 3 * (t?.sidePadScale ?? 1),                               // ASSUMPTION A3: 3 dp side pad
-});
+const GAP_H = 2.5, GAP_V = 4, ROWS_PAD_H = 1.5, ROWS_PAD_V = 2;
+export const metrics = (s: Record<string, Pref>, t: Theme | undefined, W: number): Metrics => {
+  const scale = t?.keyGapScale ?? num(s, 'key_gap_scale', 1), both = t?.sidePadScale ?? num(s, 'side_pad_scale', 0);
+  const keyH = t?.keyHeightDp ?? num(s, 'key_height', 48), numPref = num(s, 'number_row_height', 0);
+  const side = (t?.sidePadLeftScale ?? num(s, 'side_pad_left_scale', both)) + (t?.sidePadRightScale ?? num(s, 'side_pad_right_scale', both));
+  return { W: W * (1 - side), keyH, numH: t?.numberRowHeightDp ?? (numPref > 0 ? numPref : s.key_height ? keyH : 42), gap: 2 * GAP_H * scale, pad: ROWS_PAD_H };
+};
 
 const sum = (r: Key[]) => r.reduce((s, k) => s + k.width, 0);
-// ASSUMPTION A4: the widest row fills the board and sets the unit; narrower rows are centred.
+// The grid width is the most common row width, ties to the wider; a spanning key's column counts in the rows below it.
+function gridWidth(rows: Key[][]) {
+  const w = rows.map(sum);
+  rows.forEach((r, i) => r.forEach(k => { for (let j = i + 1; j < Math.min(rows.length, i + (k.rowSpan || 1)); j++) w[j] += k.width; }));
+  const n = new Map<number, number>();
+  w.forEach(x => n.set(Math.round(x * 100), (n.get(Math.round(x * 100)) ?? 0) + 1));
+  return [...n].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] / 100 || 1;
+}
 export function place(l: Layer, m: Metrics): { rects: Rect[]; H: number } {
+  const grid = gridWidth(l.rows);
   const rows: [number, Key[]][] = [...(l.numberRow?.length ? [[-1, l.numberRow] as [number, Key[]]] : []), ...l.rows.map((r, i) => [i, r] as [number, Key[]])];
-  const units = Math.max(1, ...rows.map(([, r]) => sum(r))), u = (m.W - 2 * m.pad) / units;
-  const rects: Rect[] = []; let y = 0;
+  const gv = (m.gap * GAP_V) / GAP_H;
+  const rects: Rect[] = []; let y = ROWS_PAD_V;
   for (const [r, keys] of rows) {
-    const h = r < 0 ? m.numH : m.keyH; let x = m.pad + ((units - sum(keys)) * u) / 2;
-    keys.forEach((key, i) => { const w = key.width * u; rects.push({ a: addr(r, i), r, i, x: x + m.gap / 2, y: y + m.gap / 2, w: w - m.gap, h: h * (key.rowSpan || 1) - m.gap, key }); x += w; });
-    y += h;
+    const spaces = keys.filter(k => k.action.type === 'space'), slack = r >= 0 && spaces.length === 1 ? grid - sum(keys) : 0;
+    const wOf = (k: Key) => k.width + (slack > 0.01 && k === spaces[0] ? slack : 0);
+    const total = keys.reduce((s, k) => s + wOf(k), 0), u = (m.W - 2 * m.pad) / Math.max(grid, total);
+    const h = r < 0 ? m.numH : m.keyH; let x = m.pad + ((Math.max(grid, total) - total) * u) / 2;
+    keys.forEach((key, i) => { const w = wOf(key) * u; rects.push({ a: addr(r, i), r, i, x: x + m.gap / 2, y: y + gv / 2, w: w - m.gap, h: (h + gv) * (key.rowSpan || 1) - gv, key }); x += w; });
+    y += h + gv;
   }
-  return { rects, H: y };
+  return { rects, H: y + ROWS_PAD_V };
 }
 // Where a drop at (x, y) lands: the row under the pointer, before the first key whose centre is right of x.
 export function dropAt(rects: Rect[], H: number, x: number, y: number): [r: number, i: number] {

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { diff, parse, serialise } from '../src/lib/io';
 import { argb, css, hex } from '../src/lib/colour';
-import { place, dropAt } from '../src/lib/geom';
+import { place, dropAt, metrics } from '../src/lib/geom';
 import { duplicate, even, move, patch, remove } from '../src/lib/ops';
 import { useStore } from '../src/lib/store';
 
@@ -44,7 +44,7 @@ describe('editing', () => {
   });
   it('lays out and hit-tests', () => {
     const l = useStore.getState().doc!.layouts[0].layers.letters;
-    const { rects, H } = place(l, { W: 412, keyH: 48, numH: 40, gap: 6, pad: 3 });
+    const { rects, H } = place(l, metrics({}, undefined, 412));
     expect(Math.max(...rects.map(k => k.x + k.w))).toBeLessThanOrEqual(412);
     expect(dropAt(rects, H, 0, 10)[1]).toBe(0);
     expect(dropAt(rects, H, 200, H + 20)[1]).toBe(0);
