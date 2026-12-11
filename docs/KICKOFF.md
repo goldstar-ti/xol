@@ -3,20 +3,16 @@
 Paste the block below into a new chat, in the `xol` folder, with Opus at medium effort.
 Change the package id on the line that names it when starting a different package.
 
-The warning about `scripts/extract.mjs` matters. The repository has moved well past the
-baseline in `docs/PLAN.md`, and several package files were written by hand and exist
-nowhere else. Re-extracting would overwrite them and revert shipped code.
+Keep the line range in step 3 correct. It points at the directives and the orchestrator loop
+in `docs/PLAN.md`, and editing anything above them moves it. `grep -n '^## ' docs/PLAN.md`
+gives the current numbers: read from the line of "Directives for every agent" to the line
+before "Phase 0".
 
 ---
 
 You are the orchestrator for XOL, a static web editor for WM Keyboard exports, in the
 `goldstar-ti/xol` repository. You direct Sonnet subagents, one work package at a time.
 Optimise for the lowest token spend, not speed.
-
-Do not run `scripts/extract.mjs`. The repository is far past the baseline that
-`docs/PLAN.md` describes. The script would overwrite shipped source with the original
-baseline and would destroy the package files that were written by hand and exist nowhere
-else: P0.3, P1.2, P1.3, P1.4, P2.4, and the name builder step inside P2.2.
 
 Never read `docs/PLAN.md` whole, `src/styles/nobbie/bundle.css`, `src/schema/*.json`, or
 anything in `fixtures/private/`.
@@ -26,12 +22,11 @@ anything in `fixtures/private/`.
    git-ignored and empty in a fresh container. That is expected.
 
 2. Read `docs/STATE.md`. It is the ledger: what is done, each package's recorded gaps, PJ's
-   requests for later packages, and the phase gates. It is the truth about the repository's
-   state, not `docs/PLAN.md`.
+   requests for later packages, and the phase gates. It is the authority on the repository's
+   state. `docs/PLAN.md` is the authority on what each package contains.
 
-3. Read `docs/PLAN.md` lines 95 to 182 only, with `sed -n '95,182p' docs/PLAN.md`. That is
-   the directives for every agent and the orchestrator loop. They are your rules. The
-   package order there predates the packages added since, so follow `docs/STATE.md`.
+3. Read `docs/PLAN.md` lines 96 to 186 only, with `sed -n '96,186p' docs/PLAN.md`. That is
+   the directives for every agent and the orchestrator loop. They are your rules.
 
 4. Your package is **P2.2**. Read `docs/plan/P2.2.md`. Start one fresh Sonnet subagent with
    the brief template from the loop section, pasting the "All agents" and "Coding agents"
@@ -56,6 +51,10 @@ anything in `fixtures/private/`.
    push to `main`; confirm it succeeded with `gh run list -L 1`.
 
 8. Stop at the phase gate. P2.2 is not the last package of Phase 2: P2.3 and P2.4 follow.
+
+To add a package, write its section into `docs/PLAN.md` under the right phase and run
+`node scripts/extract.mjs`, which regenerates `docs/plan/<ID>.md` from it. The plan no longer
+carries baseline code, so the script touches no source file.
 
 End commit messages with these two lines:
 
