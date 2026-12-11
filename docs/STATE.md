@@ -7,6 +7,8 @@ P1.1 done f5239f1 | session autosave and resume, grouped change list with revert
 
 P1.2 done 9232b16 | expandable change list, resume bar dismissal, usable versions, icon rail, styled scrollbars, long-press field reset, 41 tests | gap: switching to a version replaces the document and clears undo with no warning about unkept changes; no browser test was run
 
+P1.3 done bc0b185 | save, continue or cancel before opening a file or switching version; saveFile now reports a cancelled picker (d093b85) | note: guards use hasUnsaved() rather than the plan's past.length > 0, so a just-saved document does not prompt; no browser test, no new tests
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
