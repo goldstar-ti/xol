@@ -163,6 +163,16 @@ Packages added from PJ's feedback, outside the plan's own order:
 - P2.4 selection, which depends on P2.1. PJ settled the range question: reading order is the
   default, with rectangle as a mode in a selection widget.
 
+## Gate: Phase 2 (P2.1 to P2.7 pushed, awaiting PJ's test of the hosted page)
+- [ ] Open https://goldstar-ti.github.io/xol/ and your real backup. The layout canvas fills the pane rather than a 240px strip.
+- [ ] Click a key, then shift click another: a range is selected from the first. Ctrl click toggles single keys.
+- [ ] In the Select widget, switch to rectangle and shift click across rows; try select all, none, invert and the add toggle. If the widget is hidden under another, use Reset arrangement.
+- [ ] Type a layout name or drag a colour, then undo once: the whole edit reverts in one step.
+- [ ] Reorder the toolbar and change a row height in Rows and toolbar, then save and import on the phone; confirm row heights and order came through.
+- [ ] Look at spacing in the panels and say whether the borderless button label inset (31px against 16px elsewhere, NOBBIE's own padding) needs changing.
+- [ ] Decide whether the 17 unedited key fields listed above belong in a later package.
+- [ ] Reply with what passed and what did not. Next package: P3.1.
+
 ## Gate: Phase 1 (P1.2 fixes pushed, awaiting PJ's retest)
 - [ ] Open the hosted page, open a file and make an edit.
 - [ ] Close the tab, reopen the page and recover the work from the resume prompt.
@@ -238,3 +248,7 @@ P2.6 done 51f765c | scripts/audit-css.mjs serves dist under /xol/ in headless Ch
 P2.4 prep: added test/ops.select.test.ts (new) to its Own list, since both ops test files are near 150 lines and the step that says to split had no file to split into.
 
 P2.4 done b2d03bb | anchor-based clicks (plain selects and anchors, ctrl or cmd toggles, shift ranges from the anchor without moving it), shift plus arrow ranges, between(l, a, b, mode, rects?) with a rectangle mode over laid out spans and no geom import in ops.ts, Select widget with select all, none, invert, an add-to-selection toggle and a reading order or rectangle segment, six select icons, 92 tests | gap: with the add toggle on a plain click toggles a key and a shift range is unioned with the selection, both agent defaults; clicking empty space clears the anchor; the Select widget is mounted fourth, so on a canvas PJ has already arranged it can open under another widget until Reset arrangement; no browser test of the clicks themselves
+
+P2.7 done d1082c4 | Phase 2 review fixes: the store merges consecutive replace-only edits to the same paths within one second into one undo step, and undo or redo closes the window, so typing or dragging a colour no longer floods the 200 step history; rowHeights moves with swapRows, drops with tidy and gains a copied entry on addRow when it holds one number per row; SortList drag marks are data-drag attributes with .xo-sortlist rules; the json textarea remounts on a value change so undo refreshes it; 100 tests | gap: two quick deliberate edits to the same field now undo together; .xo-phone-view min-height 8rem stays raw because tokens.css has no size token near it; drag marks and the json field not checked in a browser
+
+Phase 2 reviewer (620e0ac..P2.4), findings not fixed: about 17 key fields in src/schema/key.fields.ts have no editor in KEY_FIELDS (showOn, role, icon, iconHint, hint, hideHint, forceHint, bendsVowels, iconBesideLabel, repeatOnHold, kanaVariantWhileComposing, holdAction, holdAsLaidOut, clipboardAction, actionAlternates, actionAlternatesFirst, letters), which is scope for PJ to decide rather than a defect; Fit to pane fits the keyboard and not the phone frame, which is deliberate since the keyboard docks at the bottom and the view scrolls to it. Clean: no edits bypass store.edit, no raw colours, no lost unknown keys, no personal data, no file over 150 lines, no remaining static inline styles.
