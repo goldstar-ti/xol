@@ -1,17 +1,18 @@
 // file: src/ui/Keyboard.tsx
 // The one keyboard renderer: layout canvas, theme preview and phone-size preview all use it.
-// Click selects, Shift or Ctrl click adds, dragging empty space draws a marquee, dragging a key moves the selection.
-// With the board focused: arrows move, Shift extends, Space toggles, Ctrl+A selects all, Escape clears, Delete removes, Alt+Left or Right slides.
+// Click selects, Ctrl or Cmd click toggles one key, Shift click selects a range from the last clicked key, dragging empty space draws a marquee, dragging a key moves the selection.
+// With the board focused: arrows move, Shift extends the range, Space toggles, Ctrl+A selects all, Escape clears, Delete removes, Alt+Left or Right slides.
 import { useMemo, useRef, useState } from 'react';
 import { css } from '../lib/colour';
 import { dropAt, place, vstep, type Metrics, type Rect } from '../lib/geom';
 import { between, order } from '../lib/ops';
+import type { Range } from './SelectBar';
 import type { Layer, Theme } from '../lib/types';
 import { boardSkin, GLYPH, hints, ICON, skin } from './shapes';
 
-type Props = { layer: Layer; theme?: Theme; m: Metrics; sel: string[]; zoom?: number; onSel(sel: string[]): void; onMove?(r: number, i: number): void; onRemove?(): void; onSlide?(d: -1 | 1): void; onDropNew?(r: number, i: number): void };
+type Props = { layer: Layer; theme?: Theme; m: Metrics; sel: string[]; zoom?: number; range?: Range; add?: boolean; onSel(sel: string[]): void; onMove?(r: number, i: number): void; onRemove?(): void; onSlide?(d: -1 | 1): void; onDropNew?(r: number, i: number): void };
 
-export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemove, onSlide, onDropNew }: Props) {
+export function Keyboard({ layer, theme, m, sel, zoom = 1, range = 'reading', add = false, onSel, onMove, onRemove, onSlide, onDropNew }: Props) {
   const { rects, H } = useMemo(() => place(layer, m), [layer, m]);
   const box = useRef<HTMLDivElement>(null), start = useRef<{ x: number; y: number; key: boolean } | null>(null);
   const [drop, setDrop] = useState<[number, number] | null>(null);
@@ -25,9 +26,11 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemo
   const down = (e: React.PointerEvent, a?: string) => {
     e.stopPropagation(); box.current!.setPointerCapture(e.pointerId);
     start.current = { ...pt(e), key: !!a };
-    const add = e.shiftKey || e.ctrlKey || e.metaKey;
-    if (!a) { if (!add) onSel([]); }
-    else onSel(add ? (sel.includes(a) ? sel.filter(s => s !== a) : [...sel, a]) : sel.includes(a) ? sel : [a]);
+    const all = order(layer), anchor = nav && all.includes(nav.a) ? nav.a : null, toggle = e.ctrlKey || e.metaKey || (add && !e.shiftKey);
+    if (!a) { setNav(null); if (!toggle && !e.shiftKey) onSel([]); return; }
+    if (e.shiftKey && anchor) { const r = between(layer, anchor, a, range, rects); setNav({ a: anchor, f: a }); return onSel(add ? [...new Set([...sel, ...r])] : r); }
+    setNav({ a, f: a });
+    onSel(toggle ? (sel.includes(a) ? sel.filter(s => s !== a) : [...sel, a]) : sel.includes(a) ? sel : [a]);
   };
   const move = (e: React.PointerEvent) => {
     const s = start.current, p = pt(e);
@@ -51,7 +54,7 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemo
     const d = k === 'arrowleft' || k === 'arrowup' ? -1 : 1, i = all.indexOf(f);
     const to = !sel.length && !nav ? f : k === 'arrowup' || k === 'arrowdown' ? vstep(rects, f, d) : all[Math.min(all.length - 1, Math.max(0, i + d))];
     setNav({ a: e.shiftKey ? a : to, f: to });
-    onSel(e.shiftKey ? between(layer, a, to) : [to]);
+    onSel(e.shiftKey ? between(layer, a, to, range, rects) : [to]);
   };
 
   const marker = (() => {                                  // insertion bar for the pending drop
@@ -63,7 +66,7 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemo
 
   return <div ref={box} className="xo-board" onPointerDown={e => down(e)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
     onDragOver={over} onDrop={dropNew} onDragLeave={() => setDrop(null)}
-    onPointerDownCapture={() => setNav(null)} onKeyDown={keydown} tabIndex={0} role="group" aria-label="Keyboard layout. Use the arrow keys to move between keys."
+    onKeyDown={keydown} tabIndex={0} role="group" aria-label="Keyboard layout. Use the arrow keys to move between keys."
     style={{ width: m.W, height: H + (drop ? 8 : 0), zoom, ...boardSkin(theme) }}>
     {rects.map((k: Rect) => { const h = hints(k.key, theme), ty = k.key.action.type;
       return <div key={k.a} className="xo-key" data-focus={nav?.f === k.a || undefined} onPointerDown={e => down(e, k.a)}

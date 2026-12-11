@@ -1,5 +1,5 @@
 // file: src/ui/LayoutEditor.tsx
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import * as ops from '../lib/ops';
 import { cur, useStore } from '../lib/store';
 import type { Layer } from '../lib/types';
@@ -11,9 +11,11 @@ import { LayoutList } from './LayoutList';
 import { Palette } from './Palette';
 import { Phone } from './Phone';
 import { RowsEditor } from './RowsEditor';
+import { SelectBar, type Range } from './SelectBar';
 
 export function LayoutEditor() {
   const s = useStore(), { layout, layer, theme, li } = cur(s), drag = useRef<Template | null>(null);
+  const [add, setAdd] = useState(false), [range, setRange] = useState<Range>('reading');
   const doc = s.doc;
   if (!doc) return <p className="ng-empty">Open a file that contains layouts, then pick one here.</p>;
   // Layouts and the settings rows do not need a current layout, so they stay reachable in a
@@ -44,7 +46,7 @@ export function LayoutEditor() {
         {Object.keys(layout.layers).map(n => <button key={n} aria-pressed={n === s.layer} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
       </div>
       <fieldset disabled={!editable} className="xo-pane"><Palette onDrag={t => { drag.current = t; }} onAdd={addKey} /></fieldset>
-      <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings}>{(m, zoom) => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom}
+      <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings}>{(m, zoom) => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom} range={range} add={add}
         onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} onRemove={() => run(l => ops.remove(l, s.sel))}
         onSlide={d => run(l => ops.slide(l, s.sel, d))} onDropNew={dropNew} />}</Phone>
       <button className="ng-btn ng-btn-quiet xo-droprow" disabled={!editable} onClick={() => run(l => ops.addRow(l))}
@@ -54,6 +56,7 @@ export function LayoutEditor() {
       <Inspector layer={layer} layers={Object.keys(layout.layers)} layerName={s.layer} sel={s.sel} editable={editable} run={run} keep={keep}
         copyTo={to => s.edit(d => ops.copyTo(d.layouts[li].layers[s.layer], s.sel, d.layouts[li].layers[to]))} />
     </div>}</Widget>,
+    <Widget key="select" id="select" title="Select" w={120} h={300} minW={80} minH={160}>{() => <SelectBar layer={layer} sel={s.sel} onSel={sel => s.set({ sel })} add={add} onAdd={setAdd} range={range} onRange={setRange} />}</Widget>,
     ...rest,
   ]}</Canvas></div>;
 }

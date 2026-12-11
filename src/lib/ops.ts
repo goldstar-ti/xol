@@ -52,10 +52,16 @@ export function copyTo(from: Layer, sel: string[], to: Layer) { to.rows.push(clo
 
 // Every key address in reading order: the number row first, then each row left to right.
 export const order = (l: Layer): string[] => [...(l.numberRow ?? []).map((_, i) => addr(-1, i)), ...l.rows.flatMap((r, n) => r.map((_, i) => addr(n, i)))];
-// The inclusive range from a to b in reading order, whichever came first. Empty if either address is missing.
-export function between(l: Layer, a: string, b: string): string[] {
+export type Span = { a: string; r: number; x: number; w: number };
+// The keys from a to b inclusive. Reading order runs along `order`; rectangle takes the keys whose laid out span overlaps the span from a to b, on every row between theirs.
+// Empty if either address is missing. Rectangle needs the laid out `rects` and falls back to reading order without them.
+export function between(l: Layer, a: string, b: string, mode: 'reading' | 'rect' = 'reading', rects?: Span[]): string[] {
   const all = order(l), i = all.indexOf(a), j = all.indexOf(b);
-  return i < 0 || j < 0 ? [] : all.slice(Math.min(i, j), Math.max(i, j) + 1);
+  if (i < 0 || j < 0) return [];
+  const ra = rects?.find(k => k.a === a), rb = rects?.find(k => k.a === b);
+  if (mode !== 'rect' || !rects || !ra || !rb) return all.slice(Math.min(i, j), Math.max(i, j) + 1);
+  const lo = Math.min(ra.x, rb.x), hi = Math.max(ra.x + ra.w, rb.x + rb.w), r0 = Math.min(ra.r, rb.r), r1 = Math.max(ra.r, rb.r);
+  return rects.filter(k => k.r >= r0 && k.r <= r1 && k.x < hi && k.x + k.w > lo).map(k => k.a);
 }
 // Move the selection one place along its row (-1 left, 1 right). A block stops at the row's end. Returns the new selection.
 export function slide(l: Layer, sel: string[], d: -1 | 1): string[] {
