@@ -6,7 +6,7 @@ import type { Layout } from '../src/lib/types';
 const sample = JSON.parse(readFileSync('fixtures/public/mini.wmlayouts.json', 'utf8')).layouts[0] as Layout;
 const row = (s: string) => [...s].map(label => ({ label, width: 1, rowSpan: 1, action: { type: 'text' }, longPress: [], flick: {} }));
 const lay = (top: string, extra: Partial<Layout> = {}, numberRow: string | null = null): Layout =>
-  ({ id: 'x', name: 'x', langId: 'fr', layers: { letters: { rows: [row(top), row('asdf')], numberRow: numberRow && row(numberRow) } }, ...extra });
+  ({ id: 'x', name: 'x', langId: 'fr', layers: { letters: { rows: [row(top), row('asdf')], numberRow: numberRow ? row(numberRow) : null } }, ...extra });
 const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 const opts = (o: Partial<NameOpts>): NameOpts => ({ ...DEFAULT_NAME_OPTS, ...o });
 const day = new Date(2026, 11, 11);

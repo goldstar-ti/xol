@@ -2,11 +2,11 @@ import { fileName, opaque, saveFile, serialise, stamp } from './io';
 import { useStore, type Version } from './store';
 import type { Doc } from './types';
 
-export type Session = { format: 'xol-session'; version: 1; file: string; doc: Doc | null; base: Doc | null; versions: Version[]; opaque: ReturnType<typeof opaque.get> };
+export type Session = { format: 'xol-session'; version: 1; file: string; doc: Doc | null; base: Doc | null; versions: Version[]; opaque: ReturnType<typeof opaque.get>; renamed?: boolean };
 
 export const snapshot = (): Session => {
   const { file, doc, base, versions } = useStore.getState();
-  return { format: 'xol-session', version: 1, file, doc, base, versions, opaque: opaque.get() };
+  return { format: 'xol-session', version: 1, file, doc, base, versions, opaque: opaque.get(), renamed };
 };
 
 export const isSession = (text: string) => text.startsWith('{"format":"xol-session"');
@@ -19,7 +19,7 @@ export function resume(s: Session) {
     doc, base: s.base, file: s.file, versions: s.versions, past: [], future: [], sel: [], layer: 'letters',
     layoutId: doc?.layouts[0]?.id ?? '', themeId: doc?.settings.keyboard_theme_id?.value ?? doc?.themes[0]?.id ?? '',
   });
-  clearRename();
+  renamed = s.renamed ?? false;             // the snapshot carries `file`, so the flag has to come with it or the bar and the save disagree
   markUnsaved();
 }
 

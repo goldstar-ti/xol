@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { opaque, parse, serialise } from '../src/lib/io';
-import { hasUnsaved, markSaved, isSession, resume, snapshot } from '../src/lib/session';
+import { clearRename, hasUnsaved, markSaved, isSession, rename, resume, snapshot } from '../src/lib/session';
 import { useStore } from '../src/lib/store';
 
 const config = JSON.stringify({
@@ -15,6 +15,24 @@ const config = JSON.stringify({
 
 describe('session', () => {
   beforeEach(() => useStore.getState().open(parse(config), 'a.wmconfig.json'));
+
+  it('carries a rename through a resume, so the bar and the save agree', () => {
+    rename('mine.wmconfig.json');
+    const snap = JSON.parse(JSON.stringify(snapshot()));
+    expect(snap.file).toBe('mine.wmconfig.json');
+    expect(snap.renamed).toBe(true);
+    clearRename();
+    resume(snap);
+    expect(useStore.getState().file).toBe('mine.wmconfig.json');
+    expect(JSON.parse(JSON.stringify(snapshot())).renamed).toBe(true);
+  });
+
+  it('a session saved before renaming existed resumes unrenamed', () => {
+    rename('mine.wmconfig.json');
+    const { renamed: _drop, ...old } = JSON.parse(JSON.stringify(snapshot()));
+    resume(old);
+    expect(JSON.parse(JSON.stringify(snapshot())).renamed).toBe(false);
+  });
 
   it('restores doc, base, versions and opaque sections', () => {
     const s = useStore.getState();
