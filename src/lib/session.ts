@@ -1,0 +1,47 @@
+import { opaque } from './io';
+import { useStore, type Version } from './store';
+import type { Doc } from './types';
+
+export type Session = { format: 'xol-session'; version: 1; file: string; doc: Doc | null; base: Doc | null; versions: Version[]; opaque: ReturnType<typeof opaque.get> };
+
+export const snapshot = (): Session => {
+  const { file, doc, base, versions } = useStore.getState();
+  return { format: 'xol-session', version: 1, file, doc, base, versions, opaque: opaque.get() };
+};
+
+export const isSession = (text: string) => text.startsWith('{"format":"xol-session"');
+
+export function resume(s: Session) {
+  if (s.format !== 'xol-session' || s.version !== 1) throw new Error('This is not an XOL session file.');
+  opaque.set(s.opaque);
+  const doc = s.doc;
+  useStore.setState({
+    doc, base: s.base, file: s.file, versions: s.versions, past: [], future: [], sel: [], layer: 'letters',
+    layoutId: doc?.layouts[0]?.id ?? '', themeId: doc?.settings.keyboard_theme_id?.value ?? doc?.themes[0]?.id ?? '',
+  });
+  markSaved();
+}
+
+let saved = true;
+export const markSaved = () => { saved = true; };
+export const hasUnsaved = () => !saved && useStore.getState().past.length > 0;
+
+const db = () => new Promise<IDBObjectStore>((ok, fail) => {
+  const r = indexedDB.open('xol', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('s');
+  r.onsuccess = () => ok(r.result.transaction('s', 'readwrite').objectStore('s'));
+  r.onerror = () => fail(r.error);
+});
+const wait = <T>(q: IDBRequest<T>) => new Promise<T>((ok, fail) => { q.onsuccess = () => ok(q.result); q.onerror = () => fail(q.error); });
+
+export const loadSaved = async () => (await wait((await db()).get('session'))) as Session | undefined;
+export const discardSaved = async () => { await wait((await db()).delete('session')); };
+
+export function startAutosave() {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return useStore.subscribe((s, prev) => {
+    if (s.doc !== prev.doc) saved = false;
+    if (!s.doc || timer || (s.doc === prev.doc && s.versions === prev.versions)) return;
+    timer = setTimeout(async () => { timer = undefined; try { await wait((await db()).put(snapshot(), 'session')); } catch { /* storage full or blocked: the file save still works */ } }, 2000);
+  });
+}

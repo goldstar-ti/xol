@@ -1,0 +1,42 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { opaque, parse, serialise } from '../src/lib/io';
+import { isSession, resume, snapshot } from '../src/lib/session';
+import { useStore } from '../src/lib/store';
+
+const config = JSON.stringify({
+  format: 'wmkeyboard-config', version: 1, appVersion: 1,
+  sections: {
+    settings: { keyboard_theme_id: { type: 'string', value: 't1' }, custom_layouts: { type: 'string', value: JSON.stringify([{ id: 'l1', name: 'One', layers: { letters: { keys: [] } } }]) } },
+    dictionary: { words: ['alpha', 'beta'] },
+    themes: [{ id: 't1', name: 'Theme', keyBackground: 1 }],
+    statistics: { n: 3 },
+  },
+});
+
+describe('session', () => {
+  beforeEach(() => useStore.getState().open(parse(config), 'a.wmconfig.json'));
+
+  it('restores doc, base, versions and opaque sections', () => {
+    const s = useStore.getState();
+    s.edit(d => { d.themes[0].name = 'Renamed'; });
+    s.keep('first');
+    const snap = JSON.parse(JSON.stringify(snapshot()));
+    const before = opaque.get();
+    opaque.set({ rest: {}, order: [] });
+    useStore.getState().open(parse(config), 'b.wmconfig.json');
+    resume(snap);
+    const r = useStore.getState();
+    expect(r.doc).toEqual(snap.doc);
+    expect(r.base).toEqual(snap.base);
+    expect(r.versions).toEqual(snap.versions);
+    expect(r.file).toBe('a.wmconfig.json');
+    expect(opaque.get()).toEqual(before);
+    expect(isSession(JSON.stringify(snapshot()))).toBe(true);
+  });
+
+  it('saves a config after resume that equals the one saved before', () => {
+    const before = serialise(useStore.getState().doc!, 'config');
+    resume(JSON.parse(JSON.stringify(snapshot())));
+    expect(serialise(useStore.getState().doc!, 'config')).toBe(before);
+  });
+});
