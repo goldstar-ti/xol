@@ -154,7 +154,7 @@ The orchestrator repeats these steps for each work package.
 6. On a fail: send the tail to the same agent once. On a second fail, start a fresh agent with the tail and the one or two files involved.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
-Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9,
+Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9, P2.10,
 P3.1, P3.2,
 P3.3, P4.1, P4.2, P4.3, P5.1. Packages whose middle number is not in the original plan were
 added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
@@ -871,6 +871,38 @@ Steps:
 Accept: `npm run check`, `npm run build` and `npm run audit` pass. Confirm each new guard
 fails by breaking it once (a bare button in a panel, the alignment rule removed, a wide element),
 then restore. Report what was overflowing and why.
+
+### P2.10 Preview flicker
+
+Added from PJ's report on 11 December 2026: the phone preview flickers fast in Fit keyboard and
+Fit width, and stops when the widget is made larger.
+
+Cause, as the orchestrator reads it: a resize feedback loop. `Phone.tsx` sizes the frame to
+exactly the room it measured, `room.w / dev.W`, but P2.9 made `.xo-phone` `content-box`, so its
+1px border now makes the frame 2px wider than the room. That overflows `.xo-phone-view`, a
+scrollbar appears, the ResizeObserver sees a smaller room, the zoom shrinks, the scrollbar goes,
+the room grows again, and so on every frame. Fit width can loop on its own too, since a tall
+keyboard needs a vertical scrollbar, which takes width, which shrinks the zoom and the height.
+Confirm this in the browser before fixing it.
+
+Goal: every zoom mode settles, and the audit fails if any mode does not.
+
+Read: `src/ui/Phone.tsx`, `src/app.css`, `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`.
+
+Own: `src/ui/Phone.tsx`, `src/app.css`, `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`.
+
+Steps:
+
+1. Make the fit include the frame's border, read from its computed style rather than a constant.
+2. Make the room independent of scrollbars: `scrollbar-gutter: stable` on `.xo-phone-view`, so a
+   scrollbar appearing cannot change the width the fit was computed from.
+3. Guard it. On the Layouts tab, select each zoom mode in turn, wait, then sample the frame's
+   size several times over half a second. Fail if it changes. Do it at both audit widths, and
+   with the preview widget at its saved size and at its minimum size, since PJ saw it only in
+   a small widget.
+
+Accept: `npm run check`, `npm run build` and `npm run audit` pass. Revert step 1 and step 2
+once each and confirm the guard fails on the loop, then restore.
 
 ## Phase 3: theme editor
 
