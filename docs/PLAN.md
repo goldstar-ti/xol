@@ -607,7 +607,7 @@ not give `ops.ts` a dependency on `geom.ts` or on `Metrics`. `Keyboard.tsx` alre
 laid out `rects` from its own `place` call, so pass those in: `between(l, a, b, mode, rects?)`,
 with the mode defaulting to reading order so the one existing caller keeps working.
 
-Own: `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx` (new), `src/lib/ops.ts`, `test/ops.test.ts`, `test/ops.structure.test.ts`, `src/ui/LayoutEditor.tsx`, `public/icons.svg`.
+Own: `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx` (new), `src/lib/ops.ts`, `test/ops.test.ts`, `test/ops.structure.test.ts`, `test/ops.select.test.ts` (new, for the rectangle and range tests if neither existing file has room), `src/ui/LayoutEditor.tsx`, `public/icons.svg`.
 
 Depends on P2.1, which adds the canvas key handling and the focused key this package extends.
 
