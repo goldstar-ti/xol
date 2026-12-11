@@ -16,6 +16,12 @@ Covered by a test that fails against the old logic. 42 tests.
 
 P2.1 done 59454ae | 43 key shapes, gradients, hints, phone frame with fit on open, canvas keys, order/between helpers for P2.4, 51 tests | gap: 34 shapes are approximated to the nine exact ones; SQUIRCLE needs corner-shape so it is newer Chrome only; the linear gradient angle is mapped as angleDeg + 90 and its direction is unconfirmed; delete, enter, shift and language switch still show text glyphs because no icon system resolves data-icon, which P1.4 addresses; hideHint and forceHint are assumed to be theme fields; fit can cut off the frame's empty top
 
+P2.2 done 4a52bcc | inspector fields with Mixed for multi-selection, action and flick editors, key palette with drag to insert, layout and layer management, name builder, 80 tests | gap: `editable` is `id.startsWith('custom_')` rather than the plan's "built-in and asset_ are read-only", which matches WM Keyboard's own ids (the public fixture uses custom_1) and the fact that XOL only loads settings.custom_layouts, but a custom layout with any other id prefix goes silently read-only, so PJ to confirm against his real export; the tab and arrow templates use Android key codes 61 and 19 to 22 chosen by the agent, not confirmed in SCHEMA.md; the rename field's name suggestion is a labelled button rather than the planned dice icon, pending P1.4's icon system; the flick editor builds its own inputs instead of going through Field, against coding directive 4; no browser test
+
+Orchestrator changes outside the package's Own list: 1ec481d added the onDropNew prop to
+Keyboard.tsx before the package ran, since the palette could not compile without it; Field.tsx
+gained a `mixed` prop and app.css an `.xo-droprow` class, both in 4a52bcc.
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
