@@ -1,10 +1,11 @@
 // file: src/App.tsx
 import { useEffect, useRef, useState } from 'react';
-import { fileName, parse, saveFile, serialise, stamp } from './lib/io';
-import { discardSaved, hasUnsaved, isSession, loadSaved, markSaved, resume, snapshot, startAutosave, type Session } from './lib/session';
+import { parse, saveFile, stamp } from './lib/io';
+import { discardSaved, hasUnsaved, isSession, loadSaved, markSaved, mayLeave, resume, saveDoc, snapshot, startAutosave, type Session } from './lib/session';
 import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { Changes } from './ui/Changes';
+import { useConfirm } from './ui/Confirm';
 import { LayoutEditor } from './ui/LayoutEditor';
 import { SettingsBrowser } from './ui/SettingsBrowser';
 import { ThemeEditor } from './ui/ThemeEditor';
@@ -16,13 +17,17 @@ export default function App() {
   const s = useStore(), [tab, setTab] = useState<keyof typeof TABS>('Layouts'), [err, setErr] = useState(''), input = useRef<HTMLInputElement>(null);
   const [offer, setOffer] = useState<Session>(), [mode, setMode] = useState(localStorage.getItem('xol-mode') ?? 'light');
   const Tab = TABS[tab];
-  const open = async (f?: File) => { if (!f) return; try { const text = await f.text(); setOffer(undefined); discardSaved().catch(() => {}); if (isSession(text)) resume(JSON.parse(text)); else { s.open(parse(text), f.name); markSaved(); } setErr(''); } catch (e) { setErr(`${(e as Error).message} Choose a file exported by WM Keyboard.`); } };
-  const save = async (as: Doc['kind']) => {
-    if (!s.doc) return;
-    const layout = s.doc.layouts.find(l => l.id === s.layoutId) ?? s.doc.layouts[0], theme = s.doc.themes.find(t => t.id === s.themeId) ?? s.doc.themes[0];
-    const name = as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
-    try { if (await saveFile(name, serialise(s.doc, as, as === 'theme' ? s.themeId : as === 'layouts' && s.doc.kind !== 'layouts' ? s.layoutId : undefined))) markSaved(); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving again.`); }
+  const [confirm, ask] = useConfirm();
+  const open = async (f?: File) => {
+    if (!f) return;
+    try {
+      if (hasUnsaved() && !await mayLeave(await ask({ title: 'Unsaved changes', message: `You have unsaved changes to ${s.file}. If you open ${f.name} without saving, those changes will be lost.`, save: 'Save and open', skip: 'Open without saving' }))) return;
+      const text = await f.text(); setOffer(undefined); discardSaved().catch(() => {});
+      if (isSession(text)) resume(JSON.parse(text)); else { s.open(parse(text), f.name); markSaved(); }
+      setErr('');
+    } catch (e) { setErr(`${(e as Error).message} Choose a file exported by WM Keyboard, or try saving again.`); }
   };
+  const save = async (as: Doc['kind']) => { try { await saveDoc(as); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving again.`); } };
   const saveSession = async () => { try { if (await saveFile(`xol-${stamp()}.wmstudio.json`, JSON.stringify(snapshot()))) markSaved(); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving the session again.`); } };
   useEffect(() => { loadSaved().then(setOffer, () => {}); return startAutosave(); }, []);
   useEffect(() => { document.documentElement.dataset.theme = mode; localStorage.setItem('xol-mode', mode); }, [mode]);
@@ -49,7 +54,7 @@ export default function App() {
     </nav>
     <main>
       <header className="ng-toolbar">
-        <input ref={input} type="file" accept=".json" hidden onChange={e => open(e.target.files?.[0])} />
+        <input ref={input} type="file" accept=".json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; open(f); }} />
         <button className="ng-btn ng-btn-primary" onClick={() => input.current!.click()}>Open file</button>
         <button className="ng-btn" disabled={!s.past.length} onClick={s.undo}>Undo</button>
         <button className="ng-btn" disabled={!s.future.length} onClick={s.redo}>Redo</button>
@@ -65,6 +70,7 @@ export default function App() {
         <button className="ng-btn ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
         <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></p>}
       {err && <p className="ng-alert" role="alert">{err}</p>}
+      {confirm}
       {s.doc ? <Tab /> : <p className="ng-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
     </main>
   </div>;

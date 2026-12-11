@@ -1,4 +1,4 @@
-import { opaque } from './io';
+import { fileName, opaque, saveFile, serialise, stamp } from './io';
 import { useStore, type Version } from './store';
 import type { Doc } from './types';
 
@@ -45,3 +45,15 @@ export function startAutosave() {
     timer = setTimeout(async () => { timer = undefined; try { await wait((await db()).put(snapshot(), 'session')); } catch { /* storage full or blocked: the file save still works */ } }, 2000);
   });
 }
+
+export async function saveDoc(as: Doc['kind']) {
+  const s = useStore.getState(), doc = s.doc;
+  if (!doc) return false;
+  const layout = doc.layouts.find(l => l.id === s.layoutId) ?? doc.layouts[0], theme = doc.themes.find(t => t.id === s.themeId) ?? doc.themes[0];
+  const name = as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
+  const ok = await saveFile(name, serialise(doc, as, as === 'theme' ? s.themeId : as === 'layouts' && doc.kind !== 'layouts' ? s.layoutId : undefined));
+  if (ok) markSaved();
+  return ok;
+}
+
+export const mayLeave = async (choice: 'save' | 'skip' | 'cancel') => choice === 'skip' || (choice === 'save' && await saveDoc(useStore.getState().doc!.kind));
