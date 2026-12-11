@@ -154,7 +154,7 @@ The orchestrator repeats these steps for each work package.
 6. On a fail: send the tail to the same agent once. On a second fail, start a fresh agent with the tail and the one or two files involved.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
-Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9, P2.10,
+Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9, P2.10, P2.11, P2.12, P2.13,
 P3.1, P3.2,
 P3.3, P4.1, P4.2, P4.3, P5.1. Packages whose middle number is not in the original plan were
 added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
@@ -903,6 +903,122 @@ Steps:
 
 Accept: `npm run check`, `npm run build` and `npm run audit` pass. Revert step 1 and step 2
 once each and confirm the guard fails on the loop, then restore.
+
+### P2.11 Spacing contract and control sizes
+
+Added from PJ's screenshots on 11 December 2026. Vertical spacing differs from panel to panel,
+rows in one list are different heights, and buttons in one group are different widths.
+
+Root cause, as the orchestrator reads `src/app.css` (confirm each in the browser):
+
+- There is no spacing contract, so vertical space depends on which container an agent picked:
+  `.xo-pane` and `.xo-widget-body` gap 12px, `.xo-block` 8px, `.xo-row` 4px padding plus a
+  border, and `.ng-menu`, which `NameBuilder` borrows as an inline box, adds nothing at all,
+  which is why Separator, Case and Words sit nearly touching. `.ng-menu` is a dropdown menu
+  component, used here outside its documented markup, the same mistake as `.ng-alert` in P2.5.
+- A row's height is its tallest child's. Inputs and selects are 36px (`--nb-control-h`), small
+  buttons 32px, a checkbox or text about 20px, so one list holds rows of three heights: compare
+  "Number row" with "Row 1" in Properties, or the Name options rows with Separator below them.
+- Controls mix the regular and the small size inside one widget.
+- Button width follows label length, so Move up and Move down, or the Delete layer buttons,
+  differ.
+
+Goal: one written spacing and sizing contract, applied everywhere, with the audit enforcing it.
+
+Read: `src/app.css`, `docs/AUDIT.md`, `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`,
+`src/ui/NameBuilder.tsx`, `src/ui/Inspector.tsx`, `src/ui/LayoutList.tsx`, and the bundle's
+`.ng-btn`, `.ng-input`, `.ng-select` and `.ng-menu` blocks per directive 2. To find every row
+and stack: `grep -rn 'xo-row\|xo-field\|xo-block\|xo-pane\|ng-menu' src/ui src/App.tsx`.
+
+Own: `src/app.css`, `docs/AUDIT.md`, `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`, and
+every file under `src/ui/` plus `src/App.tsx`, for class names, wrapper elements and button
+labels only.
+
+Steps:
+
+1. Write the contract into `docs/AUDIT.md` in ten lines or fewer. It should say: vertical space
+   comes only from a stack's `gap`, never from a child's margin; a stack spaces separate groups
+   by one token and items within a group by a smaller one; a list (rows with dividers) has no
+   gap and each row owns its padding; every row in a list is at least one control height plus
+   its padding, so a text-only row matches a row of buttons; every control inside a widget is
+   one height; and buttons that are alternatives to each other share one width.
+2. Apply it in `app.css` with as few classes as possible, preferring to fix `.xo-pane`,
+   `.xo-block`, `.xo-row` and `.xo-field` over adding new ones. One control height inside
+   widgets: if NOBBIE has no small input or select, set the size through the token the bundle
+   reads rather than a raw pixel value. Add one `xo-` class for an equal-width button group
+   (a grid of equal columns) and use it for each set of alternatives: Move up with Move down,
+   Replace, Add and Clear, Up with Down, and the like.
+3. Replace `.ng-menu` in `NameBuilder` with the app's own stack.
+4. Shorten a list's repeated action to its verb when the row already names the object, and
+   keep the full name in `aria-label`: "Delete" in the Layers list, with
+   `aria-label="Delete layer symbols"`.
+5. Guard it in the audit, on every fixture and tab at both widths: fail if a stack's child has a
+   vertical margin, if rows that share a list differ in height, if buttons in one equal-width
+   group differ in width, or if a widget holds controls of more than one height.
+
+Accept: `npm run check`, `npm run build` and `npm run audit` pass. Break each guard once and
+confirm it fails, then restore. Report the contract as written and any place that could not
+meet it.
+
+### P2.12 Icons and drag cards
+
+Added from PJ's request on 11 December 2026: use icons where text buttons are not needed, and
+drag cards instead of Move up and Move down. Runs after P2.11, so every change meets its
+contract.
+
+Goal: reordering is by dragging a card by its handle, with the keyboard as a fallback, and
+buttons whose meaning an icon carries unambiguously become icon only.
+
+Read: `src/ui/SortList.tsx`, `src/ui/Inspector.tsx`, `src/ui/NameBuilder.tsx`,
+`src/ui/LayoutList.tsx`, `src/ui/Phone.tsx`, `src/lib/ops.ts` (rows), `public/icons.svg` (ids
+only: `grep -o 'symbol id="[^"]*"' public/icons.svg`), `docs/AUDIT.md`, `src/app.css`.
+
+Own: `src/ui/SortList.tsx`, `src/ui/Inspector.tsx`, `src/ui/NameBuilder.tsx`,
+`src/ui/LayoutList.tsx`, `src/ui/Phone.tsx`, `src/ui/Changes.tsx`, `src/lib/ops.ts`,
+`test/ops.rows.test.ts`, `public/icons.svg`, `src/app.css`.
+
+Steps:
+
+1. `SortList` already drags by a handle with arrow key moves, for the toolbar order. Make its
+   checkbox optional, give the handle a grip icon, and use it for the rows in Properties (with
+   an `ops.moveRow(l, from, to)` that carries `rowHeights` along, tested) and for the name
+   parts in `NameBuilder`. Remove the Move up, Move down, Up and Down buttons it replaces.
+2. Icon only, each with `title` and `aria-label` saying the full action: Narrower and Wider,
+   Delete in the Layers list (a bin), Duplicate (a copy icon), Suggest name (a die), Show
+   landscape or portrait (a rotate icon), Revert in the change list. Add each `<symbol>` to
+   `public/icons.svg` in the style of the existing ones; a missing symbol draws nothing.
+3. Keep text where an icon would be a guess: the zoom choices, New from QWERTY, New with one
+   empty row, Name options, Replace, Add and Clear, and the save group. Say in your report any
+   other button you considered and why it kept its text.
+
+Accept: `npm run check`, `npm run build` and `npm run audit` pass. Every `<use href>` names a
+symbol in `public/icons.svg`, every icon-only button has an `aria-label`, and the rows and name
+parts reorder by drag and by arrow keys.
+
+### P2.13 Row selection and segment width
+
+Added from PJ's request on 11 December 2026, as a later package.
+
+Goal: the Select widget can act on one row, and its segmented toggle keeps its size.
+
+Read: `src/ui/SelectBar.tsx`, `src/ui/Keyboard.tsx`, `src/ui/LayoutEditor.tsx`, `src/lib/ops.ts`
+(`order`, `between`), `src/app.css`.
+
+Own: `src/ui/SelectBar.tsx`, `src/ui/LayoutEditor.tsx`, `src/lib/ops.ts`, `test/ops.select.test.ts`,
+`public/icons.svg`, `src/app.css`.
+
+Steps:
+
+1. Row scope. Add select all, select none and invert for one row: the row of the focused or
+   last selected key, so it needs no extra picker. Put the row addresses behind an ops helper,
+   `rowOf(l, a)`, with tests including the number row.
+2. Add to selection on one row: with the add toggle on, a row action unions with the current
+   selection rather than replacing it, matching how a shift range behaves.
+3. Clamp the reading order or rectangle segment so resizing the widget does not stretch its
+   last option: the segment sizes to its content and does not fill the widget's width.
+
+Accept: `npm run check`, `npm run build` and `npm run audit` pass, and every new icon names a
+symbol in `public/icons.svg`.
 
 ## Phase 3: theme editor
 
