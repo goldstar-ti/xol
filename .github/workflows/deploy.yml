@@ -3,6 +3,10 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Lets a run that failed in deploy-pages be re-triggered as a NEW run. A
+  # `rerun --failed` cannot fix one, because the retry uploads a second
+  # artifact under the same name and the step refuses the ambiguity.
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
