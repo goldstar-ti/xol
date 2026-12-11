@@ -42,6 +42,14 @@ describe('editing', () => {
     expect(diff(s().base, s().doc)).toEqual([]);
     s().redo(); expect(labels()[0]).toBe(before[0].slice(2));
   });
+  it('renames a layout and undoes it', () => {
+    const s = useStore.getState, id = s().doc!.layouts[0].id, old = s().doc!.layouts[0].name;
+    s().edit(d => { d.layouts.find(l => l.id === id)!.name = 'Renamed test layout'; });
+    expect(serialise(s().doc!, 'layouts', id)).toContain('Renamed test layout');
+    s().undo();
+    expect(serialise(s().doc!, 'layouts', id)).toContain(old);
+    expect(serialise(s().doc!, 'layouts', id)).not.toContain('Renamed test layout');
+  });
   it('lays out and hit-tests', () => {
     const l = useStore.getState().doc!.layouts[0].layers.letters;
     const { rects, H } = place(l, metrics({}, undefined, 412));

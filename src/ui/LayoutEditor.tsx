@@ -4,29 +4,39 @@ import { DEVICES, metrics } from '../lib/geom';
 import * as ops from '../lib/ops';
 import { cur, useStore } from '../lib/store';
 import type { Layer } from '../lib/types';
+import { Canvas, Widget } from './Canvas';
 import { Keyboard } from './Keyboard';
 
 export function LayoutEditor() {
   const s = useStore(), { layout, layer, theme, li } = cur(s);
-  const [side, setSide] = useState<'portrait' | 'landscape'>('portrait'), [chars, setChars] = useState('');
-  if (!s.doc || !layout || !layer) return <p className="ng-empty">Open a file that contains layouts, then pick one here.</p>;
+  const [side, setSide] = useState<'portrait' | 'landscape'>('portrait'), [chars, setChars] = useState(''), [draft, setDraft] = useState<string | null>(null);
+  const doc = s.doc;
+  if (!doc || !layout || !layer) return <p className="ng-empty">Open a file that contains layouts, then pick one here.</p>;
   // Run a layout operation on the active layer as one undoable step. `fn` may return the new selection.
   const run = (fn: (l: Layer) => string[] | void) => { let next: string[] | undefined; s.edit(d => { next = fn(d.layouts[li].layers[s.layer]) ?? undefined; }); s.set({ sel: next ?? [] }); };
   const keep = (fn: (l: Layer) => void) => run(l => { fn(l); return s.sel; });
   const keys = ops.pick(layer, s.sel), one = keys.length === 1 ? keys[0] : null, list = chars.split(/\s+/).filter(Boolean);
 
-  return <div className="xo-split">
-    <section>
+  const m = metrics(doc.settings, theme, DEVICES[side].W), name = draft ?? layout.name;
+
+  return <Canvas id="layouts">
+    <Widget id="preview" title={layout.name} w={820} h={560} minW={360} minH={260}>{box => <>
       <div className="ng-toolbar">
         <select className="ng-select" value={s.layoutId} onChange={e => s.set({ layoutId: e.target.value, layer: 'letters', sel: [] })}>
-          {s.doc.layouts.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select>
-        {Object.keys(layout.layers).map(n => <button key={n} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-secondary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
+          {doc.layouts.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select>
+        {Object.keys(layout.layers).map(n => <button key={n} aria-pressed={n === s.layer} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
         <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setSide(side === 'portrait' ? 'landscape' : 'portrait')}>{side}</button>
       </div>
-      <Keyboard layer={layer} theme={theme} m={metrics(s.doc.settings, theme, DEVICES[side].W)} sel={s.sel} zoom={side === 'portrait' ? 1.6 : 1}
+      <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={Math.max(0.2, (box.w - 48) / m.W)}
         onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} />
-    </section>
-    <aside className="xo-pane">
+    </>}</Widget>
+    <Widget id="panel" title="Properties" w={340} h={560} minW={260} minH={200}>{() => <>
+      {!keys.length && <>
+        <h2>Layout</h2>
+        <label className="xo-field"><span>Name</span><input className="ng-input" value={name} aria-invalid={!name.trim()} onBlur={() => setDraft(null)}
+          onChange={e => { const v = e.target.value; setDraft(v); if (v.trim()) s.edit(d => { d.layouts.find(l => l.id === s.layoutId)!.name = v; }); }} /></label>
+        {!name.trim() && <p className="ng-alert" role="alert">Enter a name for this layout.</p>}
+      </>}
       <h2>{keys.length ? `${keys.length} key${keys.length > 1 ? 's' : ''} selected` : 'Select keys to edit them'}</h2>
       {!!keys.length && <>
         <label className="xo-field"><span>Width</span><input className="ng-input" type="number" step={0.05} min={0.25} value={keys.every(k => k.width === keys[0].width) ? keys[0].width : ''}
@@ -51,6 +61,6 @@ export function LayoutEditor() {
           <button className="ng-btn ng-btn-danger ng-btn-sm" onClick={() => run(l => ops.remove(l, s.sel))}>Delete keys</button>
         </div>
       </>}
-    </aside>
-  </div>;
+    </>}</Widget>
+  </Canvas>;
 }

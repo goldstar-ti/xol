@@ -5,7 +5,7 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-rail { display: flex; flex-direction: column; gap: var(--nb-space-2); padding: var(--nb-space-4); border-right: 1px solid var(--nb-border-divider); }
 .xo-app main { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
 .xo-app header { padding: var(--nb-space-3) var(--nb-space-4); border-bottom: 1px solid var(--nb-border-divider); }
-.xo-split { display: grid; grid-template-columns: 1fr 22rem; gap: var(--nb-space-5); padding: var(--nb-space-4); overflow: auto; flex: 1; }
+.xo-split { width: 100%; max-width: 80rem; margin-inline: auto; box-sizing: border-box; display: grid; grid-template-columns: 1fr 22rem; gap: var(--nb-space-5); padding: var(--nb-space-4); overflow: auto; flex: 1; }
 .xo-split:has(> nav) { grid-template-columns: 16rem 1fr; }
 .xo-pane { display: flex; flex-direction: column; gap: var(--nb-space-3); align-items: stretch; }
 .xo-pane h2 { font-size: 1rem; margin: 0; }
@@ -14,8 +14,14 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-row { padding: var(--nb-space-1) 0; border-bottom: 1px solid var(--nb-border-row); }
 .xo-row > :first-child { flex: 1; }
 .xo-row[data-set] .xo-field > span { color: var(--nb-text-brand); }
-.xo-board { position: relative; margin-top: var(--nb-space-4); touch-action: none; user-select: none; }
+.xo-board { position: relative; margin-top: var(--nb-space-4); outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); touch-action: none; user-select: none; }
 .xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: 16px; cursor: grab; }
 .xo-key small { position: absolute; top: 1px; right: 4px; font-size: 9px; opacity: 0.7; }
 .xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
 .xo-band { position: absolute; border: 1px solid var(--nb-brand); background: var(--nb-brand-tint); pointer-events: none; opacity: 0.5; }
+.xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--nb-space-4); }
+.xo-reset { position: absolute; top: var(--nb-space-2); right: var(--nb-space-2); z-index: 100000; }
+.xo-widget { position: absolute; display: flex; flex-direction: column; box-sizing: border-box; background: var(--nb-bg-surface); border: 1px solid var(--nb-border-subtle); border-radius: var(--nb-radius-card); box-shadow: var(--nb-shadow-raised); }
+.xo-widget-bar { padding: var(--nb-space-2) var(--nb-space-3); border-bottom: 1px solid var(--nb-border-divider); cursor: grab; user-select: none; touch-action: none; font-weight: 600; }
+.xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--nb-space-4); display: flex; flex-direction: column; gap: var(--nb-space-3); }
+.xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; touch-action: none; }

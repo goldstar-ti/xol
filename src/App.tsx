@@ -1,6 +1,6 @@
 // file: src/App.tsx
 import { useEffect, useRef, useState } from 'react';
-import { diff, download, parse, serialise, stamp } from './lib/io';
+import { diff, fileName, parse, saveFile, serialise, stamp } from './lib/io';
 import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { LayoutEditor } from './ui/LayoutEditor';
@@ -8,7 +8,6 @@ import { SettingsBrowser } from './ui/SettingsBrowser';
 import { ThemeEditor } from './ui/ThemeEditor';
 
 const TABS = { Layouts: LayoutEditor, Themes: ThemeEditor, Settings: SettingsBrowser, Changes } as const;
-const EXT = { config: 'wmconfig', layouts: 'wmlayouts', theme: 'wmtheme' } as const;
 const show = (v: unknown) => { const t = v === undefined ? 'not set' : JSON.stringify(v); return t.length > 60 ? t.slice(0, 60) + '...' : t; };
 
 function Changes() {
@@ -26,7 +25,12 @@ export default function App() {
   const s = useStore(), [tab, setTab] = useState<keyof typeof TABS>('Layouts'), [err, setErr] = useState(''), input = useRef<HTMLInputElement>(null);
   const Tab = TABS[tab];
   const open = async (f?: File) => { if (!f) return; try { s.open(parse(await f.text()), f.name); setErr(''); } catch (e) { setErr(`${(e as Error).message} Choose a file exported by WM Keyboard.`); } };
-  const save = (as: Doc['kind']) => s.doc && download(`xol-${stamp()}.${EXT[as]}.json`, serialise(s.doc, as, as === 'theme' ? s.themeId : as === 'layouts' && s.doc.kind !== 'layouts' ? s.layoutId : undefined));
+  const save = async (as: Doc['kind']) => {
+    if (!s.doc) return;
+    const layout = s.doc.layouts.find(l => l.id === s.layoutId) ?? s.doc.layouts[0], theme = s.doc.themes.find(t => t.id === s.themeId) ?? s.doc.themes[0];
+    const name = as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
+    try { await saveFile(name, serialise(s.doc, as, as === 'theme' ? s.themeId : as === 'layouts' && s.doc.kind !== 'layouts' ? s.layoutId : undefined)); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving again.`); }
+  };
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return;
@@ -40,8 +44,8 @@ export default function App() {
 
   return <div className="xo-app" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); open(e.dataTransfer.files[0]); }}>
     <nav className="xo-rail">
-      <strong>XOL</strong>
-      {(Object.keys(TABS) as (keyof typeof TABS)[]).map(t => <button key={t} className={`ng-btn ${t === tab ? 'ng-btn-secondary' : 'ng-btn-quiet'}`} onClick={() => setTab(t)}>{t}</button>)}
+      <strong>WMKS</strong>
+      {(Object.keys(TABS) as (keyof typeof TABS)[]).map(t => <button key={t} aria-current={t === tab ? 'page' : undefined} className={`ng-btn ${t === tab ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => setTab(t)}>{t}</button>)}
     </nav>
     <main>
       <header className="ng-toolbar">
