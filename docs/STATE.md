@@ -31,6 +31,46 @@ step then refuses the ambiguity. The workflow has no workflow_dispatch trigger, 
 way to get a clean run is a fresh push to main. Adding workflow_dispatch to deploy.yml
 would make this recoverable without an empty commit, which is PJ's call.
 
+## Plan risks found by audit (2026-12-11, after P2.2)
+
+PJ asked for a sweep for the class of mistake caught in P2.2, where a package needs a file
+outside its Own list and the plan defers it to a change request. Each one below costs a round
+trip at best, and three of them pass `npm run check` while leaving the feature dead, because
+the checks cover the library rather than the interface.
+
+1. P1.4, which is next, has no icons to use. Steps 3 and 6 want icon only controls for open
+   file, open session, undo, redo and the four colour modes, and tell the agent to add the
+   `<symbol>` elements to `public/icons.svg` as a change request. That file holds eleven
+   symbols, none of them these, and it is not in P1.4's Own list. An unresolved `<use href>`
+   draws nothing and throws nothing, and the Accept criterion only asks for a `title` and an
+   `aria-label`, so the header would ship as a row of blank buttons with every check green.
+   Add the symbols before dispatch, or put `public/icons.svg` in Own.
+2. P2.4 step 7 names the wrong file. It says `Canvas.tsx` must host `SelectBar` and must not be
+   edited. `Canvas` in fact discovers widgets from its own children, and `src/lib/canvas.ts`
+   has no registry, so `Canvas.tsx` needs no change at all. The file that must change is
+   `LayoutEditor.tsx`, which is also absent from P2.4's Own list. Left as written, `SelectBar`
+   is never mounted and the check still passes.
+3. P2.4 step 5 repeats the P1.4 icon problem for select all, select none and invert.
+4. P2.4 step 1 is already built. P2.1 added `order` and `between` in reading order, both
+   tested, so only the rectangle mode of step 6 is new. Its Own list also names
+   `test/ops.test.ts` alone, which P2.2 split into `test/ops.test.ts` at 120 lines and
+   `test/ops.structure.test.ts` at 147; both are close to the 150 line limit, so say which
+   file new tests belong in.
+5. P3.1's Accept criterion cannot be met as written. Step 1 wants a hex input that accepts
+   `#AARRGGBB`, but `argb()` parses six digits only and `hex()` emits six, so
+   `src/lib/colour.ts` has to change. It sits in P3.1's Read list, not its Own list, while
+   Accept demands that `test/colour.test.ts` cover hex parsing with and without alpha. Put
+   `src/lib/colour.ts` in Own.
+6. P5.1 step 1 installs `@playwright/test`, which directive 7 forbids without approval. Grant
+   it in the brief so the agent does not stop and ask.
+7. Minor: P2.4 adds a fourth widget to the layout canvas. Saved boxes win over computed home
+   positions, so on a canvas PJ has already arranged the new widget can open underneath an
+   existing one.
+
+Lesson for the loop: when a package cannot compile or cannot be reached without a file outside
+its Own list, the orchestrator applies that change before dispatch rather than collecting it
+afterwards. Deferring it guarantees either a failed check or a dead feature.
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
