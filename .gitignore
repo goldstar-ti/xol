@@ -1,0 +1,7 @@
+# file: .gitignore
+node_modules
+dist
+# Real exports hold personal data (learned words, tokens, location). Never commit them.
+fixtures/private/
+/*.wm*.json
+*.wmstudio.json

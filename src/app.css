@@ -1,0 +1,21 @@
+/* file: src/app.css */
+/* Layout only. Every colour, size and space comes from a NOBBIE --nb-* token. */
+html, body, #root { height: 100%; margin: 0; }
+.xo-app { display: grid; grid-template-columns: 9rem 1fr; height: 100%; background: var(--nb-bg-page); color: var(--nb-text-primary); font-family: var(--nb-font); }
+.xo-rail { display: flex; flex-direction: column; gap: var(--nb-space-2); padding: var(--nb-space-4); border-right: 1px solid var(--nb-border-divider); }
+.xo-app main { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.xo-app header { padding: var(--nb-space-3) var(--nb-space-4); border-bottom: 1px solid var(--nb-border-divider); }
+.xo-split { display: grid; grid-template-columns: 1fr 22rem; gap: var(--nb-space-5); padding: var(--nb-space-4); overflow: auto; flex: 1; }
+.xo-split:has(> nav) { grid-template-columns: 16rem 1fr; }
+.xo-pane { display: flex; flex-direction: column; gap: var(--nb-space-3); align-items: stretch; }
+.xo-pane h2 { font-size: 1rem; margin: 0; }
+.xo-field, .xo-row { display: flex; align-items: center; gap: var(--nb-space-2); }
+.xo-field > span { flex: 1; min-width: 8rem; color: var(--nb-content-label); }
+.xo-row { padding: var(--nb-space-1) 0; border-bottom: 1px solid var(--nb-border-row); }
+.xo-row > :first-child { flex: 1; }
+.xo-row[data-set] .xo-field > span { color: var(--nb-text-brand); }
+.xo-board { position: relative; margin-top: var(--nb-space-4); touch-action: none; user-select: none; }
+.xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: 16px; cursor: grab; }
+.xo-key small { position: absolute; top: 1px; right: 4px; font-size: 9px; opacity: 0.7; }
+.xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
+.xo-band { position: absolute; border: 1px solid var(--nb-brand); background: var(--nb-brand-tint); pointer-events: none; opacity: 0.5; }
