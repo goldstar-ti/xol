@@ -154,7 +154,7 @@ The orchestrator repeats these steps for each work package.
 6. On a fail: send the tail to the same agent once. On a second fail, start a fresh agent with the tail and the one or two files involved.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
-Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7,
+Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8,
 P3.1, P3.2,
 P3.3, P4.1, P4.2, P4.3, P5.1. Packages whose middle number is not in the original plan were
 added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
@@ -781,6 +781,45 @@ Steps:
 Accept: `npm run check` passes with the new store and row tests asserting the behaviour above,
 and `npm run build && npm run audit` passes.
 
+### P2.8 Key field editors and fit modes
+
+Added from PJ's Phase 2 gate feedback on 11 December 2026.
+
+Goal: every one of a key's 40 fields can be edited in the inspector, and the phone preview can
+fit either the keyboard or the whole phone to the pane.
+
+Read: `src/schema/key.fields.ts`, `src/ui/Inspector.tsx`, `src/ui/Field.tsx`, `src/ui/Phone.tsx`,
+`docs/SCHEMA.md` (Keys and Actions).
+
+Own: `src/schema/key.fields.ts`, `src/ui/Inspector.tsx`, `src/ui/Phone.tsx`, `docs/SCHEMA.md`,
+`test/fields.test.ts` (new).
+
+Steps:
+
+1. Seventeen key fields have no editor: `showOn`, `role`, `icon`, `iconHint`, `hint`, `hideHint`,
+   `forceHint`, `bendsVowels`, `iconBesideLabel`, `repeatOnHold`, `kanaVariantWhileComposing`,
+   `holdAction`, `holdAsLaidOut`, `clipboardAction`, `actionAlternates`, `actionAlternatesFirst`,
+   `letters`. Their types are not yet in `docs/SCHEMA.md`. For these fields only, you may act as
+   the schema agent: in the sparse checkout at `../wmkeyboard-src`, find each in
+   `K/KeyboardLayout.kt` with `grep -n` and read only small `sed -n` ranges, never a whole file.
+   Record each type, nullability, default and, for an enum, its values, as one line with its
+   `file:line` under Keys in `docs/SCHEMA.md`. Do not copy source code.
+2. Add each to `KEY_FIELDS` with the matching `Field` type: `bool` for flags, `enum` with its
+   values for an enum, `text` or a nullable number for scalars, and `json` for actions and lists
+   (`holdAction`, `clipboardAction`, `actionAlternates`, and `letters` if it is a list). Put them
+   in the existing groups where they fit (hints with Hints, hold behaviour with Long press) and
+   add an `Icons` group only if it holds three or more. If a type cannot be confirmed, use
+   `json`, which round-trips anything, and say so in your report.
+3. Guard it. `test/fields.test.ts` asserts that every key in `BLANK_KEY` is either in
+   `KEY_FIELDS` or in a short list of fields the inspector edits with its own controls
+   (`action`, `longPress`, `flick`), so a field can never silently lose its editor again.
+4. Fit modes. `Phone.tsx` has one fit choice, "Fit to pane", which fits the keyboard's height. Make it
+   two: "Fit keyboard", the current behaviour and still the default, and "Fit phone", which
+   fits the whole frame, `dev.W` by `dev.H`, inside the pane. Keep the other zoom choices.
+
+Accept: `npm run check` passes with the new guard test, every new field renders through `Field`
+in the inspector, and the fit control offers both modes. `npm run build && npm run audit` passes.
+
 ## Phase 3: theme editor
 
 Gate for PJ: restyle a theme with a gradient, per-key colours, a photo background and a decal. Save it, import it on the phone and compare.
@@ -924,7 +963,7 @@ Goal: one end-to-end test guards the main flow, and the repository explains itse
 
 Read: `src/App.tsx`, `test/lib.test.ts`.
 
-Own: `e2e/smoke.spec.ts` (new), `playwright.config.ts` (new), `README.md`, `.github/workflows/deploy.yml`.
+Own: `e2e/smoke.spec.ts` (new), `playwright.config.ts` (new), `README.md`, `docs/UAT.md` (new), `.github/workflows/deploy.yml`.
 
 Steps:
 
@@ -933,6 +972,9 @@ Steps:
 2. Add a second test that saves the backup and asserts the download parses as JSON with `format: "wmkeyboard-config"`.
 3. Add `scripts.e2e` to `package.json` and run it in the workflow after the build, with `npx playwright install --with-deps chromium` before it.
 4. `README.md`: what XOL is, the hosted URL, how to export files from the phone and import them again, the privacy note about `fixtures/private/`, and the three npm scripts. 60 lines at most.
+
+5. `docs/UAT.md`: the checklist PJ runs on the hosted page before release. Start it from the
+   items parked under "Final UAT" in `docs/STATE.md`, which is added to Read for this step only.
 
 Accept: `npm run check` and `npm run e2e` pass locally and in the workflow.
 

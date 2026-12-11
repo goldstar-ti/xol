@@ -163,7 +163,13 @@ Packages added from PJ's feedback, outside the plan's own order:
 - P2.4 selection, which depends on P2.1. PJ settled the range question: reading order is the
   default, with rectangle as a mode in a selection widget.
 
-## Gate: Phase 2 (P2.1 to P2.7 pushed, awaiting PJ's test of the hosted page)
+## Final UAT (parked items for docs/UAT.md, written in P5.1)
+- Change the toolbar order in Rows and toolbar, save, import on the phone, and confirm the toolbar strip above the keys shows the new order. PJ changed it at the Phase 2 gate but could not tell where to check, and parked it here.
+
+## Gate: Phase 2 results (PJ, 2026-12-11)
+Passed: shift click ranges, select all, none and invert, one-step undo of a whole edit, row height change. Toolbar order parked to the final UAT. PJ asked for the README rename to be committed (done), the 17 key field editors and a fit keyboard or fit phone toggle, both in P2.8. The borderless button inset was explained to PJ and awaits his call.
+
+## Gate: Phase 2 (P2.1 to P2.7 pushed, superseded by the results above; was awaiting PJ's test of the hosted page)
 - [ ] Open https://goldstar-ti.github.io/xol/ and your real backup. The layout canvas fills the pane rather than a 240px strip.
 - [ ] Click a key, then shift click another: a range is selected from the first. Ctrl click toggles single keys.
 - [ ] In the Select widget, switch to rectangle and shift click across rows; try select all, none, invert and the add toggle. If the widget is hidden under another, use Reset arrangement.
