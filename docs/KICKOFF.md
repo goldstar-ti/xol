@@ -35,16 +35,16 @@ undone, and never weaken a check, a test or a guard to make something pass.
 3. Read `docs/PLAN.md` lines 96 to 186 only, with `sed -n '96,186p' docs/PLAN.md`. That is
    the directives for every agent and the orchestrator loop. They are your rules.
 
-4. Your package is **P2.4**. Read `docs/plan/P2.4.md`.
+4. Your package is **P2.6**. Read `docs/plan/P2.6.md`.
 
    Before dispatching, check the package yourself for work it cannot finish inside its own
    Own list, and fix the plan first. Every package so far has had one, and three would have
    passed `npm run check` while leaving a feature dead, because the checks cover the library
    and not the interface. Read each step and ask which file it actually writes to. If a step
    needs a file that is not in Own, either put it there or, where the plan deliberately keeps
-   it out, apply that change yourself before the agent starts. P2.4's own Read and Own lists
-   and its steps 1, 6 and 7 have already been corrected this way; trust them and look for
-   anything left.
+   it out, apply that change yourself before the agent starts. P2.6's steps 1, 2 and 4 have
+   already been rewritten this way, to take the route that needs no new dependency; trust them
+   and look for anything left.
 
    Then start one fresh Sonnet subagent with the brief template from the loop section,
    pasting the "All agents" and "Coding agents" directive blocks into the brief. The agent
@@ -75,10 +75,13 @@ undone, and never weaken a check, a test or a guard to make something pass.
    second artifact under the same name and the step then refuses the ambiguity, so the run
    can never go green. Trigger a new run instead, with `gh workflow run Deploy --ref main`.
 
-8. P2.4 is the last package of Phase 2. When it passes, run the reviewer per orchestrator
-   directive 7 and the Reviewer block in the directives, turn its findings into one fix
-   package, push, write the Phase 2 gate checklist for PJ into `docs/STATE.md`, and stop.
-   `docs/STATE.md` already holds a note addressed to the reviewer about inline styles.
+8. P2.6 is not the last package of Phase 2. P2.4 follows it and holds the gate, so when P2.6
+   passes, carry on to P2.4 if you have room, and otherwise stop and hand over. After P2.4
+   passes, run the reviewer per orchestrator directive 7 and the Reviewer block in the
+   directives, turn its findings into one fix package, push, write the Phase 2 gate checklist
+   for PJ into `docs/STATE.md`, and stop. `docs/STATE.md` holds a note addressed to the
+   reviewer about inline styles. The package order runs P2.5, P2.6, then P2.4, out of numeric
+   order and for the reason the plan gives.
 
 To add a package, write its section into `docs/PLAN.md` under the right phase and run
 `node scripts/extract.mjs`, which regenerates `docs/plan/<ID>.md` from it. The plan no longer
@@ -89,13 +92,21 @@ End commit messages with these two lines:
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 Claude-Session: <this session's URL>
 
-Known gaps that P2.4 touches, already recorded in `docs/STATE.md`: `order` and `between`
-already exist from P2.1, tested in reading order, so only step 6's rectangle mode is new;
-`test/ops.test.ts` was split into it and `test/ops.structure.test.ts` at 137 and 147 lines, so
-both are near the 150 line limit and new tests need placing with that in mind; `Keyboard.tsx`
-treats shift as a toggle on click today, which step 3 changes, while its keyboard handler
-already ranges from an anchor; and `public/icons.svg` holds an unused `open-session-icon`,
-since the two open buttons were merged into one.
+Known gaps that P2.6 touches, already recorded in `docs/STATE.md`: P2.5 has already put the
+design system in a lower cascade layer, so the audit's job is to catch the next such clash
+rather than the one already fixed; two overrides are expected to stay deliberate; a borderless
+button's label still sits 31px in against 16px elsewhere, because that padding is NOBBIE's own
+and not an app value, so decide whether it belongs in the allowed list or is a finding; and
+P2.5 added `grid-template-rows: minmax(0, 1fr)` to `.xo-app` beyond its steps.
 
-Nothing in this repository has ever been tested in a browser by an agent. The test suite
-covers the library, not the interface. PJ tests the hosted page himself and reports back.
+A browser measurement is possible here and is now the standard for anything about computed
+style. `/usr/bin/google-chrome` exists, `--headless --dump-dom` returns the DOM after scripts
+run, and a probe script that writes its findings into `document.title` can be read back. Serve
+the build under a `/xol/` path, since `vite.config.ts` sets that base and the app does not
+mount at the root. `data-shell` is set at runtime by `src/main.tsx:8` as
+`document.body.dataset.shell`, so grep for `dataset.shell` as well; without it none of the
+bundle's 546 wrapped rules would apply at all. `docs/STATE.md` records the method and what
+P2.5 measured with it.
+
+The test suite still covers the library and not the interface, and no agent has driven the
+interface itself. PJ tests the hosted page and reports back.
