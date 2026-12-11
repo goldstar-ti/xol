@@ -1,12 +1,11 @@
 // file: scripts/audit-css.mjs
 // Fails when a declaration in src/app.css is overridden by another rule. Serves dist/ under /xol/,
 // opens each fixture and tab in headless Chrome, and checks every app declaration against computed style.
-import { execFile } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
-import { promisify } from 'node:util';
 import { layoutCheck, settleCheck } from './audit-layout.mjs';
 import { spacingCheck } from './audit-spacing.mjs';
 
@@ -112,14 +111,37 @@ const chrome = [process.env.CHROME, '/usr/bin/google-chrome', ...(existsSync(cac
 if (!chrome) throw new Error('No Chrome found. Set CHROME to a Chrome or Chromium binary, or install google-chrome.');
 if (!existsSync('dist/index.html')) throw new Error('dist/ is missing. Run npm run build first.');
 
+// The probe runs in real time over the DevTools protocol. It used to run under --virtual-time-budget with
+// --dump-dom, where timers race ahead of rendering: a ResizeObserver could miss a whole wait, so the settle
+// check saw stale frames as flicker on CI, and locally Chrome dumped the page before the probe had finished.
+async function probeAt(width, url) {
+  const proc = spawn(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', `--window-size=${width},900`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let log = '';
+  try {
+    const ws = await new Promise((ok, fail) => {
+      proc.stderr.on('data', d => { log += d; const m = /DevTools listening on (ws:\/\/\S+)/.exec(log); if (m) ok(m[1]); });
+      proc.on('exit', () => fail(new Error(`Chrome exited before it opened DevTools.\n${log.slice(-600)}`)));
+    });
+    const targets = await (await fetch(`http://${new URL(ws).host}/json/list`)).json(), page = targets.find(t => t.type === 'page');
+    const sock = new WebSocket(page.webSocketDebuggerUrl), waiting = new Map(); let id = 0;
+    await new Promise((ok, fail) => { sock.onopen = ok; sock.onerror = () => fail(new Error('Could not reach the page over DevTools.')); });
+    sock.onmessage = e => { const msg = JSON.parse(e.data); waiting.get(msg.id)?.(msg); waiting.delete(msg.id); };
+    const send = (method, params = {}) => new Promise(ok => { waiting.set(++id, ok); sock.send(JSON.stringify({ id, method, params })); });
+    await send('Page.navigate', { url });
+    for (const until = Date.now() + 600000; Date.now() < until; await new Promise(r => setTimeout(r, 500))) {
+      const v = (await send('Runtime.evaluate', { expression: "document.getElementById('audit')?.textContent ?? ''" })).result?.result?.value;
+      if (v) return sock.close(), v;
+    }
+    throw new Error(`The probe produced no result in 10 minutes at ${width} wide.\n${log.slice(-600)}`);
+  } finally { if (proc.exitCode === null) { proc.kill(); await new Promise(r => proc.once('exit', r)); } }   // the next width reuses the profile, so wait for its lock to go
+}
+
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(join(tmpdir(), 'xol-audit-'));
 const result = { layout: [], fails: [], unmatched: 0, total: rules.length };
 for (const width of [1280, 1920]) {
-  const run = await promisify(execFile)(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--run-all-compositor-stages-before-draw', '--disable-frame-rate-limit', '--disable-gpu-vsync', `--window-size=${width},900`, `--user-data-dir=${profile}`, '--virtual-time-budget=150000', '--dump-dom', `http://127.0.0.1:${server.address().port}/xol/`], { maxBuffer: 1 << 28, timeout: 300000 }).catch(e => e);
-  const m = /<pre id="audit">([^<]*)<\/pre>/.exec(run.stdout ?? '');
-  if (!m) throw new Error(`The probe produced no result at ${width} wide.\n${(run.stderr ?? '').slice(-600)}`);
-  const r = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));
+  const text = await probeAt(width, `http://127.0.0.1:${server.address().port}/xol/`);
+  const r = JSON.parse(Buffer.from(text, 'base64').toString('utf8'));
   if (r.error) throw new Error(`The probe failed at ${width} wide: ${r.error}`);
   result.layout.push(...r.layout.map(l => `${width} wide, ${l}`));
   result.fails.push(...r.fails.filter(f => !result.fails.some(g => g.line === f.line && g.selector === f.selector && g.prop === f.prop)));

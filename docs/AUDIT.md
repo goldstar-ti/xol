@@ -1,6 +1,6 @@
 # CSS override audit
 
-`npm run audit` serves `dist/` in headless Chrome, opens each fixture in `fixtures/public/` on every tab, and checks each declaration in `src/app.css` against computed style. It fails when another rule beats an app declaration. Run `npm run build` first. Set `CHROME` if Chrome is not at `/usr/bin/google-chrome` or in the Playwright cache.
+`npm run audit` serves `dist/` in headless Chrome, drives it in real time over the DevTools protocol, opens each fixture in `fixtures/public/` on every tab, and checks each declaration in `src/app.css` against computed style. It fails when another rule beats an app declaration. Run `npm run build` first. Set `CHROME` if Chrome is not at `/usr/bin/google-chrome` or in the Playwright cache. It takes about 90 seconds. Do not go back to `--virtual-time-budget` with `--dump-dom`: virtual time runs timers ahead of rendering, so the settle check saw stale frames as flicker on CI, and Chrome could dump the page before the probe finished.
 
 ## Allowed overrides
 

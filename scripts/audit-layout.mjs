@@ -39,8 +39,10 @@ export async function settleCheck(where) {
     for (const b of zooms) {
       b.click(); await wait(300);
       const sizes = [], c = getComputedStyle(view), fits = !/^Zoom/.test(b.textContent), room = () => view.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
-      for (let i = 0; i < 30 && fits && view.firstElementChild.offsetWidth > room() + 0.5; i++) await wait(100);
-      for (let i = 0; i < 5; i++) { const r = view.querySelector('.xo-phone').getBoundingClientRect(); sizes.push(`${r.width.toFixed(1)}x${r.height.toFixed(1)}`); await wait(60); }
+      for (let same = 0, t = performance.now(); same < 8 && performance.now() - t < 8000;) {   // settled = 8 identical frames in a row; a resize loop changes every frame, a slow runner only lags
+        await new Promise(requestAnimationFrame); const r = view.querySelector('.xo-phone').getBoundingClientRect(), s = `${r.width.toFixed(1)}x${r.height.toFixed(1)}`;
+        same = s === sizes.at(-1) ? same + 1 : 1; sizes.push(s); if (sizes.length > 8) sizes.shift();
+      }
       if (new Set(sizes).size > 1) out.push(`${where}: preview flickers in "${b.textContent}" at the ${label}: ${[...new Set(sizes)].join(', ')}`);
       if (fits && parseFloat(sizes[0]) > room() + 0.5) out.push(`${where}: "${b.textContent}" frame is ${sizes[0].split('x')[0]}px wide in ${room()}px of room at the ${label}, so a scrollbar can start a resize loop (view ${view.clientWidth}x${view.clientHeight}, widget ${widget.style.width} ${widget.offsetWidth}x${widget.offsetHeight})`);
     }
