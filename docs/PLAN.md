@@ -454,7 +454,7 @@ both visible and editable.
 
 Read: `src/App.tsx`, `src/app.css`, `src/ui/Field.tsx`, `src/ui/Confirm.tsx`.
 
-Own: `src/App.tsx`, `src/ui/HeaderBar.tsx` (new), `src/ui/NameDialog.tsx` (new), `src/app.css`.
+Own: `src/App.tsx`, `src/ui/HeaderBar.tsx` (new), `src/ui/NameDialog.tsx` (new), `src/app.css`, `public/icons.svg`.
 
 Steps:
 
@@ -466,7 +466,10 @@ Steps:
 3. Icon only, each an `ng-icon-btn` with a `title` and an `aria-label`: open file, open
    session, undo, redo. Open file and open session take different icons. Save layout, save
    theme and save session keep their text labels. Add the icons to `public/icons.svg` as
-   `<symbol>` elements, which is a change request to report.
+   `<symbol>` elements, which is yours to write: that file now sits in Own, because the
+   existing eleven symbols cover none of these and an unresolved `<use href>` draws nothing
+   and throws nothing, so blank buttons would pass every check. Follow the shape of a symbol
+   already in the file, and give each colour mode in step 6 an icon too.
 4. Separators: a thin vertical rule from `--nb-border-divider`, as an `xo-sep` class, with
    `aria-hidden` since it carries no meaning for a screen reader.
 5. File name: show it in the monospace family the tokens give, as an `xo-file` class. It is a
@@ -483,7 +486,9 @@ Steps:
    phone, since XOL is a wide screen tool.
 
 Accept: `npm run check` passes. Every icon only control has a `title` and an `aria-label`, and
-the four colour modes still apply and persist.
+the four colour modes still apply and persist. Every `<use href>` the bar renders names a
+`<symbol>` that `public/icons.svg` actually holds: list the two sets side by side in your
+report, since nothing in the check catches a missing one.
 
 ## Phase 2: layout editor
 
@@ -571,16 +576,20 @@ means range rather than toggle.
 
 Read: `src/ui/Keyboard.tsx`, `src/lib/ops.ts`, `src/ui/Canvas.tsx`, `docs/SCHEMA.md` (Keys).
 
-Own: `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx` (new), `src/lib/ops.ts`, `test/ops.test.ts`.
+Own: `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx` (new), `src/lib/ops.ts`, `test/ops.test.ts`, `test/ops.structure.test.ts`, `src/ui/LayoutEditor.tsx`, `public/icons.svg`.
 
 Depends on P2.1, which adds the canvas key handling and the focused key this package extends.
 
 Steps:
 
-1. Reading order. Add `order(l)` to `ops.ts`, returning every key address in reading order:
-   the number row first when it has keys, then each row left to right. Add `between(l, a, b)`,
-   returning the addresses from `a` to `b` inclusive in that order, whichever came first. Give
-   both a unit test, including a layer with a number row and rows of different lengths.
+1. Reading order, already built. P2.1 added `order(l)` and `between(l, a, b)` to `ops.ts`,
+   both tested, so read them and build on them rather than writing them again: `order`
+   returns every key address with the number row first when it has keys and then each row
+   left to right, and `between` returns the addresses from `a` to `b` inclusive, whichever
+   came first. Only the rectangle mode in step 6 is new. P2.2 split the ops tests, so row and
+   key level cases live in `test/ops.test.ts` and structural ones in
+   `test/ops.structure.test.ts`; both are near the 150 line limit, so put the rectangle tests
+   in whichever file fits and split again if either passes the limit.
 2. Anchor. `Keyboard.tsx` holds the address of the last key selected by a plain click or a
    control click. A range selection does not move the anchor, so shift clicking twice
    re-ranges from the same anchor rather than walking.
@@ -595,18 +604,24 @@ Steps:
    how much it holds. Stack its controls vertically: icon only `ng-icon-btn` buttons for select
    all, select none and invert the selection; a toggle for whether a plain click adds to the
    selection or replaces it; and a two way choice between reading order and rectangle. Add any
-   icons to `public/icons.svg` as `<symbol>` elements, which is a change request to report.
+   icons to `public/icons.svg` as `<symbol>` elements, which is yours to write: that file is
+   in Own, and a missing symbol draws nothing and fails no check.
 6. Rectangle mode. `between` takes the mode. In reading order it works as step 1 describes. As
    a rectangle it takes the keys whose horizontal span overlaps the span between the anchor and
    the clicked key, on every row between the two rows inclusive, and nothing outside those rows.
    Use the laid out rectangles from `place` in `geom.ts` for the spans, not the key indexes,
    because rows are ragged and a key's index does not say where it sits. Test both modes on a
    layer whose rows have different key counts.
-7. `Canvas.tsx` needs to host the new widget. Report this as a change request with the prop or
-   registration you want. Do not change `Canvas.tsx`.
+7. Mount the widget yourself in `LayoutEditor.tsx`, which is in Own. `Canvas` discovers its
+   widgets from its own children and keeps no registry, so it needs no change and stays out
+   of Own: add a `<Widget id="select">` beside the existing three. Saved boxes beat computed
+   home positions, so on a canvas PJ has already arranged the new widget can open under an
+   existing one. Say in your report where it lands.
 
-Accept: `test/ops.test.ts` covers `order` and `between` in both modes, including a backwards
-range and a layer with a number row. `npm run check` passes.
+Accept: the ops tests cover `order` and `between` in both modes, including a backwards range
+and a layer with a number row. `SelectBar` is mounted in `LayoutEditor.tsx` and every
+`<use href>` it renders names a `<symbol>` that `public/icons.svg` holds. `npm run check`
+passes.
 
 ## Phase 3: theme editor
 
@@ -618,11 +633,11 @@ Goal: every theme field has a fitting control, and themes can be managed.
 
 Read: `src/ui/ThemeEditor.tsx`, `src/ui/Field.tsx`, `src/lib/colour.ts`.
 
-Own: `src/ui/ThemeEditor.tsx`, `src/ui/Field.tsx`, `src/ui/Gradient.tsx` (new), `src/ui/ThemeList.tsx` (new), `test/colour.test.ts` (new).
+Own: `src/ui/ThemeEditor.tsx`, `src/ui/Field.tsx`, `src/ui/Gradient.tsx` (new), `src/ui/ThemeList.tsx` (new), `test/colour.test.ts` (new), `src/lib/colour.ts`.
 
 Steps:
 
-1. Colour control in `Field.tsx`: add a hex text input beside the swatch that accepts `#RRGGBB` and `#AARRGGBB`, and show the opacity as a percentage.
+1. Colour control in `Field.tsx`: add a hex text input beside the swatch that accepts `#RRGGBB` and `#AARRGGBB`, and show the opacity as a percentage. `src/lib/colour.ts` is in Own because this needs it: `argb()` parses six digits only and `hex()` emits six, so eight digit input cannot round trip today. Extend both and keep the existing six digit callers working.
 2. Add a `gradient` field type. `Gradient.tsx` edits `{colors, type, angleDeg}`: a list of colour stops with add and remove, a type select and an angle slider. In `ThemeEditor.tsx`, map `boardGradient` and `keyGradient` to it instead of `json`.
 3. Per-key styles: replace the three fixed override fields with every field a `keyOverrides` entry holds. Read the field names from an existing entry in `fixtures/public/mini.wmtheme.json`, or from `KeyOverride` in `SCHEMA.md`. Add **Clear overrides** for the selection.
 4. `ThemeList.tsx`: duplicate a theme with the id `custom_<Date.now()>`, rename, delete, and **Use on phone**, which sets `settings.keyboard_theme_id` when the document is a config.
@@ -747,7 +762,8 @@ Own: `e2e/smoke.spec.ts` (new), `playwright.config.ts` (new), `README.md`, `.git
 
 Steps:
 
-1. `npm install -D @playwright/test`. The test starts `vite preview`, opens `fixtures/public/mini.wmconfig.json` through the file input, drags the first key to the second row, checks the first row lost a key, presses Ctrl+Z and checks it returned.
+1. `npm install -D @playwright/test`, which is approved here, so directive 7 does not require
+   you to ask for it. The test starts `vite preview`, opens `fixtures/public/mini.wmconfig.json` through the file input, drags the first key to the second row, checks the first row lost a key, presses Ctrl+Z and checks it returned.
 2. Add a second test that saves the backup and asserts the download parses as JSON with `format: "wmkeyboard-config"`.
 3. Add `scripts.e2e` to `package.json` and run it in the workflow after the build, with `npx playwright install --with-deps chromium` before it.
 4. `README.md`: what XOL is, the hosted URL, how to export files from the phone and import them again, the privacy note about `fixtures/private/`, and the three npm scripts. 60 lines at most.
