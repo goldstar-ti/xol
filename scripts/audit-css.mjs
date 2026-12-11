@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { promisify } from 'node:util';
-import { layoutCheck } from './audit-layout.mjs';
+import { layoutCheck, settleCheck } from './audit-layout.mjs';
 
 const split = (s, sep) => {
   const out = []; let depth = 0, at = 0;
@@ -31,7 +31,7 @@ const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `
 const ghostOk = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- ghost `([^`]+)`/gm)].map(m => m[1]);
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
 
-function probe(rules, fixtures, ghostOk, layoutCheck) {
+function probe(rules, fixtures, ghostOk, layoutCheck, settleCheck) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async f => { for (let i = 0; i < 400 && !f(); i++) await wait(25); if (!f()) throw new Error('timed out'); };
   const snap = (el, p) => { const cs = getComputedStyle(el), o = { [p]: cs.getPropertyValue(p) }; for (const k of cs) o[k] = cs.getPropertyValue(k); return o; };
@@ -73,13 +73,18 @@ function probe(rules, fixtures, ghostOk, layoutCheck) {
         await wait(300);
         sweep('start');
       }
+      if (f === fixtures[0]) {
+        document.querySelector('nav button[aria-label="Layouts"]').click();
+        await wait(300);
+        (await settleCheck('start')).forEach(m => layout.add(m));
+      }
     }
     return { layout: [...layout], fails: [...fails.values()], unmatched: rules.filter(r => !found.has(`${r.line} ${r.selector}`)).length, total: rules.length };
   })();
 }
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${layoutCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${layoutCheck}, ${settleCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');
@@ -98,7 +103,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(join(tmpdir(), 'xol-audit-'));
 const result = { layout: [], fails: [], unmatched: 0, total: rules.length };
 for (const width of [1280, 1920]) {
-  const run = await promisify(execFile)(chrome, ['--headless', '--no-sandbox', '--disable-gpu', `--window-size=${width},900`, `--user-data-dir=${profile}`, '--virtual-time-budget=60000', '--dump-dom', `http://127.0.0.1:${server.address().port}/xol/`], { maxBuffer: 1 << 28, timeout: 120000 }).catch(e => e);
+  const run = await promisify(execFile)(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--run-all-compositor-stages-before-draw', '--disable-frame-rate-limit', '--disable-gpu-vsync', `--window-size=${width},900`, `--user-data-dir=${profile}`, '--virtual-time-budget=150000', '--dump-dom', `http://127.0.0.1:${server.address().port}/xol/`], { maxBuffer: 1 << 28, timeout: 300000 }).catch(e => e);
   const m = /<pre id="audit">([^<]*)<\/pre>/.exec(run.stdout ?? '');
   if (!m) throw new Error(`The probe produced no result at ${width} wide.\n${(run.stderr ?? '').slice(-600)}`);
   const r = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));

@@ -44,7 +44,7 @@ body { padding: 0; }
 .xo-code { word-break: break-all; }
 .xo-detail { padding: var(--nb-space-1) 0 var(--nb-space-1) var(--nb-space-4); font-size: 0.875rem; color: var(--nb-text-secondary); }
 .xo-canvas, .xo-widget-body, .xo-split, .ng-scroll { scrollbar-width: thin; scrollbar-color: var(--nb-border-divider) transparent; }
-.xo-phone-view { flex: 1; min-height: 8rem; overflow: auto; padding: var(--nb-space-4); display: flex; flex-direction: column; }
+.xo-phone-view { flex: 1; min-height: 8rem; overflow: auto; scrollbar-gutter: stable; padding: var(--nb-space-4); display: flex; flex-direction: column; }
 .xo-phone { position: relative; flex: none; margin: auto; box-sizing: content-box; overflow: hidden; background: var(--nb-bg-surface-alt); border: 1px solid var(--nb-border-strong); border-radius: var(--nb-radius-lg); }
 .xo-dock { position: absolute; bottom: 0; }
 

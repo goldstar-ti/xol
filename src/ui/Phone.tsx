@@ -14,10 +14,10 @@ export function Phone({ layer, theme, settings, children }: Props) {
   const view = useRef<HTMLDivElement>(null), dev = DEVICES[side];
   const m = useMemo(() => metrics(settings, theme, dev.W), [settings, theme, dev.W]), H = useMemo(() => place(layer, m).H, [layer, m]);
 
-  useLayoutEffect(() => {                                   // the room left in the pane after its real padding
+  useLayoutEffect(() => {                                   // the room left in the pane after its real padding and the frame's border
     const el = view.current!, read = () => {
-      const c = getComputedStyle(el), p = (a: string, b: string) => parseFloat(c.getPropertyValue(a)) + parseFloat(c.getPropertyValue(b));
-      setRoom({ w: el.clientWidth - p('padding-left', 'padding-right'), h: el.clientHeight - p('padding-top', 'padding-bottom') });
+      const c = getComputedStyle(el), b = getComputedStyle(el.firstElementChild!), p = (s: CSSStyleDeclaration, x: string, y: string) => parseFloat(s.getPropertyValue(x)) + parseFloat(s.getPropertyValue(y));
+      setRoom({ w: el.clientWidth - p(c, 'padding-left', 'padding-right') - p(b, 'border-left-width', 'border-right-width'), h: el.clientHeight - p(c, 'padding-top', 'padding-bottom') - p(b, 'border-top-width', 'border-bottom-width') });
     };
     read();
     const ro = new ResizeObserver(read); ro.observe(el);

@@ -24,3 +24,27 @@ export function layoutCheck(where, ghostOk) {
   }
   return out;
 }
+
+// Page-side and async: on the current Layouts tab, every zoom mode must stop changing the phone frame's size,
+// and a fit mode must not make the frame wider than the room, which is what starts the resize loop.
+export async function settleCheck(where) {
+  const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
+  const kick = document.documentElement.animate([{ opacity: 1 }, { opacity: 0.99 }], { duration: 50, iterations: Infinity });   // keeps frames coming, which is when a ResizeObserver reports
+  for (let i = 0; i < 40 && !document.querySelector('.xo-phone-view'); i++) await wait(50);
+  const view = document.querySelector('.xo-phone-view'), widget = view?.closest('.xo-widget');
+  if (!view || !widget) return kick.cancel(), [`${where}: no phone preview to check for flicker`];
+  const saved = [widget.style.width, widget.style.height], zooms = [...view.previousElementSibling.querySelectorAll('button[aria-pressed]')];
+  for (const [label, w, h] of [['saved size', ...saved], ['small size', '240px', '260px'], ['medium size', '520px', '620px']]) {
+    widget.style.width = w; widget.style.height = h; await wait(600);
+    for (const b of zooms) {
+      b.click(); await wait(300);
+      const sizes = [], c = getComputedStyle(view), fits = !/^Zoom/.test(b.textContent), room = () => view.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+      for (let i = 0; i < 30 && fits && view.firstElementChild.offsetWidth > room() + 0.5; i++) await wait(100);
+      for (let i = 0; i < 5; i++) { const r = view.querySelector('.xo-phone').getBoundingClientRect(); sizes.push(`${r.width.toFixed(1)}x${r.height.toFixed(1)}`); await wait(60); }
+      if (new Set(sizes).size > 1) out.push(`${where}: preview flickers in "${b.textContent}" at the ${label}: ${[...new Set(sizes)].join(', ')}`);
+      if (fits && parseFloat(sizes[0]) > room() + 0.5) out.push(`${where}: "${b.textContent}" frame is ${sizes[0].split('x')[0]}px wide in ${room()}px of room at the ${label}, so a scrollbar can start a resize loop (view ${view.clientWidth}x${view.clientHeight}, widget ${widget.style.width} ${widget.offsetWidth}x${widget.offsetHeight})`);
+    }
+  }
+  widget.style.width = saved[0]; widget.style.height = saved[1]; zooms[0].click(); kick.cancel();
+  return out;
+}
