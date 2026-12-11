@@ -13,8 +13,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
   const tool = (label: string, id: string, run: () => void, disabled = false) =>
     <button className="ng-icon-btn" title={label} aria-label={label} disabled={disabled} onClick={run}>{icon(id)}</button>;
   return <header className="ng-toolbar">
-    {tool('Open file', 'open-file-icon', onOpen)}
-    {tool('Open session', 'open-session-icon', onOpen)}
+    {tool('Open a file or a saved session', 'open-file-icon', onOpen)}
     <Sep />
     {tool('Undo', 'undo-icon', s.undo, !s.past.length)}
     {tool('Redo', 'redo-icon', s.redo, !s.future.length)}
@@ -24,7 +23,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
     <button className="ng-btn" disabled={!s.doc?.themes.length} onClick={() => onSave('theme')}>Save theme</button>
     <button className="ng-btn" disabled={!s.doc} onClick={onSaveSession}>Save session</button>
     {s.file && <button className="ng-btn ng-btn-quiet xo-file" title="Rename file" onClick={() => setNaming(true)}>{s.file}</button>}
-    <div className="ng-seg" role="group" aria-label="Colour mode" style={s.file ? undefined : { marginLeft: 'auto' }}>
+    <div className={`ng-seg${s.file ? '' : ' xo-push'}`} role="group" aria-label="Colour mode">
       {Object.entries(MODES).map(([k, v]) => <button key={k} className="ng-seg-btn" title={v} aria-label={v} aria-pressed={k === mode} onClick={() => setMode(k)}>{icon(`mode-${k}-icon`)}</button>)}
     </div>
     <NameDialog key={s.file} file={s.file} open={naming} onSave={onRename} onClose={() => setNaming(false)} />

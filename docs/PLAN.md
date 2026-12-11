@@ -594,7 +594,14 @@ selection toolbar.
 Goal: selecting many keys is quick with the mouse, the keyboard, or a toolbar, and shift
 means range rather than toggle.
 
-Read: `src/ui/Keyboard.tsx`, `src/lib/ops.ts`, `src/ui/Canvas.tsx`, `docs/SCHEMA.md` (Keys).
+Read: `src/ui/Keyboard.tsx`, `src/lib/ops.ts`, `src/ui/Canvas.tsx`, `src/lib/geom.ts` for `place`
+and `Rect`, which step 6 needs, and `docs/SCHEMA.md` (Keys).
+
+Step 6 says to take the spans from `place`, but `place(l, m)` wants `Metrics`, which comes from
+the settings and the theme, and `ops.ts` is pure layout operations with no geometry import. Do
+not give `ops.ts` a dependency on `geom.ts` or on `Metrics`. `Keyboard.tsx` already holds the
+laid out `rects` from its own `place` call, so pass those in: `between(l, a, b, mode, rects?)`,
+with the mode defaulting to reading order so the one existing caller keeps working.
 
 Own: `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx` (new), `src/lib/ops.ts`, `test/ops.test.ts`, `test/ops.structure.test.ts`, `src/ui/LayoutEditor.tsx`, `public/icons.svg`.
 

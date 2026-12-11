@@ -22,6 +22,9 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-board:focus-visible .xo-key[data-focus] { box-shadow: 0 0 0 2px var(--nb-bg-surface), 0 0 0 4px var(--nb-text-primary); }
 .xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
 .xo-band { position: absolute; border: 1px solid var(--nb-brand); background: var(--nb-brand-tint); pointer-events: none; opacity: 0.5; }
+.xo-push { margin-left: auto; }
+.xo-sortlist { list-style: none; margin: 0; padding: 0; }
+.xo-grab { touch-action: none; cursor: grab; }
 .xo-droprow { border: 1px dashed var(--nb-border-divider); width: 100%; }
 .xo-droprow:hover:not(:disabled) { border-color: var(--nb-brand); color: var(--nb-brand); }
 .xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--nb-space-4); }

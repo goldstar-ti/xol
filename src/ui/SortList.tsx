@@ -17,10 +17,10 @@ export function SortList<T>({ items, id, label, checked, onToggle, onMove }: Pro
   };
   const skin = (i: number): CSSProperties => ({ opacity: drag?.from === i ? 0.5 : 1, outline: drag && drag.to === i && drag.from !== i ? '2px solid var(--nb-brand)' : 'none' });
 
-  return <ul ref={list} className="xo-pane" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+  return <ul ref={list} className="xo-pane xo-sortlist">
     {items.map((t, i) => <li key={id(t)} className="xo-row" style={skin(i)}>
       <label><input type="checkbox" checked={checked(t)} onChange={e => onToggle(t, e.target.checked)} /> {label(t)}</label>
-      <button className="ng-btn ng-btn-quiet ng-btn-sm" style={{ touchAction: 'none', cursor: 'grab' }} aria-label={`Move ${label(t)}. Drag, or press the up or down arrow key.`}
+      <button className="ng-btn ng-btn-quiet ng-btn-sm xo-grab" aria-label={`Move ${label(t)}. Drag, or press the up or down arrow key.`}
         onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ from: i, to: i }); }}
         onPointerMove={e => drag && setDrag({ ...drag, to: rowAt(e.clientY) })} onPointerUp={end} onPointerCancel={() => setDrag(null)}
         onKeyDown={e => key(e, i)}>Move</button>

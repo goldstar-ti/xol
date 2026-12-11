@@ -15,7 +15,14 @@ import { RowsEditor } from './RowsEditor';
 export function LayoutEditor() {
   const s = useStore(), { layout, layer, theme, li } = cur(s), drag = useRef<Template | null>(null);
   const doc = s.doc;
-  if (!doc || !layout || !layer) return <p className="ng-empty">Open a file that contains layouts, then pick one here.</p>;
+  if (!doc) return <p className="ng-empty">Open a file that contains layouts, then pick one here.</p>;
+  // Layouts and the settings rows do not need a current layout, so they stay reachable in a
+  // config that holds none: without this, its toolbar and number row could not be edited.
+  const rest = [
+    <Widget key="layouts" id="layouts" title="Layouts" w={340} h={420} minW={260} minH={200}>{() => <LayoutList />}</Widget>,
+    ...doc.kind === 'config' ? [<Widget key="rows" id="rows" title="Rows and toolbar" w={340} h={520} minW={260} minH={200}>{() => <div className="ng-scroll xo-fill"><RowsEditor /></div>}</Widget>] : [],
+  ];
+  if (!layout || !layer) return <div className="ng-scroll xo-fill"><Canvas id="layouts">{rest}</Canvas></div>;
   const editable = ops.editable(layout);
   // Run a layout operation on the active layer as one undoable step. `fn` may return the new selection.
   const run = (fn: (l: Layer) => string[] | void) => {
@@ -47,7 +54,6 @@ export function LayoutEditor() {
       <Inspector layer={layer} layers={Object.keys(layout.layers)} layerName={s.layer} sel={s.sel} editable={editable} run={run} keep={keep}
         copyTo={to => s.edit(d => ops.copyTo(d.layouts[li].layers[s.layer], s.sel, d.layouts[li].layers[to]))} />
     </div>}</Widget>,
-    <Widget key="layouts" id="layouts" title="Layouts" w={340} h={420} minW={260} minH={200}>{() => <LayoutList />}</Widget>,
-    ...doc.kind === 'config' ? [<Widget key="rows" id="rows" title="Rows and toolbar" w={340} h={520} minW={260} minH={200}>{() => <div className="ng-scroll xo-fill"><RowsEditor /></div>}</Widget>] : [],
+    ...rest,
   ]}</Canvas></div>;
 }

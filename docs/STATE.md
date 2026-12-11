@@ -40,6 +40,26 @@ their Own list, so static rules land as inline values instead of an `xo-` class.
 `marginLeft: 'auto'` for the right-aligned group and P2.3 a list reset and a grab cursor in
 `SortList.tsx`. The dynamic ones there are fine inline; the static ones want a class.
 
+Standing instruction from PJ (2026-12-11): when a potential problem or risk turns up, address
+it rather than reporting back and waiting. He has authorised changes of any kind, infrastructure
+included. Still stop and ask before anything irreversible, and never weaken a check, a test or a
+guard to make something pass.
+
+Fixed under that instruction, after P2.3: `LayoutEditor` returned its empty message whenever a
+document had no current layout, so a config with no custom layouts could not reach the Layouts
+or Rows and toolbar widgets even though neither needs a layout. Those two now render on their
+own in that case. The inline static styles the reviewer note flagged are now `xo-push`,
+`xo-sortlist` and `xo-grab`, leaving only the genuinely dynamic ones inline. The two open
+buttons, which had always triggered the same picker and were indistinguishable once they became
+adjacent icon-only controls, are one button titled "Open a file or a saved session";
+`open-session-icon` is now unused but kept.
+
+P2.4 was checked before dispatch, as the loop now requires. Its Read list lacked `src/lib/geom.ts`,
+which step 6 needs for `place` and `Rect`, and the step as written pointed at `place(l, m)`, whose
+`Metrics` argument would have given `ops.ts` a dependency on geometry and on the theme, against
+its own stated purpose. `Keyboard.tsx` already holds the laid out rects, so the plan now says to
+pass those in as `between(l, a, b, mode, rects?)` with the mode defaulting to reading order.
+
 ## Third sweep (2026-12-11, after P1.4)
 
 Three findings, all fixed in 7b5ba1f.
