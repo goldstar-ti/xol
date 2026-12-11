@@ -4,7 +4,7 @@ import { DEVICES, metrics } from '../lib/geom';
 import * as ops from '../lib/ops';
 import { cur, useStore } from '../lib/store';
 import type { Layer } from '../lib/types';
-import { Canvas, Widget } from './Canvas';
+import { BoardFrame, Canvas, Widget } from './Canvas';
 import { Keyboard } from './Keyboard';
 
 export function LayoutEditor() {
@@ -27,8 +27,8 @@ export function LayoutEditor() {
         {Object.keys(layout.layers).map(n => <button key={n} aria-pressed={n === s.layer} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
         <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setSide(side === 'portrait' ? 'landscape' : 'portrait')}>{side}</button>
       </div>
-      <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={Math.max(0.2, (box.w - 48) / m.W)}
-        onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} />
+      <BoardFrame box={box} W={m.W}>{zoom => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom}
+        onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} />}</BoardFrame>
     </>}</Widget>
     <Widget id="panel" title="Properties" w={340} h={560} minW={260} minH={200}>{() => <>
       {!keys.length && <>

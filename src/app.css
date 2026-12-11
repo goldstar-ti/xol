@@ -14,7 +14,7 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-row { padding: var(--nb-space-1) 0; border-bottom: 1px solid var(--nb-border-row); }
 .xo-row > :first-child { flex: 1; }
 .xo-row[data-set] .xo-field > span { color: var(--nb-text-brand); }
-.xo-board { position: relative; margin-top: var(--nb-space-4); outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); touch-action: none; user-select: none; }
+.xo-board { position: relative; touch-action: none; user-select: none; }
 .xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: 16px; cursor: grab; }
 .xo-key small { position: absolute; top: 1px; right: 4px; font-size: 9px; opacity: 0.7; }
 .xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
@@ -23,5 +23,6 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-reset { position: absolute; top: var(--nb-space-2); right: var(--nb-space-2); z-index: 100000; }
 .xo-widget { position: absolute; display: flex; flex-direction: column; box-sizing: border-box; background: var(--nb-bg-surface); border: 1px solid var(--nb-border-subtle); border-radius: var(--nb-radius-card); box-shadow: var(--nb-shadow-raised); }
 .xo-widget-bar { padding: var(--nb-space-2) var(--nb-space-3); border-bottom: 1px solid var(--nb-border-divider); cursor: grab; user-select: none; touch-action: none; font-weight: 600; }
-.xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--nb-space-4); display: flex; flex-direction: column; gap: var(--nb-space-3); }
+.xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--nb-space-5); display: flex; flex-direction: column; gap: var(--nb-space-3); }
 .xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; touch-action: none; }
+.xo-frame { flex: none; margin: var(--nb-space-4) auto 0; outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); }

@@ -4,7 +4,7 @@ import fields from '../schema/theme.fields.json';
 import { DEVICES, metrics } from '../lib/geom';
 import { cur, useStore } from '../lib/store';
 import type { Field as F } from '../lib/types';
-import { Canvas, Widget } from './Canvas';
+import { BoardFrame, Canvas, Widget } from './Canvas';
 import { Field } from './Field';
 import { Keyboard } from './Keyboard';
 
@@ -26,7 +26,7 @@ export function ThemeEditor() {
         <select className="ng-select" value={s.themeId} onChange={e => s.set({ themeId: e.target.value })}>{doc.themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
         {GROUPS.map(g => <button key={g} className={`ng-btn ng-btn-sm ${g === group ? 'ng-btn-primary' : 'ng-btn-quiet'}`} aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}
       </div>
-      {layer && <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={Math.max(0.2, (box.w - 48) / m.W)} onSel={sel => s.set({ sel })} />}
+      {layer && <BoardFrame box={box} W={m.W}>{zoom => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom} onSel={sel => s.set({ sel })} />}</BoardFrame>}
     </>}</Widget>
     <Widget id="panel" title="Properties" w={340} h={560} minW={260} minH={200}>{() => <>
       {!!labels.length && <><h2>Selected keys: {labels.join(' ')}</h2>
