@@ -22,4 +22,3 @@ export function centred(canvasW: number, sizes: Size[], gap: number): Box[] {
 }
 
 // Horizontal room the board needs: body padding (--nb-space-5, 24) + outline offset (--nb-space-2, 8) + outline (1), both sides.
-export const BOARD_INSET = 2 * (24 + 8 + 1);

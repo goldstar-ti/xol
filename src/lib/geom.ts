@@ -49,3 +49,12 @@ export function dropAt(rects: Rect[], H: number, x: number, y: number): [r: numb
   const inRow = rects.filter(k => k.r === hit.r), next = inRow.find(k => k.x + k.w / 2 > x);
   return [hit.r, next ? next.i : inRow.length];
 }
+// The key one row up (dir -1) or down (1) from address a whose centre is nearest a's centre; a itself at the edge.
+export function vstep(rects: Rect[], a: string, dir: -1 | 1): string {
+  const from = rects.find(k => k.a === a);
+  if (!from) return a;
+  const rows = [...new Set(rects.map(k => k.r))].sort((p, q) => p - q), to = rows[rows.indexOf(from.r) + dir];
+  if (to === undefined) return a;
+  const cx = from.x + from.w / 2;
+  return rects.filter(k => k.r === to).reduce((b, k) => (Math.abs(k.x + k.w / 2 - cx) < Math.abs(b.x + b.w / 2 - cx) ? k : b)).a;
+}

@@ -16,7 +16,10 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-row[data-set] .xo-field > span { color: var(--nb-text-brand); }
 .xo-board { position: relative; touch-action: none; user-select: none; }
 .xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: 16px; cursor: grab; }
-.xo-key small { position: absolute; top: 1px; right: 4px; font-size: 9px; opacity: 0.7; }
+.xo-key small { position: absolute; top: 1px; right: 4px; font-size: calc(9px * var(--xo-hint, 1)); opacity: 0.7; }
+.xo-key small.xo-hint-l { right: auto; left: 4px; }
+.xo-board:focus-visible { outline: 2px solid var(--nb-brand); outline-offset: 2px; }
+.xo-board:focus-visible .xo-key[data-focus] { box-shadow: 0 0 0 2px var(--nb-bg-surface), 0 0 0 4px var(--nb-text-primary); }
 .xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
 .xo-band { position: absolute; border: 1px solid var(--nb-brand); background: var(--nb-brand-tint); pointer-events: none; opacity: 0.5; }
 .xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--nb-space-4); }
@@ -31,3 +34,6 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-code { word-break: break-all; }
 .xo-detail { padding: var(--nb-space-1) 0 var(--nb-space-1) var(--nb-space-4); font-size: 0.875rem; color: var(--nb-text-secondary); }
 .xo-canvas, .xo-widget-body, .xo-split, .ng-scroll { scrollbar-width: thin; scrollbar-color: var(--nb-border-divider) transparent; }
+.xo-phone-view { flex: 1; min-height: 8rem; overflow: auto; padding: var(--nb-space-4); display: flex; flex-direction: column; }
+.xo-phone { position: relative; flex: none; margin: auto; box-sizing: border-box; overflow: hidden; background: var(--nb-bg-surface-alt); border: 1px solid var(--nb-border-strong); border-radius: var(--nb-radius-lg); }
+.xo-dock { position: absolute; bottom: 0; }

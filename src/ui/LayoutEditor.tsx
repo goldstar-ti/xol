@@ -1,15 +1,15 @@
 // file: src/ui/LayoutEditor.tsx
 import { useState } from 'react';
-import { DEVICES, metrics } from '../lib/geom';
 import * as ops from '../lib/ops';
 import { cur, useStore } from '../lib/store';
 import type { Layer } from '../lib/types';
-import { BoardFrame, Canvas, Widget } from './Canvas';
+import { Canvas, Widget } from './Canvas';
 import { Keyboard } from './Keyboard';
+import { Phone } from './Phone';
 
 export function LayoutEditor() {
   const s = useStore(), { layout, layer, theme, li } = cur(s);
-  const [side, setSide] = useState<'portrait' | 'landscape'>('portrait'), [typed, setTyped] = useState({ at: '', text: '' }), [draft, setDraft] = useState<string | null>(null);
+  const [typed, setTyped] = useState({ at: '', text: '' }), [draft, setDraft] = useState<string | null>(null);
   const doc = s.doc;
   if (!doc || !layout || !layer) return <p className="ng-empty">Open a file that contains layouts, then pick one here.</p>;
   // Run a layout operation on the active layer as one undoable step. `fn` may return the new selection.
@@ -19,18 +19,18 @@ export function LayoutEditor() {
   const same = keys.every(k => k.longPress.join(' ') === keys[0]?.longPress.join(' ')), current = same ? keys[0]?.longPress.join(' ') : 'Mixed';
   const act = (mode: 'set' | 'add' | 'clear') => { keep(l => ops.longPress(l, s.sel, mode === 'clear' ? [] : list, mode)); setTyped({ at, text: '' }); };
 
-  const m = metrics(doc.settings, theme, DEVICES[side].W), name = draft ?? layout.name;
+  const name = draft ?? layout.name;
 
   return <div className="ng-scroll xo-fill"><Canvas id="layouts">
-    <Widget id="preview" title={layout.name} w={820} h={560} minW={360} minH={260}>{box => <div className="ng-scroll xo-fill">
+    <Widget id="preview" title={layout.name} w={820} h={560} minW={360} minH={260}>{() => <div className="ng-scroll xo-fill">
       <div className="ng-toolbar">
         <select className="ng-select" value={s.layoutId} onChange={e => s.set({ layoutId: e.target.value, layer: 'letters', sel: [] })}>
           {doc.layouts.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select>
         {Object.keys(layout.layers).map(n => <button key={n} aria-pressed={n === s.layer} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setSide(side === 'portrait' ? 'landscape' : 'portrait')}>{side}</button>
       </div>
-      <BoardFrame box={box} W={m.W}>{zoom => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom}
-        onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} />}</BoardFrame>
+      <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings}>{(m, zoom) => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom}
+        onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} onRemove={() => run(l => ops.remove(l, s.sel))}
+        onSlide={d => run(l => ops.slide(l, s.sel, d))} />}</Phone>
     </div>}</Widget>
     <Widget id="panel" title="Properties" w={340} h={560} minW={260} minH={200}>{() => <div className="ng-scroll xo-fill">
       {!keys.length && <>

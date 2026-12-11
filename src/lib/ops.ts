@@ -42,3 +42,19 @@ export function move(l: Layer, sel: string[], toR: number, toI: number): string[
 export function remove(l: Layer, sel: string[]) { take(l, sel); tidy(l); }
 export function duplicate(l: Layer, sel: string[]) { sorted(sel).reverse().forEach(([r, i]) => row(l, r).splice(i + 1, 0, clone(row(l, r)[i]))); }
 export function copyTo(from: Layer, sel: string[], to: Layer) { to.rows.push(clone(pick(from, sel))); }   // lands as a new bottom row
+
+// Every key address in reading order: the number row first, then each row left to right.
+export const order = (l: Layer): string[] => [...(l.numberRow ?? []).map((_, i) => addr(-1, i)), ...l.rows.flatMap((r, n) => r.map((_, i) => addr(n, i)))];
+// The inclusive range from a to b in reading order, whichever came first. Empty if either address is missing.
+export function between(l: Layer, a: string, b: string): string[] {
+  const all = order(l), i = all.indexOf(a), j = all.indexOf(b);
+  return i < 0 || j < 0 ? [] : all.slice(Math.min(i, j), Math.max(i, j) + 1);
+}
+// Move the selection one place along its row (-1 left, 1 right). A block stops at the row's end. Returns the new selection.
+export function slide(l: Layer, sel: string[], d: -1 | 1): string[] {
+  const s = sorted(sel), r = s[0]?.[0];
+  if (r === undefined || s.some(x => x[0] !== r)) return sel;
+  const ks = row(l, r), on = ks.map((_, i) => s.some(x => x[1] === i)), idx = ks.map((_, i) => (d < 0 ? i : ks.length - 1 - i));
+  idx.forEach(i => { const j = i + d; if (on[i] && !on[j] && j >= 0 && j < ks.length) { [ks[i], ks[j]] = [ks[j], ks[i]]; [on[i], on[j]] = [false, true]; } });
+  return on.flatMap((x, i) => (x ? [addr(r, i)] : []));
+}

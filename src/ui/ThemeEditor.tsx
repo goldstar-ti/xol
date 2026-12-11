@@ -1,12 +1,12 @@
 // file: src/ui/ThemeEditor.tsx
 import { useState } from 'react';
 import fields from '../schema/theme.fields.json';
-import { DEVICES, metrics } from '../lib/geom';
 import { cur, useStore } from '../lib/store';
 import type { Field as F } from '../lib/types';
-import { BoardFrame, Canvas, Widget } from './Canvas';
+import { Canvas, Widget } from './Canvas';
 import { Field } from './Field';
 import { Keyboard } from './Keyboard';
+import { Phone } from './Phone';
 
 const ALL = fields as F[], GROUPS = [...new Set(ALL.map(f => f.g))];
 const OVERRIDE: F[] = ['background', 'text', 'border'].map(k => ({ k, t: 'colour', g: 'Key', nullable: true }));
@@ -18,15 +18,13 @@ export function ThemeEditor() {
   if (!doc || !theme) return <p className="ng-empty">Open a theme file or a backup that contains themes.</p>;
   const labels = layer ? [...new Set(s.sel.map(a => { const [r, i] = a.split(':').map(Number); return (r < 0 ? layer.numberRow! : layer.rows[r])[i]?.label; }).filter(Boolean))] as string[] : [];
 
-  const m = metrics(doc.settings, theme, DEVICES.portrait.W);
-
   return <Canvas id="themes">
-    <Widget id="preview" title={theme.name} w={820} h={560} minW={360} minH={260}>{box => <>
+    <Widget id="preview" title={theme.name} w={820} h={560} minW={360} minH={260}>{() => <>
       <div className="ng-toolbar">
         <select className="ng-select" value={s.themeId} onChange={e => s.set({ themeId: e.target.value })}>{doc.themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
         {GROUPS.map(g => <button key={g} className={`ng-btn ng-btn-sm ${g === group ? 'ng-btn-primary' : 'ng-btn-quiet'}`} aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}
       </div>
-      {layer && <BoardFrame box={box} W={m.W}>{zoom => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom} onSel={sel => s.set({ sel })} />}</BoardFrame>}
+      {layer && <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings}>{(m, zoom) => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom} onSel={sel => s.set({ sel })} />}</Phone>}
     </>}</Widget>
     <Widget id="panel" title="Properties" w={340} h={560} minW={260} minH={200}>{() => <>
       {!!labels.length && <><h2>Selected keys: {labels.join(' ')}</h2>

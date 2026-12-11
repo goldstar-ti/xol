@@ -1,5 +1,5 @@
 import { Children, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
-import { BOARD_INSET, centred, clamp, load, snap, store, type Box } from '../lib/canvas';
+import { centred, clamp, load, snap, store, type Box } from '../lib/canvas';
 
 type WidgetProps = { id: string; title: string; w: number; h: number; minW: number; minH: number; children: (box: Box) => ReactNode };
 export const Widget = (_: WidgetProps): null => null;
@@ -49,8 +49,3 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
     })}
   </div>;
 }
-
-export const BoardFrame = ({ box, W, children }: { box: Box; W: number; children: (zoom: number) => ReactNode }) => {
-  const zoom = Math.max(0.2, (box.w - BOARD_INSET) / W);
-  return <div className="xo-frame" style={{ width: W * zoom }}>{children(zoom)}</div>;
-};

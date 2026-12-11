@@ -1,31 +1,21 @@
 // file: src/ui/Keyboard.tsx
 // The one keyboard renderer: layout canvas, theme preview and phone-size preview all use it.
 // Click selects, Shift or Ctrl click adds, dragging empty space draws a marquee, dragging a key moves the selection.
+// With the board focused: arrows move, Shift extends, Space toggles, Ctrl+A selects all, Escape clears, Delete removes, Alt+Left or Right slides.
 import { useMemo, useRef, useState } from 'react';
 import { css } from '../lib/colour';
-import { dropAt, place, type Metrics, type Rect } from '../lib/geom';
-import type { Key, Layer, Theme } from '../lib/types';
+import { dropAt, place, vstep, type Metrics, type Rect } from '../lib/geom';
+import { between, order } from '../lib/ops';
+import type { Layer, Theme } from '../lib/types';
+import { boardSkin, GLYPH, hints, ICON, skin } from './shapes';
 
-const GLYPH: Record<string, string> = { delete: '⌫', enter: '↵', shift: '⇧', space: '', symbols: '?123', letters: 'ABC', language_switch: 'lang' };
-const RADIUS: Record<string, string> = { NONE: '0', SHARP: '0', ROUNDED: '8px', PILL: '999px', SQUIRCLE: '30%', CUT: '8px 0' };
+type Props = { layer: Layer; theme?: Theme; m: Metrics; sel: string[]; zoom?: number; onSel(sel: string[]): void; onMove?(r: number, i: number): void; onRemove?(): void; onSlide?(d: -1 | 1): void };
 
-function skin(k: Key, t: Theme | undefined, on: boolean): React.CSSProperties {
-  const o = t?.keyOverrides?.[k.label ?? ''] ?? {}, ty = k.action.type, plain = ty === 'text' || ty === 'space';
-  return {
-    background: css(o.background ?? (ty === 'enter' ? t?.enterKeyBackground : plain ? t?.keyBackground : t?.modifierKeyBackground), 'var(--nb-bg-surface-alt)'),
-    color: css(o.text ?? (ty === 'enter' ? t?.enterKeyText : plain ? t?.keyText : t?.modifierKeyText ?? t?.keyText), 'var(--nb-text-primary)'),
-    borderRadius: t?.keyCornerRadiusDp ?? RADIUS[t?.keyShape ?? 'ROUNDED'],
-    border: `${t?.keyBorderWidthDp ?? 0}px solid ${css(o.border ?? t?.keyBorderColor)}`,
-    outline: on ? '2px solid var(--nb-brand)' : undefined, outlineOffset: 1,
-  };
-}
-
-type Props = { layer: Layer; theme?: Theme; m: Metrics; sel: string[]; zoom?: number; onSel(sel: string[]): void; onMove?(r: number, i: number): void };
-
-export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove }: Props) {
+export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemove, onSlide }: Props) {
   const { rects, H } = useMemo(() => place(layer, m), [layer, m]);
   const box = useRef<HTMLDivElement>(null), start = useRef<{ x: number; y: number; key: boolean } | null>(null);
   const [drop, setDrop] = useState<[number, number] | null>(null);
+  const [nav, setNav] = useState<{ a: string; f: string } | null>(null);     // anchor and focus of keyboard selection
   const [band, setBand] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const pt = (e: React.PointerEvent) => { const b = box.current!.getBoundingClientRect(); return { x: (e.clientX - b.left) / zoom, y: (e.clientY - b.top) / zoom }; };
 
@@ -45,6 +35,22 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove }: Prop
   };
   const up = () => { if (drop && onMove) onMove(...drop); start.current = null; setDrop(null); setBand(null); };
 
+  const keydown = (e: React.KeyboardEvent) => {
+    const all = order(layer), k = e.key.toLowerCase(), arrow = /^arrow(left|right|up|down)$/.test(k);
+    if (!all.length || !(arrow || k === ' ' || k === 'escape' || k === 'delete' || ((e.ctrlKey || e.metaKey) && k === 'a'))) return;
+    e.preventDefault();
+    const f = nav && all.includes(nav.f) ? nav.f : sel[sel.length - 1] ?? all[0], a = nav && all.includes(nav.a) ? nav.a : sel[0] ?? f;
+    if (k === 'escape') { setNav(null); return onSel([]); }
+    if (k === 'delete') { setNav(null); return onRemove?.(); }
+    if (k === 'a') { setNav({ a: all[0], f }); return onSel(all); }
+    if (k === ' ') { setNav({ a: f, f }); return onSel(sel.includes(f) ? sel.filter(s => s !== f) : [...sel, f]); }
+    if (e.altKey) return k === 'arrowleft' ? onSlide?.(-1) : k === 'arrowright' ? onSlide?.(1) : undefined;
+    const d = k === 'arrowleft' || k === 'arrowup' ? -1 : 1, i = all.indexOf(f);
+    const to = !sel.length && !nav ? f : k === 'arrowup' || k === 'arrowdown' ? vstep(rects, f, d) : all[Math.min(all.length - 1, Math.max(0, i + d))];
+    setNav({ a: e.shiftKey ? a : to, f: to });
+    onSel(e.shiftKey ? between(layer, a, to) : [to]);
+  };
+
   const marker = (() => {                                  // insertion bar for the pending drop
     if (!drop) return null;
     const inRow = rects.filter(k => k.r === drop[0]), k = inRow[drop[1]], last = inRow[inRow.length - 1];
@@ -53,12 +59,15 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove }: Prop
   })();
 
   return <div ref={box} className="xo-board" onPointerDown={e => down(e)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-    style={{ width: m.W, height: H + (drop ? 8 : 0), zoom, background: css(theme?.boardBackground, 'var(--nb-bg-surface)') }}>
-    {rects.map((k: Rect) => <div key={k.a} className="xo-key" onPointerDown={e => down(e, k.a)}
-      style={{ left: k.x, top: k.y, width: k.w, height: k.h, ...skin(k.key, theme, sel.includes(k.a)) }}>
-      {k.key.longPress[0] && <small style={{ color: css(theme?.hintText, 'inherit') }}>{k.key.longPress[0]}</small>}
-      {k.key.label ?? GLYPH[k.key.action.type] ?? k.key.action.type}
-    </div>)}
+    onPointerDownCapture={() => setNav(null)} onKeyDown={keydown} tabIndex={0} role="group" aria-label="Keyboard layout. Use the arrow keys to move between keys."
+    style={{ width: m.W, height: H + (drop ? 8 : 0), zoom, ...boardSkin(theme) }}>
+    {rects.map((k: Rect) => { const h = hints(k.key, theme), ty = k.key.action.type;
+      return <div key={k.a} className="xo-key" data-focus={nav?.f === k.a || undefined} onPointerDown={e => down(e, k.a)}
+        style={{ left: k.x, top: k.y, width: k.w, height: k.h, ...skin(k.key, theme, sel.includes(k.a)), '--xo-hint': h.scale } as React.CSSProperties}>
+        {h.tl && <small className="xo-hint-l" style={{ color: css(theme?.hintText, 'inherit') }}>{h.tl}</small>}
+        {h.tr && <small style={{ color: css(theme?.hintText, 'inherit') }}>{h.tr}</small>}
+        {k.key.label ?? (ICON[ty] ? <span className="ng-ico" data-icon={ICON[ty]} aria-hidden="true">{GLYPH[ty]}</span> : GLYPH[ty] ?? ty)}
+      </div>; })}
     {marker && <div className="xo-marker" style={marker} />}
     {band && <div className="xo-band" style={{ left: band.x, top: band.y, width: band.w, height: band.h }} />}
   </div>;
