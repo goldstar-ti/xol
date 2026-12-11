@@ -165,6 +165,7 @@ Packages added from PJ's feedback, outside the plan's own order:
 
 ## Final UAT (parked items for docs/UAT.md, written in P5.1)
 - Change the toolbar order in Rows and toolbar, save, import on the phone, and confirm the toolbar strip above the keys shows the new order. PJ changed it at the Phase 2 gate but could not tell where to check, and parked it here.
+- Look over the 17 key field editors P2.8 added to the inspector (Hints, Icons, Long press, Advanced) and edit one of each kind. PJ parked this here.
 
 ## Gate: Phase 2 results (PJ, 2026-12-11)
 Passed: shift click ranges, select all, none and invert, one-step undo of a whole edit, row height change. Toolbar order parked to the final UAT. PJ asked for the README rename to be committed (done), the 17 key field editors and a fit keyboard or fit phone toggle, both in P2.8. The borderless button inset was explained to PJ and awaits his call. "Fit to pane" is now "Fit keyboard" (default) beside "Fit phone".
