@@ -19,6 +19,7 @@ export function resume(s: Session) {
     doc, base: s.base, file: s.file, versions: s.versions, past: [], future: [], sel: [], layer: 'letters',
     layoutId: doc?.layouts[0]?.id ?? '', themeId: doc?.settings.keyboard_theme_id?.value ?? doc?.themes[0]?.id ?? '',
   });
+  clearRename();
   markUnsaved();
 }
 
@@ -47,11 +48,16 @@ export function startAutosave() {
   });
 }
 
+let renamed = false;
+export const rename = (file: string) => { useStore.setState({ file }); renamed = true; };
+export const clearRename = () => { renamed = false; };
+
 export async function saveDoc(as: Doc['kind']) {
   const s = useStore.getState(), doc = s.doc;
   if (!doc) return false;
   const layout = doc.layouts.find(l => l.id === s.layoutId) ?? doc.layouts[0], theme = doc.themes.find(t => t.id === s.themeId) ?? doc.themes[0];
-  const name = as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
+  const ext = as === 'layouts' ? 'wmlayouts.json' : as === 'theme' ? 'wmtheme.json' : 'wmconfig.json';
+  const name = renamed && s.file ? fileName(s.file.replace(/(\.wm[a-z]+)?\.json$/, ''), ext) : as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
   const ok = await saveFile(name, serialise(doc, as, as === 'theme' ? s.themeId : as === 'layouts' && doc.kind !== 'layouts' ? s.layoutId : undefined));
   if (ok) markSaved();
   return ok;

@@ -1,18 +1,18 @@
 // file: src/App.tsx
 import { useEffect, useRef, useState } from 'react';
 import { parse, saveFile, stamp } from './lib/io';
-import { discardSaved, hasUnsaved, isSession, loadSaved, markSaved, mayLeave, resume, saveDoc, snapshot, startAutosave, type Session } from './lib/session';
+import { clearRename, discardSaved, hasUnsaved, isSession, loadSaved, markSaved, mayLeave, rename, resume, saveDoc, snapshot, startAutosave, type Session } from './lib/session';
 import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { Changes } from './ui/Changes';
 import { useConfirm } from './ui/Confirm';
+import { HeaderBar } from './ui/HeaderBar';
 import { LayoutEditor } from './ui/LayoutEditor';
 import { SettingsBrowser } from './ui/SettingsBrowser';
 import { ThemeEditor } from './ui/ThemeEditor';
 
 const TABS = { Layouts: LayoutEditor, Themes: ThemeEditor, Settings: SettingsBrowser, Changes } as const;
 const ICONS = { Layouts: 'layouts-icon', Themes: 'themes-icon', Settings: 'settings-icon', Changes: 'changes-icon' };
-const MODES = { light: 'Light', dark: 'Dark', 'colourful-light': 'Colourful light', 'colourful-dark': 'Colourful dark' };
 export default function App() {
   const s = useStore(), [tab, setTab] = useState<keyof typeof TABS>('Layouts'), [err, setErr] = useState(''), input = useRef<HTMLInputElement>(null);
   const [offer, setOffer] = useState<Session>(), [mode, setMode] = useState(localStorage.getItem('xol-mode') ?? 'light');
@@ -23,7 +23,7 @@ export default function App() {
     try {
       if (hasUnsaved() && !await mayLeave(await ask({ title: 'Unsaved changes', message: `You have unsaved changes to ${s.file}. If you open ${f.name} without saving, those changes will be lost.`, save: 'Save and open', skip: 'Open without saving' }))) return;
       const text = await f.text(); setOffer(undefined); discardSaved().catch(() => {});
-      if (isSession(text)) resume(JSON.parse(text)); else { s.open(parse(text), f.name); markSaved(); }
+      if (isSession(text)) resume(JSON.parse(text)); else { s.open(parse(text), f.name); clearRename(); markSaved(); }
       setErr('');
     } catch (e) { setErr(`${(e as Error).message} Choose a file exported by WM Keyboard, or try saving again.`); }
   };
@@ -53,19 +53,8 @@ export default function App() {
         <svg width="20" height="20" aria-hidden="true"><use href={`${import.meta.env.BASE_URL}icons.svg#${ICONS[t]}`} /></svg></button>)}
     </nav>
     <main>
-      <header className="ng-toolbar">
-        <input ref={input} type="file" accept=".json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; open(f); }} />
-        <button className="ng-btn ng-btn-primary" onClick={() => input.current!.click()}>Open file</button>
-        <button className="ng-btn" disabled={!s.past.length} onClick={s.undo}>Undo</button>
-        <button className="ng-btn" disabled={!s.future.length} onClick={s.redo}>Redo</button>
-        <button className="ng-btn" disabled={s.doc?.kind !== 'config'} onClick={() => save('config')}>Save backup</button>
-        <button className="ng-btn" disabled={!s.doc?.layouts.length} onClick={() => save('layouts')}>Save layout</button>
-        <button className="ng-btn" disabled={!s.doc?.themes.length} onClick={() => save('theme')}>Save theme</button>
-        <button className="ng-btn" disabled={!s.doc} onClick={saveSession}>Save session</button>
-        <button className="ng-btn" onClick={() => input.current!.click()}>Open session</button>
-        <select className="ng-select" aria-label="Colour mode" value={mode} onChange={e => setMode(e.target.value)}>{Object.entries(MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <span>{s.file}</span>
-      </header>
+      <input ref={input} type="file" accept=".json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; open(f); }} />
+      <HeaderBar onOpen={() => input.current!.click()} onSave={save} onSaveSession={saveSession} onRename={rename} mode={mode} setMode={setMode} />
       {offer && <p className="ng-alert" role="alert">You have an unsaved session from {offer.file}.
         <button className="ng-btn ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
         <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></p>}

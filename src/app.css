@@ -39,3 +39,7 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-phone-view { flex: 1; min-height: 8rem; overflow: auto; padding: var(--nb-space-4); display: flex; flex-direction: column; }
 .xo-phone { position: relative; flex: none; margin: auto; box-sizing: border-box; overflow: hidden; background: var(--nb-bg-surface-alt); border: 1px solid var(--nb-border-strong); border-radius: var(--nb-radius-lg); }
 .xo-dock { position: absolute; bottom: 0; }
+
+.xo-app header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-space-2); }
+.xo-sep { align-self: stretch; width: 1px; margin-inline: var(--nb-space-1); background: var(--nb-border-divider); }
+.xo-file { margin-left: auto; margin-right: var(--nb-space-4); font-family: var(--nb-mono); font-size: var(--nb-mono-size); }
