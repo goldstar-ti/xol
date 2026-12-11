@@ -33,6 +33,13 @@ would make this recoverable without an empty commit, which is PJ's call.
 
 P1.4 done c168851 | header bar split out of App.tsx, icon only open/undo/redo, xo-sep groups, right aligned file name with a rename dialog, four way colour mode segment, eight new icon symbols, rename reaching the next save, 80 tests | gap: the agent dropped the Save backup button because step 2's order omitted it, and the orchestrator restored it and corrected the step, so check that the whole .wmconfig.json still saves; Open file and Open session both open the one picker that decides by content, which was true before but is now two adjacent icon only buttons with nothing but the tooltip to tell them apart, so PJ to say whether they should merge into one; a rename lasts only until the next open or resume and is not carried in the session snapshot; right alignment with no file open uses an inline marginLeft rather than an xo- class; no browser test
 
+P2.3 done 61ccedf | SortList drag-to-reorder with arrow key moves, toolbar order and disabled_tools, number row and height settings, Rows and toolbar widget for configs, ops.setRowHeight, 83 tests | gap: the agent wrote per-row heights directly and the orchestrator moved them into ops.setRowHeight with a test, per coding directive 3; `rowHeights` has no confirmed shape, so it is only written where the layer already holds one number per row and the public fixture has null, so PJ's own export is the first real test of it; the ToolKey text format is still unconfirmed (SCHEMA.md says so), and the shown checkbox matches `disabled_tools` against the whole order entry, which is wrong if an entry is not a plain tool name; LayoutEditor returns its empty message when a document has no layouts, so a config with no custom layouts cannot reach this widget even though it edits settings rather than layouts; the arrow row that SCHEMA.md documents (`arrow_row`, `arrow_row_order`, `arrow_row_on_top`, `arrow_row_height`) is reorderable in the same way and is not built, which is a candidate for a later package; the Accept criterion about the change list was verified by replaying the move through immer patches and by reading the write path, not in a browser; no browser test
+
+For the reviewer at the Phase 2 gate: agents reach for inline styles where `app.css` is not in
+their Own list, so static rules land as inline values instead of an `xo-` class. P1.4 left a
+`marginLeft: 'auto'` for the right-aligned group and P2.3 a list reset and a grab cursor in
+`SortList.tsx`. The dynamic ones there are fine inline; the static ones want a class.
+
 ## Third sweep (2026-12-11, after P1.4)
 
 Three findings, all fixed in 7b5ba1f.
