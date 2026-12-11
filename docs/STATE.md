@@ -33,6 +33,36 @@ would make this recoverable without an empty commit, which is PJ's call.
 
 P1.4 done c168851 | header bar split out of App.tsx, icon only open/undo/redo, xo-sep groups, right aligned file name with a rename dialog, four way colour mode segment, eight new icon symbols, rename reaching the next save, 80 tests | gap: the agent dropped the Save backup button because step 2's order omitted it, and the orchestrator restored it and corrected the step, so check that the whole .wmconfig.json still saves; Open file and Open session both open the one picker that decides by content, which was true before but is now two adjacent icon only buttons with nothing but the tooltip to tell them apart, so PJ to say whether they should merge into one; a rename lasts only until the next open or resume and is not carried in the session snapshot; right alignment with no file open uses an inline marginLeft rather than an xo- class; no browser test
 
+## Third sweep (2026-12-11, after P1.4)
+
+Three findings, all fixed in 7b5ba1f.
+
+A rename did not survive a resume. `snapshot()` carries the store's `file`, so the renamed name
+persisted, but `resume()` called `clearRename()`, so the flag was false while the bar showed the
+new name and the next save fell back to `wmkeyboard-backup-<stamp>`. The flag now travels in the
+snapshot and tolerates its absence, so a session written earlier still resumes unrenamed. Two
+tests in `test/session.test.ts` cover it; the first fails against the old line.
+
+Neither tsconfig set `strict`, so `strictNullChecks` was off and every `?.` and `??` was
+unverified, in an app whose document is null until a file is opened. It is on now, and it
+produced zero errors, so it only locks in a standard the code already met.
+
+`tsc -b` checked only `src` and `vite.config.ts`, so no test file was ever type-checked, and the
+tests are what every Accept criterion rests on. `tsconfig.test.json` now covers `test/` and found
+a real error on its first run: the layer helper in `names.test.ts` typed `numberRow` as possibly
+an empty string where `Key[] | null` was wanted. `scripts/` stays out, holding only `.mjs`.
+
+`npm run check` is now oxlint, then types for src, vite.config.ts and test, then vitest. Both new
+gates were confirmed by introducing a null dereference and a test type error and watching the
+check fail.
+
+Also checked and clean: the P1.4 extraction dropped nothing from `App.tsx` beyond the header
+itself (the file input, error alert, resume offer, drop zone, shortcuts, autosave and the unsaved
+guard all survive); every `ng-` class the new bar uses exists in the bundle, and `ng-seg` with
+`ng-seg-btn` and `aria-pressed` is the right pattern, since `ng-seg-opt` is the radio variant;
+`xo-sep` and `xo-file` use `--nb-*` tokens including `--nb-mono`; and `NameDialog` follows
+`Confirm`'s `showModal`/`close` pattern with a `key` remount so the field re-initialises.
+
 ## Plan risks found by audit (2026-12-11, after P2.2)
 
 PJ asked for a sweep for the class of mistake caught in P2.2, where a package needs a file
