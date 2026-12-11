@@ -31,6 +31,8 @@ step then refuses the ambiguity. The workflow has no workflow_dispatch trigger, 
 way to get a clean run is a fresh push to main. Adding workflow_dispatch to deploy.yml
 would make this recoverable without an empty commit, which is PJ's call.
 
+P1.4 done c168851 | header bar split out of App.tsx, icon only open/undo/redo, xo-sep groups, right aligned file name with a rename dialog, four way colour mode segment, eight new icon symbols, rename reaching the next save, 80 tests | gap: the agent dropped the Save backup button because step 2's order omitted it, and the orchestrator restored it and corrected the step, so check that the whole .wmconfig.json still saves; Open file and Open session both open the one picker that decides by content, which was true before but is now two adjacent icon only buttons with nothing but the tooltip to tell them apart, so PJ to say whether they should merge into one; a rename lasts only until the next open or resume and is not carried in the session snapshot; right alignment with no file open uses an inline marginLeft rather than an xo- class; no browser test
+
 ## Plan risks found by audit (2026-12-11, after P2.2)
 
 PJ asked for a sweep for the class of mistake caught in P2.2, where a package needs a file
