@@ -1001,24 +1001,27 @@ Added from PJ's request on 11 December 2026, as a later package.
 
 Goal: the Select widget can act on one row, and its segmented toggle keeps its size.
 
-Read: `src/ui/SelectBar.tsx`, `src/ui/Keyboard.tsx`, `src/ui/LayoutEditor.tsx`, `src/lib/ops.ts`
-(`order`, `between`), `src/app.css`.
+Read: `src/ui/SelectBar.tsx`, `src/ui/Icon.tsx`, `src/ui/LayoutEditor.tsx`, `src/lib/ops.ts`
+(`order`, `between`), `src/app.css`, and the "Spacing contract" section of `docs/AUDIT.md`.
 
 Own: `src/ui/SelectBar.tsx`, `src/ui/LayoutEditor.tsx`, `src/lib/ops.ts`, `test/ops.select.test.ts`,
 `public/icons.svg`, `src/app.css`.
 
 Steps:
 
-1. Row scope. Add select all, select none and invert for one row: the row of the focused or
-   last selected key, so it needs no extra picker. Put the row addresses behind an ops helper,
+1. Row scope. Add select all, select none and invert for one row: the row of the last selected
+   key, `sel.at(-1)`, so it needs no extra picker and no change to `Keyboard.tsx`, whose focused
+   key is internal state. With nothing selected the row actions are disabled, and their
+   `title` says to select a key first. Put the row addresses behind an ops helper,
    `rowOf(l, a)`, with tests including the number row.
 2. Add to selection on one row: with the add toggle on, a row action unions with the current
    selection rather than replacing it, matching how a shift range behaves.
 3. Clamp the reading order or rectangle segment so resizing the widget does not stretch its
    last option: the segment sizes to its content and does not fill the widget's width.
 
-Accept: `npm run check`, `npm run build` and `npm run audit` pass, and every new icon names a
-symbol in `public/icons.svg`.
+Accept: `npm run check`, `npm run build` and `npm run audit` pass, `rowOf` is exercised by
+assertions, the row actions are rendered in the mounted Select widget, and every new icon names
+a symbol in `public/icons.svg`.
 
 ## Phase 3: theme editor
 
