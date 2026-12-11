@@ -8,6 +8,7 @@ import { homedir, tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { layoutCheck, settleCheck } from './audit-layout.mjs';
+import { spacingCheck } from './audit-spacing.mjs';
 
 const split = (s, sep) => {
   const out = []; let depth = 0, at = 0;
@@ -31,7 +32,7 @@ const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `
 const ghostOk = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- ghost `([^`]+)`/gm)].map(m => m[1]);
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
 
-function probe(rules, fixtures, ghostOk, layoutCheck, settleCheck) {
+function probe(rules, fixtures, ghostOk, layoutCheck, settleCheck, spacingCheck) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async f => { for (let i = 0; i < 400 && !f(); i++) await wait(25); if (!f()) throw new Error('timed out'); };
   const snap = (el, p) => { const cs = getComputedStyle(el), o = { [p]: cs.getPropertyValue(p) }; for (const k of cs) o[k] = cs.getPropertyValue(k); return o; };
@@ -52,7 +53,7 @@ function probe(rules, fixtures, ghostOk, layoutCheck, settleCheck) {
       if (changes.length) fails.set(key, { line: r.line, selector: r.selector, prop: p, el: name(el), changes: changes.slice(0, 4) });
     }
   };
-  const sweep = (where) => { layoutCheck(where, ghostOk).forEach(m => layout.add(m)); rules.forEach(r => {
+  const sweep = (where) => { layoutCheck(where, ghostOk).concat(spacingCheck(where)).forEach(m => layout.add(m)); rules.forEach(r => {
     let list = [];
     try { list = [...document.querySelectorAll(r.selector)]; } catch { return; }
     if (list.length) found.set(`${r.line} ${r.selector}`, true);
@@ -73,6 +74,18 @@ function probe(rules, fixtures, ghostOk, layoutCheck, settleCheck) {
         await wait(300);
         sweep('start');
       }
+      document.querySelector('nav button[aria-label="Layouts"]').click();
+      await wait(300);
+      const keys = [...document.querySelectorAll('.xo-key')], press = (el, o) => ['pointerdown', 'pointerup'].forEach(t => el?.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1, ...o })));
+      for (const [n, el, o] of [[1, keys[0], {}], [2, keys[1], { ctrlKey: true }]]) {
+        if (!el) break;
+        press(el, o); await wait(300);
+        if (!/selected/.test(document.querySelector('.xo-widget-body h2')?.textContent ?? '')) layout.add(`start: ${f} did not select ${n} key for the Inspector sweep`);
+        sweep('start');
+      }
+      press(document.querySelector('.xo-board'), {}); await wait(100);
+      const names = [...document.querySelectorAll('button[aria-expanded]')].find(b => b.textContent === 'Name options');
+      if (names) { names.click(); await wait(300); sweep('start'); names.click(); await wait(100); }
       if (f === fixtures[0]) {
         document.querySelector('nav button[aria-label="Layouts"]').click();
         await wait(300);
@@ -84,7 +97,7 @@ function probe(rules, fixtures, ghostOk, layoutCheck, settleCheck) {
 }
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${layoutCheck}, ${settleCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${layoutCheck}, ${settleCheck}, ${spacingCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');

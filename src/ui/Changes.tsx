@@ -37,10 +37,10 @@ export function Changes() {
       {err && <p className="ng-alert" role="alert">{err}</p>}
       <button className="ng-btn ng-btn-quiet" onClick={() => setAsking(true)}>Keep version</button>
       {!s.versions.length && <p className="ng-empty">There are no versions yet. Select Keep version to make one.</p>}
-      {s.versions.map((v, i) => <div key={v.at} className="xo-row">
+      <div className="xo-list">{s.versions.map((v, i) => <div key={v.at} className="xo-row">
         <span><strong>{v.name}</strong><br />{new Date(v.at).toLocaleString('en-AU')}</span>
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => switchTo(i)}>Switch to</button>
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => s.set({ versions: s.versions.filter((_, j) => j !== i) })}>Delete</button></div>)}</aside>
+        <div className="xo-equal"><button className="ng-btn ng-btn-quiet ng-btn-sm" aria-label={`Switch to ${v.name}`} onClick={() => switchTo(i)}>Switch</button>
+        <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-label={`Delete ${v.name}`} onClick={() => s.set({ versions: s.versions.filter((_, j) => j !== i) })}>Delete</button></div></div>)}</div></aside>
     {confirm}
     <dialog ref={dlg} className="ng-dialog" onClose={() => setAsking(false)}>
       <form onSubmit={e => { e.preventDefault(); keep(); }}>

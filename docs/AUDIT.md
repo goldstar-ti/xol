@@ -18,6 +18,17 @@ The audit also runs these on every fixture and tab at 1280 and 1920 wide, and fa
 - A ghost button that is the first child of its container, with its label more than 1px from the container's content edge.
 - A page wider than the window (`scrollWidth` above `clientWidth`).
 
+## Spacing contract
+
+The audit fails on any breach, on every fixture and tab at both widths.
+
+- Vertical space comes only from a stack's `gap`, never from a child's margin (`.xo-pane`, `.xo-block`, `.xo-list`, `.xo-widget-body` and `.xo-fill` zero their children's vertical margins).
+- A stack spaces separate groups by `--nb-space-4` (`.xo-pane`, `.xo-widget-body`, `.xo-fill`) and items within a group by `--nb-space-2` (`.xo-block`).
+- A list (`.xo-list`, a `ul.xo-sortlist`) has no gap. Each `.xo-row` owns its padding and divider, and rows sharing a parent must be the same height (rows holding a textarea are exempt).
+- Every `.xo-row` and `.xo-field` is at least `--nb-control-h` tall, so a text-only row matches a row of buttons.
+- Every `.ng-btn`, `.ng-input` and `.ng-select` inside a widget body or a page split is one height, `--nb-control-h` (`.ng-btn-sm` is set to it in `src/app.css`). The key canvas, the keyboard and the phone preview are exempt.
+- Buttons that are alternatives to each other sit in one `.xo-equal` grid and must be the same width.
+
 ## Allowed ghost buttons
 
 One line each, in the form: `` - ghost `selector`: why ``. A bare `.ng-btn` inside the selector is allowed.

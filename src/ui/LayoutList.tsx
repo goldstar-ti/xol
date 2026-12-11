@@ -25,14 +25,14 @@ export function LayoutList() {
   return <div className="ng-scroll xo-fill">
     <label className="xo-field"><span>Layout</span><select className="ng-select" value={s.layoutId} onChange={e => { setDraft(null); s.set({ layoutId: e.target.value, layer: 'letters', sel: [] }); }}>
       {doc.layouts.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
-    <div className="xo-cluster">
-      <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={!qwerty} title={qwerty ? undefined : 'No QWERTY layout in this file. Start with one empty row instead.'}
+    <div className="xo-equal">
+      <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={!qwerty} title={qwerty ? undefined : 'No QWERTY layout in this file. Select New empty layout to start with one empty row instead.'}
         onClick={() => add((id, n) => ops.cloneLayout(qwerty!, id, n))}>New from QWERTY</button>
-      <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => add((id, n) => ops.emptyLayout(layout ?? doc.layouts[0], id, n))}>New with one empty row</button>
+      <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => add((id, n) => ops.emptyLayout(layout ?? doc.layouts[0], id, n))}>New empty layout</button>
     </div>
     <NameBuilder layout={layout ?? null} taken={names} opts={opts} onOpts={setOpts} />
     {layout && <>
-      <div className="xo-cluster">
+      <div className="xo-equal">
         <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => add((id, n) => ops.cloneLayout(layout, id, n))}>Duplicate</button>
         <button className="ng-btn ng-btn-danger ng-btn-sm" disabled={!open} onClick={() => { s.edit(d => { d.layouts.splice(li, 1); }); s.set({ layoutId: doc.layouts.find(l => l.id !== layout.id)?.id ?? '', layer: 'letters', sel: [] }); }}>Delete layout</button>
       </div>
@@ -41,8 +41,8 @@ export function LayoutList() {
         : <p className="ng-alert">This layout is read-only. Duplicate it to edit a copy.</p>}
       {open && !name.trim() && <p className="ng-alert" role="alert">Enter a name for this layout.</p>}
       <h2>Layers</h2>
-      {Object.keys(layout.layers).map(n => <div key={n} className="xo-row"><span>{n}</span>
-        <button className="ng-btn ng-btn-danger ng-btn-sm" disabled={!open || n === 'letters'} onClick={() => dropLayer(n)}>Delete layer {n}</button></div>)}
+      <div className="xo-list">{Object.keys(layout.layers).map(n => <div key={n} className="xo-row"><span>{n}</span>
+        <button className="ng-btn ng-btn-danger ng-btn-sm" aria-label={`Delete layer ${n}`} disabled={!open || n === 'letters'} onClick={() => dropLayer(n)}>Delete</button></div>)}</div>
       <div className="xo-row"><input className="ng-input" aria-label="New layer name" placeholder="New layer name" value={layerName} onChange={e => setLayerName(e.target.value)} />
         <select className="ng-select" aria-label="Copy from layer" value={source} onChange={e => setFrom(e.target.value)}>{Object.keys(layout.layers).map(n => <option key={n}>{n}</option>)}</select>
         <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={!open || !layerName.trim() || !!layout.layers[layerName.trim()]} onClick={addLayer}>Add layer</button></div>

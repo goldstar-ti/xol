@@ -21,16 +21,16 @@ export function RowsEditor() {
   const heights: unknown = layer?.rowHeights, perRow = Array.isArray(heights) && heights.every(h => typeof h === 'number') ? heights as number[] : null;
 
   return <div className="xo-pane">
-    <h2>Toolbar</h2>
+    <section className="xo-block"><h2>Toolbar</h2>
     {order.length ? <SortList items={order} id={t => t} label={t => t.trim()} checked={t => !off.includes(t)} onToggle={toggle} onMove={move} />
-      : <p className="ng-empty">This backup has no toolbar order. Reorder the tools once in the app, back up again, then open the new file.</p>}
-    <h2>Number row</h2>
-    {NUMBER_ROW.map(field)}
-    <h2>Row heights</h2>
+      : <p className="ng-empty">This backup has no toolbar order. Reorder the tools once in the app, back up again, then open the new file.</p>}</section>
+    <section className="xo-block"><h2>Number row</h2>
+    {NUMBER_ROW.map(field)}</section>
+    <section className="xo-block"><h2>Row heights</h2>
     {HEIGHTS.map(field)}
-    {perRow && layout && <fieldset disabled={!ops.editable(layout)} className="xo-pane">
+    {perRow && layout && <fieldset disabled={!ops.editable(layout)} className="xo-block">
       {perRow.map((h, i) => <Field key={i} f={{ k: `row_${i + 1}_height`, t: 'float', g: 'Layout' }} value={h}
         onChange={v => v != null && s.edit(d => ops.setRowHeight(d.layouts[li].layers[s.layer], i, v))} />)}
-    </fieldset>}
+    </fieldset>}</section>
   </div>;
 }
