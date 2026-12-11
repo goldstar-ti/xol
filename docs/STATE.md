@@ -60,6 +60,26 @@ which step 6 needs for `place` and `Rect`, and the step as written pointed at `p
 its own stated purpose. `Keyboard.tsx` already holds the laid out rects, so the plan now says to
 pass those in as `between(l, a, b, mode, rects?)` with the mode defaulting to reading order.
 
+P2.5 done d7e7f44 | cascade layers so app CSS wins, body padding reset, xo-cluster for the ten borrowed ng-toolbars, ng-alert used as documented, header rule scoped off the widget bar, shared --xo-inset, Reset arrangement moved off the panels, 83 tests | gap: a borderless button's label still sits 31px in against 16px elsewhere, because NOBBIE's own button padding is not an app value; the agent also added grid-template-rows: minmax(0, 1fr) to .xo-app, beyond the steps; P2.6 still has to add the audit that stops this recurring
+
+A browser measurement is possible in this container and is now the standard for anything about
+computed style: `/usr/bin/google-chrome` exists, and `--headless --dump-dom` returns the DOM after
+scripts run, so a probe script that writes computed values into `document.title` can be read back.
+Serve the build under a `/xol/` path, since `vite.config.ts` sets that base and the app does not
+mount at the root. `data-shell` is set at runtime by `src/main.tsx:8` as `document.body.dataset.shell`,
+so grep for `dataset.shell` as well as `data-shell`, and note that without it none of the bundle's
+546 wrapped rules would apply at all.
+
+P2.5 was verified this way against a build of HEAD: `div.ng-scroll.xo-fill` computes `max-height`
+240px before and `none` after. Across eleven selectors and eleven properties the only other
+changes were body padding 16px to 0 and the colour mode segment's auto margin moving 32px right
+as a consequence, so the layer change restyled no NOBBIE component.
+
+The root cause reached further than the symptom. Directive 2 had agents look an `ng-*` class up by
+name, which hid both the `:is(body[data-shell="noggin"], …)` wrapping that outweighs a one-class
+app rule and the markup each component is laid out for. It now asks for the component's whole
+block. That omission is why three packages shipped on top of a cascade that could not work.
+
 ## Third sweep (2026-12-11, after P1.4)
 
 Three findings, all fixed in 7b5ba1f.
