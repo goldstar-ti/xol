@@ -9,3 +9,17 @@ One line each, in the form: `` - `selector` `property`: why ``. The selector is 
 - `.xo-canvas` `overflow`: the later `.xo-fill > .xo-stage > .xo-canvas` rule makes the canvas grow instead of scroll.
 - `.xo-split` `grid-template-columns`: the later `.xo-split:has(> nav)` rule swaps the column widths for the settings layout.
 - `.xo-field > span` `color`: the later `.xo-row[data-set] .xo-field > span` rule tints a label whose value is set.
+
+## Layout checks
+
+The audit also runs these on every fixture and tab at 1280 and 1920 wide, and fails on any of them:
+
+- A `.ng-btn` without a variant (`ng-btn-primary`, `-quiet`, `-danger`, `-secondary`, `-link` or `-subtle`).
+- A ghost button that is the first child of its container, with its label more than 1px from the container's content edge.
+- A page wider than the window (`scrollWidth` above `clientWidth`).
+
+## Allowed ghost buttons
+
+One line each, in the form: `` - ghost `selector`: why ``. A bare `.ng-btn` inside the selector is allowed.
+
+- ghost `header.ng-toolbar`: the save group is the toolbar idiom beside the primary Save backup.

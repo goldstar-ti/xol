@@ -12,7 +12,7 @@ export function NameDialog({ file, open, onSave, onClose }: Props) {
       <p>This name is used the next time you save. It does not change the document.</p>
       <input className="ng-input" aria-label="File name" autoFocus value={name} onChange={e => setName(e.target.value)} />
       <div className="ng-dialog-actions">
-        <button type="button" className="ng-btn" onClick={onClose}>Cancel</button>
+        <button type="button" className="ng-btn ng-btn-quiet" onClick={onClose}>Cancel</button>
         <button type="submit" className="ng-btn ng-btn-primary" disabled={!name.trim()}>Save name</button></div></form>}
   </dialog>;
 }

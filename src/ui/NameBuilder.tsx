@@ -11,7 +11,7 @@ export function NameBuilder({ layout, taken, opts, onOpts }: Props) {
   const toggle = (p: Part) => set({ parts: opts.parts.includes(p) ? opts.parts.filter(x => x !== p) : [...opts.parts, p] });
   const shift = (i: number, d: -1 | 1) => { const ps = [...opts.parts];[ps[i], ps[i + d]] = [ps[i + d], ps[i]]; set({ parts: ps }); };
   const preview = open ? [0, 1, 2].map(() => buildName(layout, opts, taken)) : [];
-  return <span>
+  return <div className="xo-block">
     <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-expanded={open} onClick={() => setOpen(!open)}>Name options</button>
     {open && <div className="ng-menu" role="dialog" aria-label="Name options">
       <label className="xo-field"><span>Prefix</span><input className="ng-input" value={opts.prefix} onChange={e => set({ prefix: e.target.value })} /></label>
@@ -27,5 +27,5 @@ export function NameBuilder({ layout, taken, opts, onOpts }: Props) {
         <option value={1}>1 word</option><option value={2}>2 words</option></select></label>
       <p>Preview: {preview.join(', ')}</p>
     </div>}
-  </span>;
+  </div>;
 }

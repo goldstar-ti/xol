@@ -12,8 +12,8 @@ export function useConfirm(): [ReactNode, (a: Ask) => Promise<Choice>] {
       <div className="ng-dialog-head"><h2>{ask.title}</h2></div>
       <p>{ask.message}</p>
       <div className="ng-dialog-actions">
-        <button className="ng-btn" onClick={() => choose('cancel')}>Cancel</button>
-        <button className="ng-btn" onClick={() => choose('skip')}>{ask.skip}</button>
+        <button className="ng-btn ng-btn-quiet" onClick={() => choose('cancel')}>Cancel</button>
+        <button className="ng-btn ng-btn-quiet" onClick={() => choose('skip')}>{ask.skip}</button>
         <button className="ng-btn ng-btn-primary" autoFocus onClick={() => choose('save')}>{ask.save}</button></div></div>}
   </dialog>;
   return [node, a => new Promise(ok => { done.current = ok; setAsk(a); })];

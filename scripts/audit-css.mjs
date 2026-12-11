@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { layoutCheck } from './audit-layout.mjs';
 
 const split = (s, sep) => {
   const out = []; let depth = 0, at = 0;
@@ -27,14 +28,15 @@ const rules = readFileSync('src/app.css', 'utf8').split('\n').flatMap((text, i) 
 });
 
 const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
+const ghostOk = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- ghost `([^`]+)`/gm)].map(m => m[1]);
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
 
-function probe(rules, fixtures) {
+function probe(rules, fixtures, ghostOk, layoutCheck) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async f => { for (let i = 0; i < 400 && !f(); i++) await wait(25); if (!f()) throw new Error('timed out'); };
   const snap = (el, p) => { const cs = getComputedStyle(el), o = { [p]: cs.getPropertyValue(p) }; for (const k of cs) o[k] = cs.getPropertyValue(k); return o; };
   const name = el => el.tagName.toLowerCase() + [...el.classList].map(c => `.${c}`).join('');
-  const found = new Map(), fails = new Map();
+  const found = new Map(), fails = new Map(), layout = new Set();
   const style = document.createElement('style');
   style.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}';
   document.head.append(style);
@@ -50,15 +52,15 @@ function probe(rules, fixtures) {
       if (changes.length) fails.set(key, { line: r.line, selector: r.selector, prop: p, el: name(el), changes: changes.slice(0, 4) });
     }
   };
-  const sweep = () => rules.forEach(r => {
+  const sweep = (where) => { layoutCheck(where, ghostOk).forEach(m => layout.add(m)); rules.forEach(r => {
     let list = [];
     try { list = [...document.querySelectorAll(r.selector)]; } catch { return; }
     if (list.length) found.set(`${r.line} ${r.selector}`, true);
     list.slice(0, 20).forEach(el => check(r, el));
-  });
+  }); };
   return (async () => {
     await until(() => document.querySelector('input[type=file]'));
-    sweep();
+    sweep('start');
     for (const f of fixtures) {
       const text = await (await fetch(`/xol/__fx/${f}`)).text(), dt = new DataTransfer();
       dt.items.add(new File([text], f, { type: 'application/json' }));
@@ -69,15 +71,15 @@ function probe(rules, fixtures) {
       for (const tab of ['Layouts', 'Themes', 'Settings', 'Changes']) {
         document.querySelector(`nav button[aria-label="${tab}"]`).click();
         await wait(300);
-        sweep();
+        sweep('start');
       }
     }
-    return { fails: [...fails.values()], unmatched: rules.filter(r => !found.has(`${r.line} ${r.selector}`)).length, total: rules.length };
+    return { layout: [...layout], fails: [...fails.values()], unmatched: rules.filter(r => !found.has(`${r.line} ${r.selector}`)).length, total: rules.length };
   })();
 }
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${layoutCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');
@@ -94,14 +96,22 @@ if (!existsSync('dist/index.html')) throw new Error('dist/ is missing. Run npm r
 
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const profile = mkdtempSync(join(tmpdir(), 'xol-audit-'));
-const run = await promisify(execFile)(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--window-size=1440,900', `--user-data-dir=${profile}`, '--virtual-time-budget=60000', '--dump-dom', `http://127.0.0.1:${server.address().port}/xol/`], { maxBuffer: 1 << 28, timeout: 120000 }).catch(e => e);
+const result = { layout: [], fails: [], unmatched: 0, total: rules.length };
+for (const width of [1280, 1920]) {
+  const run = await promisify(execFile)(chrome, ['--headless', '--no-sandbox', '--disable-gpu', `--window-size=${width},900`, `--user-data-dir=${profile}`, '--virtual-time-budget=60000', '--dump-dom', `http://127.0.0.1:${server.address().port}/xol/`], { maxBuffer: 1 << 28, timeout: 120000 }).catch(e => e);
+  const m = /<pre id="audit">([^<]*)<\/pre>/.exec(run.stdout ?? '');
+  if (!m) throw new Error(`The probe produced no result at ${width} wide.\n${(run.stderr ?? '').slice(-600)}`);
+  const r = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));
+  if (r.error) throw new Error(`The probe failed at ${width} wide: ${r.error}`);
+  result.layout.push(...r.layout.map(l => `${width} wide, ${l}`));
+  result.fails.push(...r.fails.filter(f => !result.fails.some(g => g.line === f.line && g.selector === f.selector && g.prop === f.prop)));
+  result.unmatched = Math.max(result.unmatched, r.unmatched);
+}
 server.close(); rmSync(profile, { recursive: true, force: true });
-const m = /<pre id="audit">([^<]*)<\/pre>/.exec(run.stdout ?? '');
-if (!m) throw new Error(`The probe produced no result.\n${(run.stderr ?? '').slice(-600)}`);
-const result = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));
-if (result.error) throw new Error(`The probe failed: ${result.error}`);
 
 const bad = result.fails.filter(f => !allowed.has(`${f.selector} ${f.prop}`));
 for (const f of bad) console.error(`src/app.css:${f.line} ${f.selector} { ${f.prop} } is overridden on ${f.el}\n    ${f.changes.join('\n    ')}`);
 console.log(`${result.total - result.unmatched} of ${result.total} selectors matched an element, ${result.unmatched} matched none. ${result.fails.length - bad.length} allowed overrides, ${bad.length} failures.`);
-process.exit(bad.length ? 1 : 0);
+for (const l of result.layout) console.error(l);
+console.log(`${result.layout.length} layout failures.`);
+process.exit(bad.length || result.layout.length ? 1 : 0);

@@ -57,7 +57,7 @@ export default function App() {
       <HeaderBar onOpen={() => input.current!.click()} onSave={save} onSaveSession={saveSession} onRename={rename} mode={mode} setMode={setMode} />
       {offer && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">You have an unsaved session from {offer.file}.</p>
         <div className="xo-cluster">
-          <button className="ng-btn ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
+          <button className="ng-btn ng-btn-primary ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
           <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></div></div>}
       {err && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">{err}</p></div>}
       {confirm}

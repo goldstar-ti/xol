@@ -35,11 +35,11 @@ export function Changes() {
           {list.length > open[g] && <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setOpen({ ...open, [g]: open[g] + LIMIT })}>Show more</button>}</>}</div>)}</section>
     <aside className="xo-pane"><h2>Versions</h2>
       {err && <p className="ng-alert" role="alert">{err}</p>}
-      <button className="ng-btn" onClick={() => setAsking(true)}>Keep version</button>
+      <button className="ng-btn ng-btn-quiet" onClick={() => setAsking(true)}>Keep version</button>
       {!s.versions.length && <p className="ng-empty">There are no versions yet. Select Keep version to make one.</p>}
       {s.versions.map((v, i) => <div key={v.at} className="xo-row">
         <span><strong>{v.name}</strong><br />{new Date(v.at).toLocaleString('en-AU')}</span>
-        <button className="ng-btn ng-btn-sm" onClick={() => switchTo(i)}>Switch to</button>
+        <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => switchTo(i)}>Switch to</button>
         <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => s.set({ versions: s.versions.filter((_, j) => j !== i) })}>Delete</button></div>)}</aside>
     {confirm}
     <dialog ref={dlg} className="ng-dialog" onClose={() => setAsking(false)}>
@@ -47,7 +47,7 @@ export function Changes() {
         <div className="ng-dialog-head"><h2>Keep version</h2></div>
         <label className="ng-field">Version name<input className="ng-input" autoFocus value={name} onChange={e => setName(e.target.value)} /></label>
         <div className="ng-dialog-actions">
-          <button type="button" className="ng-btn" onClick={() => setAsking(false)}>Cancel</button>
+          <button type="button" className="ng-btn ng-btn-quiet" onClick={() => setAsking(false)}>Cancel</button>
           <button type="submit" className="ng-btn ng-btn-primary" disabled={!name.trim()}>Keep version</button></div>
       </form></dialog>
   </div>;
