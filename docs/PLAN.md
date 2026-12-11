@@ -100,7 +100,8 @@ The goal is the lowest token spend, not the fastest build. Each directive below 
 ### All agents
 
 1. Read only the files your brief lists. If you need another file, say why in your report.
-2. Never open `docs/PLAN.md`, `src/styles/nobbie/bundle.css` (350 KB), `src/schema/*.json` (120 KB) or anything in `fixtures/private/`. To learn a NOBBIE class's markup, run `grep -n '\.ng-<name>' src/styles/nobbie/bundle.css | head`. To see a catalogue's shape, run `head -c 300` on it.
+2. Never open `docs/PLAN.md`, `src/styles/nobbie/bundle.css` (350 KB), `src/schema/*.json` (120 KB) or anything in `fixtures/private/`. To see a catalogue's shape, run `head -c 300` on it.
+   Before using an `ng-*` class, read that component's whole block, not just the line its name is on: `grep -n '\.ng-<name>' src/styles/nobbie/bundle.css` then `sed -n '<line>,+20p'` on it. Looking up only the name hid two things that cost three packages' worth of broken layout. Every rule in the bundle is wrapped in `:is(body[data-shell="noggin"], …)`, which outweighs a one-class app rule, so an app override of a NOBBIE property silently loses unless `src/styles/index.css` puts the bundle in a lower cascade layer. And a component is laid out for the markup it documents: `.ng-alert` is a two-column grid for an icon, a title and a description, and `.ng-toolbar` is a page bar with its own padding, divider and background, not a plain row of buttons.
 3. Never print, log, commit or quote the contents of a real export. It holds tokens, a location and learned words.
 4. Write only the files your brief lists under **Own**. Report a needed change elsewhere. Do not make it.
 5. Edit files in place with targeted edits. Do not rewrite a file to change a few lines.
@@ -153,9 +154,12 @@ The orchestrator repeats these steps for each work package.
 6. On a fail: send the tail to the same agent once. On a second fail, start a fresh agent with the tail and the one or two files involved.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
-Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.4, P3.1, P3.2,
+Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4,
+P3.1, P3.2,
 P3.3, P4.1, P4.2, P4.3, P5.1. Packages whose middle number is not in the original plan were
-added from PJ's feedback at a phase gate. `docs/STATE.md` records which are done and is the
+added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
+because the live editor is clipped to a 240px strip and more interface built on that cascade
+compounds the damage. P2.4 is still the last package of Phase 2 and still holds the gate. `docs/STATE.md` records which are done and is the
 authority on the repository's state; this plan is the authority on what each package contains.
 
 ### Brief template
@@ -649,6 +653,82 @@ Accept: the ops tests cover `order` and `between` in both modes, including a bac
 and a layer with a number row. `SelectBar` is mounted in `LayoutEditor.tsx` and every
 `<use href>` it renders names a `<symbol>` that `public/icons.svg` holds. `npm run check`
 passes.
+
+### P2.5 Cascade and padding
+
+Added from a review of the live site on 11 December 2026, which found the editor clipped to a
+240px strip. Every rule in `bundle.css` is wrapped in `:is(body[data-shell="noggin"], …)`, so a
+NOBBIE rule scores at least (0,2,1) against a one-class app rule at (0,1,0) and wins. `.ng-scroll`
+sets `max-height: var(--h, 240px)`, `app.css` tries to undo it with `.xo-fill { max-height: none }`,
+and loses. Verified in the checkout: `bundle.css:4556`, `app.css:37`.
+
+Goal: an app rule beats a NOBBIE rule, one container owns padding, and components are used in the
+markup they document.
+
+Read: `src/app.css`, `src/main.tsx`, `src/App.tsx`, `src/ui/Canvas.tsx`, and for each `ng-*` class
+you touch, its whole block in `bundle.css` per directive 2.
+
+Own: `src/styles/index.css` (new), `src/app.css`, `src/main.tsx`, `src/App.tsx`,
+`src/ui/Canvas.tsx`, `src/ui/HeaderBar.tsx`, `src/ui/Inspector.tsx`, `src/ui/LayoutEditor.tsx`,
+`src/ui/LayoutList.tsx`, `src/ui/NameBuilder.tsx`, `src/ui/Palette.tsx`, `src/ui/Phone.tsx`,
+`src/ui/RowsEditor.tsx`, `src/ui/ThemeEditor.tsx`.
+
+Steps:
+
+1. `src/styles/index.css` declares `@layer nobbie, app;` then imports `styles/nobbie/tokens.css`
+   and `styles/nobbie/bundle.css` into `nobbie` and `app.css` into `app`. `main.tsx` imports only
+   that file, in place of its three imports. An app rule then beats every NOBBIE rule whatever its
+   specificity. The bundle holds only 2 `!important` declarations, so this is safe; check that
+   neither is one you need to override, and report it if it is.
+2. Set the bundle's showcase `body` padding to 0 from the app layer, so the app sits flush with
+   the window. Do not edit `bundle.css`.
+3. One padding rule: panels and cards pad themselves, layout groups do not. Add `xo-cluster`, a
+   wrapping row with a gap and nothing else, and use it for the 10 places that use `ng-toolbar`
+   as a plain row of buttons. `ng-toolbar` stays only on the real page bar in `HeaderBar.tsx`.
+   `grep -rn 'ng-toolbar' src --include=*.tsx` lists them.
+4. The resume notice in `App.tsx` uses `.ng-alert` without its slots, so the grid stretches
+   Resume across the wide column and wraps Discard underneath. Put the message in a `<p>` and the
+   two buttons in a group to its right, as the component documents.
+5. `.xo-app header` at (0,1,1) also matches each panel's `<header className="xo-widget-bar">` at
+   (0,1,0), so the widget bar's own padding never applies. Scope the header rule to the app's own
+   bar so the two stop colliding.
+6. Give panel titles and panel content one shared inset value rather than 12px and 24px.
+7. The **Reset arrangement** button overlaps the title of the right-most panel. Keep it clear of
+   the panels.
+
+Accept: `npm run check` passes. Report, measured rather than assumed, the left edge of a panel
+title, of plain panel content, of a button inside a cluster and of a borderless button's label:
+they should share one inset. Say what the editor's height is against the window.
+
+### P2.6 Override audit
+
+Added with P2.5. Nothing in the loop checks that app CSS takes effect, so each of these bugs
+passed review and the next was built on top of it.
+
+Goal: a build fails when an app rule is overridden by another rule.
+
+Read: `package.json`, `.github/workflows/deploy.yml`, `src/app.css`, `vite.config.ts`.
+
+Own: `scripts/audit-css.mjs` (new), `package.json`, `.github/workflows/deploy.yml`,
+`docs/AUDIT.md` (new).
+
+Steps:
+
+1. `npm install -D @playwright/test`, which is approved here. P5.1 uses it too and will find it
+   installed.
+2. `audit-css.mjs` serves the built site, opens each of the four tabs in Chromium, and for every
+   element asks the browser which rule won each property it cares about, through
+   `CSS.getMatchedStylesForNode` over the DevTools protocol or an equivalent. It reports every
+   case where a rule from the `app` layer was beaten by another rule.
+3. Allow deliberate overrides through a short list in `docs/AUDIT.md`, each with one line saying
+   why. The audit fails on anything not in that list.
+4. Add `scripts.audit` and run it in the deploy workflow after the build, with
+   `npx playwright install --with-deps chromium` before it.
+5. Open the page with a fixture from `fixtures/public/` so the audit needs no personal export.
+
+Accept: `npm run audit` passes on the current build and names the file and line of any override
+it finds. Introduce one deliberate clash, confirm the audit fails, remove it. Report the list of
+allowed overrides.
 
 ## Phase 3: theme editor
 
