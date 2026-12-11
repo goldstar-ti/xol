@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "check": "oxlint --deny-warnings && tsc -b && vitest run",
     "gen": "node scripts/gen-schema.mjs ../wmkeyboard-src",
-    "fixtures": "node scripts/make-fixtures.mjs"
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "audit": "node scripts/audit-css.mjs"
   },
   "dependencies": {
     "immer": "^11.2.14",

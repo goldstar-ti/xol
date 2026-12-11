@@ -1,0 +1,107 @@
+// file: scripts/audit-css.mjs
+// Fails when a declaration in src/app.css is overridden by another rule. Serves dist/ under /xol/,
+// opens each fixture and tab in headless Chrome, and checks every app declaration against computed style.
+import { execFile } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { homedir, tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { promisify } from 'node:util';
+
+const split = (s, sep) => {
+  const out = []; let depth = 0, at = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') depth++; else if (s[i] === ')') depth--;
+    else if (s[i] === sep && !depth) { out.push(s.slice(at, i).trim()); at = i + 1; }
+  }
+  return [...out, s.slice(at).trim()].filter(Boolean);
+};
+
+const rules = readFileSync('src/app.css', 'utf8').split('\n').flatMap((text, i) => {
+  const line = text.replace(/\/\*.*?\*\//g, '').trim();
+  if (!line) return [];
+  const m = /^(.+?)\s*\{(.*)\}$/.exec(line);
+  if (!m) throw new Error(`src/app.css:${i + 1} is not a one-line rule, so the audit cannot name it.`);
+  const decls = split(m[2], ';').map(d => [d.slice(0, d.indexOf(':')).trim(), d.slice(d.indexOf(':') + 1).trim()]);
+  return split(m[1], ',').map(selector => ({ line: i + 1, selector, decls }));
+});
+
+const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
+const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
+
+function probe(rules, fixtures) {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const until = async f => { for (let i = 0; i < 400 && !f(); i++) await wait(25); if (!f()) throw new Error('timed out'); };
+  const snap = (el, p) => { const cs = getComputedStyle(el), o = { [p]: cs.getPropertyValue(p) }; for (const k of cs) o[k] = cs.getPropertyValue(k); return o; };
+  const name = el => el.tagName.toLowerCase() + [...el.classList].map(c => `.${c}`).join('');
+  const found = new Map(), fails = new Map();
+  const style = document.createElement('style');
+  style.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}';
+  document.head.append(style);
+  const check = (r, el) => {
+    for (const [p, v] of r.decls) {
+      const key = `${r.line} ${r.selector} ${p}`;
+      if (fails.has(key)) continue;
+      const before = snap(el, p), old = el.style.getPropertyValue(p), pri = el.style.getPropertyPriority(p);
+      el.style.setProperty(p, v, 'important');
+      const after = snap(el, p);
+      old ? el.style.setProperty(p, old, pri) : el.style.removeProperty(p);
+      const changes = Object.keys(after).filter(k => after[k] !== before[k]).map(k => `${k}: ${before[k]} -> ${after[k]}`);
+      if (changes.length) fails.set(key, { line: r.line, selector: r.selector, prop: p, el: name(el), changes: changes.slice(0, 4) });
+    }
+  };
+  const sweep = () => rules.forEach(r => {
+    let list = [];
+    try { list = [...document.querySelectorAll(r.selector)]; } catch { return; }
+    if (list.length) found.set(`${r.line} ${r.selector}`, true);
+    list.slice(0, 20).forEach(el => check(r, el));
+  });
+  return (async () => {
+    await until(() => document.querySelector('input[type=file]'));
+    sweep();
+    for (const f of fixtures) {
+      const text = await (await fetch(`/xol/__fx/${f}`)).text(), dt = new DataTransfer();
+      dt.items.add(new File([text], f, { type: 'application/json' }));
+      const input = document.querySelector('input[type=file]');
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      await wait(300);
+      for (const tab of ['Layouts', 'Themes', 'Settings', 'Changes']) {
+        document.querySelector(`nav button[aria-label="${tab}"]`).click();
+        await wait(300);
+        sweep();
+      }
+    }
+    return { fails: [...fails.values()], unmatched: rules.filter(r => !found.has(`${r.line} ${r.selector}`)).length, total: rules.length };
+  })();
+}
+
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+const server = createServer((req, res) => {
+  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');
+  if (!existsSync(file) || file.includes('..') || !path.startsWith('/xol/')) return res.writeHead(404).end();
+  let body = readFileSync(file);
+  if (file === join('dist', 'index.html')) body = body.toString().replace('</body>', `${script}</body>`);
+  res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
+});
+
+const cache = join(homedir(), '.cache/ms-playwright');
+const chrome = [process.env.CHROME, '/usr/bin/google-chrome', ...(existsSync(cache) ? readdirSync(cache).filter(d => d.startsWith('chromium-')).sort().reverse().map(d => join(cache, d, 'chrome-linux64/chrome')) : [])].find(p => p && existsSync(p));
+if (!chrome) throw new Error('No Chrome found. Set CHROME to a Chrome or Chromium binary, or install google-chrome.');
+if (!existsSync('dist/index.html')) throw new Error('dist/ is missing. Run npm run build first.');
+
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const profile = mkdtempSync(join(tmpdir(), 'xol-audit-'));
+const run = await promisify(execFile)(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--window-size=1440,900', `--user-data-dir=${profile}`, '--virtual-time-budget=60000', '--dump-dom', `http://127.0.0.1:${server.address().port}/xol/`], { maxBuffer: 1 << 28, timeout: 120000 }).catch(e => e);
+server.close(); rmSync(profile, { recursive: true, force: true });
+const m = /<pre id="audit">([^<]*)<\/pre>/.exec(run.stdout ?? '');
+if (!m) throw new Error(`The probe produced no result.\n${(run.stderr ?? '').slice(-600)}`);
+const result = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));
+if (result.error) throw new Error(`The probe failed: ${result.error}`);
+
+const bad = result.fails.filter(f => !allowed.has(`${f.selector} ${f.prop}`));
+for (const f of bad) console.error(`src/app.css:${f.line} ${f.selector} { ${f.prop} } is overridden on ${f.el}\n    ${f.changes.join('\n    ')}`);
+console.log(`${result.total - result.unmatched} of ${result.total} selectors matched an element, ${result.unmatched} matched none. ${result.fails.length - bad.length} allowed overrides, ${bad.length} failures.`);
+process.exit(bad.length ? 1 : 0);
