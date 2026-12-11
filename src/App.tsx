@@ -55,10 +55,11 @@ export default function App() {
     <main>
       <input ref={input} type="file" accept=".json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; open(f); }} />
       <HeaderBar onOpen={() => input.current!.click()} onSave={save} onSaveSession={saveSession} onRename={rename} mode={mode} setMode={setMode} />
-      {offer && <p className="ng-alert" role="alert">You have an unsaved session from {offer.file}.
-        <button className="ng-btn ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></p>}
-      {err && <p className="ng-alert" role="alert">{err}</p>}
+      {offer && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">You have an unsaved session from {offer.file}.</p>
+        <div className="xo-cluster">
+          <button className="ng-btn ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
+          <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></div></div>}
+      {err && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">{err}</p></div>}
       {confirm}
       {s.doc ? <Tab /> : <p className="ng-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
     </main>

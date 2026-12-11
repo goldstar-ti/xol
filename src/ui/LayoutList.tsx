@@ -25,14 +25,14 @@ export function LayoutList() {
   return <div className="ng-scroll xo-fill">
     <label className="xo-field"><span>Layout</span><select className="ng-select" value={s.layoutId} onChange={e => { setDraft(null); s.set({ layoutId: e.target.value, layer: 'letters', sel: [] }); }}>
       {doc.layouts.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
-    <div className="ng-toolbar">
+    <div className="xo-cluster">
       <button className="ng-btn ng-btn-sm" disabled={!qwerty} title={qwerty ? undefined : 'No QWERTY layout in this file. Start with one empty row instead.'}
         onClick={() => add((id, n) => ops.cloneLayout(qwerty!, id, n))}>New from QWERTY</button>
       <button className="ng-btn ng-btn-sm" onClick={() => add((id, n) => ops.emptyLayout(layout ?? doc.layouts[0], id, n))}>New with one empty row</button>
       <NameBuilder layout={layout ?? null} taken={names} opts={opts} onOpts={setOpts} />
     </div>
     {layout && <>
-      <div className="ng-toolbar">
+      <div className="xo-cluster">
         <button className="ng-btn ng-btn-sm" onClick={() => add((id, n) => ops.cloneLayout(layout, id, n))}>Duplicate</button>
         <button className="ng-btn ng-btn-danger ng-btn-sm" disabled={!open} onClick={() => { s.edit(d => { d.layouts.splice(li, 1); }); s.set({ layoutId: doc.layouts.find(l => l.id !== layout.id)?.id ?? '', layer: 'letters', sel: [] }); }}>Delete layout</button>
       </div>

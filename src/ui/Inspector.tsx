@@ -40,13 +40,13 @@ export function Inspector({ layer, layers, layerName, sel, editable, run, keep, 
       return <Field key={`${at}|${type}|${f.k}`} f={f} value={ok ? keys[0].action[f.k] : undefined} mixed={!ok} onChange={v => v == null && !f.nullable ? undefined : merge('action', { [f.k]: v })} />; })}
     {GROUPS.map(g => <section key={g} className="xo-pane"><h3>{g}</h3>
       {KEY_FIELDS.filter(f => f.g === g).map(field)}
-      {g === 'Basics' && <div className="ng-toolbar">
+      {g === 'Basics' && <div className="xo-cluster">
         <button className="ng-btn ng-btn-sm" onClick={() => keep(l => ops.nudge(l, sel, -0.05))}>Narrower</button>
         <button className="ng-btn ng-btn-sm" onClick={() => keep(l => ops.nudge(l, sel, 0.05))}>Wider</button>
         <button className="ng-btn ng-btn-sm" disabled={keys.length < 2} onClick={() => keep(l => ops.even(l, sel))}>Make equal</button></div>}
       {g === 'Long press' && <>
         <label className="xo-field"><span>Characters</span><input className="ng-input" value={chars} placeholder={current || 'Separate with spaces'} onChange={e => setTyped({ at, text: e.target.value })} /></label>
-        <div className="ng-toolbar">
+        <div className="xo-cluster">
           <button className="ng-btn ng-btn-sm" onClick={() => act('set')}>Replace</button>
           <button className="ng-btn ng-btn-sm" onClick={() => act('add')}>Add</button>
           <button className="ng-btn ng-btn-sm" onClick={() => act('clear')}>Clear</button>
@@ -55,7 +55,7 @@ export function Inspector({ layer, layers, layerName, sel, editable, run, keep, 
         return <label key={d} className="xo-field"><span>{label(d)}</span><input className="ng-input" value={ok ? keys[0].flick[d] ?? '' : ''} placeholder={ok ? 'None' : 'Mixed'}
           onChange={e => merge('flick', { [d]: e.target.value || null })} /></label>; })}
     </section>)}
-    <div className="ng-toolbar">
+    <div className="xo-cluster">
       <button className="ng-btn ng-btn-sm" onClick={() => run(l => ops.duplicate(l, sel))}>Duplicate</button>
       <select className="ng-select" aria-label="Copy to layer" value="" onChange={e => e.target.value && copyTo(e.target.value)}>
         <option value="">Copy to layer...</option>{layers.filter(n => n !== layerName).map(n => <option key={n}>{n}</option>)}</select>

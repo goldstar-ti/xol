@@ -36,8 +36,9 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
   };
   const reset = () => { localStorage.removeItem('wmks.canvas.' + id); setSaved(null); setLive({}); };
 
-  return <div className="xo-canvas" ref={ref}>
-    <button className="ng-btn ng-btn-quiet ng-btn-sm xo-reset" onClick={reset}>Reset arrangement</button>
+  return <div className="xo-stage">
+    <div className="xo-cluster xo-stagebar"><button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={reset}>Reset arrangement</button></div>
+    <div className="xo-canvas" ref={ref}>
     {width > 0 && specs.map((p, i) => {
       const b = clamp(box(p, i), width, min(p));
       return <section key={p.id} className="xo-widget" style={{ left: b.x, top: b.y, width: b.w, height: b.h, zIndex: order.indexOf(p.id) + 2 }}
@@ -47,5 +48,6 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
         <span className="xo-grip" onPointerDown={start(p, i, 'size')} onPointerMove={move(p)} onPointerUp={end(p)} />
       </section>;
     })}
+    </div>
   </div>;
 }

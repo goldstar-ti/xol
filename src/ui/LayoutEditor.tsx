@@ -40,7 +40,7 @@ export function LayoutEditor() {
 
   return <div className="ng-scroll xo-fill"><Canvas id="layouts">{[
     <Widget key="preview" id="preview" title={layout.name} w={820} h={620} minW={360} minH={260}>{() => <div className="ng-scroll xo-fill">
-      <div className="ng-toolbar">
+      <div className="xo-cluster">
         {Object.keys(layout.layers).map(n => <button key={n} aria-pressed={n === s.layer} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
       </div>
       <fieldset disabled={!editable} className="xo-pane"><Palette onDrag={t => { drag.current = t; }} onAdd={addKey} /></fieldset>

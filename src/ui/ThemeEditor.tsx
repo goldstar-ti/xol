@@ -20,7 +20,7 @@ export function ThemeEditor() {
 
   return <Canvas id="themes">
     <Widget id="preview" title={theme.name} w={820} h={560} minW={360} minH={260}>{() => <>
-      <div className="ng-toolbar">
+      <div className="xo-cluster">
         <select className="ng-select" value={s.themeId} onChange={e => s.set({ themeId: e.target.value })}>{doc.themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
         {GROUPS.map(g => <button key={g} className={`ng-btn ng-btn-sm ${g === group ? 'ng-btn-primary' : 'ng-btn-quiet'}`} aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}
       </div>

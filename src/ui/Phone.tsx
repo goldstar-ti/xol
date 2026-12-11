@@ -29,7 +29,7 @@ export function Phone({ layer, theme, settings, children }: Props) {
   useLayoutEffect(() => { view.current!.scrollTop = view.current!.scrollHeight; }, [zoom, side, H]);   // keep the docked keyboard in view
 
   return <>
-    <div className="ng-toolbar">
+    <div className="xo-cluster">
       <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setSide(side === 'portrait' ? 'landscape' : 'portrait')}>{side === 'portrait' ? 'Show landscape' : 'Show portrait'}</button>
       {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} className={`ng-btn ng-btn-sm ${v === mode ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => setMode(v)}>{label}</button>)}
     </div>

@@ -1,10 +1,11 @@
 /* file: src/app.css */
 /* Layout only. Every colour, size and space comes from a NOBBIE --nb-* token. */
 html, body, #root { height: 100%; margin: 0; }
-.xo-app { display: grid; grid-template-columns: 4.5rem 1fr; height: 100%; background: var(--nb-bg-page); color: var(--nb-text-primary); font-family: var(--nb-font); }
+body { padding: 0; }
+.xo-app { --xo-inset: var(--nb-space-4); display: grid; grid-template-columns: 4.5rem 1fr; grid-template-rows: minmax(0, 1fr); height: 100%; background: var(--nb-bg-page); color: var(--nb-text-primary); font-family: var(--nb-font); }
 .xo-rail { display: flex; flex-direction: column; align-items: center; gap: var(--nb-space-2); padding: var(--nb-space-4); border-right: 1px solid var(--nb-border-divider); }
 .xo-app main { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-.xo-app header { padding: var(--nb-space-3) var(--nb-space-4); border-bottom: 1px solid var(--nb-border-divider); }
+.xo-app > main > header { padding: var(--nb-space-3) var(--xo-inset); border-bottom: 1px solid var(--nb-border-divider); }
 .xo-split { width: 100%; max-width: 80rem; margin-inline: auto; box-sizing: border-box; display: grid; grid-template-columns: 1fr 22rem; gap: var(--nb-space-5); padding: var(--nb-space-4); overflow: auto; flex: 1; }
 .xo-split:has(> nav) { grid-template-columns: 16rem 1fr; }
 .xo-pane { display: flex; flex-direction: column; gap: var(--nb-space-3); align-items: stretch; }
@@ -28,14 +29,16 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-droprow { border: 1px dashed var(--nb-border-divider); width: 100%; }
 .xo-droprow:hover:not(:disabled) { border-color: var(--nb-brand); color: var(--nb-brand); }
 .xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--nb-space-4); }
-.xo-reset { position: absolute; top: var(--nb-space-2); right: var(--nb-space-2); z-index: 100000; }
+.xo-stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.xo-stagebar { justify-content: flex-end; padding: var(--nb-space-2) var(--xo-inset) 0; }
+.xo-notice { grid-template-columns: 1fr auto; align-items: center; margin: var(--nb-space-3) var(--xo-inset) 0; }
 .xo-widget { position: absolute; display: flex; flex-direction: column; box-sizing: border-box; background: var(--nb-bg-surface); border: 1px solid var(--nb-border-subtle); border-radius: var(--nb-radius-card); box-shadow: var(--nb-shadow-raised); }
-.xo-widget-bar { padding: var(--nb-space-2) var(--nb-space-3); border-bottom: 1px solid var(--nb-border-divider); cursor: grab; user-select: none; touch-action: none; font-weight: 600; }
-.xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--nb-space-5); display: flex; flex-direction: column; gap: var(--nb-space-3); }
+.xo-widget-bar { padding: var(--nb-space-2) var(--xo-inset); border-bottom: 1px solid var(--nb-border-divider); cursor: grab; user-select: none; touch-action: none; font-weight: 600; }
+.xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--xo-inset); display: flex; flex-direction: column; gap: var(--nb-space-3); }
 .xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; touch-action: none; }
 .xo-frame { flex: none; margin: var(--nb-space-4) auto 0; outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); }
 .xo-fill { flex: 1; min-height: 0; max-height: none; display: flex; flex-direction: column; gap: var(--nb-space-3); }
-.xo-fill > .xo-canvas { overflow: visible; }
+.xo-fill > .xo-stage > .xo-canvas { overflow: visible; }
 .xo-code { word-break: break-all; }
 .xo-detail { padding: var(--nb-space-1) 0 var(--nb-space-1) var(--nb-space-4); font-size: 0.875rem; color: var(--nb-text-secondary); }
 .xo-canvas, .xo-widget-body, .xo-split, .ng-scroll { scrollbar-width: thin; scrollbar-color: var(--nb-border-divider) transparent; }
@@ -43,6 +46,6 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-phone { position: relative; flex: none; margin: auto; box-sizing: border-box; overflow: hidden; background: var(--nb-bg-surface-alt); border: 1px solid var(--nb-border-strong); border-radius: var(--nb-radius-lg); }
 .xo-dock { position: absolute; bottom: 0; }
 
-.xo-app header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-space-2); }
+.xo-app > main > header, .xo-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-space-2); }
 .xo-sep { align-self: stretch; width: 1px; margin-inline: var(--nb-space-1); background: var(--nb-border-divider); }
 .xo-file { margin-left: auto; margin-right: var(--nb-space-4); font-family: var(--nb-mono); font-size: var(--nb-mono-size); }

@@ -15,7 +15,7 @@ export function NameBuilder({ layout, taken, opts, onOpts }: Props) {
     <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-expanded={open} onClick={() => setOpen(!open)}>Name options</button>
     {open && <div className="ng-menu" role="dialog" aria-label="Name options">
       <label className="xo-field"><span>Prefix</span><input className="ng-input" value={opts.prefix} onChange={e => set({ prefix: e.target.value })} /></label>
-      <div className="ng-toolbar">{PARTS.map(p => <button key={p} className="ng-chip" aria-pressed={opts.parts.includes(p)} onClick={() => toggle(p)}>{p}</button>)}</div>
+      <div className="xo-cluster">{PARTS.map(p => <button key={p} className="ng-chip" aria-pressed={opts.parts.includes(p)} onClick={() => toggle(p)}>{p}</button>)}</div>
       {opts.parts.map((p, i) => <div key={p} className="xo-row"><span>{p}</span>
         <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={!i} aria-label={`Move ${p} earlier`} onClick={() => shift(i, -1)}>Up</button>
         <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={i === opts.parts.length - 1} aria-label={`Move ${p} later`} onClick={() => shift(i, 1)}>Down</button></div>)}
