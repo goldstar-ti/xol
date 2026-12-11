@@ -9,6 +9,11 @@ P1.2 done 9232b16 | expandable change list, resume bar dismissal, usable version
 
 P1.3 done bc0b185 | save, continue or cancel before opening a file or switching version; saveFile now reports a cancelled picker (d093b85) | note: guards use hasUnsaved() rather than the plan's past.length > 0, so a just-saved document does not prompt; no browser test, no new tests
 
+Guard fix 56052fa | a resumed session now counts as unsaved, so opening a file over one asks
+first. PJ hit this: resume() cleared the undo history and marked the work saved, and
+hasUnsaved() required past.length > 0, which is empty after a resume or a version switch.
+Covered by a test that fails against the old logic. 42 tests.
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
@@ -18,10 +23,12 @@ P1.3 done bc0b185 | save, continue or cancel before opening a file or switching 
   P2.4 reuses them rather than building the same range logic twice.
 - P2.2: closed. PJ typed the label `p 1` himself, so the label field is not at fault.
 
-Packages added from PJ's Phase 1 feedback, outside the plan's own order:
-- P1.3 unsaved work guards, ready to run.
-- P2.4 selection, which depends on P2.1 and carries one open question for PJ about how a
-  range reads across rows.
+Packages added from PJ's feedback, outside the plan's own order:
+- P1.3 unsaved work guards, done.
+- P1.4 header bar, ready to run: grouped icon only tools, separators, a right aligned file
+  name in a monospace font that opens a rename dialog, and a four way colour mode segment.
+- P2.4 selection, which depends on P2.1. PJ settled the range question: reading order is the
+  default, with rectangle as a mode in a selection widget.
 
 ## Gate: Phase 1 (P1.2 fixes pushed, awaiting PJ's retest)
 - [ ] Open the hosted page, open a file and make an edit.
