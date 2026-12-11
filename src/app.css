@@ -1,8 +1,8 @@
 /* file: src/app.css */
 /* Layout only. Every colour, size and space comes from a NOBBIE --nb-* token. */
 html, body, #root { height: 100%; margin: 0; }
-.xo-app { display: grid; grid-template-columns: 9rem 1fr; height: 100%; background: var(--nb-bg-page); color: var(--nb-text-primary); font-family: var(--nb-font); }
-.xo-rail { display: flex; flex-direction: column; gap: var(--nb-space-2); padding: var(--nb-space-4); border-right: 1px solid var(--nb-border-divider); }
+.xo-app { display: grid; grid-template-columns: 4.5rem 1fr; height: 100%; background: var(--nb-bg-page); color: var(--nb-text-primary); font-family: var(--nb-font); }
+.xo-rail { display: flex; flex-direction: column; align-items: center; gap: var(--nb-space-2); padding: var(--nb-space-4); border-right: 1px solid var(--nb-border-divider); }
 .xo-app main { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
 .xo-app header { padding: var(--nb-space-3) var(--nb-space-4); border-bottom: 1px solid var(--nb-border-divider); }
 .xo-split { width: 100%; max-width: 80rem; margin-inline: auto; box-sizing: border-box; display: grid; grid-template-columns: 1fr 22rem; gap: var(--nb-space-5); padding: var(--nb-space-4); overflow: auto; flex: 1; }
@@ -26,3 +26,8 @@ html, body, #root { height: 100%; margin: 0; }
 .xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--nb-space-5); display: flex; flex-direction: column; gap: var(--nb-space-3); }
 .xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; touch-action: none; }
 .xo-frame { flex: none; margin: var(--nb-space-4) auto 0; outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); }
+.xo-fill { flex: 1; min-height: 0; max-height: none; display: flex; flex-direction: column; gap: var(--nb-space-3); }
+.xo-fill > .xo-canvas { overflow: visible; }
+.xo-code { word-break: break-all; }
+.xo-detail { padding: var(--nb-space-1) 0 var(--nb-space-1) var(--nb-space-4); font-size: 0.875rem; color: var(--nb-text-secondary); }
+.xo-canvas, .xo-widget-body, .xo-split, .ng-scroll { scrollbar-width: thin; scrollbar-color: var(--nb-border-divider) transparent; }
