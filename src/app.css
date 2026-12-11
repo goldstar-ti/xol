@@ -61,3 +61,4 @@ body { padding: 0; }
 .xo-row:has(> .ng-input) { flex-wrap: wrap; }
 .ng-btn:not(.ng-btn-sm):first-child:not(.ng-btn-primary, .ng-btn-quiet, .ng-btn-danger, .ng-btn-secondary, .ng-btn-link, .ng-btn-subtle) { margin-inline-start: calc(-1 * (14px + 1px)); }
 .ng-btn-sm:first-child:not(.ng-btn-primary, .ng-btn-quiet, .ng-btn-danger, .ng-btn-secondary, .ng-btn-link, .ng-btn-subtle) { margin-inline-start: calc(-1 * (var(--nb-space-3) + 1px)); }
+.xo-widget-body > .ng-seg { align-self: flex-start; }

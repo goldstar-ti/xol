@@ -56,6 +56,15 @@ export function copyTo(from: Layer, sel: string[], to: Layer) { to.rows.push(clo
 
 // Every key address in reading order: the number row first, then each row left to right.
 export const order = (l: Layer): string[] => [...(l.numberRow ?? []).map((_, i) => addr(-1, i)), ...l.rows.flatMap((r, n) => r.map((_, i) => addr(n, i)))];
+// Every address on the same row as `a`, left to right. Empty if `a` is missing.
+export const rowOf = (l: Layer, a: string): string[] => { const all = order(l), r = at(a)[0]; return all.includes(a) ? all.filter(k => at(k)[0] === r) : []; };
+// The selection after a row action on `row`. All sets the row (kept with the rest when `add`), none always drops the row, invert flips the row's keys and keeps the rest only when `add`.
+export function rowPick(row: string[], sel: string[], op: 'all' | 'none' | 'invert', add: boolean): string[] {
+  const rest = sel.filter(a => !row.includes(a)), flipped = row.filter(a => !sel.includes(a));
+  if (op === 'none') return rest;
+  if (op === 'all') return add ? [...rest, ...row] : row;
+  return add ? [...rest, ...flipped] : flipped;
+}
 export type Span = { a: string; r: number; x: number; w: number };
 // The keys from a to b inclusive. Reading order runs along `order`; rectangle takes the keys whose laid out span overlaps the span from a to b, on every row between theirs.
 // Empty if either address is missing. Rectangle needs the laid out `rects` and falls back to reading order without them.
