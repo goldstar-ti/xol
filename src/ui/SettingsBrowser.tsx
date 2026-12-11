@@ -12,9 +12,9 @@ const CONTROL: Record<string, F['t']> = { boolean: 'bool', int: 'int', long: 'in
 
 export function SettingsBrowser() {
   const s = useStore(), [q, setQ] = useState(''), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look'), [changed, setChanged] = useState(false);
-  const set = s.doc?.settings ?? {}, base = s.base?.settings ?? {};
+  const set = s.doc?.settings, base = s.base?.settings;    // the objects themselves, so the memo below survives a render
   const rows = useMemo(() => ROWS.filter(r => !HIDDEN.has(r.k) && !SECRET.test(r.k)
-    && (!q || r.k.includes(q.toLowerCase().replace(/ /g, '_'))) && (!changed || set[r.k] !== base[r.k])), [q, changed, set, base]);
+    && (!q || r.k.includes(q.toLowerCase().replace(/ /g, '_'))) && (!changed || set?.[r.k] !== base?.[r.k])), [q, changed, set, base]);
   if (s.doc?.kind !== 'config') return <p className="ng-empty">Open a .wmconfig.json backup to browse settings.</p>;
   const groups = [...new Set(rows.map(r => r[by] || 'Other'))].sort(), shown = q || changed ? rows.slice(0, 150) : rows.filter(r => (r[by] || 'Other') === open);
 
@@ -27,8 +27,8 @@ export function SettingsBrowser() {
         {label(g)} ({rows.filter(r => (r[by] || 'Other') === g).length})</button>)}
     </nav>
     <section>
-      {shown.map(r => <div key={r.k} className="xo-row" data-set={r.k in set || undefined}>
-        <Field f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set[r.k]?.value}
+      {shown.map(r => <div key={r.k} className="xo-row" data-set={(set && r.k in set) || undefined}>
+        <Field f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set?.[r.k]?.value}
           onChange={v => s.edit(d => { if (v == null) delete d.settings[r.k]; else d.settings[r.k] = { type: r.t as any, value: v }; })} />
         {r.p && <a href={`${HELP}${r.p}/`} target="_blank" rel="noreferrer">Help</a>}
       </div>)}

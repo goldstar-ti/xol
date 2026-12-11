@@ -19,7 +19,7 @@ const same = (a: string, b: string) => {
 describe('round trip', () => {
   it.each(files)('%s re-saves with no value changes', f => {
     const text = readFileSync(f, 'utf8'), doc = parse(text);
-    expect(text).not.toMatch(/[:\[,]\s*-?\d{17,}[,\]}]/);          // no integers beyond JS precision
+    expect(text).not.toMatch(/[:[,]\s*-?\d{17,}[,\]}]/);          // no integers beyond JS precision
     same(text, serialise(doc, doc.kind));
   });
 });

@@ -2,6 +2,8 @@
 node_modules
 dist
 # Real exports hold personal data (learned words, tokens, location). Never commit them.
+# No leading slash, so this holds at every depth and not just the repository root.
 fixtures/private/
-/*.wm*.json
-*.wmstudio.json
+*.wm*.json
+# The small hand-written fixtures the tests read are the one exception.
+!fixtures/public/*.wm*.json

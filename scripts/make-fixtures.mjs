@@ -14,7 +14,7 @@ for (const k in theme) if (/Base64$|^backgroundImage(Landscape)?$|^backgroundPho
 const settings = Object.fromEntries(SAFE.filter(k => cfg.sections.settings[k]).map(k => [k, cfg.sections.settings[k]]));
 settings.keyboard_theme_id = { type: 'string', value: theme.id };
 settings.custom_layouts = { type: 'string', value: JSON.stringify([mini]) };
-const { sections, ...env } = cfg, { layouts, icons, ...benv } = bundle;
+const { sections: _sections, ...env } = cfg, { layouts: _layouts, icons, ...benv } = bundle;
 
 mkdirSync('fixtures/public', { recursive: true });
 const out = (name, v) => { writeFileSync(`fixtures/public/${name}`, JSON.stringify(v)); console.log(name, JSON.stringify(v).length, 'bytes'); };

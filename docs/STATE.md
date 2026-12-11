@@ -129,8 +129,27 @@ module level rather than in the store, but `snapshot` and `resume` carry it, so 
 session still saves PJ's dictionary, vocab and statistics intact. `test/lib.test.ts` asserts
 the section keys round trip and `test/session.test.ts` covers the resume path.
 
-Two small things, neither worth a package: `npm run lint` is in neither `npm run check` nor the
-deploy workflow, so its eight warnings (unused expressions, exhaustive-deps, an unused
-parameter) accumulate unseen; and the `/*.wm*.json` ignore rule only covers the repository
-root, so a real export dropped in a subdirectory other than `fixtures/private/` would not be
-ignored.
+Both of the small things that pass mentioned are now fixed.
+
+The ignore rule `/*.wm*.json` only held at the repository root, so a real export saved into any
+subdirectory other than `fixtures/private/` was not ignored and could be committed. The rule is
+now `*.wm*.json`, which holds at every depth and also covers `.wmstudio.json`, with
+`!fixtures/public/*.wm*.json` to keep the three hand-written test fixtures. Checked with
+`git check-ignore` at the root, one level down and three levels down, and the public fixtures
+are still tracked.
+
+`npm run lint` ran in neither `npm run check` nor the workflow, so its warnings accumulated
+unseen. `check` is now `oxlint --deny-warnings && tsc -b && vitest run`, so lint runs first and
+any warning fails the check and the deploy, since CI runs `check`. Agents from here on are
+gated on lint as well as types and tests.
+
+Of the eight warnings, five were the house style rather than faults, and those rules are off in
+`.oxlintrc.json`: `no-unused-expressions` for the `a && b()` statements, `only-export-components`
+for the helper beside the component in `Field.tsx`, and `preserve-manual-memoization`, which is
+advisory. `no-unused-vars` now ignores names starting with an underscore, which is what
+`Canvas.tsx`'s marker component needs. The other three were real and are fixed: the two
+`exhaustive-deps` warnings in `SettingsBrowser.tsx` were correct, because `set` and `base` were
+fresh `?? {}` literals on every render and the `useMemo` over all 1,831 rows never held, so they
+now read the settings objects themselves; the discards in `scripts/make-fixtures.mjs` are
+renamed; and a needless escape in a `test/lib.test.ts` regex is gone. Lint is at zero, and the
+gate was confirmed by adding a warning and watching `check` exit 1.

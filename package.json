@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
-    "check": "tsc -b && vitest run",
+    "check": "oxlint --deny-warnings && tsc -b && vitest run",
     "gen": "node scripts/gen-schema.mjs ../wmkeyboard-src",
     "fixtures": "node scripts/make-fixtures.mjs"
   },
