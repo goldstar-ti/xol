@@ -33,6 +33,13 @@ Source paths are relative to `../wmkeyboard-src`. K = `core/language/src/main/ja
 - Strings and lists: `label` 90, `output` 91, `shiftLabel` 93, `longPress` 109, `shiftText` 450, `multitap` 402, `spaceCycle` 259.
 - Maps keyed by direction: `flick` 207, `flickShift` 227, `flickActions` 237, `flickReturn` 249. Directions are `left`, `up`, `right`, `down`, `up_left`, `up_right`, `down_left`, `down_right`: K/KeyboardLayout.kt:17.
 - A span past the last row is clamped, not rejected: K/KeyboardLayout.kt:106.
+- `showOn` is the enum `KeyScreen`, default `ALWAYS`, values `ALWAYS`, `PORTRAIT`, `LANDSCAPE`: K/KeyboardLayout.kt:108, 1309.
+- `role` is the nullable enum `KeyRole`, values `Period`, `Comma`, `Plain`: K/KeyboardLayout.kt:150, K/KeyActions.kt:1017.
+- Nullable strings: `icon` 157, `iconHint` 163, `hint` 171, `letters` 338 (default null, text such as `abc`): K/KeyboardLayout.kt.
+- Booleans, default false: `hideHint` 183, `forceHint` 198, `bendsVowels` 215, `iconBesideLabel` 345, `repeatOnHold` 367, `kanaVariantWhileComposing` 382, `holdAsLaidOut` 467, `actionAlternatesFirst` 131: K/KeyboardLayout.kt.
+- `actionAlternates` is a list of `KeyAlternate` (default empty): K/KeyboardLayout.kt:118, K/KeyActions.kt:706.
+- `holdAction` is a nullable `KeyAlternate`: K/KeyboardLayout.kt:441.
+- `clipboardAction` is the nullable enum `ClipboardKeyAction`, values `SELECT_ALL`, `COPY`, `PASTE`, `CUT`, `UNDO`, `REDO`: K/KeyboardLayout.kt:148, K/KeyActions.kt:984.
 
 ## Actions
 

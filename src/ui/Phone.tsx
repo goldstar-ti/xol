@@ -5,8 +5,8 @@ import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'reac
 import { DEVICES, metrics, place, type Metrics } from '../lib/geom';
 import type { Layer, Pref, Theme } from '../lib/types';
 
-type Mode = 'fit' | 'width' | number;
-const CHOICES: [Mode, string][] = [['fit', 'Fit to pane'], [1, 'Zoom 1x'], [1.5, 'Zoom 1.5x'], [2, 'Zoom 2x'], ['width', 'Fit width']];
+type Mode = 'fit' | 'phone' | 'width' | number;
+const CHOICES: [Mode, string][] = [['fit', 'Fit keyboard'], ['phone', 'Fit phone'], [1, 'Zoom 1x'], [1.5, 'Zoom 1.5x'], [2, 'Zoom 2x'], ['width', 'Fit width']];
 type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; children: (m: Metrics, zoom: number) => ReactNode };
 
 export function Phone({ layer, theme, settings, children }: Props) {
@@ -24,7 +24,7 @@ export function Phone({ layer, theme, settings, children }: Props) {
     return () => ro.disconnect();
   }, []);
 
-  const fit = room.w > 0 && room.h > 0 ? { width: room.w / dev.W, fit: Math.min(room.w / dev.W, room.h / H) } : { width: 1, fit: 1 };
+  const fit = room.w > 0 && room.h > 0 ? { width: room.w / dev.W, fit: Math.min(room.w / dev.W, room.h / H), phone: Math.min(room.w / dev.W, room.h / dev.H) } : { width: 1, fit: 1, phone: 1 };
   const zoom = Math.min(4, Math.max(0.2, typeof mode === 'number' ? mode : fit[mode]));
   useLayoutEffect(() => { view.current!.scrollTop = view.current!.scrollHeight; }, [zoom, side, H]);   // keep the docked keyboard in view
 

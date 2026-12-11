@@ -2,15 +2,22 @@
 import type { Field, Key, Obj } from '../lib/types';
 
 const f = (k: string, t: Field['t'], g: string, nullable = true): Field => ({ k, t, g, nullable });
-export const GROUPS = ['Basics', 'Hints', 'Long press', 'Flick', 'Advanced'];
+export const GROUPS = ['Basics', 'Hints', 'Icons', 'Long press', 'Flick', 'Advanced'];
+const e = (k: string, g: string, opts: string[], nullable = true): Field => ({ k, t: 'enum', g, nullable, opts });
 export const KEY_FIELDS: Field[] = [
   f('label', 'text', 'Basics'), f('output', 'text', 'Basics'), f('shiftLabel', 'text', 'Basics'), f('shiftText', 'text', 'Basics'),
   f('width', 'float', 'Basics', false), f('rowSpan', 'int', 'Basics', false), f('alternateColumns', 'int', 'Basics', false),
   ...['labelScale', 'hintScale', 'hintShiftXDp', 'hintShiftYDp', 'labelShiftY'].map(k => f(k, 'float', 'Hints')),
-  f('multitap', 'json', 'Long press', false),
+  f('hint', 'text', 'Hints'), f('hideHint', 'bool', 'Hints', false), f('forceHint', 'bool', 'Hints', false), f('bendsVowels', 'bool', 'Hints', false),
+  f('icon', 'text', 'Icons'), f('iconHint', 'text', 'Icons'), f('iconBesideLabel', 'bool', 'Icons', false),
+  f('multitap', 'json', 'Long press', false), f('repeatOnHold', 'bool', 'Long press', false), f('holdAction', 'json', 'Long press'),
+  f('holdAsLaidOut', 'bool', 'Long press', false), f('actionAlternates', 'json', 'Long press', false), f('actionAlternatesFirst', 'bool', 'Long press', false),
   f('flickScale', 'float', 'Flick'), f('flickInsetDp', 'float', 'Flick'),
   f('flickShift', 'json', 'Flick', false), f('flickActions', 'json', 'Flick', false), f('flickReturn', 'json', 'Flick', false),
   f('actionAlternatesAt', 'int', 'Advanced'), f('spaceCycle', 'json', 'Advanced', false),
+  e('showOn', 'Advanced', ['ALWAYS', 'PORTRAIT', 'LANDSCAPE'], false), e('role', 'Advanced', ['Period', 'Comma', 'Plain']),
+  e('clipboardAction', 'Advanced', ['SELECT_ALL', 'COPY', 'PASTE', 'CUT', 'UNDO', 'REDO']), f('letters', 'text', 'Advanced'),
+  f('kanaVariantWhileComposing', 'bool', 'Advanced', false),
 ];
 export const DIRECTIONS = ['left', 'up', 'right', 'down', 'up_left', 'up_right', 'down_left', 'down_right'];
 
