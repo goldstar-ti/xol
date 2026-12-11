@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { place, vstep } from '../src/lib/geom';
+import * as ops from '../src/lib/ops';
 import { between, order, slide } from '../src/lib/ops';
 import type { Key, Layer } from '../src/lib/types';
 
@@ -60,5 +61,60 @@ describe('vstep', () => {
     expect(vstep(rects, '1:0', -1)).toBe('0:1');
     expect(vstep(rects, '-1:1', -1)).toBe('-1:1');
     expect(vstep(rects, '1:1', 1)).toBe('1:1');
+  });
+});
+
+describe('addressing and editing', () => {
+  it('builds and parses addresses', () => expect(ops.at(ops.addr(-1, 3))).toEqual([-1, 3]));
+  it('row creates the number row and a new row on demand', () => {
+    const l = { numberRow: null, rows: [[key('a')]] } as Layer;
+    expect(ops.row(l, -1)).toEqual([]);
+    expect(ops.row(l, 1)).toEqual([]);
+    expect(l.rows).toHaveLength(2);
+  });
+  it('pick returns keys in reading order and skips missing ones', () => {
+    expect(ops.pick(layer(), ['1:0', '0:1', '9:9']).map(k => k.label)).toEqual(['b', 'd']);
+  });
+  it('patch copies values onto every selected key', () => {
+    const l = layer();
+    ops.patch(l, ['0:0', '0:1'], { width: 2, flick: { up: 'x' } });
+    expect(l.rows[0].map(k => k.width)).toEqual([2, 2, 1]);
+    expect(l.rows[0][0].flick).not.toBe(l.rows[0][1].flick);
+  });
+  it('merge adds entries and removes null ones without touching the rest', () => {
+    const l = layer();
+    ops.merge(l, ['0:0', '0:1'], 'flick', { up: 'u', left: 'l' });
+    ops.merge(l, ['0:0'], 'flick', { up: null });
+    expect(l.rows[0][0].flick).toEqual({ left: 'l' });
+    expect(l.rows[0][1].flick).toEqual({ up: 'u', left: 'l' });
+    ops.merge(l, ['0:2'], 'action', { type: 'send_key', keyCode: 61 });
+    expect(l.rows[0][2].action).toEqual({ type: 'send_key', keyCode: 61 });
+  });
+  it('nudge widens and stops at the minimum', () => {
+    const l = layer();
+    ops.nudge(l, ['0:0'], 0.05);
+    expect(l.rows[0][0].width).toBe(1.05);
+    ops.nudge(l, ['0:0'], -5);
+    expect(l.rows[0][0].width).toBe(0.25);
+  });
+  it('even shares the total width', () => {
+    const l = layer();
+    l.rows[0][0].width = 2;
+    ops.even(l, ['0:0', '0:1']);
+    expect([l.rows[0][0].width, l.rows[0][1].width]).toEqual([1.5, 1.5]);
+  });
+  it('longPress sets, adds without repeats and clears', () => {
+    const l = layer();
+    ops.longPress(l, ['0:0'], ['1', '2'], 'set');
+    ops.longPress(l, ['0:0'], ['2', '3'], 'add');
+    expect(l.rows[0][0].longPress).toEqual(['1', '2', '3']);
+    ops.longPress(l, ['0:0'], [], 'clear');
+    expect(l.rows[0][0].longPress).toEqual([]);
+  });
+  it('copyLongPress copies the first selected key to the rest', () => {
+    const l = layer();
+    l.rows[0][1].longPress = ['x', 'y'];
+    ops.copyLongPress(l, ['0:1', '0:0', '1:0']);
+    expect([l.rows[0][0].longPress, l.rows[1][0].longPress, l.rows[0][1].longPress]).toEqual([['x', 'y'], ['x', 'y'], ['x', 'y']]);
   });
 });

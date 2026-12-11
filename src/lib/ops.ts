@@ -1,7 +1,8 @@
 // file: src/lib/ops.ts
 // Pure layout operations. Call them inside store.edit() so every change is undoable.
 // A key address is "row:index"; row -1 is the layer's numberRow.
-import type { Key, Layer } from './types';
+import { BLANK_KEY } from '../schema/key.fields';
+import type { Key, Layer, Layout, Obj } from './types';
 
 export const addr = (r: number, i: number) => `${r}:${i}`;
 export const at = (a: string) => a.split(':').map(Number) as [number, number];
@@ -15,6 +16,12 @@ export function row(l: Layer, r: number): Key[] {
 }
 export const pick = (l: Layer, sel: string[]) => sorted(sel).map(([r, i]) => row(l, r)[i]).filter(Boolean);
 export const patch = (l: Layer, sel: string[], p: Partial<Key>) => pick(l, sel).forEach(k => Object.assign(k, clone(p)));
+// Merge `p` into an object field (action or flick) of each selected key; a null value removes that entry.
+export const merge = (l: Layer, sel: string[], field: string, p: Obj) => pick(l, sel).forEach(k => {
+  const o: Obj = { ...clone(k[field] ?? {}), ...clone(p) };
+  Object.keys(o).forEach(n => o[n] == null && delete o[n]);
+  k[field] = o;
+});
 export const nudge = (l: Layer, sel: string[], dw: number) => pick(l, sel).forEach(k => (k.width = Math.max(0.25, +(k.width + dw).toFixed(2))));
 export function even(l: Layer, sel: string[]) {              // share the selection's total width equally
   const ks = pick(l, sel), w = +(ks.reduce((s, k) => s + k.width, 0) / ks.length).toFixed(2);
@@ -57,4 +64,47 @@ export function slide(l: Layer, sel: string[], d: -1 | 1): string[] {
   const ks = row(l, r), on = ks.map((_, i) => s.some(x => x[1] === i)), idx = ks.map((_, i) => (d < 0 ? i : ks.length - 1 - i));
   idx.forEach(i => { const j = i + d; if (on[i] && !on[j] && j >= 0 && j < ks.length) { [ks[i], ks[j]] = [ks[j], ks[i]]; [on[i], on[j]] = [false, true]; } });
   return on.flatMap((x, i) => (x ? [addr(r, i)] : []));
+}
+
+const blank = (): Key => clone(BLANK_KEY);
+// Insert a key at (r, i). It is a copy of a neighbour with its label, long press and flick cleared, then `template` laid over it. Returns the new selection.
+export function insertKey(l: Layer, r: number, i: number, template: Partial<Key> = {}): string[] {
+  const target = row(l, r), near = target[i - 1] ?? target[i] ?? l.rows[Math.max(0, r - 1)]?.[0] ?? l.rows[0]?.[0];
+  const k: Key = { ...(near ? clone(near) : blank()), label: null, longPress: [], flick: {}, ...clone(template) };
+  const n = Math.min(i, target.length);
+  target.splice(n, 0, k);
+  return [addr(r < 0 ? -1 : l.rows.indexOf(target), n)];
+}
+// Add an empty row at the bottom, holding one blank key. Returns the new selection.
+export const addRow = (l: Layer): string[] => insertKey(l, l.rows.length, 0);
+export function swapRows(l: Layer, a: number, b: number) {
+  if (a === b || [a, b].some(r => r < 0 || r >= l.rows.length)) return;
+  [l.rows[a], l.rows[b]] = [l.rows[b], l.rows[a]];
+}
+export function setNumberRow(l: Layer, on: boolean) {
+  if (!on) { l.numberRow = null; return; }
+  if (l.numberRow?.length) return;
+  const base = l.rows[0]?.[0];
+  l.numberRow = [...'1234567890'].map(c => ({ ...(base ? clone(base) : blank()), label: c, output: null, longPress: [], flick: {}, action: { type: 'text' } }));
+}
+// Copy the first selected key's long-press list to the other selected keys.
+export function copyLongPress(l: Layer, sel: string[]) { const [from] = pick(l, sel.slice(0, 1)); if (from) longPress(l, sel.slice(1), from.longPress, 'set'); }
+
+// Layouts. Only custom layouts can be edited; built-in and asset_ ones are duplicated first.
+export const editable = (lo: Layout) => lo.id.startsWith('custom_');
+export const cloneLayout = (lo: Layout, id: string, name: string): Layout => ({ ...clone(lo), id, name });
+export function emptyLayout(from: Layout | undefined, id: string, name: string): Layout {
+  const lo = cloneLayout(from ?? { id, name, langId: 'en', layers: {} }, id, name), src = from?.layers.letters;
+  lo.layers = { letters: { ...(src ? clone(src) : {}), numberRow: null, rows: [[blank()]] } };
+  return lo;
+}
+export function copyLayer(lo: Layout, from: string, name: string): boolean {
+  if (!lo.layers[from] || !name || lo.layers[name]) return false;
+  lo.layers[name] = clone(lo.layers[from]);
+  return true;
+}
+export function removeLayer(lo: Layout, name: string): boolean {
+  if (name === 'letters' || !lo.layers[name]) return false;
+  delete lo.layers[name];
+  return true;
 }
