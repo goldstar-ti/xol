@@ -111,6 +111,23 @@ describe('addressing and editing', () => {
     ops.longPress(l, ['0:0'], [], 'clear');
     expect(l.rows[0][0].longPress).toEqual([]);
   });
+  it('setRowHeight writes one row, and leaves an unusable rowHeights alone', () => {
+    const l = layer();
+    l.rowHeights = [48, 42];
+    ops.setRowHeight(l, 1, 50);
+    expect(l.rowHeights).toEqual([48, 50]);
+    ops.setRowHeight(l, 2, 60);                            // past the end
+    ops.setRowHeight(l, -1, 60);
+    expect(l.rowHeights).toEqual([48, 50]);
+    const bad = layer();
+    bad.rowHeights = null;
+    ops.setRowHeight(bad, 0, 50);
+    expect(bad.rowHeights).toBe(null);
+    const mixed = layer();
+    mixed.rowHeights = [48, 'tall'];
+    ops.setRowHeight(mixed, 0, 50);
+    expect(mixed.rowHeights).toEqual([48, 'tall']);
+  });
   it('copyLongPress copies the first selected key to the rest', () => {
     const l = layer();
     l.rows[0][1].longPress = ['x', 'y'];

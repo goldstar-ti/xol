@@ -90,6 +90,13 @@ export function setNumberRow(l: Layer, on: boolean) {
 // Copy the first selected key's long-press list to the other selected keys.
 export function copyLongPress(l: Layer, sel: string[]) { const [from] = pick(l, sel.slice(0, 1)); if (from) longPress(l, sel.slice(1), from.longPress, 'set'); }
 
+// Per-row height. `rowHeights` is only written where the layer already has one number per row.
+export function setRowHeight(l: Layer, i: number, v: number) {
+  const h: unknown = l.rowHeights;
+  if (!Array.isArray(h) || !h.every(n => typeof n === 'number') || i < 0 || i >= h.length) return;
+  h[i] = v;
+}
+
 // Layouts. Only custom layouts can be edited; built-in and asset_ ones are duplicated first.
 export const editable = (lo: Layout) => lo.id.startsWith('custom_');
 export const cloneLayout = (lo: Layout, id: string, name: string): Layout => ({ ...clone(lo), id, name });

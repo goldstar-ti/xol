@@ -10,6 +10,7 @@ import { Keyboard } from './Keyboard';
 import { LayoutList } from './LayoutList';
 import { Palette } from './Palette';
 import { Phone } from './Phone';
+import { RowsEditor } from './RowsEditor';
 
 export function LayoutEditor() {
   const s = useStore(), { layout, layer, theme, li } = cur(s), drag = useRef<Template | null>(null);
@@ -30,8 +31,8 @@ export function LayoutEditor() {
     return ops.insertKey(l, r, last ? i + 1 : i, t.key);
   });
 
-  return <div className="ng-scroll xo-fill"><Canvas id="layouts">
-    <Widget id="preview" title={layout.name} w={820} h={620} minW={360} minH={260}>{() => <div className="ng-scroll xo-fill">
+  return <div className="ng-scroll xo-fill"><Canvas id="layouts">{[
+    <Widget key="preview" id="preview" title={layout.name} w={820} h={620} minW={360} minH={260}>{() => <div className="ng-scroll xo-fill">
       <div className="ng-toolbar">
         {Object.keys(layout.layers).map(n => <button key={n} aria-pressed={n === s.layer} className={`ng-btn ng-btn-sm ${n === s.layer ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => s.set({ layer: n, sel: [] })}>{n}</button>)}
       </div>
@@ -41,11 +42,12 @@ export function LayoutEditor() {
         onSlide={d => run(l => ops.slide(l, s.sel, d))} onDropNew={dropNew} />}</Phone>
       <button className="ng-btn ng-btn-quiet xo-droprow" disabled={!editable} onClick={() => run(l => ops.addRow(l))}
         onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); dropNew(layer.rows.length, 0); }}>Add a row, or drop a key here to start one</button>
-    </div>}</Widget>
-    <Widget id="panel" title="Properties" w={340} h={620} minW={260} minH={200}>{() => <div className="ng-scroll xo-fill">
+    </div>}</Widget>,
+    <Widget key="panel" id="panel" title="Properties" w={340} h={620} minW={260} minH={200}>{() => <div className="ng-scroll xo-fill">
       <Inspector layer={layer} layers={Object.keys(layout.layers)} layerName={s.layer} sel={s.sel} editable={editable} run={run} keep={keep}
         copyTo={to => s.edit(d => ops.copyTo(d.layouts[li].layers[s.layer], s.sel, d.layouts[li].layers[to]))} />
-    </div>}</Widget>
-    <Widget id="layouts" title="Layouts" w={340} h={420} minW={260} minH={200}>{() => <LayoutList />}</Widget>
-  </Canvas></div>;
+    </div>}</Widget>,
+    <Widget key="layouts" id="layouts" title="Layouts" w={340} h={420} minW={260} minH={200}>{() => <LayoutList />}</Widget>,
+    ...doc.kind === 'config' ? [<Widget key="rows" id="rows" title="Rows and toolbar" w={340} h={520} minW={260} minH={200}>{() => <div className="ng-scroll xo-fill"><RowsEditor /></div>}</Widget>] : [],
+  ]}</Canvas></div>;
 }
