@@ -18,7 +18,7 @@ export function Field({ f, value: v, onChange, mixed }: Props) {
   else if (f.t === 'enum') input = <select className="ng-select" value={v ?? ''} onChange={e => onChange(e.target.value || null)}>
     {(f.nullable || mixed) && <option value="">{ph ?? 'Default'}</option>}{f.opts!.map(o => <option key={o}>{o}</option>)}</select>;
   else if (f.t === 'int' || f.t === 'float') input = <input className="ng-input" type="number" step={f.t === 'int' ? 1 : 0.05} value={v ?? ''} placeholder={ph ?? 'Default'} onChange={num} />;
-  else if (f.t === 'json') input = <textarea className="ng-input" rows={2} defaultValue={v == null ? '' : JSON.stringify(v)} placeholder={ph ?? 'null'}
+  else if (f.t === 'json') input = <textarea key={JSON.stringify(v ?? null)} className="ng-input" rows={2} defaultValue={v == null ? '' : JSON.stringify(v)} placeholder={ph ?? 'null'}
     onBlur={e => { try { onChange(e.target.value.trim() ? JSON.parse(e.target.value) : null); } catch { e.target.setCustomValidity('Invalid JSON'); e.target.reportValidity(); } }} />;
   else input = <input className="ng-input" value={v ?? ''} placeholder={ph ?? 'Default'} onChange={e => onChange(e.target.value || (f.nullable ? null : ''))} />;
   return <label className="xo-field"><span title={f.k}>{label(f.k)}</span>{input}

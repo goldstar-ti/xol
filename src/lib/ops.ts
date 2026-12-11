@@ -35,7 +35,11 @@ function take(l: Layer, sel: string[]): Key[] {
   s.reverse().forEach(([r, i]) => row(l, r).splice(i, 1));
   return ks;
 }
-const tidy = (l: Layer) => { l.rows = l.rows.filter(r => r.length); if (l.numberRow && !l.numberRow.length) l.numberRow = null; };
+const heights = (l: Layer, n: number): number[] | null => { const h: unknown = l.rowHeights; return Array.isArray(h) && h.length === n && h.every(x => typeof x === 'number') ? h : null; };
+const tidy = (l: Layer) => {
+  const h = heights(l, l.rows.length) ?? heights(l, l.rows.length - 1);
+  if (h) l.rowHeights = l.rows.flatMap((r, i) => (r.length ? [h[i] ?? h[h.length - 1]] : []));
+  l.rows = l.rows.filter(r => r.length); if (l.numberRow && !l.numberRow.length) l.numberRow = null; };
 
 // Move the selection so it starts at (toR, toI). toR === rows.length makes a new row. Returns the new selection.
 export function move(l: Layer, sel: string[], toR: number, toI: number): string[] {
@@ -82,9 +86,15 @@ export function insertKey(l: Layer, r: number, i: number, template: Partial<Key>
   return [addr(r < 0 ? -1 : l.rows.indexOf(target), n)];
 }
 // Add an empty row at the bottom, holding one blank key. Returns the new selection.
-export const addRow = (l: Layer): string[] => insertKey(l, l.rows.length, 0);
+export function addRow(l: Layer): string[] {
+  const h = heights(l, l.rows.length), sel = insertKey(l, l.rows.length, 0);
+  if (h?.length) h.push(h[h.length - 1]);
+  return sel;
+}
 export function swapRows(l: Layer, a: number, b: number) {
   if (a === b || [a, b].some(r => r < 0 || r >= l.rows.length)) return;
+  const h = heights(l, l.rows.length);
+  if (h) [h[a], h[b]] = [h[b], h[a]];
   [l.rows[a], l.rows[b]] = [l.rows[b], l.rows[a]];
 }
 export function setNumberRow(l: Layer, on: boolean) {

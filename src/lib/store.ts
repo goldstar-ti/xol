@@ -4,7 +4,11 @@ import { applyPatches, enablePatches, produceWithPatches, type Patch } from 'imm
 import type { Doc } from './types';
 enablePatches();
 
-type Step = { redo: Patch[]; undo: Patch[] };
+type Step = { redo: Patch[]; undo: Patch[]; at: number };
+const WINDOW = 1000;
+const key = (ps: Patch[]) => ps.map(p => p.path.join('/')).join('|');
+const mergeable = (prev: Step | undefined, redo: Patch[], now: number) =>
+  !!prev && now - prev.at < WINDOW && redo.every(p => p.op === 'replace') && prev.redo.every(p => p.op === 'replace') && key(prev.redo) === key(redo);
 export type Version = { name: string; at: number; doc: Doc };
 type State = {
   doc: Doc | null; base: Doc | null; file: string;
@@ -26,10 +30,12 @@ export const useStore = create<State>((set, get) => ({
   edit: fn => {
     const { doc, past } = get(); if (!doc) return;
     const [next, redo, undo] = produceWithPatches(doc, d => { fn(d); });
-    if (redo.length) set({ doc: next, past: [...past, { redo, undo }].slice(-200), future: [] });
+    if (!redo.length) return;
+    const now = Date.now(), prev = past.at(-1);
+    set({ doc: next, future: [], past: mergeable(prev, redo, now) ? [...past.slice(0, -1), { redo, undo: prev!.undo, at: now }] : [...past, { redo, undo, at: now }].slice(-200) });
   },
-  undo: () => { const { doc, past, future } = get(), s = past.at(-1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: past.slice(0, -1), future: [s, ...future], sel: [] }); },
-  redo: () => { const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, s], future: future.slice(1), sel: [] }); },
+  undo: () => { const { doc, past, future } = get(), s = past.at(-1), p = past.slice(0, -1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: p.length ? [...p.slice(0, -1), { ...p[p.length - 1], at: -Infinity }] : p, future: [s, ...future], sel: [] }); },
+  redo: () => { const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, { ...s, at: -Infinity }], future: future.slice(1), sel: [] }); },
   keep: name => { const { doc, versions } = get(); if (doc) set({ versions: [...versions, { name, at: Date.now(), doc }] }); },
   restore: i => { const v = get().versions[i]; if (v) set({ doc: v.doc, past: [], future: [], sel: [] }); },
   set,

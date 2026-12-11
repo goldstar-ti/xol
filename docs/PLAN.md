@@ -154,7 +154,7 @@ The orchestrator repeats these steps for each work package.
 6. On a fail: send the tail to the same agent once. On a second fail, start a fresh agent with the tail and the one or two files involved.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
-Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4,
+Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7,
 P3.1, P3.2,
 P3.3, P4.1, P4.2, P4.3, P5.1. Packages whose middle number is not in the original plan were
 added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
@@ -737,6 +737,49 @@ Steps:
 Accept: `npm run audit` passes on the current build and names the file and line of any override
 it finds. Introduce one deliberate clash, confirm the audit fails, remove it. Report the list of
 allowed overrides.
+
+### P2.7 Phase 2 review fixes
+
+Added from the Phase 2 reviewer's findings. Each one is a defect that `npm run check` passed.
+
+Goal: undo steps are whole edits, row heights stay with their rows, and the last static inline
+styles and stale fields are gone.
+
+Read: `src/lib/store.ts`, `src/lib/ops.ts`, `src/ui/SortList.tsx`, `src/ui/Field.tsx`,
+`src/app.css`, `src/styles/nobbie/tokens.css` (grep it for size tokens, do not read it whole),
+`test/session.test.ts` for how the store is driven in a test.
+
+Own: `src/lib/store.ts`, `test/store.test.ts` (new), `src/lib/ops.ts`, `test/ops.rows.test.ts`
+(new), `src/ui/SortList.tsx`, `src/ui/Field.tsx`, `src/app.css`.
+
+Steps:
+
+1. Coalesce undo. Every text, number and colour input calls `store.edit` on each change, so
+   typing a name or dragging a colour pushes one undo entry per keystroke or per drag frame, and
+   the 200 entry cap then discards real history. Fix it once in the store rather than in each
+   panel: when an edit's redo patches are all `replace` operations on exactly the same paths as
+   the previous entry's, and it arrives within a second of it, merge the two into one entry that
+   keeps the earlier undo patches and the later redo patches. Anything else starts a new entry,
+   and undo or redo in between always does. Test in `test/store.test.ts`: ten edits to one field
+   undo in one step, edits to two different fields undo separately, and a pause longer than the
+   window starts a new step (use fake timers).
+2. Row heights follow rows. `rowHeights`, where a layer holds one number per row, must move with
+   `swapRows`, lose the entry `tidy` drops with an empty row, and gain one for `addRow` copied
+   from its neighbour. Leave it alone when it is not one number per row, as `setRowHeight`
+   already does. Test each of the three in `test/ops.rows.test.ts`, since both existing ops test
+   files are near the line limit.
+3. `SortList.tsx` sets a constant outline and opacity inline through `skin()`. Mark the dragged
+   and the target item with `data-drag="from"` and `data-drag="over"` and move the static values
+   into `.xo-sortlist` rules in `app.css`, one line per rule, because `npm run audit` parses
+   `app.css` line by line.
+4. `Field.tsx` renders the `json` textarea with `defaultValue`, so after undo or redo it keeps
+   showing the old text. Give it a `key` that changes with the value, or make it controlled with
+   a local draft that commits on blur, whichever is shorter.
+5. `.xo-phone-view` has `min-height: 8rem`. Use a `--nb-*` size token if `tokens.css` has one
+   near that value; if it has none, leave it and say so.
+
+Accept: `npm run check` passes with the new store and row tests asserting the behaviour above,
+and `npm run build && npm run audit` passes.
 
 ## Phase 3: theme editor
 
