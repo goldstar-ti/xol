@@ -97,6 +97,12 @@ export function swapRows(l: Layer, a: number, b: number) {
   if (h) [h[a], h[b]] = [h[b], h[a]];
   [l.rows[a], l.rows[b]] = [l.rows[b], l.rows[a]];
 }
+export function moveRow(l: Layer, from: number, to: number) {
+  if (from === to || [from, to].some(r => r < 0 || r >= l.rows.length)) return;
+  const h = heights(l, l.rows.length);
+  if (h) h.splice(to, 0, ...h.splice(from, 1));
+  l.rows.splice(to, 0, ...l.rows.splice(from, 1));
+}
 export function setNumberRow(l: Layer, on: boolean) {
   if (!on) { l.numberRow = null; return; }
   if (l.numberRow?.length) return;

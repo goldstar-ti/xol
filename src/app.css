@@ -27,7 +27,7 @@ body { padding: 0; }
 .xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
 .xo-band { position: absolute; border: 1px solid var(--nb-brand); background: var(--nb-brand-tint); pointer-events: none; opacity: 0.5; }
 .xo-push { margin-left: auto; }
-.xo-sortlist { list-style: none; margin: 0; padding: 0; gap: 0; }
+.xo-sortlist { list-style: none; margin: 0; padding: 0; }
 .xo-sortlist [data-drag="from"] { opacity: 0.5; }
 .xo-sortlist [data-drag="over"] { outline: 2px solid var(--nb-brand); }
 .xo-grab { touch-action: none; cursor: grab; }

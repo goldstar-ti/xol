@@ -3,6 +3,7 @@ import { diff, type Change } from '../lib/io';
 import { hasUnsaved, mayLeave } from '../lib/session';
 import { useStore } from '../lib/store';
 import { useConfirm } from './Confirm';
+import { Icon } from './Icon';
 
 const LIMIT = 200, show = (v: unknown) => { const t = v === undefined ? '(none)' : JSON.stringify(v); return t.length > 80 ? `${t.slice(0, 80)}...` : t; };
 const at = (o: any, parts: string[]) => parts.reduce((x, k) => x?.[k], o);
@@ -30,7 +31,7 @@ export function Changes() {
       {[...groups].map(([g, list]) => <div key={g}><div className="xo-row">
         <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-expanded={g in open} onClick={() => setOpen(({ [g]: was, ...rest }) => was === undefined ? { ...rest, [g]: LIMIT } : rest)}><code>{g}</code></button>
         <span>{list.length.toLocaleString()} {list.length === 1 ? 'change' : 'changes'}</span>
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => revert(g)}>Revert</button></div>
+        <button className="ng-icon-btn" title={`Revert ${g}`} aria-label={`Revert ${g}`} onClick={() => revert(g)}><Icon id="revert-icon" /></button></div>
         {g in open && <>{list.slice(0, open[g]).map(c => <div key={c.path} className="xo-detail"><code className="xo-code">{c.path}</code>: {show(c.a)} to {show(c.b)}</div>)}
           {list.length > open[g] && <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setOpen({ ...open, [g]: open[g] + LIMIT })}>Show more</button>}</>}</div>)}</section>
     <aside className="xo-pane"><h2>Versions</h2>
