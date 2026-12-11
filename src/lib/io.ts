@@ -46,16 +46,18 @@ export function diff(a: any, b: any, path = '', out: Change[] = []): Change[] {
 
 type Picker = (o: object) => Promise<{ createWritable(): Promise<{ write(t: string): Promise<void>; close(): Promise<void> }> }>;
 
-export async function saveFile(name: string, text: string) {
+// Resolves true when the file was written, false when the person cancelled the picker.
+export async function saveFile(name: string, text: string): Promise<boolean> {
   if ('showSaveFilePicker' in window) {
     try {
       const h = await (window as unknown as { showSaveFilePicker: Picker }).showSaveFilePicker({ suggestedName: name, id: 'wmks', types: [{ description: 'WM Keyboard file', accept: { 'application/json': ['.json'] } }] });
       const w = await h.createWritable(); await w.write(text); await w.close();
-    } catch (e) { if ((e as Error).name !== 'AbortError') throw e; }
-    return;
+    } catch (e) { if ((e as Error).name !== 'AbortError') throw e; return false; }
+    return true;
   }
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
   a.click(); URL.revokeObjectURL(a.href);
+  return true;
 }
 export const fileName = (base: string, ext: string) => `${base.replace(/[\\/:*?"<>|]|\s+/g, '-')}.${ext}`;
 export const stamp = (d = new Date()) => d.toISOString().slice(0, 16).replace(/[-:T]/g, '');

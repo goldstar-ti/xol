@@ -21,9 +21,9 @@ export default function App() {
     if (!s.doc) return;
     const layout = s.doc.layouts.find(l => l.id === s.layoutId) ?? s.doc.layouts[0], theme = s.doc.themes.find(t => t.id === s.themeId) ?? s.doc.themes[0];
     const name = as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
-    try { await saveFile(name, serialise(s.doc, as, as === 'theme' ? s.themeId : as === 'layouts' && s.doc.kind !== 'layouts' ? s.layoutId : undefined)); markSaved(); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving again.`); }
+    try { if (await saveFile(name, serialise(s.doc, as, as === 'theme' ? s.themeId : as === 'layouts' && s.doc.kind !== 'layouts' ? s.layoutId : undefined))) markSaved(); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving again.`); }
   };
-  const saveSession = async () => { try { await saveFile(`xol-${stamp()}.wmstudio.json`, JSON.stringify(snapshot())); markSaved(); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving the session again.`); } };
+  const saveSession = async () => { try { if (await saveFile(`xol-${stamp()}.wmstudio.json`, JSON.stringify(snapshot()))) markSaved(); setErr(''); } catch (e) { setErr(`${(e as Error).message} Try saving the session again.`); } };
   useEffect(() => { loadSaved().then(setOffer, () => {}); return startAutosave(); }, []);
   useEffect(() => { document.documentElement.dataset.theme = mode; localStorage.setItem('xol-mode', mode); }, [mode]);
   useEffect(() => {
