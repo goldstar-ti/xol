@@ -714,16 +714,24 @@ Own: `scripts/audit-css.mjs` (new), `package.json`, `.github/workflows/deploy.ym
 
 Steps:
 
-1. `npm install -D @playwright/test`, which is approved here. P5.1 uses it too and will find it
-   installed.
-2. `audit-css.mjs` serves the built site, opens each of the four tabs in Chromium, and for every
-   element asks the browser which rule won each property it cares about, through
-   `CSS.getMatchedStylesForNode` over the DevTools protocol or an equivalent. It reports every
-   case where a rule from the `app` layer was beaten by another rule.
+1. Try it without a new dependency first. `/usr/bin/google-chrome` exists in this container and
+   on GitHub's `ubuntu-latest` runner, and `--headless --dump-dom` returns the DOM after scripts
+   run, so a probe script that writes its findings into `document.title` can be read back. That is
+   how P2.5 was verified, and `docs/STATE.md` records the method, including that the build must be
+   served under a `/xol/` path because `vite.config.ts` sets that base. Only if Chrome turns out
+   not to be on the runner, install `@playwright/test`, which is approved for that case; P5.1 needs
+   it anyway for clicking and downloads, so nothing is wasted either way. Say in your report which
+   route you took and why.
+2. `audit-css.mjs` serves the built site, opens each of the four tabs, and reports every property
+   an `app` layer rule tried to set and lost. Asking the browser which rule won needs
+   `CSS.getMatchedStylesForNode` over the DevTools protocol, which `--dump-dom` cannot reach, so
+   prefer the simpler equivalent: parse the declarations out of `app.css`, and for each one compare
+   the element's computed value against the value the app rule asks for. A mismatch is an override.
+   That needs only computed styles, and it names the `app.css` line by construction.
 3. Allow deliberate overrides through a short list in `docs/AUDIT.md`, each with one line saying
    why. The audit fails on anything not in that list.
-4. Add `scripts.audit` and run it in the deploy workflow after the build, with
-   `npx playwright install --with-deps chromium` before it.
+4. Add `scripts.audit` and run it in the deploy workflow after the build, installing a browser
+   first only if the route you chose in step 1 needs one.
 5. Open the page with a fixture from `fixtures/public/` so the audit needs no personal export.
 
 Accept: `npm run audit` passes on the current build and names the file and line of any override
