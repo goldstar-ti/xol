@@ -9,15 +9,18 @@ import { between, order } from '../lib/ops';
 import type { Layer, Theme } from '../lib/types';
 import { boardSkin, GLYPH, hints, ICON, skin } from './shapes';
 
-type Props = { layer: Layer; theme?: Theme; m: Metrics; sel: string[]; zoom?: number; onSel(sel: string[]): void; onMove?(r: number, i: number): void; onRemove?(): void; onSlide?(d: -1 | 1): void };
+type Props = { layer: Layer; theme?: Theme; m: Metrics; sel: string[]; zoom?: number; onSel(sel: string[]): void; onMove?(r: number, i: number): void; onRemove?(): void; onSlide?(d: -1 | 1): void; onDropNew?(r: number, i: number): void };
 
-export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemove, onSlide }: Props) {
+export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemove, onSlide, onDropNew }: Props) {
   const { rects, H } = useMemo(() => place(layer, m), [layer, m]);
   const box = useRef<HTMLDivElement>(null), start = useRef<{ x: number; y: number; key: boolean } | null>(null);
   const [drop, setDrop] = useState<[number, number] | null>(null);
   const [nav, setNav] = useState<{ a: string; f: string } | null>(null);     // anchor and focus of keyboard selection
   const [band, setBand] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const pt = (e: React.PointerEvent) => { const b = box.current!.getBoundingClientRect(); return { x: (e.clientX - b.left) / zoom, y: (e.clientY - b.top) / zoom }; };
+  const pt = (e: { clientX: number; clientY: number }) => { const b = box.current!.getBoundingClientRect(); return { x: (e.clientX - b.left) / zoom, y: (e.clientY - b.top) / zoom }; };
+
+  const over = (e: React.DragEvent) => { if (!onDropNew) return; e.preventDefault(); const p = pt(e); setDrop(dropAt(rects, H, p.x, p.y)); };
+  const dropNew = (e: React.DragEvent) => { if (!onDropNew || !drop) return; e.preventDefault(); onDropNew(...drop); setDrop(null); };
 
   const down = (e: React.PointerEvent, a?: string) => {
     e.stopPropagation(); box.current!.setPointerCapture(e.pointerId);
@@ -59,6 +62,7 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, onSel, onMove, onRemo
   })();
 
   return <div ref={box} className="xo-board" onPointerDown={e => down(e)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+    onDragOver={over} onDrop={dropNew} onDragLeave={() => setDrop(null)}
     onPointerDownCapture={() => setNav(null)} onKeyDown={keydown} tabIndex={0} role="group" aria-label="Keyboard layout. Use the arrow keys to move between keys."
     style={{ width: m.W, height: H + (drop ? 8 : 0), zoom, ...boardSkin(theme) }}>
     {rects.map((k: Rect) => { const h = hints(k.key, theme), ty = k.key.action.type;
