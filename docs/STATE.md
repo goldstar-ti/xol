@@ -22,6 +22,15 @@ Orchestrator changes outside the package's Own list: 1ec481d added the onDropNew
 Keyboard.tsx before the package ran, since the palette could not compile without it; Field.tsx
 gained a `mixed` prop and app.css an `.xo-droprow` class, both in 4a52bcc.
 
+Deploy note: run 48757056164 for a62f5c5 failed in actions/deploy-pages after npm ci, the
+check, the build and the artifact upload had all passed. It found 0 artifacts named
+github-pages, then 2 on a `--rerun --failed`, which proves the first upload had in fact
+landed and the deploy step had queried before it was visible. A `--failed` re-run cannot
+fix such a run, because the retry uploads a second artifact under the same name and the
+step then refuses the ambiguity. The workflow has no workflow_dispatch trigger, so the only
+way to get a clean run is a fresh push to main. Adding workflow_dispatch to deploy.yml
+would make this recoverable without an empty commit, which is PJ's call.
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
