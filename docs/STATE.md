@@ -14,13 +14,12 @@ first. PJ hit this: resume() cleared the undo history and marked the work saved,
 hasUnsaved() required past.length > 0, which is empty after a resume or a version switch.
 Covered by a test that fails against the old logic. 42 tests.
 
+P2.1 done 59454ae | 43 key shapes, gradients, hints, phone frame with fit on open, canvas keys, order/between helpers for P2.4, 51 tests | gap: 34 shapes are approximated to the nine exact ones; SQUIRCLE needs corner-shape so it is newer Chrome only; the linear gradient angle is mapped as angleDeg + 90 and its direction is unconfirmed; delete, enter, shift and language switch still show text glyphs because no icon system resolves data-icon, which P1.4 addresses; hideHint and forceHint are assumed to be theme fields; fit can cut off the frame's empty top
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
   P2.1 already plans, and the P0.3 gap about zoom assuming 48 px of padding.
-- P2.1: PJ also wants space to toggle the focused key, alongside the arrow keys and shift
-  with arrows that the package already plans. Put the shared selection helpers in ops.ts so
-  P2.4 reuses them rather than building the same range logic twice.
 - P2.2: closed. PJ typed the label `p 1` himself, so the label field is not at fault.
 
 Packages added from PJ's feedback, outside the plan's own order:
