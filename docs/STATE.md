@@ -11,8 +11,15 @@ P1.2 done 9232b16 | expandable change list, resume bar dismissal, usable version
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
   P2.1 already plans, and the P0.3 gap about zoom assuming 48 px of padding.
-- P2.2: PJ's key labelled `p` carries the label `p 1`, where `1` looks like it should be a
-  hint. Confirm whether the label field is writing the hint into the label.
+- P2.1: PJ also wants space to toggle the focused key, alongside the arrow keys and shift
+  with arrows that the package already plans. Put the shared selection helpers in ops.ts so
+  P2.4 reuses them rather than building the same range logic twice.
+- P2.2: closed. PJ typed the label `p 1` himself, so the label field is not at fault.
+
+Packages added from PJ's Phase 1 feedback, outside the plan's own order:
+- P1.3 unsaved work guards, ready to run.
+- P2.4 selection, which depends on P2.1 and carries one open question for PJ about how a
+  range reads across rows.
 
 ## Gate: Phase 1 (P1.2 fixes pushed, awaiting PJ's retest)
 - [ ] Open the hosted page, open a file and make an edit.
