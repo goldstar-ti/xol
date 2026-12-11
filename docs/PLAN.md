@@ -561,7 +561,10 @@ Steps:
 2. Toolbar: parse `settings.toolbox_order.value` (comma separated) into a `SortList`. The checkbox reflects `disabled_tools`. Write both back through `store.edit`.
 3. Number row: controls for the settings keys `SCHEMA.md` lists, using `Field`.
 4. Row heights: edit a layer's `rowHeights` when present, and `number_row_height` and `toolbar_height`.
-5. Add a **Rows and toolbar** tab to the layout editor's toolbar. It shows only when the document is a config.
+5. Show it as a **Rows and toolbar** `<Widget>` in `src/ui/LayoutEditor.tsx`, which is in Own,
+   beside the widgets already there, and only when the document is a config. This step used to
+   say "tab", which no longer has a referent: the layout editor is a canvas of widgets, and the
+   only tabs in XOL are the four in `src/App.tsx`, which is not in Own.
 
 Accept: reordering two tools changes only `toolbox_order` in the change list. `npm run check` passes.
 
@@ -652,7 +655,12 @@ Goal: backgrounds, textures and decals can be added, replaced and removed, and t
 
 Read: `src/ui/ThemeEditor.tsx`, `src/ui/Keyboard.tsx`.
 
-Own: `src/ui/ThemeImages.tsx` (new), `src/ui/Keyboard.tsx`, `src/ui/ThemeEditor.tsx` (one group added), `src/lib/image.ts` (new).
+Own: `src/ui/ThemeImages.tsx` (new), `src/ui/Keyboard.tsx`, `src/ui/ThemeEditor.tsx` (one group added), `src/lib/image.ts` (new), `src/ui/shapes.ts`.
+
+`Keyboard.tsx` is 78 lines and `shapes.ts` 65, and this package plus P3.3 both add drawing to
+`Keyboard.tsx`, which would carry it past the 150 line limit. Put the background, texture and
+decal styles in `shapes.ts` beside `skin` and `boardSkin`, and keep `Keyboard.tsx` to the
+elements that use them.
 
 Steps:
 
@@ -671,6 +679,9 @@ Goal: key press effects and animations are editable with an honest preview.
 Read: `src/ui/ThemeEditor.tsx`, `src/ui/Keyboard.tsx`, `src/app.css`.
 
 Own: `src/ui/Effects.tsx` (new), `src/ui/Keyboard.tsx`, `src/app.css`.
+
+P3.2 will already have grown `Keyboard.tsx`, so check its length first and keep the burst and
+the pressed state in `Effects.tsx` and `app.css` rather than adding them to the renderer.
 
 Steps:
 

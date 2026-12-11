@@ -101,3 +101,36 @@ Packages added from PJ's feedback, outside the plan's own order:
 
 ## Later
 - Customise the UI (PJ, 2026-12-11)
+
+## Second sweep (2026-12-11, after the plan fixes)
+
+The seven risks above are fixed in the plan and the package files regenerated. A second pass
+over the plan found three more of the same class, also fixed:
+
+8. P2.3 step 5 said to add a "Rows and toolbar tab to the layout editor's toolbar". That has
+   no referent: the layout editor is a canvas of widgets, and XOL's only tabs are the four in
+   `src/App.tsx`, which is not in P2.3's Own list. Now it asks for a `<Widget>` in
+   `LayoutEditor.tsx`, which is in Own.
+9. P3.2 and P3.3 both add drawing to `Keyboard.tsx`, which is 78 lines. Between the board
+   background, the key textures, the decals, the particle burst and the pressed state, the
+   file would pass the 150 line limit with no new file in either Own list to take the
+   overflow. P3.2 now owns `src/ui/shapes.ts` and is told to put the styles there beside
+   `skin` and `boardSkin`; P3.3 is told to check the length first and keep its work in
+   `Effects.tsx` and `app.css`.
+
+The codebase itself came out clean against the reviewer's checklist. Nothing in `src`, `test`
+or `scripts` is over 150 lines, no raw colours outside the colour helpers, no writes to the
+document that bypass `store.edit`, and `fixtures/private/` is git-ignored.
+
+Unknown sections are safe, which was the most worrying thing to check. `parse` records the
+real section order with `Object.keys(sections)` and keeps every section the editor does not
+model in `rest`, so `serialise` writes back exactly what the file had. That state lives at
+module level rather than in the store, but `snapshot` and `resume` carry it, so a resumed
+session still saves PJ's dictionary, vocab and statistics intact. `test/lib.test.ts` asserts
+the section keys round trip and `test/session.test.ts` covers the resume path.
+
+Two small things, neither worth a package: `npm run lint` is in neither `npm run check` nor the
+deploy workflow, so its eight warnings (unused expressions, exhaustive-deps, an unused
+parameter) accumulate unseen; and the `/*.wm*.json` ignore rule only covers the repository
+root, so a real export dropped in a subdirectory other than `fixtures/private/` would not be
+ignored.
