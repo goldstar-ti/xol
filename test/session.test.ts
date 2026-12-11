@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { opaque, parse, serialise } from '../src/lib/io';
-import { isSession, resume, snapshot } from '../src/lib/session';
+import { hasUnsaved, markSaved, isSession, resume, snapshot } from '../src/lib/session';
 import { useStore } from '../src/lib/store';
 
 const config = JSON.stringify({
@@ -39,4 +39,13 @@ describe('session', () => {
     resume(JSON.parse(JSON.stringify(snapshot())));
     expect(serialise(useStore.getState().doc!, 'config')).toBe(before);
   });
-});
+  it('counts a resumed session as unsaved, because it was never written to a file', () => {
+    const s = useStore.getState();
+    s.edit(d => { d.themes[0].name = 'Renamed'; });
+    const snap = snapshot();
+    markSaved();
+    resume(snap);
+    expect(hasUnsaved()).toBe(true);
+  });
+
+})

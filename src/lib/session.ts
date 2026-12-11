@@ -19,12 +19,13 @@ export function resume(s: Session) {
     doc, base: s.base, file: s.file, versions: s.versions, past: [], future: [], sel: [], layer: 'letters',
     layoutId: doc?.layouts[0]?.id ?? '', themeId: doc?.settings.keyboard_theme_id?.value ?? doc?.themes[0]?.id ?? '',
   });
-  markSaved();
+  markUnsaved();
 }
 
 let saved = true;
 export const markSaved = () => { saved = true; };
-export const hasUnsaved = () => !saved && useStore.getState().past.length > 0;
+export const markUnsaved = () => { saved = false; };
+export const hasUnsaved = () => !saved;
 
 const db = () => new Promise<IDBObjectStore>((ok, fail) => {
   const r = indexedDB.open('xol', 1);
