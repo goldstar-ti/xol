@@ -5,6 +5,8 @@ P0.3 done cd9f833 | canvas widgets, layout rename, save picker, WMKS wordmark, 4
 
 P1.1 done f5239f1 | session autosave and resume, grouped change list with revert, version dialog, colour mode menu, 41 tests | gap: change list groups by three path segments so one layout's layers share a line (four would split them, PJ to decide); opening a file before resuming overwrites the saved session on the next autosave
 
+P1.2 done 9232b16 | expandable change list, resume bar dismissal, usable versions, icon rail, styled scrollbars, long-press field reset, 41 tests | gap: switching to a version replaces the document and clears undo with no warning about unkept changes; no browser test was run
+
 ## Requests for later packages
 - P2.1: on opening a layout, measure the keyboard and fit it to the pane automatically. PJ's
   pjRow1 layout opens taller than the pane and is cut off. This joins the zoom control that
@@ -12,7 +14,7 @@ P1.1 done f5239f1 | session autosave and resume, grouped change list with revert
 - P2.2: PJ's key labelled `p` carries the label `p 1`, where `1` looks like it should be a
   hint. Confirm whether the label field is writing the hint into the label.
 
-## Gate: Phase 1 (awaiting PJ)
+## Gate: Phase 1 (P1.2 fixes pushed, awaiting PJ's retest)
 - [ ] Open the hosted page, open a file and make an edit.
 - [ ] Close the tab, reopen the page and recover the work from the resume prompt.
 - [ ] Keep two named versions and switch between them.
