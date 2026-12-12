@@ -12,32 +12,36 @@ const mergeable = (prev: Step | undefined, redo: Patch[], now: number) =>
 export type Version = { name: string; at: number; doc: Doc };
 type State = {
   doc: Doc | null; base: Doc | null; file: string;
-  past: Step[]; future: Step[]; versions: Version[];
+  past: Step[]; future: Step[]; versions: Version[]; drag: Pick<Step, 'redo' | 'undo'> | null;
   layoutId: string; layer: string; themeId: string; sel: string[];
   open(doc: Doc, file: string): void;
   edit(fn: (d: Doc) => void): void;
+  beginDrag(): void; endDrag(): void;
   undo(): void; redo(): void;
   keep(name: string): void; restore(i: number): void;
   set(p: Partial<State>): void;
 };
 
 export const useStore = create<State>((set, get) => ({
-  doc: null, base: null, file: '', past: [], future: [], versions: [], layoutId: '', layer: 'letters', themeId: '', sel: [],
+  doc: null, base: null, file: '', past: [], future: [], versions: [], drag: null, layoutId: '', layer: 'letters', themeId: '', sel: [],
   open: (doc, file) => set({
-    doc, base: doc, file, past: [], future: [], versions: [], sel: [], layer: 'letters',
+    doc, base: doc, file, past: [], future: [], versions: [], drag: null, sel: [], layer: 'letters',
     layoutId: doc.layouts[0]?.id ?? '', themeId: doc.settings.keyboard_theme_id?.value ?? doc.themes[0]?.id ?? '',
   }),
   edit: fn => {
-    const { doc, past } = get(); if (!doc) return;
+    const { doc, past, drag } = get(); if (!doc) return;
     const [next, redo, undo] = produceWithPatches(doc, d => { fn(d); });
     if (!redo.length) return;
+    if (drag) return set({ doc: next, future: [], drag: { redo: [...drag.redo, ...redo], undo: [...undo, ...drag.undo] } });
     const now = Date.now(), prev = past.at(-1);
     set({ doc: next, future: [], past: mergeable(prev, redo, now) ? [...past.slice(0, -1), { redo, undo: prev!.undo, at: now }] : [...past, { redo, undo, at: now }].slice(-200) });
   },
-  undo: () => { const { doc, past, future } = get(), s = past.at(-1), p = past.slice(0, -1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: p.length ? [...p.slice(0, -1), { ...p[p.length - 1], at: -Infinity }] : p, future: [s, ...future], sel: [] }); },
-  redo: () => { const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, { ...s, at: -Infinity }], future: future.slice(1), sel: [] }); },
+  beginDrag: () => { get().endDrag(); set({ drag: { redo: [], undo: [] } }); },
+  endDrag: () => { const { drag, past } = get(); if (drag) set({ drag: null, past: drag.redo.length ? [...past, { ...drag, at: -Infinity }].slice(-200) : past }); },
+  undo: () => { get().endDrag(); const { doc, past, future } = get(), s = past.at(-1), p = past.slice(0, -1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: p.length ? [...p.slice(0, -1), { ...p[p.length - 1], at: -Infinity }] : p, future: [s, ...future], sel: [] }); },
+  redo: () => { get().endDrag(); const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, { ...s, at: -Infinity }], future: future.slice(1), sel: [] }); },
   keep: name => { const { doc, versions } = get(); if (doc) set({ versions: [...versions, { name, at: Date.now(), doc }] }); },
-  restore: i => { const v = get().versions[i]; if (v) set({ doc: v.doc, past: [], future: [], sel: [] }); },
+  restore: i => { get().endDrag(); const v = get().versions[i]; if (v) set({ doc: v.doc, past: [], future: [], sel: [] }); },
   set,
 }));
 

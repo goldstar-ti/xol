@@ -1,0 +1,25 @@
+/* file: src/styles/app-preview.css */
+/* The preview kit (stage, lanes, axis) and the Timing card. Part of the app layer, after app-widgets.css. One rule per line. */
+:root { --xo-axis-h: 24px; --xo-mark-w: 2px; --xo-test-gap: 12px; }
+.xo-box { position: relative; padding: var(--wb-pad) 0 var(--xo-axis-h); }
+.xo-axis { position: absolute; top: 0; right: var(--wb-lane-end); bottom: 0; left: var(--wb-lane-label); pointer-events: none; }
+.xo-tick { position: absolute; top: 0; bottom: var(--xo-axis-h); width: var(--wb-rule-w); background: var(--wb-rule); }
+.xo-tick > span { position: absolute; top: 100%; left: 50%; color: var(--wb-mute); font: var(--wb-fs-cap) / var(--wb-note-lh) var(--wb-mono); transform: translateX(-50%); white-space: nowrap; }
+.xo-base { position: absolute; right: 0; bottom: var(--xo-axis-h); left: 0; height: var(--wb-border); background: var(--wb-ink); }
+.xo-since { position: absolute; bottom: 0; left: calc(var(--wb-lane-label) * -1 + var(--wb-pad)); }
+.xo-now { position: absolute; top: 0; bottom: var(--xo-axis-h); width: var(--wb-border); background: var(--wb-accent-deep); }
+.xo-track { position: absolute; top: 50%; right: var(--wb-lane-end); left: var(--wb-lane-label); }
+.xo-track[data-set="true"] { height: var(--wb-rule-w); background: var(--wb-rule); }
+.xo-track[data-set="false"] { height: 0; border-top: var(--wb-head-rule) dashed var(--wb-faint); }
+.xo-span { position: absolute; top: 50%; height: var(--wb-bar-h); box-sizing: border-box; border-width: var(--wb-head-rule); border-color: var(--wb-accent-deep); border-radius: var(--wb-radius-xs); transform: translateY(-50%); }
+.xo-span[data-set="true"] { border-style: solid; }
+.xo-span[data-set="false"] { border-style: dashed; }
+.xo-span[data-lit="false"] { background: var(--wb-accent); }
+.xo-span[data-lit="true"] { background: var(--wb-lime); }
+.xo-rtick { position: absolute; top: 50%; width: var(--xo-mark-w); height: var(--wb-bar-h); background: var(--wb-accent-deep); transform: translate(-50%, -50%); }
+.xo-val { position: absolute; top: 50%; padding: 0 var(--wb-mark); background: var(--wb-panel); }
+.xo-val[data-flip="false"] { margin-left: var(--wb-handle); transform: translateY(-50%); }
+.xo-val[data-flip="true"] { margin-left: calc(var(--wb-handle) * -1); transform: translate(-100%, -50%); }
+.xo-test { display: flex; align-items: center; gap: var(--xo-test-gap); padding: var(--wb-pad); }
+.xo-test-hint { flex: 1; color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-sans); }
+.xo-more { display: flex; align-items: center; gap: var(--wb-gap-s); white-space: nowrap; }

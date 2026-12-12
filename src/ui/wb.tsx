@@ -1,6 +1,7 @@
 // file: src/ui/wb.tsx
 // Workbench primitives. Styles live in src/styles/wb-controls.css and wb-widgets.css.
 import { useRef, type ReactNode } from 'react';
+import { useStore } from '../lib/store';
 import { Icon } from './Icon';
 
 export const Row = ({ label, set, children }: { label: string; set?: boolean; children?: ReactNode }) =>
@@ -21,12 +22,13 @@ export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }:
 export const Tag = ({ children }: { children: ReactNode }) => <span className="wb-tag">{children}</span>;
 
 const steps: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-type HandleProps = { label: string; left?: string; onDrag(dx: number, dy: number): void; onEnd?(): void };
+type HandleProps = { label: string; left?: string; onDrag(dx: number, dy: number, byKey?: boolean): void; onEnd?(): void };
 export function Handle({ label, left, onDrag, onEnd }: HandleProps) {
   const last = useRef<[number, number] | null>(null);
+  const finish = () => { if (!last.current) return; last.current = null; useStore.getState().endDrag(); onEnd?.(); };
   return <button className="wb-handle" aria-label={label} title={label} style={{ left }}
-    onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; }}
+    onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; useStore.getState().beginDrag(); }}
     onPointerMove={e => { if (!last.current) return; onDrag(e.clientX - last.current[0], e.clientY - last.current[1]); last.current = [e.clientX, e.clientY]; }}
-    onPointerUp={() => { last.current = null; onEnd?.(); }}
-    onKeyDown={e => { const s = steps[e.key]; if (!s) return; e.preventDefault(); onDrag(...s); onEnd?.(); }} />;
+    onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
+    onKeyDown={e => { const s = steps[e.key]; if (!s) return; e.preventDefault(); useStore.getState().beginDrag(); onDrag(...s, true); useStore.getState().endDrag(); onEnd?.(); }} />;
 }

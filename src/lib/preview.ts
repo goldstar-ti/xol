@@ -45,6 +45,12 @@ export function reset(d: Draft, fields: string[], at: At = {}) {
   }
 }
 
+// Value to px and px to value over a range, the value snapped to its step. With no known range the widget's own axis stands in.
+export function scale(r: Partial<Range> | undefined, px: number, axis = { min: 0, max: 1000, step: 10 }): [(v: number) => number, (x: number) => number] {
+  const min = r?.min ?? axis.min, max = r?.max ?? axis.max, step = r?.step || axis.step, snap = (v: number) => Math.min(max, Math.max(min, Math.round(v / step) * step));
+  return [v => (v - min) / (max - min) * px, x => Number(snap(min + x / px * (max - min)).toFixed(6))];
+}
+
 // A numeric preview field as a Field, so a card can render it with `<Field row>`.
 export const fieldOf = (f: string): Field => ({ k: route(f)[1].replace(/^key\./, ''), t: Number.isInteger(range(f)?.step ?? 1) ? 'int' : 'float', g: '', nullable: true });
 

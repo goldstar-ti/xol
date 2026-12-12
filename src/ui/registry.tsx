@@ -18,6 +18,7 @@ import { Corners } from './widgets/Corners';
 import { KeyStates } from './widgets/KeyStates';
 import { NumberRow } from './widgets/NumberRow';
 import { Spacing } from './widgets/Spacing';
+import { Timing } from './widgets/Timing';
 
 type S = ReturnType<typeof useStore.getState>;
 export type Entry = {
@@ -45,6 +46,7 @@ export const REGISTRY: Entry[] = [
   card('spacing', 'Spacing', 'Layout', [424, 165, 300, 120], config, () => <Spacing />),
   card('number-row', 'Number row', 'Layout', [424, 137, 300, 100], config, () => <NumberRow />),
   card('key-states', 'Key states', 'Theme', [424, 153, 300, 120], themes, () => <KeyStates />),
+  card('timing', 'Timing', 'Typing feel', [600, 374, 480, 260], config, () => <Timing />),
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser />),
 ];
 
