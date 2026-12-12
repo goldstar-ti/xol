@@ -8,10 +8,10 @@ import { LayoutList } from './LayoutList';
 import { KeyboardCard } from './KeyboardCard';
 import { KeysTable } from './KeysTable';
 import { Landscape } from './Landscape';
-import { PanelCard } from './LayoutEditor';
 import { OtherLayers } from './OtherLayers';
 import { Outline, Widgets, YourData } from './Rail';
 import { RowsEditor } from './RowsEditor';
+import { SelectedKeys } from './SelectedKeys';
 import { SettingsBrowser } from './SettingsBrowser';
 import { ThemePanel, ThemePreview } from './ThemeEditor';
 
@@ -34,7 +34,7 @@ export const REGISTRY: Entry[] = [
   card('keys', 'Keys', 'Keys', [740, 954, 360, 200], layouts, () => <KeysTable />),
   card('other-layers', 'Other layers', 'Keys', [740, 736, 260, 160], layouts, () => <OtherLayers />),
   card('landscape', 'Landscape', 'Layout', [424, 215, 260, 120], layouts, () => <Landscape />),
-  card('panel', 'Properties', 'Keys', [340, 620, 260, 200], layouts, () => <PanelCard />),
+  card('selected-keys', 'Selected keys', 'Keys', [424, 779, 260, 200], layouts, () => <SelectedKeys />),
   card('theme-preview', 'Theme preview', 'Theme', [820, 560, 360, 260], themes, () => <ThemePreview />, s => cur(s).theme?.name),
   card('theme-panel', 'Theme properties', 'Theme', [340, 560, 260, 200], themes, () => <ThemePanel />),
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], d => d.kind === 'config', () => <SettingsBrowser />),

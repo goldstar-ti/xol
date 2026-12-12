@@ -4,7 +4,7 @@ import { GROUPS } from '../src/ui/Rail';
 import { REGISTRY } from '../src/ui/registry';
 import { parse } from '../src/lib/io';
 
-const IDS = ['layouts', 'rows', 'keyboard', 'panel', 'theme-preview', 'theme-panel', 'settings', 'outline', 'widgets', 'your-data'];
+const IDS = ['layouts', 'rows', 'keyboard', 'selected-keys', 'theme-preview', 'theme-panel', 'settings', 'outline', 'widgets', 'your-data'];
 const config = parse(JSON.stringify({ format: 'wmkeyboard-config', version: 1, appVersion: 1, sections: { settings: { custom_layouts: { type: 'string', value: '[]' } }, themes: [] } }));
 const theme = parse(JSON.stringify({ id: 't', name: 'T', keyBackground: 1, keyOverrides: {}, assets: {} }));
 
