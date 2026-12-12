@@ -11,6 +11,8 @@
 @import url("./app-feel-widgets.css") layer(app);
 @import url("./app-theme-widgets.css") layer(app);
 @import url("./app-theme-images.css") layer(app);
+@import url("./app-look-widgets.css") layer(app);
+@import url("./app-look-choices.css") layer(app);
 @import url("./wb-tokens.css") layer(wb);
 @import url("./wb-controls.css") layer(wb);
 @import url("./wb-widgets.css") layer(wb);

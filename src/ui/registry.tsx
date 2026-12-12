@@ -19,9 +19,14 @@ import { ThemePanel, ThemePreview } from './ThemeEditor';
 import { IconBtn } from './wb';
 import { AutoTheme, FIELDS as AUTO } from './widgets/AutoTheme';
 import { BackgroundImage, FIELDS as PHOTO } from './widgets/BackgroundImage';
+import { Borders, FIELDS as BORDERS } from './widgets/Borders';
 import { Corners, FIELDS as CORNERS } from './widgets/Corners';
 import { Decals, FIELDS as DECALS } from './widgets/Decals';
+import { Fonts, FIELDS as FONTS } from './widgets/Fonts';
 import { Gradient, FIELDS as GRADIENT } from './widgets/Gradient';
+import { KeyPress, FIELDS as KEY_PRESS } from './widgets/KeyPress';
+import { LookSwitches, FIELDS as LOOKS } from './widgets/LookSwitches';
+import { Shades, FIELDS as SHADES } from './widgets/Shades';
 import { Cursor, FIELDS as CURSOR } from './widgets/Cursor';
 import { Glide, FIELDS as GLIDE } from './widgets/Glide';
 import { Handwriting, FIELDS as PEN } from './widgets/Handwriting';
@@ -81,6 +86,11 @@ export const REGISTRY: Entry[] = [
   fit(GRADIENT, card('gradient', 'Gradient', 'Theme', [600, 274, 480, 200], themes, () => <Gradient />)),
   fit(DECALS, card('decals', 'Decals', 'Theme', [600, 308, 480, 200], themes, () => <Decals />)),
   fit(PHOTO, card('background-image', 'Background image', 'Theme', [600, 324, 480, 200], themes, () => <BackgroundImage />)),
+  fit(KEY_PRESS, card('key-press-effect', 'Key press effect', 'Theme', [600, 364, 480, 200], themes, () => <KeyPress />)),
+  fit(FONTS, card('fonts', 'Fonts', 'Theme', [600, 324, 480, 200], config, () => <Fonts />)),
+  fit(BORDERS, card('borders-and-elevation', 'Borders and elevation', 'Theme', [600, 278, 480, 200], themes, () => <Borders />)),
+  fit(SHADES, card('shades-and-tints', 'Shades and tints', 'Theme', [600, 264, 480, 200], config, () => <Shades />)),
+  { ...fit(LOOKS, card('look-switches', 'Look switches', 'Theme', [600, 368, 480, 200], config, () => <LookSwitches />)), shown: false },
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser />),
 ];
 

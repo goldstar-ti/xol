@@ -120,7 +120,7 @@ Added for the Workbench widgets (P6.0). Extra source prefixes: T = `core/theme/s
 - `floating_width`: int, default 320, range 240 to 500, dp: S/SettingsRepository.kt:4394, S/SettingsRepository.kt:23046
 - `floating_x`: float, default 0.5, range 0 to 1; fraction of the screen: S/SettingsRepository.kt:4397, S/SettingsRepository.kt:23065
 - `floating_y`: float, default 1, range 0 to 1; fraction of the screen: S/SettingsRepository.kt:4398, S/SettingsRepository.kt:23066
-- `font_axes`: string, default empty map; variable font axes per font: S/SettingsRepository.kt:4657, S/SettingsRepository.kt:16300
+- `font_axes`: string, default empty map; JSON of font id (`installed:<id>`, `google:<Name>`, `default`) to FontAxesSpec `{ keys: {axis: value}, hints?, strip?, popup? }`, a role left out follows keys, unknown keys ignored on read: S/SettingsRepository.kt:4657, S/SettingsRepository.kt:16300, S/FontAxesSettings.kt:21, T/FontAxesSpec.kt:22
 - `font_scale`: float, default 1, range 0.7 to 2, x: S/SettingsRepository.kt:4628, S/SettingsRepository.kt:5959
 - `full_bleed_extra_height_dp`: int, default 0, range -400 to 400, dp: S/SettingsRepository.kt:12414, S/SettingsRepository.kt:10567
 - `gallery_columns`: int, default 4, range 2 to 6: S/GallerySettings.kt:54, S/GallerySettings.kt:118, S/GallerySettings.kt:119

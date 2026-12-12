@@ -22,11 +22,12 @@ export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }:
 export const Tag = ({ children }: { children: ReactNode }) => <span className="wb-tag">{children}</span>;
 
 const steps: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-type HandleProps = { label: string; left?: string; onDrag(dx: number, dy: number, byKey?: boolean): void; onEnd?(): void };
-export function Handle({ label, left, onDrag, onEnd }: HandleProps) {
+type HandleProps = { label: string; note?: string; left?: string; onDrag(dx: number, dy: number, byKey?: boolean): void; onEnd?(): void };
+export function Handle({ label, note, left, onDrag, onEnd }: HandleProps) {
   const last = useRef<[number, number] | null>(null);
   const finish = () => { if (!last.current) return; last.current = null; useStore.getState().endDrag(); onEnd?.(); };
-  return <button className="wb-handle" aria-label={label} title={label} style={{ left }}
+  const text = note ? `${label}. ${note}` : label;
+  return <button className="wb-handle" aria-label={text} title={text} style={{ left }}
     onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; useStore.getState().beginDrag(); }}
     onPointerMove={e => { if (!last.current) return; onDrag(e.clientX - last.current[0], e.clientY - last.current[1]); last.current = [e.clientX, e.clientY]; }}
     onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}

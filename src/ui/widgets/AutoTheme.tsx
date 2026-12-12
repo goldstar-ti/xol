@@ -3,6 +3,7 @@ import { css } from '../../lib/colour';
 import { usePreview } from '../../lib/preview';
 import { useStore } from '../../lib/store';
 import type { Theme } from '../../lib/types';
+import { Field } from '../Field';
 import { Spot, useSlide } from './kit';
 import { DAY, hhmm, parseTime, segments } from './mapping';
 import { Num } from './themekit';
@@ -12,13 +13,10 @@ const STRIP = 516, HOURS = Array.from({ length: 9 }, (_, i) => i * 3), KEYS_PER_
 const pc = (m: number) => `${m / DAY * 100}%`;
 
 function ThemePick({ f, label, themes }: { f: string; label: string; themes: Theme[] }) {
-  const p = usePreview(), id: string = p.get(f).value ?? 'default';
+  const p = usePreview(), id: string = p.get(f).value ?? 'default', known = id === 'default' || themes.some(t => t.id === id);
+  const pairs = [['default', 'Default theme'] as const, ...themes.map(t => [t.id, t.name] as const), ...(known ? [] : [[id, id] as const])];
   return <label className="xo-at-pick"><span>{label}</span>
-    <span className="xo-at-sel"><select className="wb-input" value={id} onChange={e => p.put(f, e.target.value)}>
-      <option value="default">Default theme</option>
-      {themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
-      {id !== 'default' && !themes.some(t => t.id === id) && <option value={id}>{id}</option>}
-    </select></span></label>;
+    <span className="xo-at-sel"><Field compact name={label} f={{ k: f, t: 'enum', g: '', opts: [] }} pairs={pairs} value={id} onChange={v => p.put(f, v)} /></span></label>;
 }
 
 export function AutoTheme() {
