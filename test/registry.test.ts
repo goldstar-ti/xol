@@ -1,9 +1,10 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GROUPS } from '../src/ui/Rail';
 import { REGISTRY } from '../src/ui/registry';
 import { parse } from '../src/lib/io';
 
-const IDS = ['layouts', 'rows', 'preview', 'panel', 'select', 'theme-preview', 'theme-panel', 'settings', 'outline', 'widgets', 'your-data'];
+const IDS = ['layouts', 'rows', 'keyboard', 'panel', 'theme-preview', 'theme-panel', 'settings', 'outline', 'widgets', 'your-data'];
 const config = parse(JSON.stringify({ format: 'wmkeyboard-config', version: 1, appVersion: 1, sections: { settings: { custom_layouts: { type: 'string', value: '[]' } }, themes: [] } }));
 const theme = parse(JSON.stringify({ id: 't', name: 'T', keyBackground: 1, keyOverrides: {}, assets: {} }));
 
@@ -19,5 +20,10 @@ describe('card registry', () => {
     expect(on(config)).toEqual(expect.arrayContaining(['rows', 'settings', 'outline']));
     expect(on(theme)).not.toContain('settings');
     expect(on(theme)).not.toContain('rows');
+  });
+  it('names only registered cards in reveal, show, hide and pin calls', () => {
+    const ids = new Set(REGISTRY.map(e => e.id)), named = readdirSync('src', { recursive: true }).map(String).filter(f => /\.tsx?$/.test(f))
+      .flatMap(f => [...readFileSync(`src/${f}`, 'utf8').matchAll(/\b(?:reveal|show|hide|pin)\('([^']+)'/g)].map(m => `${f}: ${m[1]}`));
+    expect(named.filter(n => !ids.has(n.split(': ')[1]))).toEqual([]);
   });
 });

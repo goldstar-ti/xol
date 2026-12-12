@@ -7,11 +7,11 @@ import { useView } from '../lib/view';
 import type { Layer, Pref, Theme } from '../lib/types';
 
 type Mode = 'fit' | 'phone' | 'width' | number;
-const CHOICES: [Mode, string][] = [['fit', 'Fit keyboard'], ['phone', 'Fit phone'], [1, 'Zoom 1x'], [1.5, 'Zoom 1.5x'], [2, 'Zoom 2x'], ['width', 'Fit width']];
-type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; children: (m: Metrics, zoom: number) => ReactNode };
+const CHOICES: [Mode, string][] = [['fit', 'Fit keyboard'], ['phone', 'Fit phone'], [1, 'Zoom 1x'], [1.5, 'Zoom 1.5x'], [1.6, 'Zoom 1.6x'], [2, 'Zoom 2x'], ['width', 'Fit width']];
+type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; start?: Mode; children: (m: Metrics, zoom: number) => ReactNode };
 
-export function Phone({ layer, theme, settings, children }: Props) {
-  const side = useView(v => v.side), [mode, setMode] = useState<Mode>('fit'), [room, setRoom] = useState({ w: 0, h: 0 });
+export function Phone({ layer, theme, settings, start = 'fit', children }: Props) {
+  const side = useView(v => v.side), [mode, setMode] = useState<Mode>(start), [room, setRoom] = useState({ w: 0, h: 0 });
   const view = useRef<HTMLDivElement>(null), dev = DEVICES[side];
   const m = useMemo(() => metrics(settings, theme, dev.W), [settings, theme, dev.W]), H = useMemo(() => place(layer, m).H, [layer, m]);
 

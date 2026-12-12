@@ -7,8 +7,16 @@ export type Metrics = { W: number; keyH: number; numH: number; gap: number; pad:
 // Galaxy S26 Ultra (SM-S948). PJ's phone reports a minimum width of 500 dp. The height assumes a 1440 x 3120 panel.
 export const DEVICES: Obj = { portrait: { W: 500, H: 1083 }, landscape: { W: 1083, H: 500 } };
 
-const num = (s: Record<string, Pref>, k: string, d: number) => (typeof s[k]?.value === 'number' ? s[k].value : d);
+export const SCALE = 1.6;                                   // px per dp by default
+export const share = (dp: number, side: string) => dp / DEVICES[side].H;
+// Where the number row and the last key row end, in px at `scale`.
+export function edges(rects: Rect[], H: number, m: Metrics, scale = SCALE) {
+  const n = rects.filter(k => k.r < 0), gv = (m.gap * GAP_V) / GAP_H / 2;
+  return { number: n.length ? (Math.max(...n.map(k => k.y + k.h)) + gv) * scale : undefined, keys: (H - ROWS_PAD_V) * scale };
+}
+
 const GAP_H = 2.5, GAP_V = 4, ROWS_PAD_H = 1.5, ROWS_PAD_V = 2;
+const num = (s: Record<string, Pref>, k: string, d: number) => (typeof s[k]?.value === 'number' ? s[k].value : d);
 export const metrics = (s: Record<string, Pref>, t: Theme | undefined, W: number): Metrics => {
   const scale = t?.keyGapScale ?? num(s, 'key_gap_scale', 1), both = t?.sidePadScale ?? num(s, 'side_pad_scale', 0);
   const keyH = t?.keyHeightDp ?? num(s, 'key_height', 48), numPref = num(s, 'number_row_height', 0);

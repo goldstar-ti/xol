@@ -35,7 +35,7 @@ function find(q: string): Hit[] {
     const name = ops.pick(layer, [a])[0]?.label;
     if (!name || seen.has(name) || !name.toLowerCase().includes(text)) return [];
     seen.add(name);
-    return [{ id: a, text: name, kind: 'Key', go: () => { s.set({ sel: [a] }); reveal('preview'); } }];
+    return [{ id: a, text: name, kind: 'Key', go: () => { s.set({ sel: [a] }); reveal('keyboard'); } }];
   }).slice(0, 8);
   return [...widgets, ...settings, ...keys];
 }

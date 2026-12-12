@@ -5,7 +5,8 @@ import { cur, type useStore } from '../lib/store';
 import type { Doc } from '../lib/types';
 import { Widget } from './Canvas';
 import { LayoutList } from './LayoutList';
-import { PanelCard, PreviewCard, SelectCard } from './LayoutEditor';
+import { KeyboardCard } from './KeyboardCard';
+import { PanelCard } from './LayoutEditor';
 import { Outline, Widgets, YourData } from './Rail';
 import { RowsEditor } from './RowsEditor';
 import { SettingsBrowser } from './SettingsBrowser';
@@ -26,9 +27,8 @@ export const REGISTRY: Entry[] = [
   card('your-data', 'Your data', 'Panels', [240, 212, 240, 120], always, () => <YourData />),
   card('layouts', 'Layouts', 'Layout', [340, 420, 260, 200], always, () => <LayoutList />),
   card('rows', 'Rows and toolbar', 'Layout', [340, 520, 260, 200], d => d.kind === 'config', () => <div className="ng-scroll xo-fill"><RowsEditor /></div>),
-  card('preview', 'Layout preview', 'Layout', [820, 620, 360, 260], layouts, () => <PreviewCard />, s => cur(s).layout?.name),
+  card('keyboard', 'Keyboard', 'Layout', [1216, 731, 360, 260], layouts, () => <KeyboardCard />, s => cur(s).layout?.name),
   card('panel', 'Properties', 'Keys', [340, 620, 260, 200], layouts, () => <PanelCard />),
-  card('select', 'Select', 'Keys', [160, 300, 160, 160], layouts, () => <SelectCard />),
   card('theme-preview', 'Theme preview', 'Theme', [820, 560, 360, 260], themes, () => <ThemePreview />, s => cur(s).theme?.name),
   card('theme-panel', 'Theme properties', 'Theme', [340, 560, 260, 200], themes, () => <ThemePanel />),
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], d => d.kind === 'config', () => <SettingsBrowser />),
