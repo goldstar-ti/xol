@@ -175,6 +175,23 @@ Packages added from PJ's feedback, outside the plan's own order:
 - Change the toolbar order in Rows and toolbar, save, import on the phone, and confirm the toolbar strip above the keys shows the new order. PJ changed it at the Phase 2 gate but could not tell where to check, and parked it here.
 - Look over the 17 key field editors P2.8 added to the inspector (Hints, Icons, Long press, Advanced) and edit one of each kind. PJ parked this here.
 
+Added 2026-12-12 at PJ's request: every open gate check (Phases 1, 2 and 6) and every Phase 7 card, none of which has been looked at in a browser. Hard refresh https://goldstar-ti.github.io/xol/ (Ctrl+Shift+R), open the real backup, and keep `docs/design/workbench/Workbench.html` open beside it.
+- Sessions: make an edit, close the tab, reopen and recover it from the resume notice; keep two named versions and switch between them; undo one change from the change list with Revert.
+- Top bar: open, undo, redo, the save buttons, the file name and its rename, the command bar (Ctrl K, type a key label or a setting name, Enter), the Hidden widgets shelf, orientation and colour mode. No clipping at the right edge.
+- Rail: Outline (pick a layout and a theme, changes and versions), Widgets (hide a card with its eye, bring it back from the list or the shelf) and Your data.
+- Keyboard card: drawn to scale, layer tabs and the add tab (the name box does not collapse), the selection bar (select all, none and invert act on the row; with add on, the rest of the selection stays), the palette, and row height handles (one drag is one undo step). No flicker in Fit keyboard or Fit phone.
+- Keys table: click, shift click and ctrl click select the same keys as the keyboard; filter; All, Selected, Changed; double-click a label to edit; drag a grip to reorder. Other layers and Landscape beside it.
+- Selected keys: Hints (drag the hint box and the arrow), Long press (reorder, drag a cell out, add with the plus cell, Multitap) and Flick.
+- Cards: move one by its grip, pin one, hide one, then Reset arrangement. At 1080p the cards pack into columns and scroll, not shrink. Grips and the keys table work from the keyboard alone (Tab, arrows, Space).
+- Each card's reset icon clears its fields in one step after asking.
+- Layout and key cards: Corners, Spacing, Number row, Key states, Placement, Key popup, Toolbar, Distances, Cursor control and Panel heights. Each fits its card, its handles drag, and a change shows on the keyboard.
+- Typing feel: Timing (hold the test key and watch each lane light), Glide typing, Trackpad, Sound and haptics (hear the click), Handwriting, and Voice input (hidden by default; the microphone starts only after Use laptop microphone).
+- Theme: Auto theme (day and night pickers show theme names), Gradient, Decals, Background image (add a photo, then Remove), Key press effect, Fonts, Borders and elevation, Shades and tints, and Look switches (hidden by default).
+- Panels: Floating button, Emoji panel, Suggestion bar and Grids.
+- All settings: filter, group chips and counts, Favourites (survive a reload), Changed only, By app screen; reset a row; help opens the manual page; a widget-owned setting's name shows and scrolls to its card. Long text values fit the wider cell.
+- Look since NOBBIE was removed: dialogs (rename, name builder, confirmations), the resume and error notices, empty states, selects and text boxes all match the Workbench reference.
+- Round trip: save a backup, a layout and a theme after edits in several cards, import each on the S26 Ultra, and confirm the changes came through and nothing else changed.
+
 ## Gate: Phase 2 results (PJ, 2026-12-11)
 Passed: shift click ranges, select all, none and invert, one-step undo of a whole edit, row height change. Toolbar order parked to the final UAT. PJ asked for the README rename to be committed (done), the 17 key field editors and a fit keyboard or fit phone toggle, both in P2.8. The borderless button inset was explained to PJ and awaits his call. "Fit to pane" is now "Fit keyboard" (default) beside "Fit phone".
 
