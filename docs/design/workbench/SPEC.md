@@ -34,6 +34,8 @@ The three largest region files repeat one row many times. Read the first 80 line
 
 ## Layout
 
+PJ also opens XOL on a Boox Note Air 6C, an e-ink tablet in portrait, as he measured it on 12 December 2026: a viewport of 992 by 1222 CSS px at a device pixel ratio of 1.875 (screen 993 by 1323), a coarse pointer with no hover, reduced motion on, colour (not monochrome), and Chrome 146 on Android 16. No layout decision for it has been made yet.
+
 The screen is designed for 5120 by 2160 and drawn at 5000 by 2000. Left to right:
 
 | Region | x | Width | Contents |
