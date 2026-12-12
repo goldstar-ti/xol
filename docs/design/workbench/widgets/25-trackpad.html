@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 25: Trackpad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Trackpad" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Trackpad</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">pointer and scroll</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Trackpad" title="Pin Trackpad" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Trackpad" title="Hide Trackpad" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:248px;overflow:hidden;">
+<div style="position:absolute;left:18px;top:16px;width:270px;height:200px;box-sizing:border-box;border-radius:10px;background:#171c27;background-image:linear-gradient(#2a3140 1px,transparent 1px),linear-gradient(90deg,#2a3140 1px,transparent 1px);background-size:18px 42px;">
+</div>
+<div style="position:absolute;left:72px;top:100px;width:18px;height:42px;box-sizing:border-box;border:1.5px dashed #b6f23a;">
+</div>
+<button aria-label="Trackpad step X" title="Trackpad step X" style="position:absolute;left:83px;top:114px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<button aria-label="Trackpad step Y" title="Trackpad step Y" style="position:absolute;left:74px;top:135px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<span style="position:absolute;left:100px;top:112px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">step 12 by 28 dp</span>
+<span style="position:absolute;left:250px;top:76px;width:14px;height:14px;border-radius:14px;background:#e9e9ee;opacity:.9">
+</span>
+<div style="position:absolute;left:310px;top:16px;width:268px;height:160px;box-sizing:border-box;border:2px solid #0e1a1f;border-radius:8px;background:#fff;">
+</div>
+<div style="position:absolute;left:562px;top:26px;width:6px;height:140px;box-sizing:border-box;border-radius:6px;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:562px;top:56px;width:6px;height:40px;box-sizing:border-box;border-radius:6px;background:#08775f;">
+</div>
+<svg aria-hidden="true" width="596" height="248" style="position:absolute;left:0;top:0;pointer-events:none">
+<path d="M70 60c30 -20 70 -10 96 14s60 30 92 10" fill="none" stroke="#82b1fc" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+<path d="M352 120c36 -30 84 -18 116 10s46 26 70 6" fill="none" stroke="#08775f" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M538 136l0 22 6 -6 5 11 4 -2 -5 -11 9 0z" fill="#0e1a1f"/>
+</svg>
+<button aria-label="Trackpad scroll speed" title="Trackpad scroll speed" style="position:absolute;left:558px;top:89px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<button aria-label="Trackpad pointer speed" title="Trackpad pointer speed" style="position:absolute;left:461px;top:123px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:move">
+</button>
+<span style="position:absolute;left:330px;top:146px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">pointer speed 100</span>
+<span style="position:absolute;left:552px;top:30px;transform:translateX(-100%);white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">scroll Default</span>
+<span style="position:absolute;left:310px;top:184px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Screen</span>
+<span style="position:absolute;left:310px;top:202px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:12px/16px 'Figtree',system-ui,sans-serif;color:#42525c;">Drag on the pad. The pointer shows how far the</span>
+<span style="position:absolute;left:310px;top:219px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:12px/16px 'Figtree',system-ui,sans-serif;color:#42525c;">same movement travels on screen.</span>
+<span style="position:absolute;left:18px;top:222px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Pad</span>
+</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 15: Toolbar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Toolbar" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Toolbar</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">sizes</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Toolbar" title="Pin Toolbar" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Toolbar" title="Hide Toolbar" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:244px;overflow:hidden;">
+<div style="position:absolute;left:18px;top:44px;width:560px;height:100px;box-sizing:border-box;background:#171c27;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-around;padding:0 10px;">
+<span style="width:64px;height:64px;border-radius:64px;background:#30394b;color:#e9e9ee;display:flex;align-items:center;justify-content:center;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg>
+</span>
+<span style="width:64px;height:64px;border-radius:64px;background:#30394b;color:#e9e9ee;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #b6f23a;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>
+</svg>
+</span>
+<span style="width:64px;height:64px;border-radius:64px;background:#30394b;color:#e9e9ee;display:flex;align-items:center;justify-content:center;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3c.6.8.1 2.7-2.5 2.7zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>
+</svg>
+</span>
+<span style="width:64px;height:64px;border-radius:64px;background:#30394b;color:#e9e9ee;display:flex;align-items:center;justify-content:center;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"/>
+</svg>
+</span>
+<span style="width:64px;height:64px;border-radius:64px;background:#30394b;color:#e9e9ee;display:flex;align-items:center;justify-content:center;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/>
+</svg>
+</span>
+<span style="width:64px;height:64px;border-radius:64px;background:#30394b;color:#e9e9ee;display:flex;align-items:center;justify-content:center;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/>
+</svg>
+</span>
+</div>
+<div style="position:absolute;left:18px;top:144px;width:560px;height:40px;box-sizing:border-box;background:#171c27;border-top:1px solid #2a3140;padding:8px;display:flex;gap:5px;">
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:#303849">
+</span>
+</div>
+<button aria-label="Toolbar height" title="Toolbar height" style="position:absolute;left:291px;top:137px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<button aria-label="Tool circle radius" title="Tool circle radius" style="position:absolute;left:156px;top:55px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<button aria-label="Toolbar icon size" title="Toolbar icon size" style="position:absolute;left:167px;top:101px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:nwse-resize">
+</button>
+<div style="position:absolute;left:207px;top:70px;width:2px;height:48px;box-sizing:border-box;background:#b6f23a;">
+</div>
+<button aria-label="Tool width" title="Tool width" style="position:absolute;left:201px;top:87px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<button aria-label="Toolbar padding top" title="Toolbar padding top" style="position:absolute;left:291px;top:37px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<span style="position:absolute;left:312px;top:135px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">height 30 dp</span>
+<span style="position:absolute;left:110px;top:16px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">circle radius 20 dp · icon Default</span>
+<span style="position:absolute;left:312px;top:35px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">padding Default</span>
+<span style="position:absolute;left:18px;top:196px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:13px/18px 'Figtree',system-ui,sans-serif;">Shown at three times size. Drag the lower edge for height, a circle edge for radius,</span>
+<span style="position:absolute;left:18px;top:214px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:13px/18px 'Figtree',system-ui,sans-serif;">the icon corner for icon size and the gap between two tools for tool width.</span>
+</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 27: Suggestion bar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Suggestion bar" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Suggestion bar</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">chips and text</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Suggestion bar" title="Pin Suggestion bar" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Suggestion bar" title="Hide Suggestion bar" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:248px;overflow:hidden;">
+<div style="position:absolute;left:0px;top:0px;width:596px;height:150px;box-sizing:border-box;background:#171c27;">
+</div>
+<div style="position:absolute;left:18px;top:58px;width:560px;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;">
+<span style="height:34px;box-sizing:border-box;padding:0 14px;border-radius:17px;background:#29303e;color:#9aa7bd;display:flex;align-items:center;justify-content:center;font-size:16px;white-space:nowrap;overflow:hidden">help</span>
+<span style="height:34px;box-sizing:border-box;padding:0 14px;border-radius:17px;background:#3a4763;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:16px;white-space:nowrap;overflow:hidden">hello</span>
+<span style="height:34px;box-sizing:border-box;padding:0 14px;border-radius:17px;background:#29303e;color:#9aa7bd;display:flex;align-items:center;justify-content:center;font-size:16px;white-space:nowrap;overflow:hidden">held</span>
+<span style="height:34px;width:132px;box-sizing:border-box;padding:0 14px;border-radius:17px;background:#29303e;color:#9aa7bd;display:flex;align-items:center;justify-content:center;font-size:11px;white-space:nowrap;overflow:hidden">internationalisation</span>
+</div>
+<div style="position:absolute;left:160px;top:65px;width:14px;height:34px;box-sizing:border-box;border:1.5px dashed #b6f23a;">
+</div>
+<button aria-label="Suggestion chip padding" title="Suggestion chip padding" style="position:absolute;left:153px;top:75px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<span style="position:absolute;left:160px;top:30px;transform:translateX(-50%);white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">padding 6</span>
+<div style="position:absolute;left:180px;top:71px;width:50px;height:22px;box-sizing:border-box;border:1.5px dashed #b6f23a;">
+</div>
+<button aria-label="Suggestion text scale" title="Suggestion text scale" style="position:absolute;left:223px;top:64px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:nesw-resize">
+</button>
+<span style="position:absolute;left:242px;top:30px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">text x1</span>
+<button aria-label="Smallest suggestion text" title="Smallest suggestion text" style="position:absolute;left:439px;top:75px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<span style="position:absolute;left:512px;top:114px;transform:translateX(-50%);white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">smallest text Default</span>
+<span style="position:absolute;left:18px;top:114px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">narrowest letters Default</span>
+<div style="position:absolute;left:18px;top:164px;width:560px;height:26px;box-sizing:border-box;display:flex;align-items:center;gap:8px;">
+<span style="font-weight:600">Primary word</span>
+<span style="width:14px;height:14px;flex:none;border-radius:3px;border:2px solid transparent">
+</span>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c">Default</span>
+<span style="width:16px">
+</span>
+<span style="font-weight:600">New word</span>
+<span style="width:14px;height:14px;flex:none;border-radius:3px;border:2px solid transparent">
+</span>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c">Default</span>
+</div>
+<span style="position:absolute;left:18px;top:204px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:12px/16px 'Figtree',system-ui,sans-serif;color:#42525c;">Pull a chip edge for padding and the text corner for size.</span>
+<span style="position:absolute;left:18px;top:221px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:12px/16px 'Figtree',system-ui,sans-serif;color:#42525c;">Long words shrink down to the smallest size you allow.</span>
+</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Workbench tokens. Source: the design reference in this folder. Light mode only; dark mode is not designed yet. */
+:root {
+  --wb-bg: #d7dfe3;            /* page ground */
+  --wb-dot: #b3bec5;           /* dot grid on the ground, 26 px pitch, 1.5 px dots */
+  --wb-panel: #ffffff;         /* card and field-row background */
+  --wb-raise: #f0f5f5;         /* tab strip, raised bands */
+  --wb-ink: #22303a;           /* card borders, control borders */
+  --wb-line: #9fabb4;          /* strong rules, table header rule */
+  --wb-rule: #e0e7ea;          /* row strokes */
+  --wb-text: #0e1a1f;
+  --wb-mute: #42525c;          /* secondary text */
+  --wb-faint: #66757f;         /* unset values, grips, the help glyph */
+  --wb-placeholder: #55636c;
+  --wb-accent: #7fffd4;        /* aquamarine fill: active tab, primary button, value bars */
+  --wb-on-accent: #06281f;
+  --wb-accent-deep: #08775f;   /* aquamarine is unreadable as text on white: use this for text, borders, set markers */
+  --wb-lime: #b6f23a;          /* drag handles, selection rings, change-count pills */
+  --wb-sel: #d2fff0;           /* selected row, command bar */
+  --wb-input: #eef0f2;         /* input fill. Inputs have no border */
+  --wb-danger: #c0271f;
+  --wb-hud: #0e1a1f;           /* the dark selection bar */
+  --wb-shadow: 0 6px 18px rgba(14, 26, 31, .12);
+  --wb-sans: 'Figtree', system-ui, sans-serif;
+  --wb-mono: 'Geist Mono', ui-monospace, monospace;
+  --wb-fs: 13px;               /* body. Values are 12 px mono, captions 11 px */
+  --wb-row: 24px;              /* field row height */
+  --wb-head: 26px;             /* section header inside a card */
+  --wb-card-bar: 34px;         /* card title bar */
+  --wb-control: 28px;          /* icon button and text button height */
+  --wb-border: 2px;            /* card and button borders: deliberately heavy */
+  --wb-radius: 4px;            /* controls */
+  --wb-card-radius: 6px;
+  --wb-gap: 16px;              /* between cards */
+  --wb-pad: 10px;              /* horizontal padding inside rows */
+  --wb-handle: 14px;           /* lime dot, 2 px ink border */
+}
+/* Keyboard colours (board, key, modifier, enter, pressed, popup, hint) are not tokens: they come from the open theme. */

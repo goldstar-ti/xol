@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 10: Glide typing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Glide typing" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Glide typing</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">trail and detection</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Glide typing" title="Pin Glide typing" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Glide typing" title="Hide Glide typing" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:306px;overflow:hidden;">
+<div style="position:absolute;left:18px;top:60px;width:560px;height:206px;box-sizing:border-box;border-radius:6px;overflow:hidden;">
+<div style="background:#171c27;padding:6px;display:flex;flex-direction:column;gap:6px;border-radius:0px">
+<div style="display:flex;gap:6px">
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">q</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">w</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">e</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">r</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">t</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">y</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">u</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">i</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">o</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">p</div>
+</div>
+<div style="display:flex;gap:6px">
+<div style="flex:0.5 1 0">
+</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">a</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">s</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">d</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">f</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">g</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">h</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">j</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">k</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">l</div>
+<div style="flex:0.5 1 0">
+</div>
+</div>
+<div style="display:flex;gap:6px">
+<div style="flex:1.5 1 0;min-width:0;height:44px;border-radius:6px;background:#242c3c;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">⇧</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">z</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">x</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">c</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">v</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">b</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">n</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">m</div>
+<div style="flex:1.5 1 0;min-width:0;height:44px;border-radius:6px;background:#242c3c;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">⌫</div>
+</div>
+<div style="display:flex;gap:6px">
+<div style="flex:1.5 1 0;min-width:0;height:44px;border-radius:6px;background:#242c3c;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:11px;position:relative;">?123</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">,</div>
+<div style="flex:5 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:11px;position:relative;">lulamoy</div>
+<div style="flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">.</div>
+<div style="flex:1.5 1 0;min-width:0;height:44px;border-radius:6px;background:#4c8df6;color:#f4f4f8;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;">↵</div>
+</div>
+</div>
+</div>
+<svg aria-hidden="true" width="596" height="282" style="position:absolute;left:0;top:0;pointer-events:none">
+<polyline points="298,138 520,138 437,88 187,138 160,88" fill="none" stroke="#82b1fc" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="298" cy="138" r="24" fill="none" stroke="#b6f23a" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="160" cy="88" r="30" fill="none" stroke="#b6f23a" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="160" y1="88" x2="160" y2="40" stroke="#b6f23a" stroke-width="1.5"/>
+</svg>
+<button aria-label="Start radius" title="Start radius" style="position:absolute;left:315px;top:131px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<button aria-label="End radius" title="End radius" style="position:absolute;left:123px;top:81px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<button aria-label="Trail width" title="Trail width" style="position:absolute;left:477px;top:101px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<div style="position:absolute;left:126px;top:12px;width:68px;height:28px;box-sizing:border-box;background:#384052;color:#e9e9ee;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.4);">glide</div>
+<button aria-label="Word preview offset" title="Word preview offset" style="position:absolute;left:187px;top:19px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:move">
+</button>
+<span style="position:absolute;left:208px;top:17px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">preview 0, 56 dp</span>
+<span style="position:absolute;left:472px;top:121px;transform:translateX(-100%);white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">10 dp · 55%</span>
+<span style="position:absolute;left:18px;top:276px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:13px/18px 'Figtree',system-ui,sans-serif;">Draw a swipe on the keys to test. Rings are the start and end radius, the line is the trail.</span>
+</div>
+</section>
+</body>
+</html>

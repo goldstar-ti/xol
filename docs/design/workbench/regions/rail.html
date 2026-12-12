@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outline, widget list and your data</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<div style="width:240px;display:flex;flex-direction:column;gap:16px">
+<section aria-label="Outline" style="width:240px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Outline</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="flex:1">
+</span>
+<button aria-label="Hide Outline" title="Hide Outline" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Layouts</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">3</span>
+<span style="flex:1">
+</span>
+<button aria-label="New layout" title="New layout" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M12 5v14M5 12h14"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;background:#d2fff0;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#0e1a1f;font:700 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">futo symbo</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">8 layers</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#0e1a1f;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">pjRow1</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#0e1a1f;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">quickedit+gboard Symbols</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">QWERTY</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">built in</span>
+<button aria-label="Read-only. Duplicate to edit" title="Read-only. Duplicate to edit" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Themes</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">7</span>
+<span style="flex:1">
+</span>
+<button aria-label="New theme" title="New theme" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M12 5v14M5 12h14"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;background:#d2fff0;">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#4c8df6;border:2px solid #22303a">
+</span>
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#0e1a1f;font:700 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">My theme</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">active</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#0e1a1f;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">Michil</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">5 more themes</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Changes</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">2 areas</span>
+<span style="flex:1">
+</span>
+<button aria-label="Revert all" title="Revert all" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 12px">
+<span style="flex:1;min-width:0;font:12px 'Geist Mono',ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">themes.0.modifierKeyBackground</span>
+<span style="font:700 11px 'Geist Mono',ui-monospace,monospace;color:#06281f;background:#b6f23a;padding:0 5px;border-radius:3px">1</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 12px">
+<span style="flex:1;min-width:0;font:12px 'Geist Mono',ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">layouts.0.layers</span>
+<span style="font:700 11px 'Geist Mono',ui-monospace,monospace;color:#06281f;background:#b6f23a;padding:0 5px;border-radius:3px">18</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Versions</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">0</span>
+<span style="flex:1">
+</span>
+<button aria-label="Keep version" title="Keep version" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+</div>
+<div style="padding:4px 12px 8px;color:#42525c;font-size:12px">No versions kept yet.</div>
+<div style="height:6px">
+</div>
+</section>
+<section aria-label="Widgets" style="width:240px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Widgets</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">34 of 39 shown</span>
+<span style="flex:1">
+</span>
+<button aria-label="Hide Widgets" title="Hide Widgets" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Layout</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">10 of 10</span>
+<span style="flex:1">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Keyboard and row heights</span>
+<button role="switch" aria-checked="true" aria-label="Show Keyboard and row heights" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Keys table</span>
+<button role="switch" aria-checked="true" aria-label="Show Keys table" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Other layers</span>
+<button role="switch" aria-checked="true" aria-label="Show Other layers" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Landscape</span>
+<button role="switch" aria-checked="true" aria-label="Show Landscape" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Keyboard placement</span>
+<button role="switch" aria-checked="true" aria-label="Show Keyboard placement" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Corners</span>
+<button role="switch" aria-checked="true" aria-label="Show Corners" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Spacing</span>
+<button role="switch" aria-checked="true" aria-label="Show Spacing" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Number row</span>
+<button role="switch" aria-checked="true" aria-label="Show Number row" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Toolbar</span>
+<button role="switch" aria-checked="true" aria-label="Show Toolbar" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Panel heights</span>
+<button role="switch" aria-checked="true" aria-label="Show Panel heights" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Keys</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">6 of 6</span>
+<span style="flex:1">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Hints</span>
+<button role="switch" aria-checked="true" aria-label="Show Hints" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Long press</span>
+<button role="switch" aria-checked="true" aria-label="Show Long press" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Flick pad</span>
+<button role="switch" aria-checked="true" aria-label="Show Flick pad" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Key popup</span>
+<button role="switch" aria-checked="true" aria-label="Show Key popup" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Distances</span>
+<button role="switch" aria-checked="true" aria-label="Show Distances" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Cursor control</span>
+<button role="switch" aria-checked="true" aria-label="Show Cursor control" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Theme</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">9 of 10</span>
+<span style="flex:1">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Key states</span>
+<button role="switch" aria-checked="true" aria-label="Show Key states" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Gradient</span>
+<button role="switch" aria-checked="true" aria-label="Show Gradient" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Decals</span>
+<button role="switch" aria-checked="true" aria-label="Show Decals" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Key press effect</span>
+<button role="switch" aria-checked="true" aria-label="Show Key press effect" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Background image</span>
+<button role="switch" aria-checked="true" aria-label="Show Background image" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Borders and elevation</span>
+<button role="switch" aria-checked="true" aria-label="Show Borders and elevation" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Fonts</span>
+<button role="switch" aria-checked="true" aria-label="Show Fonts" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Auto theme</span>
+<button role="switch" aria-checked="true" aria-label="Show Auto theme" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Shades and tints</span>
+<button role="switch" aria-checked="true" aria-label="Show Shades and tints" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#66757f;font-weight:400">Look switches</span>
+<button role="switch" aria-checked="false" aria-label="Show Look switches" style="width:22px;height:22px;padding:0;border:0;background:none;color:#9fabb4;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Typing feel</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">5 of 7</span>
+<span style="flex:1">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Timing</span>
+<button role="switch" aria-checked="true" aria-label="Show Timing" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Glide typing</span>
+<button role="switch" aria-checked="true" aria-label="Show Glide typing" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Trackpad</span>
+<button role="switch" aria-checked="true" aria-label="Show Trackpad" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Sound and haptics</span>
+<button role="switch" aria-checked="true" aria-label="Show Sound and haptics" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Handwriting</span>
+<button role="switch" aria-checked="true" aria-label="Show Handwriting" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#66757f;font-weight:400">Voice input</span>
+<button role="switch" aria-checked="false" aria-label="Show Voice input" style="width:22px;height:22px;padding:0;border:0;background:none;color:#9fabb4;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#66757f;font-weight:400">More timing lanes</span>
+<button role="switch" aria-checked="false" aria-label="Show More timing lanes" style="width:22px;height:22px;padding:0;border:0;background:none;color:#9fabb4;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;background:#ffffff;border-bottom:1.5px solid #22303a;margin-top:6px;">
+<span style="font:700 12px 'Figtree',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#0e1a1f">Panels</span>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c">4 of 6</span>
+<span style="flex:1">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Suggestion bar</span>
+<button role="switch" aria-checked="true" aria-label="Show Suggestion bar" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Grids</span>
+<button role="switch" aria-checked="true" aria-label="Show Grids" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Emoji panel</span>
+<button role="switch" aria-checked="true" aria-label="Show Emoji panel" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0e1a1f;font-weight:500">Floating button</span>
+<button role="switch" aria-checked="true" aria-label="Show Floating button" style="width:22px;height:22px;padding:0;border:0;background:none;color:#08775f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#66757f;font-weight:400">More placement</span>
+<button role="switch" aria-checked="false" aria-label="Show More placement" style="width:22px;height:22px;padding:0;border:0;background:none;color:#9fabb4;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#66757f;font-weight:400">Heights stack</span>
+<button role="switch" aria-checked="false" aria-label="Show Heights stack" style="width:22px;height:22px;padding:0;border:0;background:none;color:#9fabb4;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="height:6px">
+</div>
+</section>
+<section aria-label="Your data" style="width:240px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Your data</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">hidden</span>
+<span style="flex:1">
+</span>
+<button aria-label="Read-only. Allow editing" title="Read-only. Allow editing" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>
+</svg>
+</button>
+<button aria-label="Hide Your data" title="Hide Your data" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">dictionary</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">snippets</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">wordlists</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">addons</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">statistics</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">vocab</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">5.6 MB</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:24px;padding:0 8px 0 12px;">
+<button style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#42525c;font:500 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer">swipe</button>
+<span style="font:11px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap">
+</span>
+</div>
+<div style="height:6px">
+</div>
+</section>
+</div>
+</body>
+</html>

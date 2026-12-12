@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 8: Timing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Timing" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Timing</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8 delays</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Timing" title="Pin Timing" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Timing" title="Hide Timing" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:336px;overflow:hidden;">
+<div style="position:absolute;left:150px;top:22px;width:1px;height:230px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<span style="position:absolute;left:150px;top:256px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-50%);">0</span>
+<div style="position:absolute;left:253px;top:22px;width:1px;height:230px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<span style="position:absolute;left:253px;top:256px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-50%);">250</span>
+<div style="position:absolute;left:355px;top:22px;width:1px;height:230px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<span style="position:absolute;left:355px;top:256px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-50%);">500</span>
+<div style="position:absolute;left:458px;top:22px;width:1px;height:230px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<span style="position:absolute;left:458px;top:256px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-50%);">750</span>
+<div style="position:absolute;left:560px;top:22px;width:1px;height:230px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<span style="position:absolute;left:560px;top:256px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-50%);">1000 ms</span>
+<div style="position:absolute;left:150px;top:252px;width:410px;height:2px;box-sizing:border-box;background:#22303a;">
+</div>
+<span style="position:absolute;left:12px;top:32px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Debounce</span>
+<div style="position:absolute;left:150px;top:40px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<button aria-label="Debounce" title="Debounce" style="position:absolute;left:143px;top:33px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:162px;top:33px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">0 ms</span>
+<span style="position:absolute;left:12px;top:58px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Popup shown</span>
+<div style="position:absolute;left:150px;top:66px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:207px;top:61px;width:251px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<button aria-label="Popup shown from" title="Popup shown from" style="position:absolute;left:200px;top:59px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:197px;top:59px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-100%);background:#fff;padding:0 3px;">140 ms</span>
+<button aria-label="Popup shown" title="Popup shown" style="position:absolute;left:451px;top:59px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:470px;top:59px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">750 ms</span>
+<span style="position:absolute;left:12px;top:84px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Long press</span>
+<div style="position:absolute;left:150px;top:92px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:150px;top:87px;width:123px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<button aria-label="Long press" title="Long press" style="position:absolute;left:266px;top:85px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:285px;top:85px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">300 ms</span>
+<span style="position:absolute;left:12px;top:110px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Key repeat</span>
+<div style="position:absolute;left:150px;top:118px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:150px;top:113px;width:123px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<div style="position:absolute;left:289px;top:113px;width:2px;height:11px;box-sizing:border-box;background:#08775f;">
+</div>
+<div style="position:absolute;left:305px;top:113px;width:2px;height:11px;box-sizing:border-box;background:#08775f;">
+</div>
+<div style="position:absolute;left:321px;top:113px;width:2px;height:11px;box-sizing:border-box;background:#08775f;">
+</div>
+<div style="position:absolute;left:337px;top:113px;width:2px;height:11px;box-sizing:border-box;background:#08775f;">
+</div>
+<div style="position:absolute;left:353px;top:113px;width:2px;height:11px;box-sizing:border-box;background:#08775f;">
+</div>
+<div style="position:absolute;left:369px;top:113px;width:2px;height:11px;box-sizing:border-box;background:#08775f;">
+</div>
+<button aria-label="Key repeat interval" title="Key repeat interval" style="position:absolute;left:299px;top:111px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:385px;top:111px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">300 ms, then every Default</span>
+<button aria-label="Key repeat" title="Key repeat" style="position:absolute;left:266px;top:111px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:12px;top:136px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Space hold</span>
+<div style="position:absolute;left:150px;top:144px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<button aria-label="Space hold" title="Space hold" style="position:absolute;left:143px;top:137px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:162px;top:137px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">0 ms</span>
+<span style="position:absolute;left:12px;top:162px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Shift to caps lock</span>
+<div style="position:absolute;left:150px;top:170px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:150px;top:165px;width:144px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<button aria-label="Shift to caps lock" title="Shift to caps lock" style="position:absolute;left:287px;top:163px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:306px;top:163px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">350 ms</span>
+<span style="position:absolute;left:12px;top:188px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Double space</span>
+<div style="position:absolute;left:150px;top:196px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:150px;top:191px;width:164px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<button aria-label="Double space" title="Double space" style="position:absolute;left:307px;top:189px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:326px;top:189px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">400 ms</span>
+<span style="position:absolute;left:12px;top:214px;font:600 12px/16px 'Figtree',system-ui,sans-serif;white-space:nowrap">Multitap</span>
+<div style="position:absolute;left:150px;top:222px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:150px;top:217px;width:410px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<button aria-label="Multitap" title="Multitap" style="position:absolute;left:553px;top:215px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:548px;top:202px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-100%);">1000 ms</span>
+<span style="position:absolute;left:12px;top:256px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">since finger down</span>
+<div style="position:absolute;left:12px;top:282px;width:572px;height:44px;box-sizing:border-box;display:flex;align-items:center;gap:12px;">
+<button aria-label="Test key" style="width:52px;height:44px;flex:none;padding:0;border:0;border-radius:8px;background:#303849;color:#e9e9ee;font-size:20px;cursor:pointer">a</button>
+<span style="color:#42525c">Hold the test key. Each lane lights up as its moment passes, so you feel the change straight away.</span>
+</div>
+</div>
+</section>
+</body>
+</html>

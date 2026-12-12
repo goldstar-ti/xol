@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 35: Look switches</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Look" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Look</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">switches</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Look" title="Pin Look" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Look" title="Hide Look" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:330px;overflow:hidden;">
+<span style="position:absolute;left:18px;top:14px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Key shape</span>
+<div style="position:absolute;left:8px;top:30px;width:300px;height:96px;box-sizing:border-box;">
+<div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px">
+<button aria-label="ROUNDED" title="ROUNDED" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #08775f;border-radius:4px;background:#d2fff0;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:5px;">
+</span>
+</button>
+<button aria-label="SHARP" title="SHARP" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:0;">
+</span>
+</button>
+<button aria-label="PILL" title="PILL" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:99px;">
+</span>
+</button>
+<button aria-label="CUT" title="CUT" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:6px 0;">
+</span>
+</button>
+<button aria-label="SQUIRCLE" title="SQUIRCLE" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:36%;">
+</span>
+</button>
+<button aria-label="CIRCLE" title="CIRCLE" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:50%;">
+</span>
+</button>
+<button aria-label="HEXAGON" title="HEXAGON" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:0;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);">
+</span>
+</button>
+<button aria-label="DIAMOND" title="DIAMOND" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:20px;height:20px;background:#303849;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);">
+</span>
+</button>
+<button aria-label="OVAL" title="OVAL" style="width:44px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid #22303a;border-radius:4px;background:transparent;cursor:pointer">
+<span style="width:26px;height:16px;background:#303849;border-radius:50%;">
+</span>
+</button>
+<button style="height:28px;flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:2px solid #22303a;border-radius:4px;background:transparent;color:#0e1a1f;font:600 13px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">34 more</button>
+</div>
+</div>
+<span style="position:absolute;left:18px;top:134px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Hint corner</span>
+<div style="position:absolute;left:18px;top:158px;width:70px;height:60px;box-sizing:border-box;border-radius:9px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:24px;">r</div>
+<span style="position:absolute;left:68px;top:162px;font-size:12px;color:#9aa7bd">4</span>
+<button aria-label="Hint corner top left" aria-pressed="false" style="position:absolute;left:11px;top:151px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#fff;cursor:pointer">
+</button>
+<button aria-label="Hint corner top right" aria-pressed="true" style="position:absolute;left:81px;top:151px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:pointer">
+</button>
+<button aria-label="Hint corner bottom left" aria-pressed="false" style="position:absolute;left:11px;top:211px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#fff;cursor:pointer">
+</button>
+<button aria-label="Hint corner bottom right" aria-pressed="false" style="position:absolute;left:81px;top:211px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#fff;cursor:pointer">
+</button>
+<span style="position:absolute;left:104px;top:166px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">click a corner</span>
+<span style="position:absolute;left:104px;top:182px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">of the key</span>
+<span style="position:absolute;left:18px;top:236px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Popup placement</span>
+<div style="position:absolute;left:18px;top:256px;width:290px;height:26px;box-sizing:border-box;display:flex;gap:5px;">
+<button aria-pressed="true" style="height:22px;padding:0 9px;border:1.5px solid #08775f;border-radius:3px;background:#7fffd4;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Default</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Above</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Floating</button>
+</div>
+<span style="position:absolute;left:18px;top:292px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">High contrast keys</span>
+<div style="position:absolute;left:150px;top:292px;width:40px;height:18px;box-sizing:border-box;">
+<button role="switch" aria-checked="false" aria-label="High contrast keys" style="width:30px;height:16px;flex:none;padding:0;border:2px solid #22303a;border-radius:4px;background:transparent;display:flex;align-items:center;justify-content:flex-start;cursor:pointer">
+<span style="width:10px;height:10px;margin:0 2px;border-radius:4px;background:#42525c">
+</span>
+</button>
+</div>
+<div style="position:absolute;left:320px;top:14px;width:1.5px;height:300px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<span style="position:absolute;left:338px;top:14px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Phone preview</span>
+<div style="position:absolute;left:338px;top:38px;width:240px;height:150px;box-sizing:border-box;border-radius:6px;overflow:hidden;">
+<div style="background:#171c27;padding:5px;display:flex;flex-direction:column;gap:5px;border-radius:0px">
+<div style="display:flex;gap:5px">
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">1</span>q</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">2</span>w</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">3</span>e</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">4</span>r</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">5</span>t</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">6</span>y</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">7</span>u</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">8</span>i</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">9</span>o</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">0</span>p</div>
+</div>
+<div style="display:flex;gap:5px">
+<div style="flex:0.5 1 0">
+</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">@</span>a</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">#</span>s</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">$</span>d</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">_</span>f</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">&amp;</span>g</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">-</span>h</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">+</span>j</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">(</span>k</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">)</span>l</div>
+<div style="flex:0.5 1 0">
+</div>
+</div>
+<div style="display:flex;gap:5px">
+<div style="flex:1.5 1 0;min-width:0;height:30px;border-radius:5px;background:#242c3c;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">⇧</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">*</span>z</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">&quot;</span>x</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">'</span>c</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">:</span>v</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">;</span>b</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">!</span>n</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">
+<span style="position:absolute;top:2px;right:3px;font-size:7px;color:#9aa7bd">?</span>m</div>
+<div style="flex:1.5 1 0;min-width:0;height:30px;border-radius:5px;background:#242c3c;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">⌫</div>
+</div>
+<div style="display:flex;gap:5px">
+<div style="flex:1.5 1 0;min-width:0;height:30px;border-radius:5px;background:#242c3c;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:7px;position:relative;">?123</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">,</div>
+<div style="flex:5 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:7px;position:relative;">lulamoy</div>
+<div style="flex:1 1 0;min-width:0;height:30px;border-radius:5px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">.</div>
+<div style="flex:1.5 1 0;min-width:0;height:30px;border-radius:5px;background:#4c8df6;color:#f4f4f8;display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;">↵</div>
+</div>
+</div>
+</div>
+<span style="position:absolute;left:338px;top:204px;white-space:nowrap;font:700 13px/16px 'Figtree',system-ui,sans-serif;color:#0e1a1f">Colour vision filter</span>
+<div style="position:absolute;left:338px;top:224px;width:240px;height:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:5px;">
+<button aria-pressed="true" style="height:22px;padding:0 9px;border:1.5px solid #08775f;border-radius:3px;background:#7fffd4;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">None</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Protanopia</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Deuteranopia</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Tritanopia</button>
+</div>
+<span style="position:absolute;left:338px;top:288px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:12px/16px 'Figtree',system-ui,sans-serif;color:#42525c;">Every choice here redraws the preview at once.</span>
+<span style="position:absolute;left:338px;top:305px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:12px/16px 'Figtree',system-ui,sans-serif;color:#42525c;">Filter and placement names are examples.</span>
+</div>
+</section>
+</body>
+</html>

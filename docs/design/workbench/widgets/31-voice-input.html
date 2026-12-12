@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 31: Voice input</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Voice input" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Voice input</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">detection</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Voice input" title="Pin Voice input" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Voice input" title="Hide Voice input" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:300px;overflow:hidden;">
+<div style="position:absolute;left:0px;top:0px;width:596px;height:150px;box-sizing:border-box;background:#171c27;">
+</div>
+<div style="position:absolute;left:60px;top:20px;width:518px;height:110px;box-sizing:border-box;display:flex;align-items:flex-end;gap:4px;">
+<span style="flex:1;height:8px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:57px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:77px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:60px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:24px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:19px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:21px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:11px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:21px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:9px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:42px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:71px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:70px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:33px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:36px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:73px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:74px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:43px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:9px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:26px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:17px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:16px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:16px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:24px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:58px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:74px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:53px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:12px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:61px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:80px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:61px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:23px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:23px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:26px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:11px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:17px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:10px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:41px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:68px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:66px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:29px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:40px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:76px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:75px;border-radius:2px;background:#82b1fc">
+</span>
+<span style="flex:1;height:43px;border-radius:2px;background:#3a4763">
+</span>
+<span style="flex:1;height:12px;border-radius:2px;background:#3a4763">
+</span>
+</div>
+<div style="position:absolute;left:60px;top:78px;width:518px;height:1.5px;box-sizing:border-box;background:#b6f23a;">
+</div>
+<button aria-label="Voice detection threshold" title="Voice detection threshold" style="position:absolute;left:571px;top:71px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<span style="position:absolute;left:564px;top:54px;transform:translateX(-100%);white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">threshold Default</span>
+<div style="position:absolute;left:28px;top:24px;width:6px;height:100px;box-sizing:border-box;border-radius:6px;background:#d2fff0;border:1.5px solid #08775f;">
+</div>
+<button aria-label="Microphone gain" title="Microphone gain" style="position:absolute;left:24px;top:67px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ns-resize">
+</button>
+<span style="position:absolute;left:14px;top:132px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;color:#9aa7bd;">gain Default</span>
+<span style="position:absolute;left:12px;top:168px;font:600 12px/16px 'Figtree',system-ui,sans-serif">Hold to talk</span>
+<div style="position:absolute;left:150px;top:176px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<div style="position:absolute;left:150px;top:171px;width:246px;height:11px;box-sizing:border-box;background:#7fffd4;border:1.5px solid #08775f;border-radius:2px;">
+</div>
+<button aria-label="Hold to talk" title="Hold to talk" style="position:absolute;left:389px;top:169px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:408px;top:169px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">600 ms</span>
+<span style="position:absolute;left:12px;top:194px;font:600 12px/16px 'Figtree',system-ui,sans-serif">Stop after silence</span>
+<div style="position:absolute;left:150px;top:202px;width:410px;height:1px;box-sizing:border-box;background:#e0e7ea;">
+</div>
+<button aria-label="Stop after silence" title="Stop after silence" style="position:absolute;left:143px;top:195px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:162px;top:195px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">0, off</span>
+<span style="position:absolute;left:150px;top:216px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">0</span>
+<span style="position:absolute;left:560px;top:216px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;transform:translateX(-100%);">1000 ms</span>
+<div style="position:absolute;left:12px;top:244px;width:572px;height:26px;box-sizing:border-box;display:flex;align-items:center;gap:8px;">
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Use laptop microphone</button>
+<span style="color:#42525c">Speak and the bars follow your voice. Bars above the line count as speech.</span>
+</div>
+</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 18: Flick and swipe distances</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Distances" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Distances</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">flick and swipe</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Distances" title="Pin Distances" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Distances" title="Hide Distances" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:244px;overflow:hidden;">
+<div style="position:absolute;left:0px;top:0px;width:596px;height:244px;box-sizing:border-box;background:#171c27;">
+</div>
+<div style="position:absolute;left:134px;top:91px;width:72px;height:62px;box-sizing:border-box;border-radius:10px;background:#303849;color:#e9e9ee;display:flex;align-items:center;justify-content:center;font-size:24px;">r</div>
+<svg aria-hidden="true" width="596" height="244" style="position:absolute;left:0;top:0;pointer-events:none">
+<circle cx="170" cy="122" r="35" fill="none" stroke="#b6f23a" stroke-width="2"/>
+<circle cx="170" cy="122" r="102" fill="none" stroke="#b6f23a" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M358 181h19" stroke="#b6f23a" stroke-width="2"/>
+</svg>
+<button aria-label="Flick distance" title="Flick distance" style="position:absolute;left:198px;top:115px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<button aria-label="One finger swipe distance" title="One finger swipe distance" style="position:absolute;left:235px;top:43px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:nesw-resize">
+</button>
+<span style="position:absolute;left:217px;top:113px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">flick 22 dp</span>
+<span style="position:absolute;left:254px;top:32px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">one finger 64 dp</span>
+<div style="position:absolute;left:330px;top:156px;width:236px;height:50px;box-sizing:border-box;border-radius:10px;background:#303849;color:#9aa7bd;display:flex;align-items:center;justify-content:center;font-size:14px;">space</div>
+<span style="position:absolute;left:346px;top:175px;width:12px;height:12px;border-radius:12px;background:#e9e9ee;opacity:.85">
+</span>
+<button aria-label="Space swipe distance" title="Space swipe distance" style="position:absolute;left:370px;top:174px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:ew-resize">
+</button>
+<span style="position:absolute;left:330px;top:124px;white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">space swipe 12 dp</span>
+<span style="position:absolute;left:396px;top:22px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:13px/18px 'Figtree',system-ui,sans-serif;color:#9aa7bd;">Pull a ring outwards to need</span>
+<span style="position:absolute;left:396px;top:40px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:13px/18px 'Figtree',system-ui,sans-serif;color:#9aa7bd;">a longer movement. Then flick</span>
+<span style="position:absolute;left:396px;top:58px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;font:13px/18px 'Figtree',system-ui,sans-serif;color:#9aa7bd;">the key to test it.</span>
+</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widget 13: Gradient</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Gradient" style="width:600px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Gradient</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">My theme: none set</span>
+<span style="flex:1">
+</span>
+<button aria-label="Pin Gradient" title="Pin Gradient" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>
+</svg>
+</button>
+<button aria-label="Hide Gradient" title="Hide Gradient" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="position:relative;height:236px;overflow:hidden;">
+<div style="position:absolute;left:14px;top:14px;width:568px;height:26px;box-sizing:border-box;display:flex;align-items:center;gap:6px;">
+<button aria-pressed="true" style="height:22px;padding:0 9px;border:1.5px solid #08775f;border-radius:3px;background:#7fffd4;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Board</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Keys</button>
+<span style="flex:1">
+</span>
+<button aria-pressed="true" style="height:22px;padding:0 9px;border:1.5px solid #08775f;border-radius:3px;background:#7fffd4;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Linear</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Radial</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Sweep</button>
+</div>
+<div style="position:absolute;left:14px;top:52px;width:220px;height:150px;box-sizing:border-box;border-radius:8px;background:linear-gradient(45deg,#303849,#4c8df6);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+<div style="display:flex;gap:5px">
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+</div>
+<div style="display:flex;gap:5px">
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+</div>
+<div style="display:flex;gap:5px">
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+</div>
+<div style="display:flex;gap:5px">
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+<span style="flex:1 1 0;height:24px;border-radius:5px;background:rgba(23,28,39,.55)">
+</span>
+</div>
+</div>
+<div style="position:absolute;left:254px;top:62px;width:120px;height:120px;box-sizing:border-box;border:2px solid #0e1a1f;border-radius:120px;background:#fff;">
+</div>
+<div style="position:absolute;left:313px;top:121px;width:2px;height:2px;box-sizing:border-box;background:#0e1a1f;">
+</div>
+<svg aria-hidden="true" width="596" height="236" style="position:absolute;left:0;top:0;pointer-events:none">
+<line x1="314" y1="122" x2="355" y2="81" stroke="#0e1a1f" stroke-width="2"/>
+<path d="M334 122a20 20 0 0 0 -5.9 -14.1" fill="none" stroke="#08775f" stroke-width="2"/>
+</svg>
+<button aria-label="Gradient angle" title="Gradient angle" style="position:absolute;left:348px;top:74px;width:14px;height:14px;box-sizing:border-box;padding:0;border-radius:14px;border:2px solid #0e1a1f;background:#b6f23a;cursor:grab">
+</button>
+<span style="position:absolute;left:314px;top:190px;transform:translateX(-50%);white-space:nowrap;height:18px;box-sizing:border-box;padding:0 5px;border:1.5px solid #0e1a1f;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px/15px 'Geist Mono',ui-monospace,monospace">45°</span>
+<div style="position:absolute;left:402px;top:62px;width:176px;height:24px;box-sizing:border-box;border:2px solid #0e1a1f;border-radius:4px;background:linear-gradient(90deg,#303849,#4c8df6);">
+</div>
+<div style="position:absolute;left:395px;top:92px;width:18px;height:18px;box-sizing:border-box;border:2px solid #0e1a1f;border-radius:3px;background:#303849;cursor:grab;">
+</div>
+<div style="position:absolute;left:567px;top:92px;width:18px;height:18px;box-sizing:border-box;border:2px solid #0e1a1f;border-radius:3px;background:#4c8df6;cursor:grab;">
+</div>
+<div style="position:absolute;left:481px;top:92px;width:18px;height:18px;box-sizing:border-box;border:2px dashed #66757f;border-radius:3px;color:#42525c;display:flex;align-items:center;justify-content:center;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M12 5v14M5 12h14"/>
+</svg>
+</div>
+<span style="position:absolute;left:396px;top:120px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">Drag a stop along the bar.</span>
+<span style="position:absolute;left:396px;top:136px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">Drag it off to remove it.</span>
+<span style="position:absolute;left:396px;top:152px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;">Click the bar to add one.</span>
+<span style="position:absolute;left:396px;top:176px;white-space:nowrap;font:11px/14px 'Geist Mono',ui-monospace,monospace;color:#42525c;color:#0e1a1f;font-weight:600;">Example colours.</span>
+</div>
+</section>
+</body>
+</html>

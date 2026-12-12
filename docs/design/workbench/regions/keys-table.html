@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keys table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;600;700&display=swap">
+<style>body{margin:0;padding:24px;background:#d7dfe3;color:#0e1a1f;font:13px/1.35 'Figtree',system-ui,sans-serif}button,input{font:inherit}input::placeholder{color:#55636c;opacity:1}</style>
+</head>
+<body>
+<section aria-label="Keys" style="width:740px;flex:none;background:#fff;border:2px solid #22303a;border-radius:6px;box-shadow:0 6px 18px rgba(14,26,31,.12);overflow:hidden;box-sizing:border-box;">
+<div style="display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 6px;border-bottom:2px solid #22303a">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<h2 style="margin:0;font:700 14px 'Figtree',system-ui,sans-serif;white-space:nowrap">Keys</h2>
+<span style="font:12px 'Geist Mono',ui-monospace,monospace;color:#42525c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">33 in letters · 9 selected</span>
+<span style="flex:1">
+</span>
+<button aria-label="Filter keys" title="Filter keys" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M4 6h16l-6 7v6l-4-2v-4z"/>
+</svg>
+</button>
+<button aria-label="Choose columns" title="Choose columns" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14"/>
+</svg>
+</button>
+<button aria-label="Hide Keys" title="Hide Keys" style="width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0px solid #22303a;border-radius:4px;background:transparent;color:#42525c;cursor:pointer">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+</svg>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-bottom:1px solid #e0e7ea">
+<span style="color:#42525c;display:flex">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/>
+</svg>
+</span>
+<input aria-label="Filter keys" placeholder="Filter by label, action or hint" style="flex:1;min-width:0;height:22px;box-sizing:border-box;border:0;border-radius:3px;background:#eef0f2;padding:0 8px;font:12px 'Figtree',system-ui,sans-serif">
+<button aria-pressed="true" style="height:22px;padding:0 9px;border:1.5px solid #08775f;border-radius:3px;background:#7fffd4;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">All</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Selected</button>
+<button aria-pressed="false" style="height:22px;padding:0 9px;border:1.5px solid #22303a;border-radius:3px;background:#fff;color:#0e1a1f;font:600 11px 'Figtree',system-ui,sans-serif;white-space:nowrap;cursor:pointer">Changed</button>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:26px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:2px solid #9fabb4">
+<span>
+</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:right;white-space:nowrap">#</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:right;white-space:nowrap">Row</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:right;white-space:nowrap">Col</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:left;white-space:nowrap">Label</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:left;white-space:nowrap">Action</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:right;white-space:nowrap">Width</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:right;white-space:nowrap">Span</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:center;white-space:nowrap">Hint</span>
+<span style="font:600 11px 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#42525c;text-align:left;white-space:nowrap">Colour</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">q</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">w</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">e</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">r</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">t</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">6</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">6</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">y</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">6</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">7</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">7</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">u</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">7</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">i</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">9</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">9</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">o</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">9</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">10</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">10</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">p</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">0</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">11</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">a</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">12</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">s</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">#</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">13</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">d</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">$</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">14</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">f</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">_</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">15</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">g</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">&amp;</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">16</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">6</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">h</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">-</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">17</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">7</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">j</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">18</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">k</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">(</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">19</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">9</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">l</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">)</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">20</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">⇧</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">shift</span>
+<span style="font:600 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1.5</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#242c3c;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Modifier</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">21</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">z</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">*</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">22</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">x</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">&quot;</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">23</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">c</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;background:#d2fff0;box-shadow:inset 4px 0 0 #b6f23a;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">24</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">v</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">:</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">25</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">6</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">b</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">;</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">26</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">7</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">n</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">!</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">27</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">m</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">?</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">28</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">9</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">⌫</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">delete</span>
+<span style="font:600 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1.5</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#242c3c;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Modifier</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">29</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">?123</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">symbols</span>
+<span style="font:600 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1.5</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#242c3c;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Modifier</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">30</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">,</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">31</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">3</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">lulamoy</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">space</span>
+<span style="font:600 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">32</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">.</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">text</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#303849;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Key</span>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:22px 30px 38px 38px minmax(0,1fr) 92px 64px 52px 56px 132px;align-items:center;column-gap:8px;height:25px;box-sizing:border-box;padding:0 10px 0 6px;border-bottom:1px solid #e0e7ea;">
+<span style="display:flex;color:#66757f;cursor:grab">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>
+</svg>
+</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">33</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">4</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">5</span>
+<span style="font:600 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">↵</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">enter</span>
+<span style="font:600 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1.5</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:right;color:#66757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1</span>
+<span style="font:400 12px 'Geist Mono',ui-monospace,monospace;text-align:center;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+</span>
+<span style="display:flex;align-items:center;gap:6px">
+<span style="width:14px;height:14px;flex:none;border-radius:3px;background:#4c8df6;border:2px solid #22303a">
+</span>
+<span style="font:400 12px 'Figtree',system-ui,sans-serif;text-align:left;color:#0e1a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Enter</span>
+</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;color:#42525c;font-size:12px">Click a row to select its key on the keyboard. Shift-click for a range. Drag the grip to reorder.</div>
+</section>
+</body>
+</html>

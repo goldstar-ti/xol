@@ -1,0 +1,261 @@
+{
+ "screen": {
+  "w": 5000,
+  "h": 2000
+ },
+ "gap": 16,
+ "cards": {
+  "outline": {
+   "title": "Outline",
+   "x": 24,
+   "y": 84,
+   "w": 240,
+   "h": 420
+  },
+  "widgets": {
+   "title": "Widgets",
+   "x": 24,
+   "y": 520,
+   "w": 240,
+   "h": 1145
+  },
+  "your-data": {
+   "title": "Your data",
+   "x": 24,
+   "y": 1681,
+   "w": 240,
+   "h": 212
+  },
+  "keyboard": {
+   "title": "Keyboard",
+   "x": 280,
+   "y": 84,
+   "w": 1216,
+   "h": 731
+  },
+  "placement": {
+   "title": "Placement",
+   "x": 280,
+   "y": 831,
+   "w": 600,
+   "h": 447
+  },
+  "key-popup": {
+   "title": "Key popup",
+   "x": 280,
+   "y": 1294,
+   "w": 600,
+   "h": 338
+  },
+  "distances": {
+   "title": "Distances",
+   "x": 280,
+   "y": 1648,
+   "w": 600,
+   "h": 282
+  },
+  "timing": {
+   "title": "Timing",
+   "x": 896,
+   "y": 831,
+   "w": 600,
+   "h": 374
+  },
+  "glide-typing": {
+   "title": "Glide typing",
+   "x": 896,
+   "y": 1221,
+   "w": 600,
+   "h": 344
+  },
+  "cursor-control": {
+   "title": "Cursor control",
+   "x": 896,
+   "y": 1581,
+   "w": 600,
+   "h": 318
+  },
+  "keys": {
+   "title": "Keys",
+   "x": 1512,
+   "y": 84,
+   "w": 740,
+   "h": 954
+  },
+  "other-layers": {
+   "title": "Other layers",
+   "x": 1512,
+   "y": 1054,
+   "w": 740,
+   "h": 736
+  },
+  "selected-keys": {
+   "title": "Selected keys",
+   "x": 2268,
+   "y": 84,
+   "w": 424,
+   "h": 779
+  },
+  "corners": {
+   "title": "Corners",
+   "x": 2268,
+   "y": 879,
+   "w": 424,
+   "h": 167
+  },
+  "spacing": {
+   "title": "Spacing",
+   "x": 2268,
+   "y": 1062,
+   "w": 424,
+   "h": 165
+  },
+  "number-row": {
+   "title": "Number row",
+   "x": 2268,
+   "y": 1243,
+   "w": 424,
+   "h": 137
+  },
+  "key-states": {
+   "title": "Key states",
+   "x": 2268,
+   "y": 1396,
+   "w": 424,
+   "h": 153
+  },
+  "landscape": {
+   "title": "Landscape",
+   "x": 2268,
+   "y": 1565,
+   "w": 424,
+   "h": 215
+  },
+  "gradient": {
+   "title": "Gradient",
+   "x": 2708,
+   "y": 84,
+   "w": 600,
+   "h": 274
+  },
+  "decals": {
+   "title": "Decals",
+   "x": 2708,
+   "y": 374,
+   "w": 600,
+   "h": 308
+  },
+  "key-press-effect": {
+   "title": "Key press effect",
+   "x": 2708,
+   "y": 698,
+   "w": 600,
+   "h": 364
+  },
+  "background-image": {
+   "title": "Background image",
+   "x": 2708,
+   "y": 1078,
+   "w": 600,
+   "h": 324
+  },
+  "borders-and-elevation": {
+   "title": "Borders and elevation",
+   "x": 2708,
+   "y": 1418,
+   "w": 600,
+   "h": 278
+  },
+  "auto-theme": {
+   "title": "Auto theme",
+   "x": 3324,
+   "y": 84,
+   "w": 600,
+   "h": 234
+  },
+  "toolbar": {
+   "title": "Toolbar",
+   "x": 3324,
+   "y": 334,
+   "w": 600,
+   "h": 282
+  },
+  "suggestion-bar": {
+   "title": "Suggestion bar",
+   "x": 3324,
+   "y": 632,
+   "w": 600,
+   "h": 286
+  },
+  "grids": {
+   "title": "Grids",
+   "x": 3324,
+   "y": 934,
+   "w": 600,
+   "h": 328
+  },
+  "emoji-panel": {
+   "title": "Emoji panel",
+   "x": 3324,
+   "y": 1278,
+   "w": 600,
+   "h": 300
+  },
+  "floating-button": {
+   "title": "Floating button",
+   "x": 3324,
+   "y": 1594,
+   "w": 600,
+   "h": 294
+  },
+  "fonts": {
+   "title": "Fonts",
+   "x": 3940,
+   "y": 84,
+   "w": 600,
+   "h": 324
+  },
+  "sound-and-haptics": {
+   "title": "Sound and haptics",
+   "x": 3940,
+   "y": 424,
+   "w": 600,
+   "h": 274
+  },
+  "trackpad": {
+   "title": "Trackpad",
+   "x": 3940,
+   "y": 714,
+   "w": 600,
+   "h": 286
+  },
+  "panel-heights": {
+   "title": "Panel heights",
+   "x": 3940,
+   "y": 1016,
+   "w": 600,
+   "h": 320
+  },
+  "handwriting": {
+   "title": "Handwriting",
+   "x": 3940,
+   "y": 1352,
+   "w": 600,
+   "h": 300
+  },
+  "shades-and-tints": {
+   "title": "Shades and tints",
+   "x": 3940,
+   "y": 1668,
+   "w": 600,
+   "h": 264
+  },
+  "all-settings": {
+   "title": "All settings",
+   "x": 4556,
+   "y": 84,
+   "w": 420,
+   "h": 1896
+  }
+ }
+}
