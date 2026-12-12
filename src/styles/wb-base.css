@@ -1,6 +1,7 @@
 /* Base rules, in the lowest layer so every app and wb rule outweighs them. Carried over from the bundle's reset, trimmed to what the app uses. */
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
 body { color: var(--wb-text); font: var(--wb-fs) / 1.35 var(--wb-sans); -webkit-font-smoothing: antialiased; }
+body, button, select, summary, input, a { cursor: pointer; }
 h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
 a { color: inherit; text-decoration: inherit; }
 ol, ul, menu { list-style: none; }

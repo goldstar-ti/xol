@@ -13,7 +13,7 @@
 .xo-cf > .wb-key { display: flex; align-items: center; justify-content: center; }
 .xo-spacing { display: grid; grid-template-columns: var(--xo-strip-w) minmax(0, 1fr); gap: var(--wb-pad-s); }
 .xo-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--xo-cell-gap) var(--wb-pad-s); }
-.xo-dot { position: absolute; width: var(--xo-dot); height: var(--xo-dot); box-sizing: border-box; padding: 0; border: var(--wb-border) solid var(--wb-text); border-radius: 50%; cursor: pointer; }
+.xo-dot { position: absolute; width: var(--xo-dot); height: var(--xo-dot); box-sizing: border-box; padding: 0; border: var(--wb-border) solid var(--wb-text); border-radius: 50%; }
 .xo-dot[aria-pressed="true"] { background: var(--wb-lime); }
 .xo-dot[aria-pressed="false"] { background: var(--wb-panel); }
 .xo-dot:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: var(--wb-rule-w); }
@@ -38,14 +38,14 @@
 .xo-parts input[type="color"] { width: var(--wb-control); height: var(--wb-bare); padding: 0; }
 .xo-parts input[type="range"] { width: var(--xo-range-w); }
 .xo-parts code { margin-inline-start: auto; font: var(--wb-fs-value) var(--wb-mono); }
-.xo-part { display: flex; flex: none; align-items: center; gap: var(--wb-gap-s); min-width: 0; padding: 0; border: 0; background-color: transparent; color: var(--wb-text); font-family: var(--wb-mono); font-size: var(--wb-fs-value); cursor: pointer; }
+.xo-part { display: flex; flex: none; align-items: center; gap: var(--wb-gap-s); min-width: 0; padding: 0; border: 0; background-color: transparent; color: var(--wb-text); font-family: var(--wb-mono); font-size: var(--wb-fs-value); }
 .xo-part[aria-pressed="true"] { font-weight: 700; }
 .xo-part[aria-pressed="false"] { font-weight: 400; }
 .xo-part > span:first-child { color: var(--wb-mute); font: 600 var(--wb-fs-cap) var(--wb-sans); text-transform: uppercase; }
 .xo-nr { display: flex; align-items: center; gap: var(--wb-pad-s); }
 .xo-nr-board { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--xo-nr-pad); min-width: 0; font: var(--wb-fs-cap) var(--wb-sans); text-align: center; }
 .xo-nr-keys { display: flex; flex-direction: column; gap: var(--xo-nr-pad); padding: var(--xo-nr-pad); border-radius: var(--wb-radius-s); background: var(--wb-hud); }
-.xo-nr-strip { height: var(--xo-nr-strip); padding: 0; border-radius: var(--wb-radius-s); background-color: transparent; font: var(--wb-fs-help) var(--wb-mono); letter-spacing: 0.2em; cursor: pointer; }
+.xo-nr-strip { height: var(--xo-nr-strip); padding: 0; border-radius: var(--wb-radius-s); background-color: transparent; font: var(--wb-fs-help) var(--wb-mono); letter-spacing: 0.2em; }
 .xo-nr-strip[data-state="default"] { border: var(--wb-head-rule) dashed var(--wb-accent); color: var(--wb-faint); }
 .xo-nr-strip[data-state="on"] { border: var(--wb-head-rule) solid var(--wb-accent); color: var(--wb-panel); }
 .xo-nr-strip[data-state="off"] { border: var(--wb-head-rule) dashed var(--wb-faint); color: var(--wb-faint); text-decoration: line-through; }
@@ -53,7 +53,7 @@
 .xo-nr-chips { display: flex; flex-direction: column; gap: var(--xo-nr-pad); }
 .xo-nr-sample { position: relative; display: flex; align-items: center; justify-content: center; }
 .xo-nr-sample small { position: absolute; top: var(--wb-rule-w); right: var(--wb-mark); font-size: var(--wb-fs-help); opacity: 0.7; }
-.xo-chip { width: 100%; height: var(--wb-btn-h); box-sizing: border-box; padding: 0 var(--wb-gap-s); border-radius: var(--wb-radius-s); font: 600 var(--wb-fs-cap) var(--wb-sans); white-space: nowrap; cursor: pointer; }
+.xo-chip { width: 100%; height: var(--wb-btn-h); box-sizing: border-box; padding: 0 var(--wb-gap-s); border-radius: var(--wb-radius-s); font: 600 var(--wb-fs-cap) var(--wb-sans); white-space: nowrap; }
 .xo-chip[data-state="default"] { border: var(--wb-head-rule) dashed var(--wb-accent-deep); background: var(--wb-panel); color: var(--wb-text); }
 .xo-chip[data-state="on"] { border: var(--wb-head-rule) solid var(--wb-accent-deep); background: var(--wb-accent); color: var(--wb-on-accent); }
 .xo-chip[data-state="off"] { border: var(--wb-head-rule) dashed var(--wb-accent-deep); background: var(--wb-panel); color: var(--wb-faint); text-decoration: line-through; }

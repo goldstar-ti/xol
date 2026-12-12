@@ -1,5 +1,6 @@
 // A pad and a sample screen. Drag on the pad and the pointer follows by the steps and speeds you set with the lime dots.
 import { useRef, useState, type PointerEvent } from 'react';
+import { toApp } from '../../lib/display';
 import { Pin, px, Readout, Spot, useSlide } from './kit';
 
 export const FIELDS = ['trackpad_pointer_speed', 'trackpad_scroll_speed', 'trackpad_step_x_dp', 'trackpad_step_y_dp'];
@@ -17,13 +18,13 @@ export function Trackpad() {
   const move = (e: PointerEvent) => {
     const g = grab.current;
     if (!g) return;
-    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    const dx = toApp(e.clientX - g.x), dy = toApp(e.clientY - g.y);
     setAt({ x: keep(g.from.x + travel(dx, sx.shown, ps.shown), SCREEN.w), y: keep(g.from.y + travel(dy, sy.shown, ps.shown), SCREEN.h), bar: keep(g.from.bar + travel(dy, sy.shown, ss.shown), BAR.h - BAR.thumb) });
   };
   const stop = () => { grab.current = null; };
   const cw = sx.shown * Z, ch = sy.shown * Z, thumb = BAR.y + at.bar + BAR.thumb / 2;
   return <div className="xo-scene xo-s-pad">
-    <div className="xo-pad" role="img" aria-label="Pad. Drag on it to move the pointer." style={{ left: px(PAD.x), top: px(PAD.y), width: px(PAD.w), height: px(PAD.h), backgroundSize: `${px(cw)} ${px(ch)}` }}
+    <div className="xo-pad" data-draw role="img" aria-label="Pad. Drag on it to move the pointer." style={{ left: px(PAD.x), top: px(PAD.y), width: px(PAD.w), height: px(PAD.h), backgroundSize: `${px(cw)} ${px(ch)}` }}
       onPointerDown={down} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} />
     <div className="xo-stepbox" style={{ left: px(CELL.x), top: px(CELL.y), width: px(cw), height: px(ch) }} />
     <div className="xo-screen" style={{ left: px(SCREEN.x), top: px(SCREEN.y), width: px(SCREEN.w), height: px(SCREEN.h) }}>

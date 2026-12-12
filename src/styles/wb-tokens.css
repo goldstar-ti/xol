@@ -22,11 +22,11 @@
   --wb-shadow: 0 6px 18px rgba(14, 26, 31, .12);
   --wb-sans: 'Figtree', system-ui, sans-serif;
   --wb-mono: 'Geist Mono', ui-monospace, monospace;
-  --wb-fs: 13px;               /* body. Values are 12 px mono, captions 11 px */
-  --wb-row: 24px;              /* field row height */
-  --wb-head: 26px;             /* section header inside a card */
-  --wb-card-bar: 34px;         /* card title bar */
-  --wb-control: 28px;          /* icon button and text button height */
+  --wb-fs: calc(13px * var(--wb-tscale, 1));               /* body. Values are 12 px mono, captions 11 px */
+  --wb-row: calc(24px * var(--wb-tscale, 1));              /* field row height */
+  --wb-head: calc(26px * var(--wb-tscale, 1));             /* section header inside a card */
+  --wb-card-bar: calc(16px * var(--wb-tscale, 1));   /* card title bar. The reference draws 34 px; PJ asked for a small one (P7.8), so this departs from it */
+  --wb-control: calc(28px * var(--wb-tscale, 1));          /* icon button and text button height */
   --wb-border: 2px;            /* card and button borders: deliberately heavy */
   --wb-radius: 4px;            /* controls */
   --wb-card-radius: 6px;

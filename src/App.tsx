@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { parse, saveFile, stamp } from './lib/io';
 import { clearRename, discardSaved, hasUnsaved, isSession, loadSaved, markSaved, mayLeave, rename, resume, saveDoc, snapshot, startAutosave, type Session } from './lib/session';
+import { hooks, listen } from './lib/shortcuts';
 import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { Canvas } from './ui/Canvas';
@@ -30,16 +31,8 @@ export default function App() {
     const warn = (e: BeforeUnloadEvent) => { if (hasUnsaved()) e.preventDefault(); };
     addEventListener('beforeunload', warn); return () => removeEventListener('beforeunload', warn);
   }, []);
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey)) return;
-      const k = e.key.toLowerCase();
-      if (k === 'z') { e.preventDefault(); e.shiftKey ? s.redo() : s.undo(); }
-      if (k === 'y') { e.preventDefault(); s.redo(); }
-      if (k === 's' && s.doc) { e.preventDefault(); save(s.doc.kind); }
-    };
-    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
-  });
+  useEffect(listen, []);
+  useEffect(() => { hooks.save = () => { if (s.doc) save(s.doc.kind); }; });
 
   return <div className="xo-app" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); open(e.dataTransfer.files[0]); }}>
     <main className="xo-shell">

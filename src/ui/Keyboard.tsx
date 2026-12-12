@@ -4,6 +4,7 @@
 // With the board focused: arrows move, Shift extends the range, Space toggles, Ctrl+A selects all, Escape clears, Delete removes, Alt+Left or Right slides.
 import { useMemo, useRef, useState } from 'react';
 import { css } from '../lib/colour';
+import { toApp } from '../lib/display';
 import { dropAt, place, vstep, type Metrics, type Rect } from '../lib/geom';
 import { between, order } from '../lib/ops';
 import type { Range } from './SelectBar';
@@ -18,7 +19,7 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, range = 'reading', ad
   const [drop, setDrop] = useState<[number, number] | null>(null);
   const [nav, setNav] = useState<{ a: string; f: string } | null>(null);     // anchor and focus of keyboard selection
   const [band, setBand] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const pt = (e: { clientX: number; clientY: number }) => { const b = box.current!.getBoundingClientRect(); return { x: (e.clientX - b.left) / zoom, y: (e.clientY - b.top) / zoom }; };
+  const pt = (e: { clientX: number; clientY: number }) => { const b = box.current!.getBoundingClientRect(); return { x: toApp(e.clientX - b.left) / zoom, y: toApp(e.clientY - b.top) / zoom }; };
 
   const over = (e: React.DragEvent) => { if (!onDropNew) return; e.preventDefault(); const p = pt(e); setDrop(dropAt(rects, H, p.x, p.y)); };
   const dropNew = (e: React.DragEvent) => { if (!onDropNew || !drop) return; e.preventDefault(); onDropNew(...drop); setDrop(null); };

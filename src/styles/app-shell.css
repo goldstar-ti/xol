@@ -12,7 +12,7 @@
 .xo-bar .wb-btn svg { width: var(--wb-icon-m); height: var(--wb-icon-m); }
 .xo-brand { margin-inline: var(--wb-gap-s); font-weight: 800; font-size: var(--xo-brand-fs); letter-spacing: 0.04em; }
 .xo-brand span { color: var(--wb-accent-deep); }
-.xo-file { border: 0; background-color: transparent; color: var(--wb-mute); font: var(--wb-fs-value) var(--wb-mono); cursor: pointer; }
+.xo-file { border: 0; background-color: transparent; color: var(--wb-mute); font: var(--wb-fs-value) var(--wb-mono); }
 .xo-note { color: var(--wb-mute); font: var(--wb-fs-value) var(--wb-mono); }
 .xo-cap { margin-inline: var(--wb-gap-s); color: var(--wb-mute); font-size: var(--wb-fs-cap); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .xo-find { flex: 1; min-width: 0; border: 0; outline: 0; background-color: transparent; color: var(--wb-text); font-family: var(--wb-sans); font-size: var(--wb-fs); }
@@ -25,4 +25,3 @@
 .xo-item[aria-current] { background-color: var(--wb-sel); font-weight: 700; }
 .xo-item > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .xo-item > small { color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-mono); white-space: nowrap; }
-button.xo-item { cursor: pointer; }

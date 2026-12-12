@@ -1,5 +1,6 @@
 // The colour stops of a gradient on one bar. Drag a stop along it to reorder, drag it well off to remove it, click the bar to add one.
 import { useState } from 'react';
+import { toApp } from '../../lib/display';
 import { Field } from '../Field';
 import { Handle } from '../wb';
 import { px } from './kit';
@@ -22,7 +23,7 @@ export function Stops({ g, set }: { g: Gradient; set(colors: number[]): void }) 
   };
   return <>
     <div className="xo-gbar" style={{ width: px(BAR.w), background: bar }} title="Click the bar to add a stop"
-      onClick={e => { if (e.target === e.currentTarget) set(addStop(g.colors, (e.clientX - e.currentTarget.getBoundingClientRect().left) / BAR.w)); }}>
+      onClick={e => { if (e.target === e.currentTarget) set(addStop(g.colors, toApp(e.clientX - e.currentTarget.getBoundingClientRect().left) / BAR.w)); }}>
       {g.colors.map((_, i) => <Handle key={i} label={`Colour stop ${i + 1}`} left={`${frac(i) * 100}%`} onDrag={drag(i)} onEnd={end(i)} />)}
     </div>
     <p className="xo-gnote">Drag a stop along the bar. Drag it off to remove it. Click the bar to add one, up to {STOPS.max}.</p>

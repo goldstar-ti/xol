@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCanvas } from '../lib/canvas';
 import * as ops from '../lib/ops';
+import { hooks, SHORTCUTS } from '../lib/shortcuts';
 import { cur, useStore } from '../lib/store';
 import { useView } from '../lib/view';
 import { label } from './Field';
@@ -25,7 +26,9 @@ const reveal = (id: string) => { const e = REGISTRY.find(x => x.id === id)!; use
 
 function find(q: string): Hit[] {
   const s = useStore.getState(), doc = s.doc, text = q.trim().toLowerCase();
-  if (!doc || !text) return [];
+  if (!text) return [];
+  const actions = SHORTCUTS.filter(a => a.id !== 'redo-y' && a.title.toLowerCase().includes(text)).map(a => ({ id: a.id, text: a.title, kind: 'Action', go: a.run }));
+  if (!doc) return actions;
   const widgets = REGISTRY.filter(e => e.when(doc) && titleOf(e, s).toLowerCase().includes(text))
     .map(e => ({ id: e.id, text: titleOf(e, s), kind: 'Widget', go: () => reveal(e.id) }));
   const settings = doc.kind !== 'config' ? [] : findSettings(text).slice(0, 8)
@@ -37,7 +40,7 @@ function find(q: string): Hit[] {
     seen.add(name);
     return [{ id: a, text: name, kind: 'Key', go: () => { s.set({ sel: [a] }); reveal('keyboard'); } }];
   }).slice(0, 8);
-  return [...widgets, ...settings, ...keys];
+  return [...widgets, ...settings, ...keys, ...actions];
 }
 
 export function CommandBar() {
@@ -45,8 +48,7 @@ export function CommandBar() {
   useStore(s => s.doc);
   const hits = open ? find(q) : [];
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.current?.focus(); input.current?.select(); } };
-    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+    hooks.find = () => { input.current?.focus(); input.current?.select(); };
   }, []);
   const pick = (h: Hit) => { h.go(); setQ(''); setOpen(false); };
   return <div className="xo-bar xo-command">

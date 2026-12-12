@@ -12,7 +12,7 @@
 .xo-ring { fill: none; stroke: var(--wb-lime); stroke-width: var(--xo-f-ring-w); stroke-dasharray: var(--xo-f-dash) var(--xo-f-dash); }
 .xo-stem { stroke: var(--wb-lime); stroke-width: var(--wb-head-rule); }
 .xo-word { position: absolute; width: var(--xo-f-word-w); height: var(--xo-f-word-h); box-sizing: border-box; border-radius: var(--wb-radius-s); background: var(--wb-hud); box-shadow: var(--wb-shadow); pointer-events: none; }
-.xo-pad { position: absolute; border-radius: var(--xo-f-pad-r); background-color: var(--wb-ink); background-image: linear-gradient(var(--wb-mute) var(--wb-rule-w), transparent var(--wb-rule-w)), linear-gradient(90deg, var(--wb-mute) var(--wb-rule-w), transparent var(--wb-rule-w)); cursor: crosshair; touch-action: none; }
+.xo-pad { position: absolute; border-radius: var(--xo-f-pad-r); background-color: var(--wb-ink); background-image: linear-gradient(var(--wb-mute) var(--wb-rule-w), transparent var(--wb-rule-w)), linear-gradient(90deg, var(--wb-mute) var(--wb-rule-w), transparent var(--wb-rule-w)); touch-action: none; }
 .xo-stepbox { position: absolute; box-sizing: border-box; border: var(--wb-head-rule) dashed var(--wb-lime); pointer-events: none; }
 .xo-screen { position: absolute; box-sizing: border-box; overflow: hidden; border: var(--wb-border) solid var(--wb-text); border-radius: var(--wb-card-radius); background: var(--wb-panel); }
 .xo-pointer { position: absolute; width: var(--xo-f-pointer); height: var(--xo-f-pointer); border-radius: 50%; background: var(--wb-text); transform: translate(-50%, -50%); }
@@ -36,7 +36,7 @@
 .xo-end0, .xo-end1 { position: absolute; top: var(--xo-f-end-y); }
 .xo-end0 { left: var(--xo-f-pulse-x); }
 .xo-end1 { left: calc(var(--xo-f-pulse-x) + var(--xo-f-pulse-w)); transform: translateX(-100%); }
-.xo-sheet { position: absolute; box-sizing: border-box; border: var(--wb-border) solid var(--wb-text); border-radius: var(--xo-f-sheet-r); background: var(--wb-panel); cursor: crosshair; touch-action: none; }
+.xo-sheet { position: absolute; box-sizing: border-box; border: var(--wb-border) solid var(--wb-text); border-radius: var(--xo-f-sheet-r); background: var(--wb-panel); touch-action: none; }
 .xo-sheetsvg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .xo-pencolour { position: absolute; display: flex; flex-direction: column; gap: var(--wb-gap-s); top: var(--xo-f-top); left: var(--xo-f-pen-x); width: var(--xo-f-pen-w); }
 .xo-penrow { display: flex; align-items: center; gap: var(--wb-gap-s); }

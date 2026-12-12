@@ -57,7 +57,7 @@
 .xo-ticks { position: absolute; inset: 0; overflow: hidden; }
 .xo-spacebar, .xo-backkey { --wb-key-w: 100%; --wb-key-h: var(--xo-ck-h); }
 .xo-ptabs { position: absolute; top: var(--xo-tab-top); left: var(--xo-stack-x); display: flex; gap: var(--wb-gap-s); }
-.xo-ptab { height: var(--wb-btn-h); padding: 0 var(--wb-pad); border-style: solid; border-width: var(--wb-head-rule); border-radius: var(--wb-radius-s); font: var(--wb-fs-cap) var(--wb-sans); cursor: pointer; }
+.xo-ptab { height: var(--wb-btn-h); padding: 0 var(--wb-pad); border-style: solid; border-width: var(--wb-head-rule); border-radius: var(--wb-radius-s); font: var(--wb-fs-cap) var(--wb-sans); }
 .xo-ptab[aria-selected="false"] { border-color: var(--wb-faint); background-color: transparent; color: var(--wb-panel); }
 .xo-ptab[aria-selected="true"] { border-color: var(--wb-accent-deep); background-color: var(--wb-accent); color: var(--wb-text); }
 .xo-pstack { position: absolute; bottom: 0; left: var(--xo-stack-x); width: var(--xo-stack-w); }

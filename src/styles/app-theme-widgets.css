@@ -39,8 +39,8 @@
 .xo-g-angle { top: var(--xo-g-angle-y); left: var(--xo-g-angle-x); transform: translateX(-50%); }
 .xo-g-side { position: absolute; top: var(--xo-g-side-y); left: var(--xo-g-side-x); display: flex; flex-direction: column; gap: var(--xo-g-gap); width: var(--xo-g-side-w); }
 .xo-g-empty { align-items: flex-start; }
-.xo-gbar { position: relative; flex: none; box-sizing: border-box; height: var(--xo-g-bar-h); border: var(--wb-border) solid var(--wb-text); border-radius: var(--wb-radius); cursor: copy; }
-.xo-gbar .wb-handle { top: calc(100% + var(--xo-g-stop-y)); cursor: grab; }
+.xo-gbar { position: relative; flex: none; box-sizing: border-box; height: var(--xo-g-bar-h); border: var(--wb-border) solid var(--wb-text); border-radius: var(--wb-radius); }
+.xo-gbar .wb-handle { top: calc(100% + var(--xo-g-stop-y)); }
 .xo-gnote { margin: 0; color: var(--wb-mute); font: var(--wb-fs-cap) / var(--wb-note-lh) var(--wb-mono); }
 .xo-gcolours { display: flex; flex-wrap: wrap; gap: var(--wb-gap-s); }
 .xo-gcolour { display: flex; align-items: center; gap: var(--wb-mark); }

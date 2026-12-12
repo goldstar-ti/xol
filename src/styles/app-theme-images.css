@@ -4,7 +4,7 @@
 .xo-s-decals { --xo-tw-h: 270px; }
 .xo-s-photo { --xo-tw-h: 286px; }
 .xo-d-grid { position: absolute; top: var(--xo-d-grid-y); left: var(--xo-tw-pad); }
-.xo-decal { position: absolute; aspect-ratio: 1; object-fit: contain; cursor: pointer; user-select: none; }
+.xo-decal { position: absolute; aspect-ratio: 1; object-fit: contain; user-select: none; }
 .xo-dsel { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
 .xo-dsel .wb-handle { pointer-events: auto; }
 .xo-dturn { position: absolute; inset: 0; box-sizing: border-box; border: var(--wb-head-rule) dashed var(--wb-lime); }

@@ -1,5 +1,6 @@
 // Slide along the space bar, or away from backspace, and watch a caret move through a sample line. Drag a lime dot to set how far each step is.
 import { useRef, useState, type PointerEvent } from 'react';
+import { toApp } from '../../lib/display';
 import { look, STATES } from './KeyStates';
 import { Pin, px, Readout, Spot, useSlide } from './kit';
 import { usePreview } from '../../lib/preview';
@@ -28,7 +29,7 @@ export function Cursor() {
   const step = useSlide('space_cursor_step_dp', 1 / Z), speed = useSlide('space_cursor_top_speed', 1 / (2 * Z * step.shown));
   const ch = useSlide('backspace_char_step_dp', -1 / Z), wd = useSlide('backspace_word_step_dp', -1 / Z);
   const down = (e: PointerEvent) => { e.currentTarget.setPointerCapture(e.pointerId); grab.current = { x: e.clientX, from: at }; };
-  const slide = (e: PointerEvent, to: (from: number, d: number) => number) => { if (grab.current) setAt(to(grab.current.from, e.clientX - grab.current.x)); };
+  const slide = (e: PointerEvent, to: (from: number, d: number) => number) => { if (grab.current) setAt(to(grab.current.from, toApp(e.clientX - grab.current.x))); };
   const stop = () => { grab.current = null; };
   const nudge = (d: number) => (e: React.KeyboardEvent) => { if (e.key === 'ArrowLeft') setAt(a => bound(a - d, SAMPLE.length)); if (e.key === 'ArrowRight') setAt(a => bound(a + d, SAMPLE.length)); };
   const stepPx = step.shown * Z, top = START + 2 * speed.shown * stepPx;

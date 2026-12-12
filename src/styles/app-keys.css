@@ -8,8 +8,8 @@
 .xo-lp-row { display: flex; align-items: center; gap: var(--wb-gap-s); }
 .xo-strip { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-s); min-width: 0; min-height: var(--wb-control); }
 .xo-cell { display: inline-flex; align-items: center; justify-content: center; min-width: var(--wb-control); height: var(--wb-control); box-sizing: border-box; padding: 0 var(--wb-gap-s); border-radius: var(--wb-radius); background: var(--wb-panel); font: var(--wb-fs-value) var(--wb-mono); touch-action: none; }
-.xo-cell:not(.xo-cell-add) { border: var(--wb-border) solid var(--wb-ink); color: var(--wb-text); cursor: grab; }
-.xo-cell-add { border: var(--wb-border) dashed var(--wb-faint); color: var(--wb-mute); cursor: pointer; }
+.xo-cell:not(.xo-cell-add) { border: var(--wb-border) solid var(--wb-ink); color: var(--wb-text); }
+.xo-cell-add { border: var(--wb-border) dashed var(--wb-faint); color: var(--wb-mute); }
 .xo-cell-input { width: auto; flex: 1; }
 .xo-flick { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: var(--wb-key-h); align-items: center; justify-items: center; gap: var(--wb-gap-s); }
 .xo-flick > .wb-key { display: flex; align-items: center; justify-content: center; }

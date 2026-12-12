@@ -8,12 +8,10 @@ export function layoutCheck(where, n) {
     n['button borders']++;
     if (parseFloat(getComputedStyle(b).borderTopWidth) === 0) out.push(`${where}: ${name(b)} "${b.textContent.trim()}" has no border, so it reads as bare text`);
   }
-  const grab = /^(grab|grabbing|move|[a-z]+-resize)$/;
-  for (const e of document.body.querySelectorAll('*')) {   // cursor inherits, so judge only the element that sets it; the keys on the board are moved by the board's own arrow keys
-    const c = getComputedStyle(e).cursor;
-    if (!grab.test(c) || e.closest('.xo-board') || (e.parentElement && getComputedStyle(e.parentElement).cursor === c)) continue;
+  for (const e of document.body.querySelectorAll('*')) {   // every pointer drag sets touch-action: none, which does not inherit; the board moves its keys by its own arrow keys, and a free-drawing surface (data-draw) has no keyboard form
+    if (getComputedStyle(e).touchAction !== 'none' || e.closest('.xo-board, [data-draw]')) continue;
     n['drag handles']++;
-    if (e.tagName !== 'BUTTON' || !e.getAttribute('aria-label')) out.push(`${where}: ${name(e)} has cursor ${c} but is not a button with an aria-label, so the keyboard cannot use it`);
+    if (e.tagName !== 'BUTTON' || !e.getAttribute('aria-label')) out.push(`${where}: ${name(e)} takes a pointer drag (touch-action: none) but is not a button with an aria-label, so the keyboard cannot use it`);
   }
   for (const e of document.body.querySelectorAll('*')) {
     if (!/hidden|clip/.test(getComputedStyle(e).overflowX) || e.scrollWidth <= e.clientWidth + 1) continue;

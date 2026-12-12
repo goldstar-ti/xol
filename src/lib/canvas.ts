@@ -65,7 +65,8 @@ export function pack(width: number, cards: (Item & { fixed?: Box })[]): Record<s
   const placed: Box[] = [];
   // At the designed width every designed card keeps its spot, and is then fixed like a pinned one, so a card
   // the arrangement has no spot for packs into the room left over instead of starting past the last column.
-  const atHome = (c: Item) => width >= SCREEN && !!designed[c.id];
+  // Wider than the designed screen plus one more column (zoomed out), the room is packed instead, so it fills.
+  const room = SCREEN + Math.min(...cards.map(c => home[c.id].w)) + GAP, atHome = (c: Item) => width >= SCREEN && width < room && !!designed[c.id];
   for (const c of cards) { const f = c.fixed ?? (atHome(c) ? home[c.id] : undefined); if (f) { out[c.id] = f; placed.push(f); } }
   const rest = cards.filter(c => !c.fixed && !atHome(c));
   const pos = (id: string) => { const i = reading.indexOf(id); return i < 0 ? reading.length : i; };

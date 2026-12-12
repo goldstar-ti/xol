@@ -11,7 +11,7 @@
 }
 .wb-intro { color: var(--wb-mute); font-size: var(--wb-fs-value); line-height: 1.45; }
 .wb-dialog {
-  width: min(var(--wb-dialog-w), calc(100vw - var(--wb-gap) * 2)); max-height: calc(100dvh - var(--wb-gap) * 2); box-sizing: border-box;
+  width: min(var(--wb-dialog-w), calc(100vw / var(--wb-zoom, 1) - var(--wb-gap) * 2)); max-height: calc(100dvh / var(--wb-zoom, 1) - var(--wb-gap) * 2); box-sizing: border-box;
   padding: var(--wb-gap-l); border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-card-radius);
   background: var(--wb-panel); box-shadow: var(--wb-shadow); color: var(--wb-text); overflow: auto;
 }

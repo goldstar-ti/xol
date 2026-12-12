@@ -46,6 +46,13 @@ describe('Workbench and app CSS', () => {
   it('has no raw px value outside a custom property definition', () => {
     expect(hits(/^(wb|app)-.*\.css$/, /\d(px)\b/, /--[\w-]+\s*:[^;}]*/g)).toEqual([]);
   });
+  // PJ: pointer everywhere except a text box (text), help and a resize edge. `body` sets pointer and the rest inherit it.
+  it('sets only the cursors the display rule allows', () => {
+    const app = [['src/app.css', readFileSync('src/app.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')] as const, ...files(/^(wb|app)-.*\.css$/)];
+    const bad = app.flatMap(([f, css]) => css.split('\n').flatMap((line, i) => [...line.matchAll(/cursor:\s*([^;}]+)/g)].filter(m => !/^(pointer|text|help|nwse-resize|row-resize)$/.test(m[1].trim())).map(m => `${f}:${i + 1} cursor: ${m[1].trim()}`)));
+    expect(bad).toEqual([]);
+    expect(app.flatMap(([, css]) => [...css.matchAll(/cursor:\s*pointer/g)]).length).toBe(1);
+  });
   it('has no NOBBIE class or token in app.css or any app or wb file', () => {
     const old = new RegExp(`\\.${'ng'}-|--${'nb'}-`);   // spelt in pieces so a sweep for the old names finds nothing here
     expect(hits(/^(app|wb)-.*\.css$/, old)).toEqual([]);

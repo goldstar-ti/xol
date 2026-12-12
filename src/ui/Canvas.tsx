@@ -1,4 +1,5 @@
 import { Children, isValidElement, useEffect, useState, useRef, type ReactElement, type ReactNode } from 'react';
+import { toApp } from '../lib/display';
 import { clamp, dropped, pack, shift, STEP, useCanvas, type Box, type Mode } from '../lib/canvas';
 import { Icon } from './Icon';
 import { IconBtn } from './wb';
@@ -35,7 +36,7 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
   };
   const move = (p: WidgetProps) => (e: React.PointerEvent) => {
     const d = drag.current; if (!d || d.id !== p.id) return;
-    setLive(l => ({ ...l, [p.id]: shift(d.from, d.mode, e.clientX - d.px, e.clientY - d.py) }));
+    setLive(l => ({ ...l, [p.id]: shift(d.from, d.mode, toApp(e.clientX - d.px), toApp(e.clientY - d.py)) }));
   };
   const end = (p: WidgetProps) => () => {
     const d = drag.current; if (!d || d.id !== p.id) return;

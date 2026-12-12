@@ -15,8 +15,8 @@ export function RowHandles({ layer, m, bands, zoom, writable, onSet, children }:
   const handle = (b: Band, top?: number) => {
     const why = b.from === 'theme' ? 'The open theme sets this height. Change it in the theme.' : !writable ? 'Open a backup to change row heights.' : '';
     return <div className={top === undefined ? 'xo-edge xo-edge-end' : 'xo-edge'} style={top === undefined ? undefined : { top }}>
-      {why ? <button className="wb-handle" disabled aria-label={`${b.name} height`} title={why} style={{ left: EDGE }} />
-        : <Handle label={`${b.name} height, ${Math.round(b.dp)} dp. Drag, or press an arrow key.`} left={EDGE}
+      {why ? <button className="wb-handle" data-resize disabled aria-label={`${b.name} height`} title={why} style={{ left: EDGE }} />
+        : <Handle label={`${b.name} height, ${Math.round(b.dp)} dp. Drag, or press an arrow key.`} left={EDGE} resize
           onDrag={(_, dy) => { const v = at.current[b.key] = dragDp(b.key, at.current[b.key] ?? b.dp, dy, zoom); onSet(b.key, v); }} onEnd={() => { delete at.current[b.key]; }} />}
     </div>;
   };

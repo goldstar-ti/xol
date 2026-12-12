@@ -37,7 +37,7 @@
 .xo-pw-notes { top: var(--xo-pw-note-y); left: var(--xo-pw-chips-x); }
 .xo-pw-gnotes { top: var(--xo-pw-gnote-y); left: calc(var(--xo-pw-list-w) + var(--wb-gap) + var(--xo-pw-chips-x)); }
 .xo-pw-list { position: absolute; top: var(--xo-pw-chips-x); left: var(--xo-pw-chips-x); display: flex; flex-direction: column; width: var(--xo-pw-list-w); }
-.xo-pw-item { display: flex; align-items: center; gap: var(--wb-pad-s); height: var(--xo-pw-item-h); box-sizing: border-box; padding: 0 var(--wb-pad-s); border-width: var(--wb-border); border-style: solid; border-radius: var(--wb-radius-s); color: var(--wb-text); font: var(--wb-fs-cap) var(--wb-sans); cursor: pointer; }
+.xo-pw-item { display: flex; align-items: center; gap: var(--wb-pad-s); height: var(--xo-pw-item-h); box-sizing: border-box; padding: 0 var(--wb-pad-s); border-width: var(--wb-border); border-style: solid; border-radius: var(--wb-radius-s); color: var(--wb-text); font: var(--wb-fs-cap) var(--wb-sans); }
 .xo-pw-item > b { flex: 1; text-align: left; }
 .xo-pw-item:not([aria-pressed="true"]) { border-color: transparent; background-color: transparent; }
 .xo-pw-item:not([aria-pressed="true"]) > span { color: var(--wb-mute); }
