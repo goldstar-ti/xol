@@ -16,7 +16,7 @@ export default function Gallery() {
         <IconBtn bare icon="pin" label="Pin Controls" /><IconBtn bare icon="eye-off" label="Hide Controls" />
       </header>
       <Head title="Buttons" note="icons need a tooltip"><Tag>3</Tag></Head>
-      <Row label="Actions"><IconBtn icon="undo" label="Undo" /><IconBtn icon="reset" label="Reset" /><button className="wb-btn" aria-pressed={on} onClick={() => setOn(!on)}>Pressed</button></Row>
+      <Row label="Actions"><IconBtn icon="undo" label="Undo" /><IconBtn icon="reset" label="Reset" /><button className="wb-btn" aria-pressed={on} onClick={() => setOn(!on)}>Pressed</button><button className="wb-btn wb-btn-primary">Save backup</button><button className="wb-btn" disabled>Disabled</button></Row>
       <Row label="Mode" set><Seg label="Mode" options={['Long press', 'Multitap']} value={mode} onChange={setMode} /></Row>
       <Head title="Fields" />
       <Row label="Output"><input className="wb-input" aria-label="Output" placeholder="Default" /></Row>

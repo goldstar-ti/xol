@@ -1,9 +1,9 @@
 // file: src/ui/Phone.tsx
-// A phone-sized frame with the keyboard docked at the bottom, an orientation toggle and zoom.
+// A phone-sized frame with the keyboard docked at the bottom and zoom. The top bar owns the orientation.
 // Fit measures the pane and the layout, so a tall layout opens whole instead of cut off.
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DEVICES, metrics, place, type Metrics } from '../lib/geom';
-import { Icon } from './Icon';
+import { useView } from '../lib/view';
 import type { Layer, Pref, Theme } from '../lib/types';
 
 type Mode = 'fit' | 'phone' | 'width' | number;
@@ -11,8 +11,8 @@ const CHOICES: [Mode, string][] = [['fit', 'Fit keyboard'], ['phone', 'Fit phone
 type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; children: (m: Metrics, zoom: number) => ReactNode };
 
 export function Phone({ layer, theme, settings, children }: Props) {
-  const [side, setSide] = useState<'portrait' | 'landscape'>('portrait'), [mode, setMode] = useState<Mode>('fit'), [room, setRoom] = useState({ w: 0, h: 0 });
-  const view = useRef<HTMLDivElement>(null), dev = DEVICES[side], other = side === 'portrait' ? 'landscape' : 'portrait';
+  const side = useView(v => v.side), [mode, setMode] = useState<Mode>('fit'), [room, setRoom] = useState({ w: 0, h: 0 });
+  const view = useRef<HTMLDivElement>(null), dev = DEVICES[side];
   const m = useMemo(() => metrics(settings, theme, dev.W), [settings, theme, dev.W]), H = useMemo(() => place(layer, m).H, [layer, m]);
 
   useLayoutEffect(() => {                                   // the room left in the pane after its real padding and the frame's border
@@ -31,7 +31,6 @@ export function Phone({ layer, theme, settings, children }: Props) {
 
   return <>
     <div className="xo-cluster">
-      <button className="ng-icon-btn" title={`Show ${other}`} aria-label={`Show ${other}`} onClick={() => setSide(other)}><Icon id="rotate-icon" /></button>
       {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} className={`ng-btn ng-btn-sm ${v === mode ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => setMode(v)}>{label}</button>)}
     </div>
     <div ref={view} className="xo-phone-view">

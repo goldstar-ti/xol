@@ -3,18 +3,19 @@ import { useMemo, useState } from 'react';
 import catalog from '../schema/settings.catalog.json';
 import { useStore } from '../lib/store';
 import type { Field as F } from '../lib/types';
+import { useView } from '../lib/view';
 import { Field, label } from './Field';
 
 type Row = { k: string; t: string; g: string; p: string };
 const ROWS = catalog as Row[], HELP = 'https://wmkeyboard.pages.dev/reference/settings/';
 const SECRET = /(_key|token|secret|password|passphrase)$/, HIDDEN = new Set(['custom_layouts', 'custom_themes']);
+export const findSettings = (q: string) => ROWS.filter(r => !HIDDEN.has(r.k) && !SECRET.test(r.k) && r.k.includes(q.toLowerCase().replace(/ /g, '_')));
 const CONTROL: Record<string, F['t']> = { boolean: 'bool', int: 'int', long: 'int', float: 'float', string: 'text', stringSet: 'json' };
 
 export function SettingsBrowser() {
-  const s = useStore(), [q, setQ] = useState(''), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look'), [changed, setChanged] = useState(false);
+  const s = useStore(), q = useView(v => v.find), setFind = useView(v => v.set), setQ = (find: string) => setFind({ find }), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look'), [changed, setChanged] = useState(false);
   const set = s.doc?.settings, base = s.base?.settings;    // the objects themselves, so the memo below survives a render
-  const rows = useMemo(() => ROWS.filter(r => !HIDDEN.has(r.k) && !SECRET.test(r.k)
-    && (!q || r.k.includes(q.toLowerCase().replace(/ /g, '_'))) && (!changed || set?.[r.k] !== base?.[r.k])), [q, changed, set, base]);
+  const rows = useMemo(() => findSettings(q).filter(r => !changed || set?.[r.k] !== base?.[r.k]), [q, changed, set, base]);
   if (s.doc?.kind !== 'config') return <p className="ng-empty">Open a .wmconfig.json backup to browse settings.</p>;
   const groups = [...new Set(rows.map(r => r[by] || 'Other'))].sort(), shown = q || changed ? rows.slice(0, 150) : rows.filter(r => (r[by] || 'Other') === open);
 

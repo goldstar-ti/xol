@@ -13,7 +13,8 @@
 .wb-btn { height: var(--wb-control); }
 .wb-seg { display: inline-flex; gap: var(--wb-gap-s); }
 .wb-seg button { height: var(--wb-btn-h); font-size: var(--wb-fs-cap); border-radius: var(--wb-radius-s); }
-.wb-btn[aria-pressed="true"], .wb-seg button[aria-pressed="true"] { background: var(--wb-accent); border-color: var(--wb-accent-deep); color: var(--wb-on-accent); }
+.wb-btn[aria-pressed="true"], .wb-seg button[aria-pressed="true"], .wb-btn-primary { background: var(--wb-accent); border-color: var(--wb-accent-deep); color: var(--wb-on-accent); }
+.wb-btn:disabled, .wb-icon:disabled, .wb-icon-bare:disabled { opacity: 0.5; cursor: default; }
 .wb-btn:focus-visible, .wb-seg button:focus-visible, .wb-icon:focus-visible, .wb-icon-bare:focus-visible, .wb-help:focus-visible, .wb-toggle:focus-visible, .wb-handle:focus-visible, .wb-input:focus-visible, .wb-step:focus-visible {
   outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: 1px;
 }

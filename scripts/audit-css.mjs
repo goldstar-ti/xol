@@ -1,6 +1,6 @@
 // file: scripts/audit-css.mjs
 // Fails when a declaration in src/app.css is overridden by another rule. Serves dist/ under /xol/,
-// opens each fixture and tab in headless Chrome, and checks every app declaration against computed style.
+// opens each fixture on the one screen, with every hidden card shown, in headless Chrome, and checks every app declaration against computed style.
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -28,7 +28,7 @@ const rules = readFileSync('src/app.css', 'utf8').split('\n').flatMap((text, i) 
   return split(m[1], ',').map(selector => ({ line: i + 1, selector, decls }));
 });
 
-const counters = ['stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'ghost buttons', 'inspector sweeps', 'settle samples'];
+const counters = ['stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'inspector sweeps', 'settle samples'];
 const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
 const ghostOk = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- ghost `([^`]+)`/gm)].map(m => m[1]);
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
@@ -70,18 +70,14 @@ function probe(rules, fixtures, ghostOk, counters, layoutCheck, settleCheck, spa
       input.files = dt.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
       await wait(300);
-      for (const tab of ['Layouts', 'Themes', 'Settings', 'Changes']) {
-        document.querySelector(`nav button[aria-label="${tab}"]`).click();
-        await wait(300);
-        sweep('start');
-      }
-      document.querySelector('nav button[aria-label="Layouts"]').click();
+      for (let b; (b = document.querySelector('.xo-shelf button'));) { b.click(); await wait(50); }
       await wait(300);
+      sweep('start');
       const keys = [...document.querySelectorAll('.xo-key')], selected = [], press = (el, o) => ['pointerdown', 'pointerup'].forEach(t => el?.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1, ...o })));
       for (const [k, el, o] of keys.length ? [[1, keys[0], {}], [2, keys[1], { ctrlKey: true }]] : []) {
         press(el, o); await wait(300);
         if (el) selected.push(k);
-        if (!/selected/.test(document.querySelector('.xo-widget-body h2')?.textContent ?? '')) layout.add(`start: ${f} did not select ${k} key for the Inspector sweep`);
+        if (![...document.querySelectorAll('.xo-widget-body h2')].some(h => /selected/.test(h.textContent))) layout.add(`start: ${f} did not select ${k} key for the Inspector sweep`);
         sweep('start');
       }
       if (keys.length && selected.length < 2) layout.add(`start: ${f} has ${keys.length} keys, so the Inspector sweep needs two`);
@@ -90,8 +86,6 @@ function probe(rules, fixtures, ghostOk, counters, layoutCheck, settleCheck, spa
       const names = [...document.querySelectorAll('button[aria-expanded]')].find(b => b.textContent === 'Name options');
       if (names) { names.click(); await wait(300); sweep('start'); names.click(); await wait(100); } else layout.add(`start: ${f} has no Name options button for the dialog sweep`);
       if (f === fixtures[0]) {
-        document.querySelector('nav button[aria-label="Layouts"]').click();
-        await wait(300);
         (await settleCheck('start', n)).forEach(m => layout.add(m));
       }
     }

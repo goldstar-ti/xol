@@ -4,19 +4,14 @@ import { parse, saveFile, stamp } from './lib/io';
 import { clearRename, discardSaved, hasUnsaved, isSession, loadSaved, markSaved, mayLeave, rename, resume, saveDoc, snapshot, startAutosave, type Session } from './lib/session';
 import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
-import { Changes } from './ui/Changes';
+import { Canvas } from './ui/Canvas';
 import { useConfirm } from './ui/Confirm';
 import { HeaderBar } from './ui/HeaderBar';
-import { LayoutEditor } from './ui/LayoutEditor';
-import { SettingsBrowser } from './ui/SettingsBrowser';
-import { ThemeEditor } from './ui/ThemeEditor';
+import { cards } from './ui/registry';
 
-const TABS = { Layouts: LayoutEditor, Themes: ThemeEditor, Settings: SettingsBrowser, Changes } as const;
-const ICONS = { Layouts: 'layouts-icon', Themes: 'themes-icon', Settings: 'settings-icon', Changes: 'changes-icon' };
 export default function App() {
-  const s = useStore(), [tab, setTab] = useState<keyof typeof TABS>('Layouts'), [err, setErr] = useState(''), input = useRef<HTMLInputElement>(null);
+  const s = useStore(), [err, setErr] = useState(''), input = useRef<HTMLInputElement>(null);
   const [offer, setOffer] = useState<Session>(), [mode, setMode] = useState(localStorage.getItem('xol-mode') ?? 'light');
-  const Tab = TABS[tab];
   const [confirm, ask] = useConfirm();
   const open = async (f?: File) => {
     if (!f) return;
@@ -47,11 +42,6 @@ export default function App() {
   });
 
   return <div className="xo-app" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); open(e.dataTransfer.files[0]); }}>
-    <nav className="xo-rail">
-      <strong>WMKS</strong>
-      {(Object.keys(TABS) as (keyof typeof TABS)[]).map(t => <button key={t} title={t} aria-label={t} aria-pressed={t === tab} aria-current={t === tab ? 'page' : undefined} className="ng-icon-btn" onClick={() => setTab(t)}>
-        <svg width="20" height="20" aria-hidden="true"><use href={`${import.meta.env.BASE_URL}icons.svg#${ICONS[t]}`} /></svg></button>)}
-    </nav>
     <main>
       <input ref={input} type="file" accept=".json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; open(f); }} />
       <HeaderBar onOpen={() => input.current!.click()} onSave={save} onSaveSession={saveSession} onRename={rename} mode={mode} setMode={setMode} />
@@ -61,7 +51,7 @@ export default function App() {
           <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></div></div>}
       {err && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">{err}</p></div>}
       {confirm}
-      {s.doc ? <Tab /> : <p className="ng-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
+      {s.doc ? <Canvas id="workbench">{cards(s)}</Canvas> : <p className="ng-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
     </main>
   </div>;
 }

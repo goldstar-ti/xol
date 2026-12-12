@@ -8,7 +8,6 @@ export function layoutCheck(where, ghostOk, n) {
   for (const b of document.querySelectorAll('.ng-btn')) {
     n['button variants']++;
     if (variant.test(b.className)) continue;
-    n['ghost buttons']++;
     if (!ghostOk.some(s => b.closest(s))) out.push(`${where}: ${name(b)} "${b.textContent.trim()}" has no variant`);
     const r = b.getBoundingClientRect(), p = b.parentElement, cs = getComputedStyle(p), text = document.createRange();
     if (!r.width || b.previousElementSibling) continue;
@@ -27,7 +26,7 @@ export function layoutCheck(where, ghostOk, n) {
   return out;
 }
 
-// Page-side and async: on the current Layouts tab, every zoom mode must stop changing the phone frame's size,
+// Page-side and async: on the one screen, every zoom mode must stop changing the phone frame's size,
 // and a fit mode must not make the frame wider than the room, which is what starts the resize loop.
 export async function settleCheck(where, n) {
   const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
