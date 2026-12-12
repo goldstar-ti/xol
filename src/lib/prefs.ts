@@ -1,6 +1,6 @@
 // Row heights are settings. Every write goes through setHeight inside useStore().edit().
-import ranges from '../schema/preview.ranges.json';
 import { SCALE } from './geom';
+import { range, write } from './preview';
 import type { Doc, Pref, Theme } from './types';
 
 type Spec = { key: string; name: string; theme?: string; def: number; off?: number; follow?: boolean };
@@ -13,7 +13,6 @@ export const ROWS: Spec[] = [
   { key: 'bottom_row_height', name: 'Bottom row', def: 0, off: 32 },
   { key: 'arrow_row_height', name: 'Arrow row', def: 0, off: 20 },
 ];
-const range = (key: string) => (ranges as unknown as Record<string, { min: number; max: number }>)[key];
 
 export type Band = { key: string; name: string; value: number; dp: number; from: 'yours' | 'default' | 'theme'; off: boolean };
 
@@ -29,14 +28,11 @@ export function bands(s: Record<string, Pref>, t?: Theme): Band[] {
 export const outside = (bs: Band[]) => bs.filter(b => !b.off && ['toolbar_height', 'toolbar_second_row_height', 'bottom_row_height', 'arrow_row_height'].includes(b.key)).reduce((n, b) => n + b.dp, 0);
 
 // A pointer drag of `dy` px from a height of `from` dp, as dp kept inside the setting's range.
-export const dragDp = (key: string, from: number, dy: number, scale = SCALE) => Math.min(range(key).max, Math.max(0, from + dy / scale));
+export const dragDp = (key: string, from: number, dy: number, scale = SCALE) => Math.min(range(key).max!, Math.max(0, from + dy / scale));
 
 export function clampDp(key: string, dp: number): number {
-  const { min, max } = range(key), off = ROWS.find(r => r.key === key)?.off, v = Math.round(dp);
+  const { min, max } = range(key) as { min: number; max: number }, off = ROWS.find(r => r.key === key)?.off, v = Math.round(dp);
   return off && v < off ? 0 : Math.min(max, Math.max(min, v));
 }
 
-export function setHeight(d: Pick<Doc, 'settings'>, key: string, dp: number) {
-  const value = clampDp(key, dp), p = d.settings[key];
-  if (p) p.value = value; else d.settings[key] = { type: 'int', value };
-}
+export const setHeight = (d: Pick<Doc, 'settings'>, key: string, dp: number) => write(d, key, clampDp(key, dp));
