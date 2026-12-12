@@ -1,5 +1,6 @@
 // file: src/ui/Phone.tsx
 // A phone-sized frame with the keyboard docked at the bottom and zoom. The top bar owns the orientation.
+// The fit and zoom group ends the dark tool bar above the frame; a caller's own tools (the selection bar) come first.
 // Fit measures the pane and the layout, so a tall layout opens whole instead of cut off.
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DEVICES, metrics, place, type Metrics } from '../lib/geom';
@@ -8,9 +9,9 @@ import type { Layer, Pref, Theme } from '../lib/types';
 
 type Mode = 'fit' | 'phone' | 'width' | number;
 const CHOICES: [Mode, string][] = [['fit', 'Fit keyboard'], ['phone', 'Fit phone'], [1, 'Zoom 1x'], [1.5, 'Zoom 1.5x'], [1.6, 'Zoom 1.6x'], [2, 'Zoom 2x'], ['width', 'Fit width']];
-type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; start?: Mode; children: (m: Metrics, zoom: number) => ReactNode };
+type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; start?: Mode; bar?: ReactNode; children: (m: Metrics, zoom: number) => ReactNode };
 
-export function Phone({ layer, theme, settings, start = 'fit', children }: Props) {
+export function Phone({ layer, theme, settings, start = 'fit', bar, children }: Props) {
   const side = useView(v => v.side), [mode, setMode] = useState<Mode>(start), [room, setRoom] = useState({ w: 0, h: 0 });
   const view = useRef<HTMLDivElement>(null), dev = DEVICES[side];
   const m = useMemo(() => metrics(settings, theme, dev.W), [settings, theme, dev.W]), H = useMemo(() => place(layer, m).H, [layer, m]);
@@ -30,8 +31,11 @@ export function Phone({ layer, theme, settings, start = 'fit', children }: Props
   useLayoutEffect(() => { view.current!.scrollTop = view.current!.scrollHeight; }, [zoom, side, H]);   // keep the docked keyboard in view
 
   return <>
-    <div className="xo-cluster">
-      {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} className="wb-btn" onClick={() => setMode(v)}>{label}</button>)}
+    <div className="xo-selbar">
+      {bar}
+      <div className="wb-seg" role="group" aria-label="Fit and zoom">
+        {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} onClick={() => setMode(v)}>{label}</button>)}
+      </div>
     </div>
     <div ref={view} className="xo-phone-view">
       <div className="xo-phone" style={{ width: dev.W * zoom, height: dev.H * zoom }}>

@@ -35,11 +35,10 @@ export function KeyboardCard() {
         {n} <small>{count(l)}</small></button>)}
       <button className="xo-tab xo-tab-add" aria-label="Add a layer" title={editable ? 'Add a layer as a copy of this one' : 'Duplicate this layout in Layouts to add a layer.'} disabled={!editable} onClick={addLayer}>+</button>
     </div>
-    <div className="xo-selbar">
+    <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings} start={SCALE} bar={<>
       <b>{s.sel.length === 1 ? '1 key selected' : `${s.sel.length} keys selected`}</b>
       <SelectBar layer={layer} sel={s.sel} onSel={sel => s.set({ sel })} add={add} onAdd={add => set({ add })} range={range} onRange={range => set({ range })} />
-    </div>
-    <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings} start={SCALE}>{(mt, zoom) =>
+    </>}>{(mt, zoom) =>
       <RowHandles layer={layer} m={mt} bands={bs} zoom={zoom} writable={writable} onSet={(k, dp) => s.edit(d => setHeight(d, k, dp))}>
         <Keyboard layer={layer} theme={theme} m={mt} sel={s.sel} zoom={zoom} range={range} add={add}
           onSel={sel => s.set({ sel })} onMove={(r, i) => run(l => ops.move(l, s.sel, r, i))} onRemove={() => run(l => ops.remove(l, s.sel))}

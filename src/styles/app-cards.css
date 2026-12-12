@@ -10,6 +10,7 @@
 .xo-tab:disabled { opacity: 0.5; }
 .xo-selbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-s); padding: var(--wb-gap-s) var(--wb-pad); background: var(--wb-hud); color: var(--wb-panel); font-size: var(--wb-fs); --wb-icon-fg: var(--wb-panel); }
 .xo-selbar b { color: var(--wb-accent); }
+.xo-selbar button:disabled { opacity: 0.5; }
 .xo-stack { position: relative; display: flex; flex-direction: column; }
 .xo-kb, .xo-stripe { position: relative; }
 .xo-stripe { display: flex; align-items: center; box-sizing: border-box; padding: 0 var(--wb-pad); color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-mono); }
