@@ -1548,7 +1548,7 @@ Goal: build these preview widgets to the reference: 16 Key press effect, 22 Font
 
 Read: `src/ui/widgets/kit.tsx`, `src/ui/widgets/Timing.tsx` (as the pattern), `src/lib/preview.ts`, `docs/design/workbench/widgets/16-key-press-effect.html`, `docs/design/workbench/widgets/22-fonts.html`, `docs/design/workbench/widgets/23-borders-and-elevation.html`, `docs/design/workbench/widgets/32-shades-and-tints.html`, `docs/design/workbench/widgets/35-look-switches.html`, the entries for these numbers in `docs/design/workbench/SPEC.md` (`grep -n '^### ' docs/design/workbench/SPEC.md` gives the lines), and their "Preview fields" lines in `docs/SCHEMA.md`.
 
-Own: one new file per widget under `src/ui/widgets/`, `src/ui/registry.tsx`, `src/app.css`, one new test file for the value mappings.
+Own: one new file per widget under `src/ui/widgets/`, `src/ui/wb.tsx`, `src/ui/Field.tsx`, `src/ui/widgets/AutoTheme.tsx`, `src/ui/registry.tsx`, `src/styles/app-look-widgets.css` (new; split into a second new file if it nears 150 lines), `src/styles/index.css`, `test/preview.test.ts`, one new test file for the value mappings.
 
 Steps:
 
@@ -1559,6 +1559,9 @@ Steps:
 5. Follow the answers P6.0 recorded for these fields. Where it wrote "not found", keep the control but mark it "Not confirmed on the phone" in its tooltip.
 6. The key press effect replays a burst drawn with CSS or canvas from the current values. It replaces P3.3.
 7. Look switches use the real option lists from `docs/SCHEMA.md`, not the placeholder names in the reference.
+8. Two gaps P7.4 hit, fixed at the source. `Handle` takes an optional `note` added to its title and `aria-label`, so "Not confirmed on the phone" can sit on the handle itself. `Field`'s enum takes value and label pairs, so a list can show names that differ from the stored value; use it for the look switches, and replace `AutoTheme.tsx`'s plain day and night theme selects with it.
+
+Each widget module exports `FIELDS` and is registered with them as `fields`, which gives it the shared reset action and puts it under the field list test in `test/preview.test.ts` (add its spec entry there). A widget the spec marks "Shown by default: no" is registered hidden. New layout rules go in `src/styles/app-look-widgets.css`, imported into layer `app` after the theme widget files.
 
 Accept: each widget is mounted from the registry in its spec group and writes only the fields the spec lists for it. The mapping tests pass. `npm run check`, `npm run build` and `npm run audit` pass.
 
