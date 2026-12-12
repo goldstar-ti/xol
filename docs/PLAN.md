@@ -1333,20 +1333,20 @@ Added on 12 December 2026 for the Workbench design. Design reference: `docs/desi
 
 Goal: the keyboard is drawn to scale in one card, with layer tabs, the selection bar, the key palette and a drag handle for every row height.
 
-Read: `src/ui/Keyboard.tsx`, `src/ui/Phone.tsx`, `src/lib/geom.ts`, `src/ui/SelectBar.tsx`, `src/ui/Palette.tsx`, `src/ui/RowsEditor.tsx`, `src/lib/ops.ts` (`setRowHeight`), `docs/design/workbench/regions/keyboard.html`, `docs/design/workbench/SPEC.md` (the entry "21. Row heights": `grep -n '### 21' -A8`), and the "Preview fields" lines for the six height keys in `docs/SCHEMA.md`.
+Read: `src/ui/Keyboard.tsx`, `src/ui/Phone.tsx`, `src/lib/geom.ts`, `src/ui/SelectBar.tsx`, `src/ui/Palette.tsx`, `src/ui/RowsEditor.tsx`, `src/lib/ops.ts` (`setRowHeight`), `docs/design/workbench/regions/keyboard.html`, `docs/design/workbench/SPEC.md` (the entry "21. Row heights": `grep -n '### 21' -A8`), the "Preview fields" lines for the six height keys in `docs/SCHEMA.md`, `src/ui/LayoutEditor.tsx`, `src/lib/view.ts`, `src/lib/store.ts` lines 1 to 40, and `test/registry.test.ts`.
 
-Own: `src/ui/KeyboardCard.tsx` (new), `src/ui/RowHandles.tsx` (new), `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx`, `src/lib/geom.ts`, `src/lib/ops.ts`, `src/ui/registry.tsx`, `src/app.css`, `test/rowheights.test.ts` (new).
+Own: `src/ui/KeyboardCard.tsx` (new), `src/ui/RowHandles.tsx` (new), `src/ui/Keyboard.tsx`, `src/ui/SelectBar.tsx`, `src/lib/geom.ts`, `src/lib/prefs.ts` (new), `src/ui/registry.tsx`, `src/ui/LayoutEditor.tsx`, `src/ui/Phone.tsx`, `src/app.css`, `test/rowheights.test.ts` (new), `test/registry.test.ts`.
 
 Steps:
 
-1. `KeyboardCard` stacks, top to bottom: the layer tabs (name and key count, the open layer in aquamarine, a dashed tab to add a layer), the dark selection bar, the keyboard, the palette strip. It replaces the separate keyboard, select and palette cards in the registry.
+1. `KeyboardCard` stacks, top to bottom: the layer tabs (name and key count, the open layer in aquamarine, a dashed tab to add a layer), the dark selection bar, the keyboard, the palette strip. It replaces the separate keyboard, select and palette cards in the registry: one `keyboard` card takes the place of `preview` and `select`, and `test/registry.test.ts` names `keyboard` instead of those two. The theme's own preview card is not part of this package.
 2. Draw the keyboard at 1.6 px per dp by default. `geom.ts` takes the scale as an argument. Keep the existing fit modes in the card's menu.
-3. `RowHandles`: one lime `Handle` at the right edge of each band's lower edge, for `toolbar_height`, `toolbar_second_row_height`, `number_row_height`, `key_height`, `bottom_row_height` and `arrow_row_height`. Dragging by `dy` px changes the value by `dy / scale` dp, clamped to the range in `preview.ranges.json`. A band whose value means "off" (see `docs/SCHEMA.md`) draws as a dashed slot that can be pulled open.
+3. `RowHandles`: one lime `Handle` at the right edge of each band's lower edge, for `toolbar_height`, `toolbar_second_row_height`, `number_row_height`, `key_height`, `bottom_row_height` and `arrow_row_height`. Dragging by `dy` px changes the value by `dy / scale` dp, clamped to the range in `preview.ranges.json`. A band whose value means "off" (see `docs/SCHEMA.md`) draws as a dashed slot that can be pulled open. These are settings, so a document without settings (a layouts bundle or a theme file) shows the bands with their defaults and disables the handles, with a `title` saying to open a backup to change them. Where the open theme sets the same height, the theme value wins on the phone (`docs/SCHEMA.md`): show it marked as the theme's and disable that handle, with a `title` saying the theme sets it.
 4. Beside each band show its value, its name, its key, and whether the value is the user's or the default. Under the keyboard show the total of all rows in dp. A small phone outline shows the share of the device height the keyboard covers.
-5. Portrait and Landscape in the card bar switch the device in `geom.ts`.
-6. Writes go through `ops.ts` functions with tests. One undo step per drag.
+5. Portrait and Landscape in the card bar switch the device in `geom.ts`, through the same `useView` orientation the top bar's toggle uses.
+6. Writes go through a pure function in `src/lib/prefs.ts` with tests, called inside `useStore().edit()`. Do not add to `ops.ts`: it is at 148 lines and settings are not layout. One undo step per drag: the store merges same-path replace edits within a sliding one second window, so confirm a continuous drag gives one step, and report whether a pause longer than a second splits it.
 
-Accept: tests cover the px to dp mapping, the clamps, and each of the six writes. The card is mounted from the registry. `npm run check`, `npm run build` and `npm run audit` pass.
+Accept: tests cover the px to dp mapping, the clamps, and each of the six writes in `prefs.ts`. The card is mounted from the registry. `npm run check`, `npm run build` and `npm run audit` pass.
 
 ### P6.5 Keys table, other layers and landscape
 
