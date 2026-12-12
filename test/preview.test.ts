@@ -85,6 +85,7 @@ const SPEC: Record<string, string[]> = {
   'glide-typing': ['Glide typing'], trackpad: ['Trackpad'], 'sound-and-haptics': ['Key sound and haptics'], handwriting: ['Handwriting pen'], 'voice-input': ['Voice input'],
   'auto-theme': ['Auto theme'], gradient: ['Gradient'], decals: ['Decals'], 'background-image': ['Background image'],
   'key-press-effect': ['Key press effect'], fonts: ['Fonts'], 'borders-and-elevation': ['Borders and elevation'], 'shades-and-tints': ['Shades and tints'], 'look-switches': ['Look switches'],
+  'floating-button': ['Floating button'], 'emoji-panel': ['Emoji panel'], 'suggestion-bar': ['Suggestion bar'], grids: ['Grids'],
 };
 // These cards write a theme field; the spec names the parts of an object (`boardGradient.angleDeg`, `decals[].x`) and the card writes the object.
 const THEME_CARDS = new Set(['gradient', 'decals', 'background-image']);
@@ -102,7 +103,7 @@ describe('each card writes only the fields the spec lists', () => {
     expect(fields.map(flat).sort()).toEqual(wanted(id, SPEC[id] ?? []).map(flat).sort());
   });
   it('has a numeric range for every field a layout card writes', () => {
-    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale' && f !== 'handwriting_pen_color' && !/^auto_theme_(enabled|light_id|dark_id)$/.test(f) && !/^(font_axes|key_font_id|hint_corner|color_vision_filter|high_contrast_keys|incognito_tint)$/.test(f)) expect(range(f), f).toBeDefined();
+    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale' && f !== 'handwriting_pen_color' && !/^(auto_theme_(enabled|light_id|dark_id)|suggestion_(primary|new_word)_color)$/.test(f) && !/^(font_axes|key_font_id|hint_corner|color_vision_filter|high_contrast_keys|incognito_tint)$/.test(f)) expect(range(f), f).toBeDefined();
   });
   it('Key states', () => {
     const states = REGISTRY.find(e => e.id === 'key-states')!.fields!;

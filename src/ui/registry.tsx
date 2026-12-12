@@ -42,6 +42,10 @@ import { Placement, FIELDS as PLACEMENT } from './widgets/Placement';
 import { Spacing, FIELDS as SPACING } from './widgets/Spacing';
 import { Timing, FIELDS as TIMING } from './widgets/Timing';
 import { Toolbar, FIELDS as TOOLBAR } from './widgets/Toolbar';
+import { EmojiPanel, FIELDS as EMOJI } from './widgets/EmojiPanel';
+import { FloatingButton, FIELDS as FLOATING } from './widgets/FloatingButton';
+import { Grids, FIELDS as GRIDS } from './widgets/Grids';
+import { SuggestionBar, FIELDS as SUGGESTIONS } from './widgets/SuggestionBar';
 
 type S = ReturnType<typeof useStore.getState>;
 export type Entry = {
@@ -91,6 +95,10 @@ export const REGISTRY: Entry[] = [
   fit(BORDERS, card('borders-and-elevation', 'Borders and elevation', 'Theme', [600, 278, 480, 200], themes, () => <Borders />)),
   fit(SHADES, card('shades-and-tints', 'Shades and tints', 'Theme', [600, 264, 480, 200], config, () => <Shades />)),
   { ...fit(LOOKS, card('look-switches', 'Look switches', 'Theme', [600, 368, 480, 200], config, () => <LookSwitches />)), shown: false },
+  fit(FLOATING, card('floating-button', 'Floating button', 'Panels', [600, 294, 480, 200], config, () => <FloatingButton />)),
+  fit(EMOJI, card('emoji-panel', 'Emoji panel', 'Panels', [600, 300, 480, 200], config, () => <EmojiPanel />)),
+  fit(SUGGESTIONS, card('suggestion-bar', 'Suggestion bar', 'Panels', [600, 286, 480, 200], config, () => <SuggestionBar />)),
+  fit(GRIDS, card('grids', 'Grids', 'Panels', [600, 328, 480, 200], config, () => <Grids />)),
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser />),
 ];
 
