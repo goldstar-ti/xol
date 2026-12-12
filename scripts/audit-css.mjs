@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { probeAt } from './audit-chrome.mjs';
+import { galleryCheck, gallerySource } from './audit-gallery.mjs';
 import { layoutCheck, settleCheck } from './audit-layout.mjs';
 import { spacingCheck } from './audit-spacing.mjs';
 
@@ -105,7 +106,7 @@ const server = createServer((req, res) => {
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');
   if (!existsSync(file) || file.includes('..') || !path.startsWith('/xol/')) return res.writeHead(404).end();
   let body = readFileSync(file);
-  if (file === join('dist', 'index.html')) body = body.toString().replace('</body>', `${script}</body>`);
+  if (file === join('dist', 'index.html')) body = body.toString().replace('</body>', `${req.url.endsWith('?gallery') ? gallerySource() : script}</body>`);
   res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
 });
 
@@ -123,6 +124,7 @@ for (const width of [1280, 1920]) {
   r.matched.forEach(k => matched.add(k));
   counters.forEach(k => { counts[k] += r.counts[k]; });
 }
+result.layout.push(...await galleryCheck(profile, `http://127.0.0.1:${server.address().port}/xol/`));
 server.close(); rmSync(profile, { recursive: true, force: true });
 
 result.unmatched = rules.filter(r => !matched.has(`${r.line} ${r.selector}`)).length; result.total = rules.length;
