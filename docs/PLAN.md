@@ -1311,20 +1311,21 @@ Added on 12 December 2026 for the Workbench design. Design reference: `docs/desi
 
 Goal: the tabs are gone. One canvas holds every card, with the new top bar and the rail.
 
-Read: `src/App.tsx`, `src/ui/HeaderBar.tsx`, `src/ui/LayoutEditor.tsx`, `src/ui/ThemeEditor.tsx`, `src/ui/SettingsBrowser.tsx`, `src/ui/LayoutList.tsx`, `src/ui/Changes.tsx`, `src/lib/canvas.ts`, `docs/design/workbench/regions/topbar.html`, `docs/design/workbench/regions/rail.html` lines 1 to 150, `scripts/audit-css.mjs` lines 1 to 60.
+Read: `src/App.tsx`, `src/ui/HeaderBar.tsx`, `src/ui/LayoutEditor.tsx`, `src/ui/ThemeEditor.tsx`, `src/ui/SettingsBrowser.tsx`, `src/ui/LayoutList.tsx`, `src/ui/Changes.tsx`, `src/lib/canvas.ts`, `docs/design/workbench/regions/topbar.html`, `docs/design/workbench/regions/rail.html` lines 1 to 150, `src/ui/Phone.tsx`, `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`.
 
-Own: `src/App.tsx`, `src/ui/HeaderBar.tsx`, `src/ui/CommandBar.tsx` (new), `src/ui/Rail.tsx` (new), `src/ui/registry.tsx` (new), `src/ui/LayoutEditor.tsx`, `src/ui/ThemeEditor.tsx`, `src/ui/SettingsBrowser.tsx`, `src/app.css`, `scripts/audit-css.mjs`, `test/registry.test.ts` (new).
+Own: `src/App.tsx`, `src/ui/HeaderBar.tsx`, `src/ui/CommandBar.tsx` (new), `src/ui/Rail.tsx` (new), `src/ui/registry.tsx` (new), `src/ui/LayoutEditor.tsx`, `src/ui/ThemeEditor.tsx`, `src/ui/SettingsBrowser.tsx`, `src/app.css`, `src/ui/Phone.tsx`, `src/lib/view.ts` (new), `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`, `test/registry.test.ts` (new).
 
 Steps:
 
 1. `registry.tsx` lists every card: id, title, group (Layout, Keys, Theme, Typing feel, Panels), whether it is shown by default, and its component. Move the cards the three editors mount today into it unchanged. Later packages replace them one at a time, so nothing is lost in between.
+   Today's cards and their new ids: from `LayoutEditor` `layouts`, `rows` (config files only), `preview`, `panel` and `select`; from `ThemeEditor` `theme-preview` and `theme-panel`, since its `preview` and `panel` ids would collide on one canvas; the Settings tab becomes one `settings` card. The Changes tab moves into the Outline card. Each entry has a `when(doc)` so a card appears only for a document that has its section, as the tabs do today. The layout cards share the selection, the add toggle and the range mode: keep that state in one place (a hook or a small store), not one copy per card.
 2. `App.tsx` renders the top bar and one `Canvas` built from the registry. Remove the tab rail. Keep open, save, session, unsaved-work guards, keyboard shortcuts and the resume notice exactly as they behave now.
-3. Top bar as in `regions/topbar.html`: brand, open, undo, redo, the save targets, the file name, the command bar, the Hidden widgets shelf, device and orientation, colour mode, help. Icons with tooltips, not text, except the save targets.
+3. Top bar as in `regions/topbar.html`: brand, open, undo, redo, the save targets, the file name, the command bar, the Hidden widgets shelf, device and orientation, colour mode, help. Orientation is internal state in `Phone.tsx` today: lift it into a small store in `src/lib/view.ts` that both read, and move the orientation toggle out of `Phone.tsx` into the top bar. Icons with tooltips, not text, except the save targets.
 4. `CommandBar.tsx`: typing filters card titles, setting names and key labels. Enter shows the first match, scrolls it into view and focuses it. Ctrl K focuses the bar.
 5. `Rail.tsx`: the Outline card (layouts, themes, changes, versions, reusing `LayoutList` and `Changes`), the Widgets card (every registry entry by group with an eye switch bound to `useCanvas`), and the Your data card (section names and sizes only; P4.3 adds the rest).
-6. The audit visits the one screen with every card shown, in place of each tab.
+6. The audit visits the one screen with every card shown, hidden-by-default cards included, in place of each tab. The key selection, Name options and settle sweeps keep working and keep their zero-sample guards.
 
-Accept: a test asserts every card id that existed before this package is in the registry. `npm run check`, `npm run build` and `npm run audit` pass, and every earlier feature is reachable from the one screen.
+Accept: a test asserts every card id listed in step 1 is in the registry. `npm run check`, `npm run build` and `npm run audit` pass, and every earlier feature is reachable from the one screen.
 
 ### P6.4 Keyboard card with row heights
 
