@@ -30,7 +30,6 @@ html, body, #root { height: 100%; }
 .xo-sortlist [data-drag="over"] { outline: var(--wb-border) solid var(--wb-accent-deep); }
 .xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--wb-gap); }
 .xo-stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.xo-stagebar { justify-content: flex-end; padding: 0 var(--xo-inset); }
 .xo-notice { grid-template-columns: 1fr auto; align-items: center; }
 .xo-widget { position: absolute; display: flex; flex-direction: column; }
 .xo-widget-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
@@ -46,7 +45,6 @@ html, body, #root { height: 100%; }
 .xo-ico { display: inline-flex; flex: none; }
 .xo-code { word-break: break-all; }
 .xo-detail { padding: var(--wb-gap-xs) 0 var(--wb-gap-xs) var(--wb-gap); font-size: var(--wb-fs-value); color: var(--wb-mute); }
-.xo-canvas, .xo-widget-body, .xo-split, .xo-scroll { scrollbar-width: thin; scrollbar-color: var(--wb-line) transparent; }
 .xo-phone-view { flex: 1; min-height: var(--wb-label-w); overflow: auto; scrollbar-gutter: stable; padding: var(--wb-gap); display: flex; flex-direction: column; }
 .xo-phone { position: relative; flex: none; margin: auto; box-sizing: content-box; overflow: hidden; background: var(--wb-raise); border: var(--wb-rule-w) solid var(--wb-ink); border-radius: var(--wb-card-radius); }
 .xo-dock { position: absolute; bottom: 0; }

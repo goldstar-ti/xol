@@ -1,6 +1,6 @@
 // file: src/ui/wb.tsx
 // Workbench primitives. Styles live in src/styles/wb-controls.css and wb-widgets.css.
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { toApp } from '../lib/display';
 import { useStore } from '../lib/store';
 import { Icon } from './Icon';
@@ -16,7 +16,7 @@ export const Seg = ({ label, options, value, onChange }: { label: string; option
     {options.map(o => <button key={o} aria-pressed={o === value} onClick={() => onChange(o)}>{o}</button>)}
   </div>;
 
-type IconBtnProps = { icon: string; label: string; onClick?(): void; bare?: boolean; pressed?: boolean; disabled?: boolean; hint?: string };
+type IconBtnProps = { icon: string; label: string; onClick?(e: MouseEvent<HTMLButtonElement>): void; bare?: boolean; pressed?: boolean; disabled?: boolean; hint?: string };
 export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }: IconBtnProps) =>
   <button className={bare ? 'wb-icon-bare' : 'wb-icon'} aria-label={label} title={hint ?? label} aria-pressed={pressed} disabled={disabled} onClick={onClick}><Icon id={`${icon}-icon`} /></button>;
 

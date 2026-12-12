@@ -7,6 +7,8 @@ type Size = { w: number; h: number };
 export const STEP = 8;
 export const snap = (n: number) => Math.round(n / STEP) * STEP;
 export type Mode = 'move' | 'size';
+// The height that shows a card's whole content: rounded up to the grid so nothing is cut, and no taller than the room on screen.
+export const fitHeight = (natural: number, room: number, min: number) => Math.max(min, Math.min(Math.ceil(natural / STEP) * STEP, Math.floor(room / STEP) * STEP));
 export const shift = (b: Box, mode: Mode, dx: number, dy: number): Box => mode === 'move' ? { ...b, x: b.x + dx, y: b.y + dy } : { ...b, w: b.w + dx, h: b.h + dy };
 
 // The move grip sits at the left end of the title bar, so a card never starts left of the canvas, and keeps

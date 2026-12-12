@@ -15,6 +15,7 @@
   --wb-on-accent: #06281f;
   --wb-accent-deep: #08775f;   /* aquamarine is unreadable as text on white: use this for text, borders, set markers */
   --wb-lime: #b6f23a;          /* drag handles, selection rings, change-count pills */
+  --wb-scroll: color-mix(in srgb, var(--wb-lime) 5%, transparent);   /* scrollbar thumb at rest; lime at full strength on hover (PJ) */
   --wb-sel: #d2fff0;           /* selected row, command bar */
   --wb-input: #eef0f2;         /* input fill. Inputs have no border */
   --wb-danger: #c0271f;

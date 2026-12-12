@@ -1,6 +1,6 @@
 import { Children, isValidElement, useEffect, useState, useRef, type ReactElement, type ReactNode } from 'react';
 import { toApp } from '../lib/display';
-import { clamp, dropped, pack, shift, STEP, useCanvas, type Box, type Mode } from '../lib/canvas';
+import { clamp, dropped, fitHeight, pack, shift, STEP, useCanvas, type Box, type Mode } from '../lib/canvas';
 import { Icon } from './Icon';
 import { IconBtn } from './wb';
 
@@ -16,7 +16,7 @@ const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRigh
 export function Canvas({ id, children }: { id: string; children: ReactElement<WidgetProps>[] }) {
   const ref = useRef<HTMLDivElement>(null), drag = useRef<Drag | null>(null);
   const [width, setWidth] = useState(0), [live, setLive] = useState<Record<string, Box>>({}), [order, setOrder] = useState<string[]>([]);
-  const { cid, cards, hidden, hide, pin, put, reset } = useCanvas();
+  const { cid, cards, hidden, hide, pin, put } = useCanvas();
   useEffect(() => {
     const ro = new ResizeObserver(() => setWidth(ref.current!.clientWidth)); ro.observe(ref.current!); return () => ro.disconnect();
   }, []);
@@ -45,6 +45,13 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
     settle(p, d.mode, b);
     setLive(l => { const { [p.id]: _, ...rest } = l; return rest; });
   };
+  const fit = (p: WidgetProps, b: Box) => (e: React.MouseEvent) => {   // lay the card out at its content's own height for one measure, then put it back
+    const card = e.currentTarget.closest<HTMLElement>('.xo-widget')!, body = card.querySelector<HTMLElement>(':scope > .xo-widget-body')!, h = card.style.height;
+    card.style.height = 'auto'; body.style.flex = 'none';
+    const natural = card.offsetHeight;
+    card.style.height = h; body.style.flex = '';
+    settle(p, 'size', { ...b, h: fitHeight(natural, ref.current!.clientHeight - 2 * STEP, p.minH) });
+  };
   const key = (p: WidgetProps, mode: Mode) => (e: React.KeyboardEvent) => {
     const a = ARROWS[e.key];
     if (!a || cards[p.id]?.pinned) return;
@@ -53,7 +60,6 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
   };
 
   return <div className="xo-stage">
-    <div className="xo-cluster xo-stagebar"><button className="wb-btn" onClick={() => { reset(); setLive({}); }}>Reset arrangement</button></div>
     <div className="xo-canvas" ref={ref}>
     {width > 0 && shown.map(p => {
       const b = clamp(box(p), width, min(p)), pinned = !!cards[p.id]?.pinned;
@@ -63,6 +69,7 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
           <button className="wb-icon-bare xo-grab" title="Move card" aria-label={`Move ${p.title}. Drag, or press an arrow key.`} disabled={pinned}
             onPointerDown={start(p, 'move')} onPointerMove={move(p)} onPointerUp={end(p)} onKeyDown={key(p, 'move')}><Icon id="grip-icon" /></button>
           <h2>{p.title}</h2>{p.caption && <span>{p.caption}</span>}{p.actions}
+          <IconBtn bare icon="fit-height" label={`Fit ${p.title} to its content`} hint="Fit to height" disabled={pinned} onClick={fit(p, b)} />
           <IconBtn bare icon="pin" label={pinned ? `Unpin ${p.title}` : `Pin ${p.title}`} pressed={pinned} onClick={() => pin(p.id, b)} />
           <IconBtn bare icon="eye" label={`Hide ${p.title}`} onClick={() => hide(p.id)} />
         </header>

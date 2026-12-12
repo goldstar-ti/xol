@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GAP, pack, SCREEN } from '../src/lib/canvas';
+import { dropped, fitHeight, GAP, pack, SCREEN } from '../src/lib/canvas';
 import arrangement from '../src/lib/arrangement.json';
 
 const cards = Object.entries(arrangement.cards).map(([id, c]) => ({ id, w: c.w, h: c.h }));
@@ -20,5 +20,18 @@ describe('pack at and past the designed width', () => {
   });
   it('puts a card past x 5000 when the canvas is 7750 wide', () => {
     expect(Math.max(...Object.values(pack(7750, cards)).map(b => b.x))).toBeGreaterThan(5000);
+  });
+});
+
+describe('fit to height', () => {
+  it('rounds the content height up to the grid, so nothing is cut off', () => {
+    expect(fitHeight(201, 2000, 80)).toBe(208); expect(fitHeight(200, 2000, 80)).toBe(200);
+  });
+  it('is no taller than the room on screen, and no shorter than the card minimum', () => {
+    expect(fitHeight(50000, 1900, 80)).toBe(1896); expect(fitHeight(10, 2000, 120)).toBe(120);
+  });
+  it('gives a height that a drop keeps as it is', () => {
+    const h = fitHeight(333, 2000, 80), b = { x: 0, y: 0, w: 240, h };
+    expect(dropped('a', 'size', b, 5000, { w: 100, h: 80 }).a.h).toBe(h);
   });
 });
