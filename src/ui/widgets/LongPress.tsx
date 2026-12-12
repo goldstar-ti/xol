@@ -18,8 +18,9 @@ export function LongPress({ keys, look, set }: Props) {
   };
   const end = (e: React.PointerEvent, i: number) => {
     const box = strip.current!.getBoundingClientRect(), cells = [...strip.current!.querySelectorAll('[data-cell]')].map(c => c.getBoundingClientRect().right);
-    if (from.current === i) write(dropCell(list, i, outside(box, e.clientX, e.clientY, 12) ? null : slot(cells, e.clientX)));
+    const next = from.current === i ? dropCell(list, i, outside(box, e.clientX, e.clientY, 12) ? null : slot(cells, e.clientX)) : null;
     from.current = -1;
+    if (next) write(next);
   };
   const add = () => { if (text?.trim()) write(addChars(list, text)); setText(null); };
   return <div className="xo-lp">
@@ -31,7 +32,7 @@ export function LongPress({ keys, look, set }: Props) {
         {mixed && <span className="wb-note">Mixed</span>}
         {list.map((c, i) => <button key={`${i}${c}`} data-cell className="xo-cell" aria-label={`${tab} character ${c}`}
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); from.current = i; }} onPointerUp={e => end(e, i)}
-          onKeyDown={e => { const to = e.key === 'ArrowLeft' ? i - 1 : e.key === 'ArrowRight' ? i + 1 : e.key === 'Delete' ? null : i; if (to !== i) { e.preventDefault(); write(dropCell(list, i, to)); } }}>{c}</button>)}
+          onKeyDown={e => { const to = e.key === 'ArrowLeft' ? i - 1 : e.key === 'ArrowRight' ? i + 1 : e.key === 'Delete' ? null : i; if (to !== i) { e.preventDefault(); const next = dropCell(list, i, to); if (next) write(next); } }}>{c}</button>)}
         {text === null ? <button className="xo-cell xo-cell-add" aria-label="Add a character" title="Add a character" onClick={() => setText('')}>+</button>
           : <input className="wb-input xo-cell-input" autoFocus aria-label="Characters to add" placeholder="Type, then press Enter" value={text}
               onChange={e => setText(e.target.value)} onBlur={add} onKeyDown={e => { if (e.key === 'Enter') add(); if (e.key === 'Escape') setText(null); }} />}

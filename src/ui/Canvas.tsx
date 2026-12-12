@@ -1,5 +1,5 @@
 import { Children, isValidElement, useEffect, useState, useRef, type ReactElement, type ReactNode } from 'react';
-import { clamp, pack, snap, useCanvas, type Box } from '../lib/canvas';
+import { clamp, dropped, pack, shift, STEP, useCanvas, type Box, type Mode } from '../lib/canvas';
 import { Icon } from './Icon';
 import { IconBtn } from './wb';
 
@@ -9,7 +9,8 @@ type WidgetProps = {
 };
 export const Widget = (_: WidgetProps): null => null;
 
-type Drag = { id: string; mode: 'move' | 'size'; px: number; py: number; from: Box };
+type Drag = { id: string; mode: Mode; px: number; py: number; from: Box };
+const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 export function Canvas({ id, children }: { id: string; children: ReactElement<WidgetProps>[] }) {
   const ref = useRef<HTMLDivElement>(null), drag = useRef<Drag | null>(null);
@@ -26,23 +27,28 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
   const box = (p: WidgetProps) => live[p.id] ?? laid[p.id];
   const min = (p: WidgetProps) => ({ w: p.minW, h: p.minH });
 
-  const start = (p: WidgetProps, mode: Drag['mode']) => (e: React.PointerEvent) => {
+  const settle = (p: WidgetProps, mode: Mode, b: Box) => put(dropped(p.id, mode, b, width, min(p)));
+  const start = (p: WidgetProps, mode: Mode) => (e: React.PointerEvent) => {
     if (cards[p.id]?.pinned) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { id: p.id, mode, px: e.clientX, py: e.clientY, from: box(p) };
   };
   const move = (p: WidgetProps) => (e: React.PointerEvent) => {
     const d = drag.current; if (!d || d.id !== p.id) return;
-    const dx = e.clientX - d.px, dy = e.clientY - d.py, f = d.from;
-    setLive(l => ({ ...l, [p.id]: d.mode === 'move' ? { ...f, x: f.x + dx, y: f.y + dy } : { ...f, w: f.w + dx, h: f.h + dy } }));
+    setLive(l => ({ ...l, [p.id]: shift(d.from, d.mode, e.clientX - d.px, e.clientY - d.py) }));
   };
   const end = (p: WidgetProps) => () => {
     const d = drag.current; if (!d || d.id !== p.id) return;
     drag.current = null;
     const b = live[p.id]; if (!b) return;
-    const done = d.mode === 'move' ? { ...b, x: snap(b.x), y: snap(b.y) } : { ...b, w: snap(b.w), h: snap(b.h) };
-    put(Object.fromEntries(shown.map(q => [q.id, clamp(q.id === p.id ? done : box(q), width, min(q))])));
+    settle(p, d.mode, b);
     setLive(l => { const { [p.id]: _, ...rest } = l; return rest; });
+  };
+  const key = (p: WidgetProps, mode: Mode) => (e: React.KeyboardEvent) => {
+    const a = ARROWS[e.key];
+    if (!a || cards[p.id]?.pinned) return;
+    e.preventDefault();
+    settle(p, mode, shift(box(p), mode, a[0] * STEP, a[1] * STEP));
   };
 
   return <div className="xo-stage">
@@ -53,13 +59,15 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
       return <section key={p.id} className="wb-card xo-widget" style={{ left: b.x, top: b.y, width: b.w, height: b.h, zIndex: order.indexOf(p.id) + 2 }}
         onPointerDown={() => setOrder(o => [...o.filter(x => x !== p.id), p.id])}>
         <header className="wb-card-bar">
-          <span className="xo-grab" title="Move card" onPointerDown={start(p, 'move')} onPointerMove={move(p)} onPointerUp={end(p)}><Icon id="grip-icon" /></span>
+          <button className="wb-icon-bare xo-grab" title="Move card" aria-label={`Move ${p.title}. Drag, or press an arrow key.`} disabled={pinned}
+            onPointerDown={start(p, 'move')} onPointerMove={move(p)} onPointerUp={end(p)} onKeyDown={key(p, 'move')}><Icon id="grip-icon" /></button>
           <h2>{p.title}</h2>{p.caption && <span>{p.caption}</span>}{p.actions}
           <IconBtn bare icon="pin" label={pinned ? `Unpin ${p.title}` : `Pin ${p.title}`} pressed={pinned} onClick={() => pin(p.id, b)} />
           <IconBtn bare icon="eye" label={`Hide ${p.title}`} onClick={() => hide(p.id)} />
         </header>
         <div className="xo-widget-body">{p.children(b)}</div>
-        <span className="xo-grip" onPointerDown={start(p, 'size')} onPointerMove={move(p)} onPointerUp={end(p)} />
+        <button className="xo-grip" title="Resize card" aria-label={`Resize ${p.title}. Drag, or press an arrow key.`} disabled={pinned}
+          onPointerDown={start(p, 'size')} onPointerMove={move(p)} onPointerUp={end(p)} onKeyDown={key(p, 'size')} />
       </section>;
     })}
     </div>

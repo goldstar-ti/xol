@@ -20,7 +20,9 @@ export function NumberRow() {
       <b>{name}</b></div>)}
     <div className="xo-nr-side">
       <span className="wb-key xo-nr-sample" style={look(p.theme, STATES[0])}>1{hints && <small>!</small>}</span>
-      {CHIPS.map(([f, name]) => <button key={f} className="xo-chip" data-state={word(flag(f))} aria-label={`${name}: ${word(flag(f))}`} onClick={() => cycle(f)}>{name}</button>)}
+      <div className="xo-nr-chips">
+        {CHIPS.map(([f, name]) => <button key={f} className="xo-chip" data-state={word(flag(f))} aria-label={`${name}: ${word(flag(f))}`} onClick={() => cycle(f)}>{name}</button>)}
+      </div>
     </div>
   </div>;
 }

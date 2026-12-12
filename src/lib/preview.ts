@@ -53,7 +53,7 @@ export function usePreview() {
   const s = useStore(), { theme, ti } = cur(s), doc = s.doc ?? { settings: {} };
   const get = (f: string) => read(doc, f, { theme }), put = (f: string, v: unknown) => s.edit(d => write(d, f, v, { theme: d.themes[ti] }));
   return {
-    theme, get, put, clear: (fs: string[]) => s.edit(d => reset(d, fs, { theme: d.themes[ti] })),
+    theme, settings: doc.settings, get, put, clear: (fs: string[]) => s.edit(d => reset(d, fs, { theme: d.themes[ti] })),
     props: (f: string) => { const r = get(f); return { f: fieldOf(f), value: r.from === 'yours' ? r.value : undefined, onChange: (v: unknown) => put(f, v) }; },
   };
 }

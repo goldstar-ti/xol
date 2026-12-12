@@ -1,6 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { addChars, agree, dropCell, hintDrag, labelDrag, outside, reorder, removeAt, slot } from '../src/lib/keyedit';
+import { parse } from '../src/lib/io';
+import { clamp } from '../src/lib/preview';
+import { useStore } from '../src/lib/store';
 import type { Key } from '../src/lib/types';
+
+const config = JSON.stringify({
+  format: 'wmkeyboard-config', version: 1, appVersion: 1,
+  sections: { settings: { keyboard_theme_id: { type: 'string', value: 't1' } }, dictionary: { words: [] }, themes: [{ id: 't1', name: 'Theme' }], statistics: {} },
+});
 
 describe('long-press list', () => {
   it('reorders a character to a new place', () => {
@@ -34,12 +42,43 @@ describe('long-press list', () => {
 });
 
 describe('hint drag', () => {
-  it('adds the pointer movement to the current shifts, from zero when unset', () => {
-    expect(hintDrag({}, 3, -2)).toEqual({ hintShiftXDp: 3, hintShiftYDp: -2 });
-    expect(hintDrag({ hintShiftXDp: 1.5, hintShiftYDp: 4 }, 0.26, 1)).toEqual({ hintShiftXDp: 1.8, hintShiftYDp: 5 });
+  it('turns pixels into dp at the preview scale, kept to the field step', () => {
+    expect(hintDrag({}, 8, -4)).toEqual({ hintShiftXDp: 5, hintShiftYDp: -2.5 });
+    expect(hintDrag({ hintShiftXDp: 1.5, hintShiftYDp: 4 }, 0, 1.6)).toEqual({ hintShiftXDp: 1.5, hintShiftYDp: 5 });
   });
-  it('moves the label up or down only', () => {
-    expect(labelDrag({ labelShiftY: 2 }, -5)).toEqual({ labelShiftY: -3 });
+  it('moves the label by a fraction of the key height, kept to a hundredth', () => {
+    expect(labelDrag({ labelShiftY: 0.5 }, -11, 44)).toEqual({ labelShiftY: 0.25 });
+    expect(labelDrag({}, 44, 44)).toEqual({ labelShiftY: 1 });
+    expect(labelDrag({}, 1, 44)).toEqual({ labelShiftY: 0.02 });
+  });
+  it('is clamped by the field range, and passes the ends through where the schema found none', () => {
+    expect(hintDrag({}, 1e6, -1e6)).toEqual({ hintShiftXDp: 625000, hintShiftYDp: -625000 });
+    expect(labelDrag({}, -1e6, 44).labelShiftY).toBe(-22727.27);
+    expect(clamp('key.labelScale', 9)).toBe(2);
+    expect(clamp('key.labelShiftY', -22727.27)).toBe(-22727.27);
+  });
+});
+
+describe('a click with no movement', () => {
+  const list = ['a', 'b', 'c'];
+  const drop = (from: number, to: number | null) => { const next = dropCell(list, from, to); if (next) useStore.getState().edit(d => { (d.themes[0] as Record<string, unknown>).list = next; }); };
+  beforeEach(() => useStore.getState().open(parse(config), 'a.wmconfig.json'));
+
+  it('drops a cell where it was, or a key past the end, as no change', () => {
+    expect(dropCell(list, 1, 1)).toBeNull();
+    expect(dropCell(list, 0, -1)).toBeNull();
+    expect(dropCell(list, 0, 2)).toEqual(['b', 'c', 'a']);
+  });
+  it('leaves the undo history as it was', () => {
+    drop(1, 1);
+    expect(useStore.getState().past).toHaveLength(0);
+    drop(1, 2);
+    expect(useStore.getState().past).toHaveLength(1);
+  });
+  it('would have added a step if the unchanged list had been written', () => {
+    useStore.getState().edit(d => { (d.themes[0] as Record<string, unknown>).list = [...list]; });
+    useStore.getState().edit(d => { (d.themes[0] as Record<string, unknown>).list = [...list]; });
+    expect(useStore.getState().past.length).toBeGreaterThan(0);
   });
 });
 

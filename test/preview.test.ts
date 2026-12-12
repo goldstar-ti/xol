@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { produce } from 'immer';
 import { describe, expect, it } from 'vitest';
-import { clamp, read, reset, write } from '../src/lib/preview';
+import { metrics, spacing as spacingOf } from '../src/lib/geom';
+import { clamp, range, read, reset, write } from '../src/lib/preview';
 import type { Pref, Theme } from '../src/lib/types';
 import { FIELDS as corners } from '../src/ui/widgets/Corners';
 import { FIELDS as states } from '../src/ui/widgets/KeyStates';
@@ -56,6 +57,23 @@ describe('reset', () => {
     });
     expect(out.settings).toEqual({ number_row: { type: 'boolean', value: true } });
     expect(out.theme.sidePadScale).toBeNull();
+  });
+});
+
+describe('spacing', () => {
+  const set = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, value]) => [k, { type: 'float', value } as Pref]));
+  it('takes a theme value before the setting, and the setting before the default', () => {
+    expect(spacingOf({}, undefined)).toMatchObject({ gap: { value: 1, from: 'default' }, left: { value: 0, from: 'default' } });
+    expect(spacingOf(set({ key_gap_scale: 1.5, side_pad_scale: 0.1 }), undefined)).toMatchObject({ gap: { value: 1.5, from: 'setting' }, left: { value: 0.1, from: 'setting' } });
+    const t = { keyGapScale: 0.5, sidePadLeftScale: 0.02, sidePadRightScale: null } as unknown as Theme;
+    expect(spacingOf(set({ key_gap_scale: 1.5, side_pad_scale: 0.1 }), t)).toMatchObject({ gap: { value: 0.5, from: 'theme' }, left: { value: 0.02, from: 'theme' }, right: { value: 0.1, from: 'setting' } });
+  });
+  it('is what the keyboard measures', () => {
+    const s = set({ key_gap_scale: 1.5, side_pad_scale: 0.1 }), t = { keyGapScale: 0.5, sidePadLeftScale: 0.02 } as unknown as Theme, sp = spacingOf(s, t);
+    expect(metrics(s, t, 500)).toMatchObject({ W: 500 * (1 - sp.left.value - sp.right.value), gap: 5 * sp.gap.value });
+  });
+  it('lets a number field step to 0.04 and 1.1', () => {
+    for (const [f, v] of [['theme.sidePadScale', 0.04], ['key_gap_row_scale', 1.1]] as const) expect(Math.abs(v / range(f).step - Math.round(v / range(f).step))).toBeLessThan(1e-9);
   });
 });
 

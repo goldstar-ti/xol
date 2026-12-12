@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { centred, clamp, defaults, load, pack, snap, store, useCanvas, type Box } from '../src/lib/canvas';
+import { centred, clamp, defaults, dropped, load, pack, shift, snap, STEP, store, useCanvas, type Box } from '../src/lib/canvas';
 import arrangement from '../src/lib/arrangement.json';
 
 const mem = new Map<string, string>();
@@ -67,6 +67,29 @@ describe('pack', () => {
   it('puts a card with no entry after the last column', () => {
     const d = defaults([{ id: 'new', w: 300, h: 200 }, { id: 'keyboard', w: 1, h: 1 }]);
     expect(d.new.x).toBeGreaterThan(4976); expect(d.keyboard.w).toBe(1216);
+  });
+});
+
+describe('a drag or an arrow key', () => {
+  const box = { x: 100, y: 100, w: 400, h: 300 }, min = { w: 100, h: 100 };
+  it('moves or resizes by the pointer distance, or by one snap step per key', () => {
+    expect(shift(box, 'move', 5, -3)).toEqual({ x: 105, y: 97, w: 400, h: 300 });
+    expect(shift(box, 'size', 5, -3)).toEqual({ x: 100, y: 100, w: 405, h: 297 });
+    expect(shift(box, 'move', STEP, 0).x).toBe(108);
+  });
+  it('saves only the card it moved, snapped', () => {
+    expect(dropped('a', 'move', { ...box, x: 103, y: 99 }, 1920, min)).toEqual({ a: { x: 104, y: 96, w: 400, h: 300 } });
+    expect(dropped('a', 'size', { ...box, w: 411, h: 289 }, 1920, min)).toEqual({ a: { x: 100, y: 100, w: 408, h: 288 } });
+  });
+  it('lets the cards nobody dragged keep packing to the width', () => {
+    const cards = (width: number) => { const fixed = useCanvas.getState().cards; return pack(width, all.map(c => ({ ...c, fixed: fixed[c.id]?.box }))); };
+    useCanvas.getState().open('drag', []);
+    const at1920 = cards(1920), keyboard = at1920.keyboard;
+    useCanvas.getState().put(dropped('keyboard', 'move', shift(keyboard, 'move', 40, 0), 1920, { w: 360, h: 260 }));
+    expect(Object.keys(useCanvas.getState().cards)).toEqual(['keyboard']);
+    const at3840 = cards(3840), others = all.filter(c => c.id !== 'keyboard');
+    expect(others.filter(c => at3840[c.id].x !== cards(1920)[c.id].x).length).toBeGreaterThan(others.length / 2);
+    expect(at3840.keyboard).toEqual(useCanvas.getState().cards.keyboard.box);
   });
 });
 

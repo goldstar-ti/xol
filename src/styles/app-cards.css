@@ -8,9 +8,8 @@
 .xo-tab small { font: var(--wb-fs-cap) var(--wb-mono); opacity: 0.8; }
 .xo-tab-add { height: var(--wb-control); border-style: dashed; border-color: var(--wb-faint); color: var(--wb-mute); }
 .xo-tab:disabled { cursor: not-allowed; opacity: 0.5; }
-.xo-selbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-s); padding: var(--wb-gap-s) var(--wb-pad); background: var(--wb-hud); color: var(--wb-panel); font-size: var(--wb-fs); }
+.xo-selbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-s); padding: var(--wb-gap-s) var(--wb-pad); background: var(--wb-hud); color: var(--wb-panel); font-size: var(--wb-fs); --wb-icon-fg: var(--wb-panel); }
 .xo-selbar b { color: var(--wb-accent); }
-.xo-selbar .ng-icon-btn, .xo-selbar .ng-seg-btn { color: var(--wb-panel); }
 .xo-stack { position: relative; display: flex; flex-direction: column; }
 .xo-kb, .xo-stripe { position: relative; }
 .xo-stripe { display: flex; align-items: center; box-sizing: border-box; padding: 0 var(--wb-pad); color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-mono); }
@@ -28,13 +27,13 @@
 .xo-device[data-side="landscape"] { width: calc(var(--wb-key-h) * 2); height: var(--wb-key-h); }
 .xo-device > i { display: block; width: 100%; background: var(--wb-accent); }
 
-.xo-keys { flex: 1; min-height: 0; display: flex; flex-direction: column; --xo-kcol-x: 88px; }
+.xo-keys { flex: 1; min-height: 0; display: flex; flex-direction: column; --xo-kcol-x: 88px; --xo-selmark: 4px; --xo-kc-grip: 22px; --xo-kc-n: 30px; --xo-kc-row: 38px; --xo-kc-col: 38px; --xo-kc-action: 110px; --xo-kc-width: 64px; --xo-kc-span: 52px; --xo-kc-hint: 56px; --xo-kc-colour: 132px; }
 .xo-ktools { display: flex; align-items: center; gap: var(--wb-gap-s); height: calc(var(--wb-row) + var(--wb-gap-s)); padding: 0 var(--wb-pad); border-bottom: var(--wb-rule-w) solid var(--wb-rule); }
 .xo-grow { flex: 1; min-width: 0; }
 .xo-ktable { flex: 1; min-height: 0; overflow: auto; }
-.xo-kgrid { display: grid; grid-template-columns: 22px 30px 38px 38px minmax(0, 1fr) 110px 64px 52px 56px 132px var(--xo-extra, ); align-items: center; column-gap: var(--wb-pad-s); box-sizing: border-box; padding: 0 var(--wb-pad) 0 var(--wb-gap-s); font: var(--wb-fs-value) var(--wb-mono); }
+.xo-kgrid { display: grid; grid-template-columns: var(--xo-kc-grip) var(--xo-kc-n) var(--xo-kc-row) var(--xo-kc-col) minmax(0, 1fr) var(--xo-kc-action) var(--xo-kc-width) var(--xo-kc-span) var(--xo-kc-hint) var(--xo-kc-colour) var(--xo-extra, ); align-items: center; column-gap: var(--wb-pad-s); box-sizing: border-box; padding: 0 var(--wb-pad) 0 var(--wb-gap-s); font: var(--wb-fs-value) var(--wb-mono); }
 .xo-krow { height: calc(var(--wb-row) + var(--wb-rule-w)); border-bottom: var(--wb-rule-w) solid var(--wb-rule); cursor: pointer; }
-.xo-krow[aria-selected="true"] { background: var(--wb-sel); box-shadow: inset 4px 0 0 var(--wb-lime); }
+.xo-krow[aria-selected="true"] { background: var(--wb-sel); box-shadow: inset var(--xo-selmark) 0 0 var(--wb-lime); }
 .xo-krow[data-changed] .xo-klabel { color: var(--wb-accent-deep); }
 .xo-khead { position: sticky; top: 0; z-index: 1; height: var(--wb-head); background: var(--wb-panel); border-bottom: var(--wb-head-rule) solid var(--wb-line); color: var(--wb-mute); }
 .xo-khead .xo-kcell { font: 600 var(--wb-fs-cap) var(--wb-sans); letter-spacing: 0.06em; text-transform: uppercase; }
@@ -44,7 +43,8 @@
 .xo-kn { text-align: end; }
 .xo-klabel { font: 600 var(--wb-fs-value) var(--wb-sans); }
 .xo-faint { color: var(--wb-faint); }
-.xo-kgrip { display: flex; color: var(--wb-faint); cursor: grab; }
+.xo-kgrip { display: flex; padding: 0; border: 0; background-color: transparent; color: var(--wb-faint); cursor: grab; }
+.xo-kgrip:focus-visible, .xo-krow:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: calc(var(--wb-border) * -1); }
 .xo-kgrip svg { width: var(--wb-icon-s); height: var(--wb-icon-s); }
 .xo-kcolour { display: flex; align-items: center; gap: var(--wb-gap-s); font-family: var(--wb-sans); }
 .xo-kcolour i { flex: none; width: var(--wb-icon-s); height: var(--wb-icon-s); box-sizing: border-box; border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-radius-s); }

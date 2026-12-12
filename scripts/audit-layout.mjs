@@ -15,6 +15,13 @@ export function layoutCheck(where, ghostOk, n) {
     const edge = p.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), off = text.getBoundingClientRect().left - edge;
     if (Math.abs(off) > 1) out.push(`${where}: ghost "${b.textContent.trim()}" label is ${off.toFixed(1)}px off its container edge`);
   }
+  const grab = /^(grab|grabbing|move|[a-z]+-resize)$/;
+  for (const e of document.body.querySelectorAll('*')) {   // cursor inherits, so judge only the element that sets it; the keys on the board are moved by the board's own arrow keys
+    const c = getComputedStyle(e).cursor;
+    if (!grab.test(c) || e.closest('.xo-board') || (e.parentElement && getComputedStyle(e.parentElement).cursor === c)) continue;
+    n['drag handles']++;
+    if (e.tagName !== 'BUTTON' || !e.getAttribute('aria-label')) out.push(`${where}: ${name(e)} has cursor ${c} but is not a button with an aria-label, so the keyboard cannot use it`);
+  }
   for (const e of document.body.querySelectorAll('*')) {
     if (!/hidden|clip/.test(getComputedStyle(e).overflowX) || e.scrollWidth <= e.clientWidth + 1) continue;
     out.push(`${where}: ${name(e)} clips content sideways (${e.scrollWidth} > ${e.clientWidth})`);

@@ -23,14 +23,14 @@ export function KeyStates() {
   const p = usePreview(), t = p.theme, [id, pick] = useState('key'), [part, open] = useState<(typeof PARTS)[number][0]>('face'), s = STATES.find(x => x.id === id)!;
   if (!t) return <p className="ng-empty">Open a theme, or a backup that contains one, to set key colours.</p>;
   const k = s[part], f: F = { k, t: 'colour', g: 'Keys', nullable: true }, v = t[k] as number | null | undefined;
-  return <div className="xo-pane">
+  return <div className="xo-block">
     <div className="xo-states">{STATES.map(x =>
       <div key={x.id}><button className="wb-key xo-state" aria-label={`${x.name} colours`} aria-pressed={x.id === id} style={look(t, x)} onClick={() => pick(x.id)}>{x.glyph}</button>{x.name}</div>)}</div>
     <div className="xo-parts" role="group" aria-label={`${s.name} colours`}>
-      <b>{s.name}</b>
-      {PARTS.map(([n, name]) => { const c = t[s[n]] as number | null | undefined; return <button key={n} className="xo-part" aria-pressed={n === part} onClick={() => open(n)}>
-        <span>{name}</span><i className="wb-swatch" style={{ background: css(c) }} /><code>{c == null ? 'Default' : hex(c)}</code></button>; })}
+      {PARTS.map(([n, name]) => <button key={n} className="xo-part" aria-pressed={n === part} onClick={() => open(n)}>
+        <span>{name}</span><i className="wb-swatch" style={{ background: css(t[s[n]] as number | null | undefined) }} /></button>)}
+      <Field compact f={f} value={v} onChange={x => p.put(`theme.${k}`, x)} />
+      <code>{v == null ? 'Default' : hex(v)}</code>
     </div>
-    <Field row f={f} value={v} onChange={x => p.put(`theme.${k}`, x)} />
   </div>;
 }

@@ -14,9 +14,9 @@ export const Seg = ({ label, options, value, onChange }: { label: string; option
     {options.map(o => <button key={o} aria-pressed={o === value} onClick={() => onChange(o)}>{o}</button>)}
   </div>;
 
-type IconBtnProps = { icon: string; label: string; onClick?(): void; bare?: boolean; pressed?: boolean };
-export const IconBtn = ({ icon, label, onClick, bare, pressed }: IconBtnProps) =>
-  <button className={bare ? 'wb-icon-bare' : 'wb-icon'} aria-label={label} title={label} aria-pressed={pressed} onClick={onClick}><Icon id={`${icon}-icon`} /></button>;
+type IconBtnProps = { icon: string; label: string; onClick?(): void; bare?: boolean; pressed?: boolean; disabled?: boolean; hint?: string };
+export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }: IconBtnProps) =>
+  <button className={bare ? 'wb-icon-bare' : 'wb-icon'} aria-label={label} title={hint ?? label} aria-pressed={pressed} disabled={disabled} onClick={onClick}><Icon id={`${icon}-icon`} /></button>;
 
 export const Tag = ({ children }: { children: ReactNode }) => <span className="wb-tag">{children}</span>;
 

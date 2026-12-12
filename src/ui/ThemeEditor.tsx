@@ -12,22 +12,24 @@ const OVERRIDE: F[] = ['background', 'text', 'border'].map(k => ({ k, t: 'colour
 const Missing = () => <p className="ng-empty">Open a theme file or a backup that contains themes.</p>;
 
 export function ThemePreview() {
-  const s = useStore(), { layout, theme } = cur(s), { group, set } = useView(), layer = layout?.layers[s.layer], doc = s.doc;
+  const s = useStore(), { layout, theme } = cur(s), layer = layout?.layers[s.layer], doc = s.doc;
   if (!doc || !theme) return <Missing />;
   return <>
     <div className="xo-cluster">
       <select className="ng-select" value={s.themeId} onChange={e => s.set({ themeId: e.target.value })}>{doc.themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-      {GROUPS.map(g => <button key={g} className={`ng-btn ng-btn-sm ${g === group ? 'ng-btn-primary' : 'ng-btn-quiet'}`} aria-pressed={g === group} onClick={() => set({ group: g })}>{g}</button>)}
     </div>
     {layer && <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings}>{(m, zoom) => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom} onSel={sel => s.set({ sel })} />}</Phone>}
   </>;
 }
 
 export function ThemePanel() {
-  const s = useStore(), { layout, theme, ti } = cur(s), group = useView(v => v.group), layer = layout?.layers[s.layer];
+  const s = useStore(), { layout, theme, ti } = cur(s), { group, set } = useView(), layer = layout?.layers[s.layer];
   if (!s.doc || !theme) return <Missing />;
   const labels = layer ? [...new Set(s.sel.map(a => { const [r, i] = a.split(':').map(Number); return (r < 0 ? layer.numberRow! : layer.rows[r])[i]?.label; }).filter(Boolean))] as string[] : [];
   return <>
+    <div className="xo-cluster" role="group" aria-label="Theme groups">
+      {GROUPS.map(g => <button key={g} className="wb-btn" aria-pressed={g === group} onClick={() => set({ group: g })}>{g}</button>)}
+    </div>
     {!!labels.length && <><h2>Selected keys: {labels.join(' ')}</h2>
       {OVERRIDE.map(f => <Field key={f.k} f={f} value={theme.keyOverrides[labels[0]]?.[f.k]}
         onChange={v => s.edit(d => labels.forEach(l => ((d.themes[ti].keyOverrides[l] ??= {})[f.k] = v)))} />)}</>}

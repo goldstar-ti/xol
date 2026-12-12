@@ -17,11 +17,21 @@ export function edges(rects: Rect[], H: number, m: Metrics, scale = SCALE) {
 
 const GAP_H = 2.5, GAP_V = 4, ROWS_PAD_H = 1.5, ROWS_PAD_V = 2;
 const num = (s: Record<string, Pref>, k: string, d: number) => (typeof s[k]?.value === 'number' ? s[k].value : d);
+// Gap and side padding as the keyboard reads them: a non-null theme value wins over the setting, then the default. `from` says which one won.
+export type From = 'theme' | 'setting' | 'default';
+type Val = { value: number; from: From };
+export type Spacing = { gap: Val; both: Val; left: Val; right: Val };
+const pick = (s: Record<string, Pref>, t: Theme | undefined, setting: string, field: string, fall: Val): Val => {
+  const a = t?.[field], b = s[setting]?.value;
+  return typeof a === 'number' ? { value: a, from: 'theme' } : typeof b === 'number' ? { value: b, from: 'setting' } : fall;
+};
+export function spacing(s: Record<string, Pref>, t: Theme | undefined): Spacing {
+  const both = pick(s, t, 'side_pad_scale', 'sidePadScale', { value: 0, from: 'default' });
+  return { gap: pick(s, t, 'key_gap_scale', 'keyGapScale', { value: 1, from: 'default' }), both, left: pick(s, t, 'side_pad_left_scale', 'sidePadLeftScale', both), right: pick(s, t, 'side_pad_right_scale', 'sidePadRightScale', both) };
+}
 export const metrics = (s: Record<string, Pref>, t: Theme | undefined, W: number): Metrics => {
-  const scale = t?.keyGapScale ?? num(s, 'key_gap_scale', 1), both = t?.sidePadScale ?? num(s, 'side_pad_scale', 0);
-  const keyH = t?.keyHeightDp ?? num(s, 'key_height', 48), numPref = num(s, 'number_row_height', 0);
-  const side = (t?.sidePadLeftScale ?? num(s, 'side_pad_left_scale', both)) + (t?.sidePadRightScale ?? num(s, 'side_pad_right_scale', both));
-  return { W: W * (1 - side), keyH, numH: t?.numberRowHeightDp ?? (numPref > 0 ? numPref : s.key_height ? keyH : 42), gap: 2 * GAP_H * scale, pad: ROWS_PAD_H };
+  const sp = spacing(s, t), keyH = t?.keyHeightDp ?? num(s, 'key_height', 48), numPref = num(s, 'number_row_height', 0);
+  return { W: W * (1 - sp.left.value - sp.right.value), keyH, numH: t?.numberRowHeightDp ?? (numPref > 0 ? numPref : s.key_height ? keyH : 42), gap: 2 * GAP_H * sp.gap.value, pad: ROWS_PAD_H };
 };
 
 const sum = (r: Key[]) => r.reduce((s, k) => s + k.width, 0);

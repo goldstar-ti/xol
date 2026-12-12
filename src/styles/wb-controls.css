@@ -2,7 +2,7 @@
   --wb-btn-h: 20px; --wb-bare: 22px; --wb-field-h: 18px; --wb-step-w: 54px; --wb-value-w: 150px;
   --wb-mark: 5px; --wb-icon-s: 14px; --wb-icon-m: 16px; --wb-gap-s: 6px; --wb-pad-s: 8px;
   --wb-radius-s: 3px; --wb-rule-w: 1px; --wb-head-rule: 1.5px;
-  --wb-fs-value: 12px; --wb-fs-cap: 11px; --wb-fs-help: 10px;
+  --wb-fs-value: 12px; --wb-fs-cap: 11px; --wb-fs-help: 10px; --wb-fs-title: 14px; --wb-fs-key: 20px; --wb-radius-xs: 2px;
   --wb-toggle-w: 26px; --wb-toggle-h: 14px; --wb-knob: 8px; --wb-tag-h: 16px;
 }
 .wb-btn, .wb-seg button {
@@ -13,28 +13,30 @@
 .wb-btn { height: var(--wb-control); }
 .wb-seg { display: inline-flex; gap: var(--wb-gap-s); }
 .wb-seg button { height: var(--wb-btn-h); font-size: var(--wb-fs-cap); border-radius: var(--wb-radius-s); }
+.wb-seg svg { width: var(--wb-icon-s); height: var(--wb-icon-s); }
 .wb-btn[aria-pressed="true"], .wb-seg button[aria-pressed="true"], .wb-btn-primary { background: var(--wb-accent); border-color: var(--wb-accent-deep); color: var(--wb-on-accent); }
 .wb-btn:disabled, .wb-icon:disabled, .wb-icon-bare:disabled { opacity: 0.5; cursor: default; }
 .wb-btn:focus-visible, .wb-seg button:focus-visible, .wb-icon:focus-visible, .wb-icon-bare:focus-visible, .wb-help:focus-visible, .wb-toggle:focus-visible, .wb-handle:focus-visible, .wb-input:focus-visible, .wb-step:focus-visible {
-  outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: 1px;
+  outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: var(--wb-rule-w);
 }
 .wb-icon, .wb-icon-bare {
   display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; padding: 0;
   border-radius: var(--wb-radius); background: transparent; cursor: pointer;
 }
-.wb-icon { width: var(--wb-control); height: var(--wb-control); border: var(--wb-border) solid var(--wb-ink); color: var(--wb-text); }
-.wb-icon-bare { width: var(--wb-bare); height: var(--wb-bare); border: 0; color: var(--wb-mute); }
+.wb-icon { width: var(--wb-control); height: var(--wb-control); border: var(--wb-border) solid var(--wb-ink); color: var(--wb-icon-fg, var(--wb-text)); }
+.wb-icon-bare { width: var(--wb-bare); height: var(--wb-bare); border: 0; color: var(--wb-icon-fg, var(--wb-mute)); }
 .wb-icon svg { width: var(--wb-icon-m); height: var(--wb-icon-m); }
 .wb-icon-bare svg { width: var(--wb-icon-s); height: var(--wb-icon-s); }
 .wb-icon[aria-pressed="true"], .wb-icon-bare[aria-pressed="true"] { background: var(--wb-accent); color: var(--wb-on-accent); }
-.wb-icon:hover, .wb-icon-bare:hover { background: var(--wb-sel); }
+.wb-icon:hover, .wb-icon-bare:hover { background: var(--wb-sel); color: var(--wb-text); }
 .wb-input, .wb-step {
   width: 100%; min-width: 0; height: var(--wb-field-h); box-sizing: border-box; padding: 0 var(--wb-gap-s);
   border: 0; border-radius: var(--wb-radius-s); background: var(--wb-input); color: var(--wb-text);
   font: var(--wb-fs-value) var(--wb-mono); text-align: left;
 }
 .wb-input::placeholder, .wb-step::placeholder { color: var(--wb-placeholder); opacity: 1; }
-.wb-step { width: var(--wb-step-w); flex: none; border: var(--wb-rule-w) solid var(--wb-line); background: var(--wb-panel); text-align: right; }
+.wb-step::-webkit-inner-spin-button, .wb-step::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.wb-step { appearance: textfield; width: var(--wb-step-w); flex: none; border: var(--wb-rule-w) solid var(--wb-line); background: var(--wb-panel); text-align: right; }
 .wb-toggle {
   position: relative; flex: none; width: var(--wb-toggle-w); height: var(--wb-toggle-h); margin: 0; appearance: none;
   border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-toggle-h); background: var(--wb-panel); cursor: pointer;
@@ -62,7 +64,7 @@
   display: flex; align-items: center; gap: var(--wb-pad-s); height: var(--wb-head); box-sizing: border-box; padding: 0 var(--wb-pad);
   background: var(--wb-panel); border-bottom: var(--wb-head-rule) solid var(--wb-ink);
 }
-.wb-head h3 { margin: 0; font: 700 12px var(--wb-sans); }
+.wb-head h3 { margin: 0; font: 700 var(--wb-fs-value) var(--wb-sans); }
 .wb-head span { color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-mono); }
 .wb-head > div { display: flex; align-items: center; gap: var(--wb-gap-s); margin-left: auto; }
 .wb-tag {

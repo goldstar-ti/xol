@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedKeys, choose, dropIndex, entries, num, visible } from '../src/lib/keytable';
+import { changedKeys, choose, dropIndex, entries, num, reorderKey, visible } from '../src/lib/keytable';
 import { move } from '../src/lib/ops';
 import type { Key, Layer } from '../src/lib/types';
 
@@ -48,6 +48,23 @@ describe('changed set', () => {
     expect([...changedKeys(base, l)]).toEqual(['-1:0', '0:1', '1:2']);
   });
   it('treats a layer with no original as all changed', () => { expect(changedKeys(undefined, layer()).size).toBe(7); });
+});
+
+describe('selection after a grip drop', () => {
+  const at = (l: Layer, a: string) => entries(l).find(e => e.a === a)!;
+  it('follows the moved key to its new address, forward and back', () => {
+    const l = layer(), sel = reorderKey(l, at(l, '0:0'), at(l, '0:2'));
+    expect(sel).toEqual(['0:2']); expect(l.rows[0][sel[0].split(':').map(Number)[1]].label).toBe('a');
+    const m = layer(), back = reorderKey(m, at(m, '0:2'), at(m, '0:0'));
+    expect(back).toEqual(['0:0']); expect(m.rows[0][0].label).toBe('c');
+  });
+  it('does the same for a move one place along, which Alt with an arrow key makes', () => {
+    const l = layer(), sel = reorderKey(l, at(l, '0:1'), at(l, '0:2'));
+    expect(sel).toEqual(['0:2']); expect(l.rows[0].map(k => k.label)).toEqual(['a', 'c', 'b']);
+  });
+  it('names the number row as row -1', () => {
+    const l = layer(); expect(reorderKey(l, at(l, '-1:1'), at(l, '-1:0'))).toEqual(['-1:0']);
+  });
 });
 
 describe('grip drop and cell numbers', () => {

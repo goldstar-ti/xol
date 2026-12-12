@@ -4,12 +4,19 @@ import arrangement from './arrangement.json';
 export type Box = { x: number; y: number; w: number; h: number };
 type Size = { w: number; h: number };
 
-export const snap = (n: number) => Math.round(n / 8) * 8;
+export const STEP = 8;
+export const snap = (n: number) => Math.round(n / STEP) * STEP;
+export type Mode = 'move' | 'size';
+export const shift = (b: Box, mode: Mode, dx: number, dy: number): Box => mode === 'move' ? { ...b, x: b.x + dx, y: b.y + dy } : { ...b, w: b.w + dx, h: b.h + dy };
 
 export const clamp = (b: Box, canvasW: number, min: Size): Box => {
   const w = Math.max(min.w, b.w), h = Math.max(min.h, b.h);
   return { x: Math.min(Math.max(b.x, -(w - 64)), canvasW - 64), y: Math.max(0, b.y), w, h };
 };
+
+// What a drag or an arrow key saves: the one card, snapped. Every other card keeps packing to the width.
+export const dropped = (id: string, mode: Mode, b: Box, canvasW: number, min: Size): Record<string, Box> =>
+  ({ [id]: clamp(mode === 'move' ? { ...b, x: snap(b.x), y: snap(b.y) } : { ...b, w: snap(b.w), h: snap(b.h) }, canvasW, min) });
 
 const key = (id: string) => 'wmks.canvas.' + id;
 

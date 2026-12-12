@@ -1,6 +1,6 @@
 // Pure logic for the keys table: the rows, the filter, the changed set, selection by click and the grip drop.
 import { diff } from './io';
-import { at, between, order, pick } from './ops';
+import { at, between, move, order, pick } from './ops';
 import type { Key, Layer } from './types';
 
 export type Entry = { a: string; n: number; row: string; col: number; key: Key };
@@ -42,6 +42,9 @@ export function choose(l: Layer, sel: string[], anchor: string | null, a: string
 
 // The insert index for `move` so the dragged key ends up where the key it was dropped on was.
 export const dropIndex = (from: number, to: number): number => (from < to ? to + 1 : to);
+
+// Move key `from` to where `to` is, in the same row, and return where the moved key now sits so the selection can follow it.
+export const reorderKey = (l: Layer, from: Entry, to: Entry): string[] => move(l, [from.a], at(to.a)[0], dropIndex(from.col - 1, to.col - 1));
 
 // A number typed into a cell, or null when it is not valid.
 export function num(text: string, min: number, whole = false): number | null {
