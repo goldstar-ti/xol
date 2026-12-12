@@ -11,7 +11,8 @@
     "check": "oxlint --deny-warnings && tsc -b && vitest run",
     "gen": "node scripts/gen-schema.mjs ../wmkeyboard-src",
     "fixtures": "node scripts/make-fixtures.mjs",
-    "audit": "node scripts/audit-css.mjs"
+    "audit": "node scripts/audit-css.mjs",
+    "e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "immer": "^11.2.14",
@@ -20,6 +21,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

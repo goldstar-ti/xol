@@ -1,0 +1,37 @@
+# Release checklist
+
+Run this on the hosted page before a release. Hard refresh https://goldstar-ti.github.io/xol/ (Ctrl+Shift+R), open the real backup, and keep `docs/design/workbench/Workbench.html` open beside it. Tick each box when it passes, and note what failed beside it.
+
+## Files and sessions
+
+- [ ] Sessions: make an edit, close the tab, reopen and recover it from the resume notice; keep two named versions and switch between them; undo one change from the change list with Revert.
+- [ ] Top bar: open, undo, redo, the save buttons, the file name and its rename, the command bar (Ctrl K, type a key label or a setting name, Enter), the Hidden widgets shelf, orientation and colour mode. No clipping at the right edge.
+- [ ] Round trip: save a backup, a layout and a theme after edits in several cards, import each on the S26 Ultra, and confirm the changes came through and nothing else changed.
+
+## Workbench
+
+- [ ] Rail: Outline (pick a layout and a theme, changes and versions), Widgets (hide a card with its eye, bring it back from the list or the shelf) and Your data.
+- [ ] Cards: move one by its grip, pin one, hide one, then Reset arrangement. At 1080p the cards pack into columns and scroll, not shrink. Grips and the keys table work from the keyboard alone (Tab, arrows, Space).
+- [ ] Each card's reset icon clears its fields in one step after asking.
+- [ ] Display (P7.8): `.` and `,` zoom the whole Workbench and the cards repack into the freed width, `m` returns to 100%; `>` `<` `M` scale the text inside cards; Ctrl with the mouse wheel zooms; the top bar zoom and text groups show the percentages and reset on click; `?` opens the shortcut sheet and Escape closes it; none of the single keys acts while typing in a box. Card title bars are 16 px with 8 px titles. The cursor is the default arrow everywhere except text boxes, help, the card resize corner and row height handles. Reset arrangement is an icon in the top bar, left of the zoom group. Drag a card at 50% zoom: it follows the pointer.
+- [ ] Look since NOBBIE was removed: dialogs (rename, name builder, confirmations), the resume and error notices, empty states, selects and text boxes all match the Workbench reference.
+- [ ] Phase 7 review fixes (P7.9): clear a number box with a minimum (Key popup height) and type a new value; Background image and Decals resets remove the photo and stickers; Key press effect and colour are lists, not free text; Tab to a sticker and move it with the arrows; on a focused gradient stop, Insert adds one and Delete removes one; Panel heights tabs move with Left and Right; picking a PDF or a file over 10 MB as a photo shows an error; Ctrl Z inside a text box undoes the text, not the document.
+
+## Keyboard and keys
+
+- [ ] Keyboard card: drawn to scale, layer tabs and the add tab (the name box does not collapse), the selection bar (select all, none and invert act on the row; with add on, the rest of the selection stays), the palette, and row height handles (one drag is one undo step). No flicker in Fit keyboard or Fit phone.
+- [ ] Keys table: click, shift click and ctrl click select the same keys as the keyboard; filter; All, Selected, Changed; double-click a label to edit; drag a grip to reorder. Other layers and Landscape beside it.
+- [ ] Selected keys: Hints (drag the hint box and the arrow), Long press (reorder, drag a cell out, add with the plus cell, Multitap) and Flick.
+- [ ] Look over the 17 key field editors P2.8 added to the inspector (Hints, Icons, Long press, Advanced) and edit one of each kind.
+
+## Layout and settings
+
+- [ ] Change the toolbar order in Rows and toolbar, save, import on the phone, and confirm the toolbar strip above the keys shows the new order. (Parked at the Phase 2 gate: PJ could not tell where to check.)
+- [ ] Layout and key cards: Corners, Spacing, Number row, Key states, Placement, Key popup, Toolbar, Distances, Cursor control and Panel heights. Each fits its card, its handles drag, and a change shows on the keyboard.
+- [ ] Typing feel: Timing (hold the test key and watch each lane light), Glide typing, Trackpad, Sound and haptics (hear the click), Handwriting, and Voice input (hidden by default; the microphone starts only after Use laptop microphone).
+- [ ] Panels: Floating button, Emoji panel, Suggestion bar and Grids.
+- [ ] All settings: filter, group chips and counts, Favourites (survive a reload), Changed only, By app screen; reset a row; help opens the manual page; a widget-owned setting's name shows and scrolls to its card. Long text values fit the wider cell.
+
+## Theme
+
+- [ ] Theme: Auto theme (day and night pickers show theme names), Gradient, Decals, Background image (add a photo, then Remove), Key press effect, Fonts, Borders and elevation, Shades and tints, and Look switches (hidden by default).
