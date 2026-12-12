@@ -107,7 +107,7 @@ The goal is the lowest token spend, not the fastest build. Each directive below 
 5. Edit files in place with targeted edits. Do not rewrite a file to change a few lines.
 6. Keep every source file under 150 lines. Split by responsibility before a file passes that.
 7. Code is concise: no comments that restate code, no wrapper functions used once, no speculative options, no new dependency without approval.
-8. Every colour, size and space is a `--nb-*` token. Controls use `ng-*` classes. New layout classes start with `xo-`.
+8. Every colour, size and space is a `--nb-*` token. Controls use `ng-*` classes. New layout classes start with `xo-`. App-layer CSS lives in `src/app.css` and the files `src/styles/index.css` imports into layer `app`; when one nears 150 lines, add a new file there rather than growing it.
 9. Interface text follows NOBBIE's voice: sentence case, full sentences, Australian English, no em dashes, button labels start with a verb, an empty or error state ends with the next step.
 10. Run `npm run check` before reporting. After two failed attempts, stop and report the last 30 lines of output.
 11. Never read `docs/design/workbench/Workbench.html` or `Workbench.png`. Read only the reference files your package lists, and for a large region file only the lines it names.
@@ -1377,17 +1377,17 @@ Added on 12 December 2026 for the Workbench design. Design reference: `docs/desi
 
 Goal: the card for the selected keys edits them by picture where the design has one.
 
-Read: `src/ui/Inspector.tsx`, `src/ui/Field.tsx`, `src/schema/key.fields.ts`, `src/ui/wb.tsx`, `docs/design/workbench/regions/selected-keys.html`, `docs/design/workbench/widgets/01-hints.html`, `docs/design/workbench/widgets/06-long-press.html`, `docs/design/workbench/SPEC.md` lines 83 to 89 and 118 to 124.
+Read: `src/ui/Inspector.tsx`, `src/ui/Field.tsx`, `src/schema/key.fields.ts`, `src/ui/wb.tsx`, `docs/design/workbench/regions/selected-keys.html`, `docs/design/workbench/widgets/01-hints.html`, `docs/design/workbench/widgets/06-long-press.html`, `docs/design/workbench/SPEC.md` lines 83 to 89 and 118 to 124, `src/ui/LayoutEditor.tsx`, `src/ui/registry.tsx`, `test/registry.test.ts`, and `src/lib/ops.ts` (`patch`, `merge`, `longPress`).
 
-Own: `src/ui/SelectedKeys.tsx` (new, replacing `Inspector.tsx` in the registry), `src/ui/Inspector.tsx`, `src/ui/widgets/Hints.tsx` (new), `src/ui/widgets/LongPress.tsx` (new), `src/ui/widgets/FlickPad.tsx` (new), `src/ui/registry.tsx`, `src/app.css`, `test/selectedkeys.test.ts` (new).
+Own: `src/ui/SelectedKeys.tsx` (new, replacing `Inspector.tsx` in the registry), `src/ui/Inspector.tsx`, `src/ui/widgets/Hints.tsx` (new), `src/ui/widgets/LongPress.tsx` (new), `src/ui/widgets/FlickPad.tsx` (new), `src/lib/keyedit.ts` (new), `src/ui/Field.tsx`, `src/ui/LayoutEditor.tsx`, `src/ui/registry.tsx`, `src/styles/app-keys.css` (new), `src/styles/index.css`, `test/selectedkeys.test.ts` (new), `test/registry.test.ts`.
 
 Steps:
 
-1. `SelectedKeys` keeps every field the inspector has today and the Mixed state for a multi-selection, in `wb-row` rows.
+1. `SelectedKeys` keeps every field the inspector has today and the Mixed state for a multi-selection, in `wb-row` rows. The Properties card (`panel`, defined in `LayoutEditor.tsx`) becomes `selected-keys`, its id in `arrangement.json`; `test/registry.test.ts` names `selected-keys` instead of `panel`. Keep a card heading (`h2`) that contains the word "selected" when keys are selected: the audit's Inspector sweep looks for it and fails without it.
 2. `Hints`: a key drawn in the theme's colours with its label and hint. Dragging the dashed hint box sets hint shift X and Y. Dragging the arrow sets label shift Y. Five numeric fields beside it hold label scale, hint scale and the three shifts.
 3. `LongPress`: the key, an arrow, then the popup strip with one cell per character in order. Drag a cell to reorder, drag it out of the strip to remove it, and use the dashed plus cell to add one. A Long press and Multitap segment switches which list the strip edits. With several keys selected and different lists, show Mixed and let the first change apply to all after a confirmation.
 4. `FlickPad`: a three by three grid with the key in the centre and one input per direction, bound to the existing flick editor's data.
-5. All writes go through `ops.ts`. A new control type goes in `Field.tsx`.
+5. All writes go through `useStore().edit()`, using `ops.ts`'s existing `patch`, `merge` and `longPress`. Do not add to `ops.ts`: it is at 148 lines and `test/size.test.ts` fails at 150. The list logic for reorder, remove, add and the hint drag mapping are pure functions in `src/lib/keyedit.ts`. A new control type goes in `Field.tsx`. New layout rules go in `src/styles/app-keys.css`, imported into layer `app` in `src/styles/index.css` after `app-cards.css`, one rule per line, since `src/app.css` is closed to new rules.
 
 Accept: tests cover reorder, remove and add on the long-press list, and the hint drag mapping. `npm run check`, `npm run build` and `npm run audit` pass.
 
