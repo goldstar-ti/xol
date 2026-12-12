@@ -1452,16 +1452,18 @@ Goal: the shared parts every preview widget needs, proven on Timing.
 
 Read: `src/lib/preview.ts`, `src/lib/store.ts`, `src/ui/wb.tsx`, `docs/design/workbench/widgets/08-timing.html`, `docs/design/workbench/widgets/33-more-timing-lanes.html`, `docs/design/workbench/SPEC.md` (entries 8 and 33, and "Behaviour" items 4 to 7).
 
-Own: `src/lib/store.ts`, `src/lib/preview.ts`, `src/ui/widgets/kit.tsx` (new), `src/ui/widgets/Timing.tsx` (new), `src/ui/registry.tsx`, `src/ui/RowHandles.tsx`, `src/ui/widgets/Hints.tsx`, `src/ui/widgets/LongPress.tsx`, `src/app.css`, `test/store.drag.test.ts` (new), `test/timing.test.ts` (new).
+Own: `src/lib/store.ts`, `src/lib/preview.ts`, `src/ui/widgets/kit.tsx` (new), `src/ui/widgets/Timing.tsx` (new), `src/ui/registry.tsx`, `src/ui/RowHandles.tsx`, `src/ui/widgets/Hints.tsx`, `src/ui/widgets/LongPress.tsx`, `src/ui/widgets/Spacing.tsx`, `src/ui/wb.tsx`, `src/styles/app-preview.css` (new), `src/styles/index.css`, `test/store.drag.test.ts` (new), `test/timing.test.ts` (new).
 
 Steps:
 
-1. `store.ts`: `beginDrag()` and `endDrag()` so edits made between them are one undo step. Test that a drag of fifty edits undoes in one step and that an abandoned drag leaves history intact. Use them in `RowHandles.tsx` (P6.4) and in the hint, label and long-press drags of `widgets/Hints.tsx` and `widgets/LongPress.tsx` (P6.6), whose drags today give two steps when the setting was unset (the first write is an add, which does not merge) and split on a pause of over a second.
+1. `store.ts`: `beginDrag()` and `endDrag()` so edits made between them are one undo step. Test that a drag of fifty edits undoes in one step and that an abandoned drag leaves history intact. Call them once, in `Handle` in `src/ui/wb.tsx`: `beginDrag` on pointer down, `endDrag` on pointer up, pointer cancel and lost capture, so every handle drag in every widget is one undo step without each widget wiring it. Today the drags in `RowHandles.tsx` (P6.4), `widgets/Hints.tsx` (P6.6) and `widgets/Spacing.tsx` (P6.7) give two steps when the field was unset (the first write is an add, which does not merge) and split on a pause of over a second; remove any per-widget workaround they carry. Check `widgets/LongPress.tsx`'s own pointer drag the same way. Add a test that fails if `Handle` stops calling them.
 2. `preview.ts`: `scale(range, px)` returns two functions, value to px and px to value, with the value snapped to the field's step. A field with no known range uses the widget's own axis and shows Default until set.
-3. `kit.tsx`: `Stage` (a positioned box), `Lane` (label, track, bar, one or two handles, value text), `Axis` (ticks and labels), `Readout` (value plus yours or default), and `useField(name)`, which wires a field to a handle with `beginDrag`, `write` and `endDrag`.
+3. `kit.tsx`: `Stage` (a positioned box), `Lane` (label, track, bar, one or two handles, value text), `Axis` (ticks and labels), `Readout` (value plus yours or default), and `useField(name)`, which wires a field to a handle through `read` and `write` (the handle already brackets the drag).
 4. `Timing`: one lane per delay on a 0 to 1000 ms axis, as in the reference. Popup shown has two handles. Key repeat shows its start delay and then tick marks at the repeat interval. A lane with no value shows a dashed track and the text Default.
-5. The extra lanes from widget 33 are part of this widget behind a "More lanes" switch. Remove widget 33 from the hidden shelf.
+5. The extra lanes from widget 33 are part of this widget behind a "More lanes" switch. Do not register widget 33 as a card of its own.
 6. A test key: holding it runs a clock and lights each lane as its time passes, using the values on screen.
+
+New layout rules go in `src/styles/app-preview.css`, imported into layer `app` after `app-widgets.css`.
 
 Accept: the two test files pass, the widget is mounted, and each lane writes only its own key. `npm run check`, `npm run build` and `npm run audit` pass.
 

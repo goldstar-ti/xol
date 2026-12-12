@@ -326,3 +326,5 @@ Open https://goldstar-ti.github.io/xol/ with a hard refresh (Ctrl+Shift+R), open
 - [ ] The earlier list still stands: the header clipping, the Add layer name box, flicker in the fit modes, and the drag cards (most of those screens are replaced, so say if any still applies).
 - [ ] Reply with what passed, what did not, and anything that does not match the design. Next package: P7.1.
 
+
+PJ, 2026-12-12: "ok, keep going" after the Phase 6 gate checklist was written, so the Phase 7 packages run now and the Phase 6 checklist above stays open for PJ to work through.
