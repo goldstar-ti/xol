@@ -29,6 +29,19 @@ describe('Workbench and app CSS', () => {
     expect(surfaces.length).toBeGreaterThan(2);
     expect(surfaces.filter(([, , d]) => !/flex:\s*none/.test(d)).map(([f, s]) => `${s} in ${f}`)).toEqual([]);
   });
+  // Space between boxes belongs to their container's gap (docs/AUDIT.md, Spacing contract). A box that brings its own
+  // vertical margin spaces itself, and its neighbours then disagree: the resume notice sat 12 px under the top bar and
+  // flush on the drop area. An absolutely positioned box is out of flow, and `margin: auto` centres rather than spaces.
+  it('sets a vertical margin only where docs/AUDIT.md allows one', () => {
+    const allowed = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- margin `([^`]+)`/gm)].map(m => m[1]);
+    const rules = [['src/app.css', readFileSync('src/app.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')] as const, ...files(/^(wb|app)-.*\.css$/)]
+      .flatMap(([f, css]) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => [f, m[1].trim(), m[2]] as const));
+    const vertical = (d: string) => [...d.matchAll(/(?:^|;)\s*margin(-top|-bottom|-block(?:-start|-end)?)?\s*:\s*([^;]+)/g)].some(([, side, v]) => {
+      const parts = v.trim().split(/\s+/), ys = side ? (side === '-block' ? parts : [parts[0]]) : [parts[0], parts[2] ?? parts[0]];
+      return ys.some(y => y !== '0' && y !== 'auto');
+    });
+    expect(rules.filter(([, sel, d]) => vertical(d) && !/position:\s*absolute/.test(d) && !allowed.includes(sel)).map(([f, sel]) => `${sel} in ${f}`)).toEqual([]);
+  });
   it('has files to check', () => { expect(files(/^wb-.*\.css$/).length).toBeGreaterThan(2); expect(files(/^app-.*\.css$/).length).toBeGreaterThan(3); });
   it('has no raw px value outside a custom property definition', () => {
     expect(hits(/^(wb|app)-.*\.css$/, /\d(px)\b/, /--[\w-]+\s*:[^;}]*/g)).toEqual([]);

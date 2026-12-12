@@ -1,7 +1,7 @@
 /* file: src/styles/app-shell.css */
 /* Top bar, command bar and rail. Part of the app layer, after src/app.css. One rule per line. */
 :root { --xo-brand-fs: calc(var(--wb-fs) + 2px); }
-.xo-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap); padding: var(--wb-gap) var(--wb-gap) 0; }
+.xo-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap); }
 .xo-bar { position: relative; display: flex; align-items: center; gap: var(--wb-gap-s); box-sizing: border-box; height: calc(var(--wb-control) + 2 * var(--wb-pad)); padding: 0 var(--wb-gap-s); border-width: var(--wb-border); border-radius: var(--wb-card-radius); box-shadow: var(--wb-shadow); white-space: nowrap; }
 .xo-bar:not(.xo-shelf) { border-style: solid; }
 .xo-bar:not(.xo-command) { background: var(--wb-panel); border-color: var(--wb-ink); color: var(--wb-text); }

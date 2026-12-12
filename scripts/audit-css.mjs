@@ -29,12 +29,13 @@ const rules = appFiles.flatMap(file => readFileSync(file, 'utf8').split('\n').fl
   return split(m[1], ',').map(selector => ({ line: `${file}:${i + 1}`, selector, decls }));
 }));
 
-const counters = ['stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'inspector sweeps', 'settle samples', 'drag handles', 'scene heights'];
+const counters = ['shell bands', 'flush boxes', 'stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'inspector sweeps', 'settle samples', 'drag handles', 'scene heights'];
 const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
 const ghostOk = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- ghost `([^`]+)`/gm)].map(m => m[1]);
+const spaceOk = Object.fromEntries(['margin', 'flush'].map(k => [k, [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(new RegExp(`^- ${k} \`([^\`]+)\``, 'gm'))].map(m => m[1])]));
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
 
-function probe(rules, fixtures, ghostOk, counters, layoutCheck, settleCheck, spacingCheck) {
+function probe(rules, fixtures, ghostOk, spaceOk, counters, layoutCheck, settleCheck, spacingCheck) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async f => { for (let i = 0; i < 400 && !f(); i++) await wait(25); if (!f()) throw new Error('timed out'); };
   const snap = (el, p) => { const cs = getComputedStyle(el), o = { [p]: cs.getPropertyValue(p) }; for (const k of cs) o[k] = cs.getPropertyValue(k); return o; };
@@ -55,7 +56,7 @@ function probe(rules, fixtures, ghostOk, counters, layoutCheck, settleCheck, spa
       if (changes.length) fails.set(key, { line: r.line, selector: r.selector, prop: p, el: name(el), changes: changes.slice(0, 4) });
     }
   };
-  const sweep = (where) => { layoutCheck(where, ghostOk, n).concat(spacingCheck(where, n)).forEach(m => layout.add(m)); rules.forEach(r => {
+  const sweep = (where) => { layoutCheck(where, ghostOk, n).concat(spacingCheck(where, n, spaceOk)).forEach(m => layout.add(m)); rules.forEach(r => {
     let list = [];
     try { list = [...document.querySelectorAll(r.selector)]; } catch { return; }
     if (list.length) found.set(`${r.line} ${r.selector}`, true);
@@ -63,7 +64,19 @@ function probe(rules, fixtures, ghostOk, counters, layoutCheck, settleCheck, spa
   }); };
   return (async () => {
     await until(() => document.querySelector('input[type=file]'));
+    // The seed script left a saved session, so the page opens with the resume notice over the drop area.
+    for (let i = 0; i < 80 && !document.querySelector('.xo-notice'); i++) await wait(25);
+    if (!document.querySelector('.xo-notice')) layout.add('start: no resume notice, so the notice spacing went unchecked; see the seed script in scripts/audit-css.mjs');
     sweep('start');
+    const fail = async where => {   // a file that is not JSON shows the error notice, over the drop area or over the stage
+      const dt = new DataTransfer(), input = document.querySelector('input[type=file]');
+      dt.items.add(new File(['{'], 'broken.json', { type: 'application/json' }));
+      input.files = dt.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+      await wait(300);
+      if (!document.querySelector('.xo-notice')) layout.add(`${where}: a broken file showed no error notice`);
+      sweep(where);
+    };
+    await fail('error');
     for (const f of fixtures) {
       const text = await (await fetch(`/xol/__fx/${f}`)).text(), dt = new DataTransfer();
       dt.items.add(new File([text], f, { type: 'application/json' }));
@@ -88,20 +101,24 @@ function probe(rules, fixtures, ghostOk, counters, layoutCheck, settleCheck, spa
       if (names) { names.click(); await wait(300); sweep('start'); names.click(); await wait(100); } else layout.add(`start: ${f} has no Name options button for the dialog sweep`);
       if (f === fixtures[0]) {
         (await settleCheck('start', n)).forEach(m => layout.add(m));
+        await fail('error');
       }
     }
     return { layout: [...layout], fails: [...fails.values()], matched: [...found.keys()], counts: n };
   })();
 }
 
+// Runs before the app: replaces the app's IndexedDB with one holding a saved session, so the app offers to resume it.
+// Requests on one database run in order, so the app's own open waits until the seed has written.
+const seed = `<script>indexedDB.deleteDatabase('xol'); const r = indexedDB.open('xol', 1); r.onupgradeneeded = () => r.result.createObjectStore('s').put({ format: 'xol-session', version: 1, file: 'seed.wmlayouts.json', doc: null, base: null, versions: [], opaque: null }, 'session'); r.onsuccess = () => r.result.close();</script>`;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${JSON.stringify(counters)}, ${layoutCheck}, ${settleCheck}, ${spacingCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(ghostOk)}, ${JSON.stringify(spaceOk)}, ${JSON.stringify(counters)}, ${layoutCheck}, ${settleCheck}, ${spacingCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');
   if (!existsSync(file) || file.includes('..') || !path.startsWith('/xol/')) return res.writeHead(404).end();
   let body = readFileSync(file);
-  if (file === join('dist', 'index.html')) body = body.toString().replace('</body>', `${req.url.endsWith('?gallery') ? gallerySource() : script}</body>`);
+  if (file === join('dist', 'index.html')) body = body.toString().replace('<head>', `<head>${req.url.endsWith('?gallery') ? '' : seed}`).replace('</body>', `${req.url.endsWith('?gallery') ? gallerySource() : script}</body>`);
   res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
 });
 

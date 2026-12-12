@@ -21,9 +21,11 @@ The audit also runs these on every fixture and tab at 1280 and 1920 wide, and fa
 
 ## Spacing contract
 
-The audit fails on any breach, on every fixture and tab at both widths.
+The audit fails on any breach, on every fixture and tab at both widths. Before the first sweep it seeds a saved session, so the page opens with the resume notice over the drop area, and it loads a broken file twice, so the error notice is checked over the drop area and over the card stage.
 
-- Vertical space comes only from a stack's `gap`, never from a child's margin (`.xo-pane`, `.xo-block`, `.xo-list`, `.xo-widget-body` and `.xo-fill` zero their children's vertical margins).
+- The shell (`main.xo-shell`) owns all space around and between its bands (top bar, notices, drop area, card stage): its padding is the inset, its `gap` the only space between bands. A band brings no margin, and a band that draws nothing (no border, fill or shadow) has no block padding. Every band spans the shell's inset; the card stage alone is full bleed, so the canvas scrolls edge to edge, and its bar re-insets itself. Two bands that are not one shell gap apart fail.
+- Vertical space comes only from a stack's `gap`, never from a child's margin. Every flex column is a stack, whatever its class, so a new container is covered without being listed; `.xo-shell`, `.xo-pane`, `.xo-block`, `.xo-list`, `.xo-widget-body` and `.xo-fill` zero their children's vertical margins. Exemptions are listed under Allowed margins.
+- Two drawn boxes (border, fill or shadow) stacked one above the other with no space between fail, wherever they are: they read as one box. Stacks designed to share an edge are listed under Allowed flush stacks.
 - A stack spaces separate groups by `--nb-space-4` (`.xo-pane`, `.xo-widget-body`, `.xo-fill`) and items within a group by `--nb-space-2` (`.xo-block`).
 - A list (`.xo-list`, a `ul.xo-sortlist`) has no gap. Each `.xo-row` owns its padding and divider, and rows sharing a parent must be the same height (rows holding a textarea are exempt).
 - Every `.xo-row` and `.xo-field` is at least `--nb-control-h` tall, so a text-only row matches a row of buttons.
@@ -35,3 +37,22 @@ The audit fails on any breach, on every fixture and tab at both widths.
 One line each, in the form: `` - ghost `selector`: why ``. A bare `.ng-btn` inside the selector is allowed.
 
 - ghost `header.ng-toolbar`: the save group is the toolbar idiom beside the primary Save backup.
+
+## Allowed margins
+
+One line each, in the form: `` - margin `selector`: why ``. A child matching the selector may have a vertical margin in its stack. `test/css.test.ts` fails on any other app rule that sets a vertical margin, unless it is absolutely positioned or the margin is `auto`.
+
+- margin `.xo-ls-keymock`: the margin is room for the hint-corner dots drawn outside the mock key; the stack's gap spaces the group.
+- margin `.xo-bd-s`: a sample in the Borders preview scene, centred in its fixed stage row; the scene is a drawing, not a stack.
+
+## Allowed flush stacks
+
+One line each, in the form: `` - flush `selector`: why ``. Drawn children of a parent matching the selector may stack with no space between.
+
+- flush `.xo-list`: list rows share their dividers.
+- flush `.xo-sortlist`: list rows share their dividers.
+- flush `.xo-stack`: the keyboard's row stripes are one drawing.
+- flush `.xo-keys`: the keys table's toolbars are bands ruled off above the table.
+- flush `.xo-ktable`: the keys table's header and rows share their rules.
+- flush `.xo-pstack`: the panel-heights preview is one drawing of stacked bands.
+- flush `section:has(> .wb-head)`: a workbench section's header rule sits directly on its rows, as in `docs/design/workbench/`.

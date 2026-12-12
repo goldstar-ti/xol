@@ -27,7 +27,7 @@ export function SettingsBrowser() {
       {groups.map(g => <button key={g} className={`ng-btn ng-btn-sm ${g === open && !q ? 'ng-btn-secondary' : 'ng-btn-quiet'}`} onClick={() => { setOpen(g); setQ(''); }}>
         {label(g)} ({rows.filter(r => (r[by] || 'Other') === g).length})</button>)}
     </nav>
-    <section>
+    <section className="xo-list">
       {shown.map(r => <div key={r.k} className="xo-row" data-set={(set && r.k in set) || undefined}>
         <Field f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set?.[r.k]?.value}
           onChange={v => s.edit(d => { if (v == null) delete d.settings[r.k]; else d.settings[r.k] = { type: r.t as any, value: v }; })} />
