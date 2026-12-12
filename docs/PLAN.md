@@ -1195,25 +1195,27 @@ Accept: `npm run check` passes.
 
 ### P4.3 Your data
 
+Rewritten on 13 December 2026 for the Workbench: the tab became the rail's Your data card (`regions/rail.html`), and NOBBIE's `ng-dialog` and `ng-pill` are gone.
+
 Goal: the personal sections of a backup are visible read-only, hidden by default, and editable only after an explicit unlock.
 
-Read: `src/lib/io.ts`, `src/lib/types.ts`, `src/App.tsx`, `src/ui/SettingsBrowser.tsx`.
+Read: `src/lib/io.ts`, `src/lib/types.ts`, `src/lib/session.ts`, `src/ui/Rail.tsx` (`YourData`), `src/ui/registry.tsx`, `src/ui/SettingsBrowser.tsx`, `src/ui/SettingRow.tsx`, `src/ui/Confirm.tsx`, `src/ui/wb.tsx`, `src/ui/Gallery.tsx`, the "Your data" card in `docs/design/workbench/regions/rail.html` (strip tags with a one-line script; do not read the file raw).
 
-Own: `src/ui/DataBrowser.tsx` (new), `src/ui/JsonTree.tsx` (new), `src/lib/io.ts`, `src/lib/types.ts`, `src/lib/session.ts`, `src/App.tsx` (one tab added), `src/ui/SettingsBrowser.tsx`, `test/data.test.ts` (new).
+Own: `src/ui/DataViewer.tsx` (new), `src/ui/JsonTree.tsx` (new), `src/lib/personal.ts` (new), `src/lib/io.ts`, `src/lib/types.ts`, `src/lib/session.ts`, `src/ui/Rail.tsx`, `src/ui/registry.tsx`, `src/ui/SettingsBrowser.tsx`, `src/ui/SettingRow.tsx`, `src/ui/Gallery.tsx`, one new app-layer CSS file if one is needed (imported in `src/styles/index.css`), `test/data.test.ts` (new).
 
 Steps:
 
-1. Add a **Your data** tab. It lists every section held in `opaque` (dictionary, snippets, wordlists, addons, statistics, vocab, swipe) with its size and entry count.
-2. Add a **Show personal data** switch, off by default and never remembered. Off: section names, sizes and counts only. On: each section opens in `JsonTree`, read-only.
+1. The Your data card lists every section held in `opaque` (dictionary, snippets, wordlists, addons, statistics, vocab, swipe) with its size and entry count, as the reference draws it, after the three it lists today.
+2. `personal.ts` is a small zustand store, never persisted: `show` (the **Show personal data** switch, off by default, in the Your data card) and the set of unlocked sections. Off: section names, sizes and counts only. On: selecting a section opens it in a new registry card, **Personal data** (`data-viewer`, group Panels, hidden until a section is chosen, placed by `pack`), which shows the section in `JsonTree`, read-only.
 3. `JsonTree.tsx` renders a node's children only when it is expanded, 200 at a time with **Show more**. The `vocab` section is 5.6 MB and must not render whole.
-4. Mask any value whose key matches the `SECRET` pattern even when data is shown. Each masked value has its own **Reveal** button.
-5. Add an **Allow editing** switch per section, off by default. Turning it on asks for confirmation in a `dialog.ng-dialog`, with no contractions in the warning.
-6. Unlocking moves that section from `opaque` into a new `doc.extra[section]`, so edits go through `store.edit` and are undoable. Add `extra: Record<string, any>` to `Doc`. `serialise` takes a section from `doc.extra` first, then from `opaque`. `snapshot` and `resume` in `session.ts` carry `extra`.
+4. Mask any value whose key matches the `SECRET` pattern even when data is shown. Each masked value has its own **Reveal** button with an `aria-label`.
+5. The viewer has an **Allow editing** switch per section, off by default. Turning it on asks through `Confirm` (two buttons, `wb-dialog`), with no contractions in the warning.
+6. Unlocking moves that section from `opaque` into a new `doc.extra[section]`, so edits go through `store.edit` and are undoable. Add `extra: Record<string, any>` to `Doc`. `serialise` takes a section from `doc.extra` first, then from `opaque`, keeping the original key order. `snapshot` and `resume` in `session.ts` carry `extra`.
 7. When unlocked, `JsonTree` edits a primitive in place and keeps its type: a number stays a number, and an integer stays an integer. It can delete an entry. It cannot change structure.
-8. Settings: replace the rule that hides `SECRET` settings with masked, read-only rows that follow the same two switches.
-9. A read-only section shows an `ng-pill` that says **Read-only**. An unlocked one says **Editable**.
+8. Settings: replace the rule that hides `SECRET` settings with masked, read-only rows that follow the same switch; the command bar still never finds them.
+9. A read-only section shows a `wb-tag` that says **Read-only**; an unlocked one says **Editable**.
 
-Accept: `test/data.test.ts` proves that a config saved with every section locked is value-equal to the original, and that unlocking one section and changing one value changes only that path. `npm run check` passes.
+Accept: `test/data.test.ts` proves that a config saved with every section locked is value-equal to the original, that unlocking one section and changing one value changes only that path, and that a masked value never appears in the rendered tree until revealed. `npm run check`, `npm run build` and `npm run audit` pass, and the audit opens the viewer with a public fixture so its classes are covered.
 
 ## Phase 5: release
 
