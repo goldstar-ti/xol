@@ -2,9 +2,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const LIMIT = 150, SKIP = /^src\/styles\/nobbie\//;
+const LIMIT = 150;
 const files = ['src', 'scripts', 'test'].flatMap(d => readdirSync(d, { recursive: true }).map(f => `${d}/${String(f)}`))
-  .filter(f => /\.(tsx?|css|mjs)$/.test(f) && !SKIP.test(f));
+  .filter(f => /\.(tsx?|css|mjs)$/.test(f));
 
 describe('file size', () => {
   it(`keeps every source file under ${LIMIT} lines`, () => {

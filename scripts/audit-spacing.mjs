@@ -65,7 +65,7 @@ export function spacingCheck(where, n, allow) {
   }
   for (const box of q('.xo-widget-body, .xo-split')) {
     const hs = new Map();
-    for (const c of q('.ng-btn, .ng-input:not(textarea), .ng-select', box).filter(c => !c.closest('.xo-board, .xo-key, .xo-phone'))) {
+    for (const c of q('.wb-btn, .wb-text:not(textarea), .wb-select', box).filter(c => !c.closest('.xo-board, .xo-key, .xo-phone'))) {
       const h = Math.round(c.getBoundingClientRect().height * 10) / 10;
       n['control heights']++;
       hs.set(h, [...(hs.get(h) ?? []), c.textContent.trim().slice(0, 14) || name(c)]);

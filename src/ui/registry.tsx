@@ -62,7 +62,7 @@ export const REGISTRY: Entry[] = [
   card('widgets', 'Widgets', 'Panels', [240, 600, 240, 160], always, () => <Widgets entries={REGISTRY} />),
   card('your-data', 'Your data', 'Panels', [240, 212, 240, 120], always, () => <YourData />),
   card('layouts', 'Layouts', 'Layout', [340, 420, 260, 200], always, () => <LayoutList />),
-  card('rows', 'Rows and toolbar', 'Layout', [340, 520, 260, 200], config, () => <div className="ng-scroll xo-fill"><RowsEditor /></div>),
+  card('rows', 'Rows and toolbar', 'Layout', [340, 520, 260, 200], config, () => <div className="xo-scroll xo-fill"><RowsEditor /></div>),
   card('keyboard', 'Keyboard', 'Layout', [1216, 731, 360, 260], layouts, () => <KeyboardCard />, s => cur(s).layout?.name),
   card('keys', 'Keys', 'Keys', [740, 954, 360, 200], layouts, () => <KeysTable />),
   card('other-layers', 'Other layers', 'Keys', [740, 736, 260, 160], layouts, () => <OtherLayers />),
@@ -99,7 +99,7 @@ export const REGISTRY: Entry[] = [
   fit(EMOJI, card('emoji-panel', 'Emoji panel', 'Panels', [600, 300, 480, 200], config, () => <EmojiPanel />)),
   fit(SUGGESTIONS, card('suggestion-bar', 'Suggestion bar', 'Panels', [600, 286, 480, 200], config, () => <SuggestionBar />)),
   fit(GRIDS, card('grids', 'Grids', 'Panels', [600, 328, 480, 200], config, () => <Grids />)),
-  card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser />),
+  card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser entries={REGISTRY} />),
 ];
 
 export const titleOf = (e: Entry, s: S) => e.heading?.(s) ?? e.title;

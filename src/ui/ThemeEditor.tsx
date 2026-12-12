@@ -9,14 +9,14 @@ import { Phone } from './Phone';
 
 const ALL = fields as F[], GROUPS = [...new Set(ALL.map(f => f.g))];
 const OVERRIDE: F[] = ['background', 'text', 'border'].map(k => ({ k, t: 'colour', g: 'Key', nullable: true }));
-const Missing = () => <p className="ng-empty">Open a theme file or a backup that contains themes.</p>;
+const Missing = () => <p className="wb-empty">Open a theme file or a backup that contains themes.</p>;
 
 export function ThemePreview() {
   const s = useStore(), { layout, theme } = cur(s), layer = layout?.layers[s.layer], doc = s.doc;
   if (!doc || !theme) return <Missing />;
   return <>
     <div className="xo-cluster">
-      <select className="ng-select" value={s.themeId} onChange={e => s.set({ themeId: e.target.value })}>{doc.themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
+      <select className="wb-select" value={s.themeId} onChange={e => s.set({ themeId: e.target.value })}>{doc.themes.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
     </div>
     {layer && <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings}>{(m, zoom) => <Keyboard layer={layer} theme={theme} m={m} sel={s.sel} zoom={zoom} onSel={sel => s.set({ sel })} />}</Phone>}
   </>;

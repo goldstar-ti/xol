@@ -1,0 +1,23 @@
+/* Notices, empty states, dialogs and the settings intro. Tokens only. */
+.wb-alert {
+  display: grid; gap: var(--wb-gap-xs); padding: var(--wb-pad-s) var(--wb-pad); box-sizing: border-box;
+  border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-radius); background: var(--wb-panel);
+}
+.wb-alert-error { border-color: var(--wb-danger); }
+.wb-alert-title { font-weight: 600; }
+.wb-empty {
+  padding: var(--wb-gap); border: var(--wb-border) dashed var(--wb-line); border-radius: var(--wb-card-radius);
+  color: var(--wb-mute); text-align: center;
+}
+.wb-intro { color: var(--wb-mute); font-size: var(--wb-fs-value); line-height: 1.45; }
+.wb-dialog {
+  width: min(var(--wb-dialog-w), calc(100vw - var(--wb-gap) * 2)); max-height: calc(100dvh - var(--wb-gap) * 2); box-sizing: border-box;
+  padding: var(--wb-gap-l); border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-card-radius);
+  background: var(--wb-panel); box-shadow: var(--wb-shadow); color: var(--wb-text); overflow: auto;
+}
+.wb-dialog[open] { position: fixed; inset: 0; margin: auto; }
+.wb-dialog::backdrop { background: var(--wb-backdrop); }
+.wb-dialog > * { display: flex; flex-direction: column; gap: var(--wb-gap); }
+.wb-dialog p { color: var(--wb-mute); }
+.wb-dialog-head h2 { font: 700 var(--wb-fs-title) var(--wb-sans); }
+.wb-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--wb-pad-s); }

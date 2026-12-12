@@ -15,7 +15,7 @@ export function Landscape() {
     return () => ro.disconnect();
   }, [layout, layer]);
   if (!doc || !layout || !layer) return <Missing />;
-  return <div ref={box} className="xo-landscape ng-scroll xo-fill" inert>
+  return <div ref={box} className="xo-landscape xo-scroll xo-fill" inert>
     {w > 0 && <Keyboard layer={layer} theme={theme} m={metrics(doc.settings, theme, DEVICES.landscape.W)} sel={s.sel} zoom={w / DEVICES.landscape.W} onSel={none} />}
   </div>;
 }

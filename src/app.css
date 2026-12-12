@@ -1,63 +1,58 @@
 /* file: src/app.css */
-/* Layout only. Every colour, size and space comes from a NOBBIE --nb-* token. */
-html, body, #root { height: 100%; margin: 0; }
-body { padding: 0; }
-.xo-app { --xo-inset: var(--nb-space-4); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100%; background: var(--nb-bg-page); color: var(--nb-text-primary); font-family: var(--nb-font); }
+/* Layout only. Every colour, size and space comes from a --wb-* token. */
+html, body, #root { height: 100%; }
+.xo-app { --xo-inset: var(--wb-gap); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100%; background: var(--wb-bg); }
 /* The shell owns all space around and between its bands (top bar, notices, empty state, stage): its padding is the inset and its gap the rhythm. A band brings no margin and no outer padding of its own. */
 .xo-shell { display: flex; flex-direction: column; gap: var(--xo-inset); box-sizing: border-box; min-width: 0; padding: var(--xo-inset) var(--xo-inset) 0; overflow: hidden; }
 /* The card stage alone is full bleed, so the canvas scrolls edge to edge; its bar re-insets itself. */
 .xo-shell > .xo-stage { margin-inline: calc(-1 * var(--xo-inset)); }
-.xo-split { width: 100%; max-width: 80rem; margin-inline: auto; box-sizing: border-box; display: grid; grid-template-columns: 1fr 22rem; gap: var(--nb-space-5); padding: var(--nb-space-4); overflow: auto; flex: 1; }
-.xo-split:has(> nav) { grid-template-columns: 16rem 1fr; }
-.xo-pane { display: flex; flex-direction: column; gap: var(--nb-space-4); align-items: stretch; }
-.xo-pane h2 { font-size: 1rem; }
+.xo-split { width: 100%; max-width: var(--wb-split-w); margin-inline: auto; box-sizing: border-box; display: grid; grid-template-columns: 1fr var(--wb-aside-w); gap: var(--wb-gap-l); padding: var(--wb-gap); overflow: auto; flex: 1; }
+.xo-pane { display: flex; flex-direction: column; gap: var(--wb-gap); align-items: stretch; }
+.xo-pane h2 { font-size: var(--wb-fs-title); }
 .xo-shell > *, .xo-pane > *, .xo-block > *, .xo-list > *, .xo-widget-body > *, .xo-fill > * { margin-block: 0; }
-.ng-btn-sm { height: var(--nb-control-h); }
-.xo-field, .xo-row { display: flex; align-items: center; gap: var(--nb-space-2); min-height: var(--nb-control-h); }
-.xo-field > span { flex: 1 1 0; min-width: 8rem; color: var(--nb-content-label); }
-.xo-field > .ng-input, .xo-field > .ng-select { flex: 1 1 0; width: auto; min-width: 0; }
-.xo-row { box-sizing: content-box; padding: var(--nb-space-1) 0; border-bottom: 1px solid var(--nb-border-row); }
+.xo-field, .xo-row { display: flex; align-items: center; gap: var(--wb-pad-s); min-height: var(--wb-control); }
+.xo-field > span { flex: 1 1 0; min-width: var(--wb-label-w); color: var(--wb-mute); }
+.xo-field > .wb-text, .xo-field > .wb-select { flex: 1 1 0; min-width: 0; }
+.xo-row { box-sizing: content-box; padding: var(--wb-gap-xs) 0; border-bottom: var(--wb-rule-w) solid var(--wb-rule); }
 .xo-row > :first-child { flex: 1; }
-.xo-row[data-set] .xo-field > span { color: var(--nb-text-brand); }
+.xo-row[data-set] .xo-field > span { color: var(--wb-accent-deep); }
 .xo-board { position: relative; touch-action: none; user-select: none; }
 .xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: 16px; cursor: grab; }
 .xo-key small { position: absolute; top: 1px; right: 4px; font-size: calc(9px * var(--xo-hint, 1)); opacity: 0.7; }
 .xo-key small.xo-hint-l { right: auto; left: 4px; }
-.xo-board:focus-visible { outline: 2px solid var(--nb-brand); outline-offset: 2px; }
-.xo-board:focus-visible .xo-key[data-focus] { box-shadow: 0 0 0 2px var(--nb-bg-surface), 0 0 0 4px var(--nb-text-primary); }
-.xo-marker { position: absolute; background: var(--nb-brand); pointer-events: none; }
-.xo-band { position: absolute; border: 1px solid var(--nb-brand); background: var(--nb-brand-tint); pointer-events: none; opacity: 0.5; }
+.xo-board:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: var(--wb-border); }
+.xo-board:focus-visible .xo-key[data-focus] { box-shadow: 0 0 0 var(--wb-border) var(--wb-panel), 0 0 0 calc(var(--wb-border) * 2) var(--wb-text); }
+.xo-marker { position: absolute; background: var(--wb-accent-deep); pointer-events: none; }
+.xo-band { position: absolute; border: var(--wb-rule-w) solid var(--wb-accent-deep); background: var(--wb-sel); pointer-events: none; opacity: 0.5; }
 .xo-sortlist { list-style: none; margin: 0; padding: 0; }
 .xo-sortlist [data-drag="from"] { opacity: 0.5; }
-.xo-sortlist [data-drag="over"] { outline: 2px solid var(--nb-brand); }
-.xo-grab { touch-action: none; cursor: grab; }
-.xo-droprow { border: 1px dashed var(--nb-border-divider); width: 100%; }
-.xo-droprow:hover:not(:disabled) { border-color: var(--nb-brand); color: var(--nb-brand); }
-.xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--nb-space-4); }
+.xo-sortlist [data-drag="over"] { outline: var(--wb-border) solid var(--wb-accent-deep); }
+.xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--wb-gap); }
 .xo-stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .xo-stagebar { justify-content: flex-end; padding: 0 var(--xo-inset); }
 .xo-notice { grid-template-columns: 1fr auto; align-items: center; }
 .xo-widget { position: absolute; display: flex; flex-direction: column; }
 .xo-widget-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
 /* A preview scene (.xo-scene, .xo-tw) is drawn full bleed, as in docs/design/workbench/widgets: its region starts under the title bar and spans the card, so the card is 38 px of chrome plus the region. Every other body is inset. */
-.xo-widget-body:not(:has(> .xo-scene, > .xo-tw)) { padding: var(--xo-inset); gap: var(--nb-space-4); }
+.xo-widget-body:not(:has(> .xo-scene, > .xo-tw, > .xo-bleed)) { padding: var(--xo-inset); gap: var(--wb-gap); }
 .xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; padding: 0; border: 0; background-color: transparent; cursor: nwse-resize; touch-action: none; }
 .xo-grip:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: calc(var(--wb-border) * -1); }
-.xo-fill { flex: 1; min-height: 0; max-height: none; display: flex; flex-direction: column; gap: var(--nb-space-4); }
+.xo-fill { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--wb-gap); }
+.xo-scroll { min-height: 0; overflow: auto; scrollbar-gutter: stable; }
+.xo-bleed > .xo-scroll { flex: 1; }
+.xo-bleed { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.xo-inset { padding: var(--wb-pad-s) var(--wb-pad); }
+.xo-ico { display: inline-flex; flex: none; }
 .xo-code { word-break: break-all; }
-.xo-detail { padding: var(--nb-space-1) 0 var(--nb-space-1) var(--nb-space-4); font-size: 0.875rem; color: var(--nb-text-secondary); }
-.xo-canvas, .xo-widget-body, .xo-split, .ng-scroll { scrollbar-width: thin; scrollbar-color: var(--nb-border-divider) transparent; }
-.xo-phone-view { flex: 1; min-height: 8rem; overflow: auto; scrollbar-gutter: stable; padding: var(--nb-space-4); display: flex; flex-direction: column; }
-.xo-phone { position: relative; flex: none; margin: auto; box-sizing: content-box; overflow: hidden; background: var(--nb-bg-surface-alt); border: 1px solid var(--nb-border-strong); border-radius: var(--nb-radius-lg); }
+.xo-detail { padding: var(--wb-gap-xs) 0 var(--wb-gap-xs) var(--wb-gap); font-size: var(--wb-fs-value); color: var(--wb-mute); }
+.xo-canvas, .xo-widget-body, .xo-split, .xo-scroll { scrollbar-width: thin; scrollbar-color: var(--wb-line) transparent; }
+.xo-phone-view { flex: 1; min-height: var(--wb-label-w); overflow: auto; scrollbar-gutter: stable; padding: var(--wb-gap); display: flex; flex-direction: column; }
+.xo-phone { position: relative; flex: none; margin: auto; box-sizing: content-box; overflow: hidden; background: var(--wb-raise); border: var(--wb-rule-w) solid var(--wb-ink); border-radius: var(--wb-card-radius); }
 .xo-dock { position: absolute; bottom: 0; }
 
-.xo-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-space-2); }
+.xo-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-pad-s); }
 .xo-sep { flex: none; width: var(--wb-border); height: var(--wb-head); margin-inline: var(--wb-rule-w); background: var(--wb-line); }
 .xo-block, .xo-list { display: flex; flex-direction: column; }
-.xo-block { gap: var(--nb-space-2); }
-.xo-equal { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--nb-space-2); }
-.xo-row > .ng-input { min-width: 6rem; }
-.xo-row:has(> .ng-input) { flex-wrap: wrap; }
-.ng-btn:not(.ng-btn-sm):first-child:not(.ng-btn-primary, .ng-btn-quiet, .ng-btn-danger, .ng-btn-secondary, .ng-btn-link, .ng-btn-subtle) { margin-inline-start: calc(-1 * (14px + 1px)); }
-.ng-btn-sm:first-child:not(.ng-btn-primary, .ng-btn-quiet, .ng-btn-danger, .ng-btn-secondary, .ng-btn-link, .ng-btn-subtle) { margin-inline-start: calc(-1 * (var(--nb-space-3) + 1px)); }
-.xo-widget-body > .ng-seg { align-self: flex-start; }
+.xo-block { gap: var(--wb-pad-s); }
+.xo-equal { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--wb-pad-s); }
+.xo-row:has(> .wb-text) { flex-wrap: wrap; }

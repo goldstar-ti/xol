@@ -11,7 +11,7 @@ export function OtherLayers() {
   if (!doc || !layout) return <Missing />;
   const others = Object.entries(layout.layers).filter(([n]) => n !== s.layer), m = metrics(doc.settings, theme, DEVICES.portrait.W);
   const add = () => { let n = 1; while (layout.layers[`${s.layer} ${n}`]) n++; s.edit(d => { copyLayer(d.layouts[li], s.layer, `${s.layer} ${n}`); }); };
-  return <div className="ng-scroll xo-fill">
+  return <div className="xo-scroll xo-fill">
     <span className="xo-note">{others.length} · click one to edit it</span>
     <div className="xo-tiles">
       {others.map(([n, l]) => <button key={n} className="xo-tile" aria-label={`Open the ${n} layer`} onClick={() => s.set({ layer: n, sel: [] })}>

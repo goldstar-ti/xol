@@ -1,39 +1,56 @@
-// file: src/ui/SettingsBrowser.tsx
+// The All settings card: every catalogue setting in the Workbench look, with group chips, a filter, favourites and changed only.
 import { useMemo, useState } from 'react';
 import catalog from '../schema/settings.catalog.json';
+import { useCanvas } from '../lib/canvas';
 import { useStore } from '../lib/store';
 import type { Field as F } from '../lib/types';
 import { useView } from '../lib/view';
-import { Field, label } from './Field';
+import { label } from './Field';
+import type { Entry } from './registry';
+import { SettingRow, type Setting } from './SettingRow';
+import { Head } from './wb';
 
-type Row = { k: string; t: string; g: string; p: string };
-const ROWS = catalog as Row[], HELP = 'https://wmkeyboard.pages.dev/reference/settings/';
+const ROWS = catalog as Setting[], HELP = 'https://wmkeyboard.pages.dev/reference/settings/', FAV = 'xol-fav-settings', CAP = 150;
 const SECRET = /(_key|token|secret|password|passphrase)$/, HIDDEN = new Set(['custom_layouts', 'custom_themes']);
 export const findSettings = (q: string) => ROWS.filter(r => !HIDDEN.has(r.k) && !SECRET.test(r.k) && r.k.includes(q.toLowerCase().replace(/ /g, '_')));
 const CONTROL: Record<string, F['t']> = { boolean: 'bool', int: 'int', long: 'int', float: 'float', string: 'text', stringSet: 'json' };
+const loadFavs = (): string[] => { try { return JSON.parse(localStorage.getItem(FAV) ?? '[]'); } catch { return []; } };
 
-export function SettingsBrowser() {
-  const s = useStore(), q = useView(v => v.find), setFind = useView(v => v.set), setQ = (find: string) => setFind({ find }), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look'), [changed, setChanged] = useState(false);
+export function SettingsBrowser({ entries }: { entries: Entry[] }) {
+  const s = useStore(), q = useView(v => v.find), setFind = useView(v => v.set), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look');
+  const [changed, setChanged] = useState(false), [onlyFav, setOnlyFav] = useState(false), [favs, setFavs] = useState(loadFavs);
   const set = s.doc?.settings, base = s.base?.settings;    // the objects themselves, so the memo below survives a render
-  const rows = useMemo(() => findSettings(q).filter(r => !changed || set?.[r.k] !== base?.[r.k]), [q, changed, set, base]);
-  if (s.doc?.kind !== 'config') return <p className="ng-empty">Open a .wmconfig.json backup to browse settings.</p>;
-  const groups = [...new Set(rows.map(r => r[by] || 'Other'))].sort(), shown = q || changed ? rows.slice(0, 150) : rows.filter(r => (r[by] || 'Other') === open);
+  const owner = useMemo(() => { const m = new Map<string, Entry>(); for (const e of entries) for (const k of e.fields ?? []) if (!m.has(k)) m.set(k, e); return m; }, [entries]);
+  const rows = useMemo(() => findSettings(q).filter(r => (!changed || set?.[r.k] !== base?.[r.k]) && (!onlyFav || favs.includes(r.k))), [q, changed, onlyFav, favs, set, base]);
+  if (s.doc?.kind !== 'config') return <p className="wb-empty">Open a .wmconfig.json backup to browse settings.</p>;
+  const doc = s.doc, grp = (r: Setting) => r[by] || 'Other', groups = [...new Set(rows.map(grp))].sort(), filtering = !!q || changed || onlyFav;
+  const group = groups.includes(open) ? open : groups[0], list = filtering ? rows : rows.filter(r => grp(r) === group), shown = list.slice(0, CAP);
+  const toggleFav = (k: string) => { const next = favs.includes(k) ? favs.filter(x => x !== k) : [...favs, k]; localStorage.setItem(FAV, JSON.stringify(next)); setFavs(next); };
+  const reveal = (e: Entry) => {
+    useCanvas.getState().show(e.id);
+    setTimeout(() => [...document.querySelectorAll<HTMLElement>('.xo-widget')].find(w => w.querySelector(':scope > header h2')?.textContent === (e.heading?.(useStore.getState()) ?? e.title))?.scrollIntoView({ block: 'center', inline: 'center' }), 60);
+  };
 
-  return <div className="xo-split">
-    <nav className="xo-pane">
-      <input className="ng-input" type="search" placeholder="Search settings" value={q} onChange={e => setQ(e.target.value)} />
-      <label><input type="checkbox" checked={changed} onChange={e => setChanged(e.target.checked)} /> Changed only</label>
-      <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setBy(by === 'g' ? 'p' : 'g')}>{by === 'g' ? 'Show app screens' : 'Show regrouped view'}</button>
-      {groups.map(g => <button key={g} className={`ng-btn ng-btn-sm ${g === open && !q ? 'ng-btn-secondary' : 'ng-btn-quiet'}`} onClick={() => { setOpen(g); setQ(''); }}>
-        {label(g)} ({rows.filter(r => (r[by] || 'Other') === g).length})</button>)}
-    </nav>
-    <section className="xo-list">
-      {shown.map(r => <div key={r.k} className="xo-row" data-set={(set && r.k in set) || undefined}>
-        <Field f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set?.[r.k]?.value}
-          onChange={v => s.edit(d => { if (v == null) delete d.settings[r.k]; else d.settings[r.k] = { type: r.t as any, value: v }; })} />
-        {r.p && <a href={`${HELP}${r.p}/`} target="_blank" rel="noreferrer">Help</a>}
-      </div>)}
-      {!shown.length && <p className="ng-empty">No settings match. Clear the search or turn off Changed only.</p>}
+  return <div className="xo-bleed">
+    <div className="xo-block xo-inset">
+      <p className="wb-intro">Every setting is listed here. A small square after a name means a preview widget owns it: select the name to open that widget.</p>
+      <div className="xo-cluster">
+        <input className="wb-text" type="search" aria-label="Filter settings" placeholder="Filter settings" value={q} onChange={e => setFind({ find: e.target.value })} />
+        <button className="wb-btn" aria-pressed={onlyFav} onClick={() => setOnlyFav(!onlyFav)}>Favourites</button>
+        <button className="wb-btn" aria-pressed={changed} onClick={() => setChanged(!changed)}>Changed only</button>
+        <button className="wb-btn" aria-pressed={by === 'p'} onClick={() => setBy(by === 'g' ? 'p' : 'g')}>By app screen</button>
+      </div>
+      <div className="wb-seg" role="group" aria-label="Setting groups">
+        {groups.map(g => <button key={g} aria-pressed={g === group && !filtering} onClick={() => { setOpen(g); setFind({ find: '' }); setChanged(false); setOnlyFav(false); }}>
+          {label(g)}<small>{rows.filter(r => grp(r) === g).length}</small></button>)}
+      </div>
+    </div>
+    <section className="xo-scroll">
+      <Head title={filtering ? 'Matching settings' : label(group ?? 'Other')} note={`${list.length.toLocaleString()}${shown.length < list.length ? ` · ${shown.length} shown` : ''}`} />
+      {shown.map(r => <SettingRow key={r.k} r={r} f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set?.[r.k]?.value} help={HELP}
+        owner={(o => o && o.when(doc) ? o : undefined)(owner.get(r.k))} fav={favs.includes(r.k)} onFav={() => toggleFav(r.k)} onOpen={reveal}
+        onChange={v => s.edit(d => { if (v == null) delete d.settings[r.k]; else d.settings[r.k] = { type: r.t as any, value: v }; })} />)}
+      {!shown.length && <p className="wb-empty">No settings match. Clear the filter, or turn off Changed only and Favourites.</p>}
     </section>
   </div>;
 }

@@ -26,7 +26,7 @@ export function KeyboardCard() {
   });
   const addLayer = () => { let n = 1; while (layout.layers[`${s.layer} ${n}`]) n++; s.edit(d => { ops.copyLayer(d.layouts[li], s.layer, `${s.layer} ${n}`); }); };
   const bs = bands(doc.settings, theme), writable = doc.kind === 'config';
-  return <div className="ng-scroll xo-fill">
+  return <div className="xo-scroll xo-fill">
     <div className="xo-cluster">
       <Seg label="Orientation" options={['Portrait', 'Landscape']} value={side === 'portrait' ? 'Portrait' : 'Landscape'} onChange={v => set({ side: v === 'Portrait' ? 'portrait' : 'landscape' })} />
     </div>
@@ -46,7 +46,7 @@ export function KeyboardCard() {
           onSlide={d => run(l => ops.slide(l, s.sel, d))} onDropNew={dropNew} />
       </RowHandles>}</Phone>
     <fieldset disabled={!editable} className="xo-pane"><Palette onDrag={t => { drag.current = t; }} onAdd={addKey} /></fieldset>
-    <button className="ng-btn ng-btn-quiet xo-droprow" disabled={!editable} onClick={() => run(l => ops.addRow(l))}
+    <button className="wb-btn xo-droprow" disabled={!editable} onClick={() => run(l => ops.addRow(l))}
       onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); dropNew(layer.rows.length, 0); }}>Add a row, or drop a key here to start one</button>
     <Heights layer={layer} bs={bs} side={side} m={metrics(doc.settings, theme, DEVICES[side].W)} />
   </div>;

@@ -20,7 +20,7 @@ export function SortList<T>({ items, id, label, checked, onToggle, onMove }: Pro
   return <ul ref={list} className="xo-list xo-sortlist">
     {items.map((t, i) => <li key={id(t)} className="xo-row" data-drag={drag?.from === i ? 'from' : drag && drag.to === i ? 'over' : undefined}>
       {checked && onToggle ? <label><input type="checkbox" checked={checked(t)} onChange={e => onToggle(t, e.target.checked)} /> {label(t)}</label> : <span>{label(t)}</span>}
-      <button className="ng-icon-btn xo-grab" title="Drag to move" aria-label={`Move ${label(t)}. Drag, or press the up or down arrow key.`}
+      <button className="wb-icon-bare xo-grab" title="Drag to move" aria-label={`Move ${label(t)}. Drag, or press the up or down arrow key.`}
         onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setDrag({ from: i, to: i }); }}
         onPointerMove={e => drag && setDrag({ ...drag, to: rowAt(e.clientY) })} onPointerUp={end} onPointerCancel={() => setDrag(null)}
         onKeyDown={e => key(e, i)}><Icon id="grip-icon" /></button>

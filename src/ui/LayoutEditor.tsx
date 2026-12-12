@@ -16,4 +16,4 @@ export function useLayer() {
   const keep = (fn: (l: Layer) => void) => run(l => { fn(l); return s.sel; });
   return { s, layout, layer, theme, li, editable, run, keep };
 }
-export const Missing = () => <p className="ng-empty">This layout has no keys on the selected layer. Pick another layout in Layouts.</p>;
+export const Missing = () => <p className="wb-empty">This layout has no keys on the selected layer. Pick another layout in Layouts.</p>;

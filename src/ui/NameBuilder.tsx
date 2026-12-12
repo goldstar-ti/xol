@@ -13,16 +13,16 @@ export function NameBuilder({ layout, taken, opts, onOpts }: Props) {
   const move = (from: number, to: number) => { const ps = [...opts.parts]; ps.splice(to, 0, ...ps.splice(from, 1)); set({ parts: ps }); };
   const preview = open ? [0, 1, 2].map(() => buildName(layout, opts, taken)) : [];
   return <div className="xo-block">
-    <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-expanded={open} onClick={() => setOpen(!open)}>Name options</button>
+    <button className="wb-btn" aria-expanded={open} onClick={() => setOpen(!open)}>Name options</button>
     {open && <div className="xo-block" role="dialog" aria-label="Name options">
-      <label className="xo-field"><span>Prefix</span><input className="ng-input" value={opts.prefix} onChange={e => set({ prefix: e.target.value })} /></label>
-      <div className="xo-cluster">{PARTS.map(p => <button key={p} className="ng-chip" aria-pressed={opts.parts.includes(p)} onClick={() => toggle(p)}>{p}</button>)}</div>
+      <label className="xo-field"><span>Prefix</span><input className="wb-text" value={opts.prefix} onChange={e => set({ prefix: e.target.value })} /></label>
+      <div className="xo-cluster">{PARTS.map(p => <button key={p} className="wb-btn" aria-pressed={opts.parts.includes(p)} onClick={() => toggle(p)}>{p}</button>)}</div>
       <SortList items={opts.parts} id={p => p} label={p => p} onMove={move} />
-      <label className="xo-field"><span>Separator</span><select className="ng-select" value={opts.sep} onChange={e => set({ sep: e.target.value })}>
+      <label className="xo-field"><span>Separator</span><select className="wb-select" value={opts.sep} onChange={e => set({ sep: e.target.value })}>
         {['-', '_', '.', ' ', ''].map(s => <option key={s} value={s}>{s === ' ' ? 'Space' : s || 'None'}</option>)}</select></label>
-      <label className="xo-field"><span>Case</span><select className="ng-select" value={opts.case} onChange={e => set({ case: e.target.value as NameOpts['case'] })}>
+      <label className="xo-field"><span>Case</span><select className="wb-select" value={opts.case} onChange={e => set({ case: e.target.value as NameOpts['case'] })}>
         <option value="lower">Lower case</option><option value="title">Title case</option><option value="keep">Keep as typed</option></select></label>
-      <label className="xo-field"><span>Words</span><select className="ng-select" value={opts.words} onChange={e => set({ words: +e.target.value as 1 | 2 })}>
+      <label className="xo-field"><span>Words</span><select className="wb-select" value={opts.words} onChange={e => set({ words: +e.target.value as 1 | 2 })}>
         <option value={1}>1 word</option><option value={2}>2 words</option></select></label>
       <p>Preview: {preview.join(', ')}</p>
     </div>}

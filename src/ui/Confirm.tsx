@@ -7,14 +7,14 @@ export function useConfirm(): [ReactNode, (a: Ask) => Promise<Choice>] {
   const [ask, setAsk] = useState<Ask>(), done = useRef<((c: Choice) => void) | undefined>(undefined), dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = dlg.current; if (d && !!ask !== d.open) ask ? d.showModal() : d.close(); }, [ask]);
   const choose = (c: Choice) => { done.current?.(c); done.current = undefined; setAsk(undefined); };
-  const node = <dialog ref={dlg} className="ng-dialog" onClose={() => choose('cancel')}>
+  const node = <dialog ref={dlg} className="wb-dialog" onClose={() => choose('cancel')}>
     {ask && <div>
-      <div className="ng-dialog-head"><h2>{ask.title}</h2></div>
+      <div className="wb-dialog-head"><h2>{ask.title}</h2></div>
       <p>{ask.message}</p>
-      <div className="ng-dialog-actions">
-        <button className="ng-btn ng-btn-quiet" onClick={() => choose('cancel')}>Cancel</button>
-        {ask.skip && <button className="ng-btn ng-btn-quiet" onClick={() => choose('skip')}>{ask.skip}</button>}
-        <button className="ng-btn ng-btn-primary" autoFocus onClick={() => choose('save')}>{ask.save}</button></div></div>}
+      <div className="wb-dialog-actions">
+        <button className="wb-btn" onClick={() => choose('cancel')}>Cancel</button>
+        {ask.skip && <button className="wb-btn" onClick={() => choose('skip')}>{ask.skip}</button>}
+        <button className="wb-btn wb-btn-primary" autoFocus onClick={() => choose('save')}>{ask.save}</button></div></div>}
   </dialog>;
   return [node, a => new Promise(ok => { done.current = ok; setAsk(a); })];
 }

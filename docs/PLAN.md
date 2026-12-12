@@ -107,7 +107,7 @@ The goal is the lowest token spend, not the fastest build. Each directive below 
 5. Edit files in place with targeted edits. Do not rewrite a file to change a few lines.
 6. Keep every source file under 150 lines. Split by responsibility before a file passes that.
 7. Code is concise: no comments that restate code, no wrapper functions used once, no speculative options, no new dependency without approval.
-8. Every colour, size and space is a `--nb-*` token. Controls use `ng-*` classes. New layout classes start with `xo-`. App-layer CSS lives in `src/app.css` and the files `src/styles/index.css` imports into layer `app`; when one nears 150 lines, add a new file there rather than growing it.
+8. Every colour, size and space is a `--wb-*` token. Controls use `wb-*` classes. Layout classes start with `xo-`.
 9. Interface text follows NOBBIE's voice: sentence case, full sentences, Australian English, no em dashes, button labels start with a verb, an empty or error state ends with the next step.
 10. Run `npm run check` before reporting. After two failed attempts, stop and report the last 30 lines of output.
 11. Never read `docs/design/workbench/Workbench.html` or `Workbench.png`. Read only the reference files your package lists, and for a large region file only the lines it names.

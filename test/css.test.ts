@@ -46,7 +46,9 @@ describe('Workbench and app CSS', () => {
   it('has no raw px value outside a custom property definition', () => {
     expect(hits(/^(wb|app)-.*\.css$/, /\d(px)\b/, /--[\w-]+\s*:[^;}]*/g)).toEqual([]);
   });
-  it('has no ng- selector or --nb- token in an app file', () => {
-    expect(hits(/^app-.*\.css$/, /\.ng-|--nb-/)).toEqual([]);
+  it('has no NOBBIE class or token in app.css or any app or wb file', () => {
+    const old = new RegExp(`\\.${'ng'}-|--${'nb'}-`);   // spelt in pieces so a sweep for the old names finds nothing here
+    expect(hits(/^(app|wb)-.*\.css$/, old)).toEqual([]);
+    expect(readFileSync('src/app.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').split('\n').filter(l => old.test(l))).toEqual([]);
   });
 });

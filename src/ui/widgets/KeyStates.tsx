@@ -21,7 +21,7 @@ export const look = (t: Theme | undefined, s: State) => ({ '--key-bg': css(t?.[s
 
 export function KeyStates() {
   const p = usePreview(), t = p.theme, [id, pick] = useState('key'), [part, open] = useState<(typeof PARTS)[number][0]>('face'), s = STATES.find(x => x.id === id)!;
-  if (!t) return <p className="ng-empty">Open a theme, or a backup that contains one, to set key colours.</p>;
+  if (!t) return <p className="wb-empty">Open a theme, or a backup that contains one, to set key colours.</p>;
   const k = s[part], f: F = { k, t: 'colour', g: 'Keys', nullable: true }, v = t[k] as number | null | undefined;
   return <div className="xo-block">
     <div className="xo-states">{STATES.map(x =>

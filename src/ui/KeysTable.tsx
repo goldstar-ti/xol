@@ -85,7 +85,7 @@ export function KeysTable() {
           {extra.map(c => <span key={c} className="xo-kcell">{extraText(e.key, c)}</span>)}
         </div>;
       })}
-      {!rows.length && <p className="ng-empty">{mode === 'All' && !q ? 'This layer has no keys. Add one from the keyboard.' : 'No keys match. Clear the filter or choose All.'}</p>}
+      {!rows.length && <p className="wb-empty">{mode === 'All' && !q ? 'This layer has no keys. Add one from the keyboard.' : 'No keys match. Clear the filter or choose All.'}</p>}
     </div>
   </div>;
 }

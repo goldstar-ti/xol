@@ -12,7 +12,7 @@ const split = (v?: string) => (v ? v.split(',') : []);
 
 export function RowsEditor() {
   const s = useStore(), { layout, layer, li } = cur(s), set = s.doc?.settings;
-  if (!set) return <p className="ng-empty">Open a .wmconfig.json backup to edit its toolbar and rows.</p>;
+  if (!set) return <p className="wb-empty">Open a .wmconfig.json backup to edit its toolbar and rows.</p>;
   const put = (k: string, type: Pref['type'], v: unknown) => s.edit(d => { if (v == null) delete d.settings[k]; else d.settings[k] = { type, value: v }; });
   const order = split(set.toolbox_order?.value), off = split(set.disabled_tools?.value);
   const move = (from: number, to: number) => { const o = [...order]; o.splice(to, 0, ...o.splice(from, 1)); put('toolbox_order', 'string', o.join(',')); };
@@ -23,7 +23,7 @@ export function RowsEditor() {
   return <div className="xo-pane">
     <section className="xo-block"><h2>Toolbar</h2>
     {order.length ? <SortList items={order} id={t => t} label={t => t.trim()} checked={t => !off.includes(t)} onToggle={toggle} onMove={move} />
-      : <p className="ng-empty">This backup has no toolbar order. Reorder the tools once in the app, back up again, then open the new file.</p>}</section>
+      : <p className="wb-empty">This backup has no toolbar order. Reorder the tools once in the app, back up again, then open the new file.</p>}</section>
     <section className="xo-block"><h2>Number row</h2>
     {NUMBER_ROW.map(field)}</section>
     <section className="xo-block"><h2>Row heights</h2>

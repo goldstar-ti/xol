@@ -19,7 +19,7 @@ export function SelectedKeys() {
   const { s, layout, layer, theme, li, editable, run, keep } = useLayer(), sel = s.sel;
   if (!layout || !layer) return <Missing />;
   const keys = ops.pick(layer, sel), at = sel.join();
-  if (!keys.length) return <div className="ng-scroll xo-fill"><fieldset disabled={!editable} className="xo-pane"><NoKeys layer={layer} run={run} keep={keep} /></fieldset></div>;
+  if (!keys.length) return <div className="xo-scroll xo-fill"><fieldset disabled={!editable} className="xo-pane"><NoKeys layer={layer} run={run} keep={keep} /></fieldset></div>;
 
   const type = agree(keys, k => k.action.type) ? keys[0].action.type : '';
   const patch = (p: Obj) => keep(l => ops.patch(l, sel, p)), merge = (field: string, p: Obj) => keep(l => ops.merge(l, sel, field, p));
@@ -32,7 +32,7 @@ export function SelectedKeys() {
   };
   const fields = (g: string, use: (f: F) => boolean = () => true) => KEY_FIELDS.filter(f => f.g === g && !PICTURED.includes(f.k) && use(f)).map(field);
 
-  return <div className="ng-scroll xo-fill"><fieldset disabled={!editable} className="xo-pane">
+  return <div className="xo-scroll xo-fill"><fieldset disabled={!editable} className="xo-pane">
     <h2>{keys.length} key{keys.length > 1 ? 's' : ''} selected</h2>
     <section className="xo-block"><Head title="Action" />
       <Row label="Type" set={!!type}><select className="wb-input" aria-label="Type" value={type} onChange={e => patch({ action: { type: e.target.value } })}>

@@ -45,13 +45,13 @@ export default function App() {
     <main className="xo-shell">
       <input ref={input} type="file" accept=".json" hidden onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; open(f); }} />
       <HeaderBar onOpen={() => input.current!.click()} onSave={save} onSaveSession={saveSession} onRename={rename} mode={mode} setMode={setMode} />
-      {offer && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">You have an unsaved session from {offer.file}.</p>
+      {offer && <div className="wb-alert xo-notice" role="alert"><p className="wb-alert-title">You have an unsaved session from {offer.file}.</p>
         <div className="xo-cluster">
-          <button className="ng-btn ng-btn-primary ng-btn-sm" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
-          <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></div></div>}
-      {err && <div className="ng-alert xo-notice" role="alert"><p className="ng-alert-title">{err}</p></div>}
+          <button className="wb-btn wb-btn-primary" onClick={() => { resume(offer); setOffer(undefined); }}>Resume</button>
+          <button className="wb-btn" onClick={() => { discardSaved().catch(() => {}); setOffer(undefined); }}>Discard</button></div></div>}
+      {err && <div className="wb-alert wb-alert-error xo-notice" role="alert"><p className="wb-alert-title">{err}</p></div>}
       {confirm}
-      {s.doc ? <Canvas id="workbench">{cards(s)}</Canvas> : <p className="ng-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
+      {s.doc ? <Canvas id="workbench">{cards(s)}</Canvas> : <p className="wb-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
     </main>
   </div>;
 }

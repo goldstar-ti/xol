@@ -52,7 +52,7 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
   };
 
   return <div className="xo-stage">
-    <div className="xo-cluster xo-stagebar"><button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => { reset(); setLive({}); }}>Reset arrangement</button></div>
+    <div className="xo-cluster xo-stagebar"><button className="wb-btn" onClick={() => { reset(); setLive({}); }}>Reset arrangement</button></div>
     <div className="xo-canvas" ref={ref}>
     {width > 0 && shown.map(p => {
       const b = clamp(box(p), width, min(p)), pinned = !!cards[p.id]?.pinned;

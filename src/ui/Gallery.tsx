@@ -23,7 +23,13 @@ export default function Gallery() {
       <Row label="Actions"><IconBtn icon="undo" label="Undo" /><IconBtn icon="reset" label="Reset" /><button className="wb-btn" aria-pressed={on} onClick={() => setOn(!on)}>Pressed</button><button className="wb-btn wb-btn-primary">Save backup</button><button className="wb-btn" disabled>Disabled</button></Row>
       <Row label="Mode" set><Seg label="Mode" options={['Long press', 'Multitap']} value={mode} onChange={setMode} /></Row>
       <Head title="Fields" />
-      <Row label="Output"><input className="wb-input" aria-label="Output" placeholder="Default" /></Row>
+      <div className="wb-row wb-row-wide"><label>Output</label><div><input className="wb-input" aria-label="Output" placeholder="Default" /></div></div>
+      <Row label="Opens a widget"><button className="wb-name">Corners</button><span className="wb-wmark" aria-hidden="true" /></Row>
+      <div className="xo-cluster xo-inset">
+        <input className="wb-text" aria-label="Filter" placeholder="Filter settings" />
+        <select className="wb-select" aria-label="Case"><option>Sentence case</option><option>Title case</option></select>
+        <button className="wb-btn wb-btn-danger">Delete layout</button>
+      </div>
       <Row label="Radius" set={radius != null}><Field compact f={RADIUS} value={radius} onChange={setRadius} /></Row>
       <Row label="Sticky"><input className="wb-toggle" type="checkbox" aria-label="Sticky" defaultChecked /></Row>
       <Row label="Colour"><span className="wb-swatch" style={{ background: 'var(--wb-accent)' }} /><span>#7fffd4</span></Row>

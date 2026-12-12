@@ -73,7 +73,7 @@ export function Keyboard({ layer, theme, m, sel, zoom = 1, range = 'reading', ad
         style={{ left: k.x, top: k.y, width: k.w, height: k.h, ...skin(k.key, theme, sel.includes(k.a)), '--xo-hint': h.scale } as React.CSSProperties}>
         {h.tl && <small className="xo-hint-l" style={{ color: css(theme?.hintText, 'inherit') }}>{h.tl}</small>}
         {h.tr && <small style={{ color: css(theme?.hintText, 'inherit') }}>{h.tr}</small>}
-        {k.key.label ?? (ICON[ty] ? <span className="ng-ico" data-icon={ICON[ty]} aria-hidden="true">{GLYPH[ty]}</span> : GLYPH[ty] ?? ty)}
+        {k.key.label ?? (ICON[ty] ? <span className="xo-ico" data-icon={ICON[ty]} aria-hidden="true">{GLYPH[ty]}</span> : GLYPH[ty] ?? ty)}
       </div>; })}
     {marker && <div className="xo-marker" style={marker} />}
     {band && <div className="xo-band" style={{ left: band.x, top: band.y, width: band.w, height: band.h }} />}

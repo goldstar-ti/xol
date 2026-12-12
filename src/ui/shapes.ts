@@ -45,16 +45,16 @@ export function gradient(g: Obj | null | undefined): string | undefined {
 export function skin(k: Key, t: Theme | undefined, on: boolean): CSSProperties {
   const o = t?.keyOverrides?.[k.label ?? ''] ?? {}, ty = k.action.type, plain = ty === 'text' || ty === 'space';
   return {
-    background: css(o.background ?? (ty === 'enter' ? t?.enterKeyBackground : plain ? t?.keyBackground : t?.modifierKeyBackground), 'var(--nb-bg-surface-alt)'),
+    background: css(o.background ?? (ty === 'enter' ? t?.enterKeyBackground : plain ? t?.keyBackground : t?.modifierKeyBackground), 'var(--wb-raise)'),
     backgroundImage: o.background == null ? gradient(t?.keyGradient) : undefined,
-    color: css(o.text ?? (ty === 'enter' ? t?.enterKeyText : plain ? t?.keyText : t?.modifierKeyText ?? t?.keyText), 'var(--nb-text-primary)'),
+    color: css(o.text ?? (ty === 'enter' ? t?.enterKeyText : plain ? t?.keyText : t?.modifierKeyText ?? t?.keyText), 'var(--wb-text)'),
     ...shape(t, k),
     border: `${t?.keyBorderWidthDp ?? 0}px solid ${css(o.border ?? t?.keyBorderColor)}`,
-    outline: on ? '2px solid var(--nb-brand)' : undefined, outlineOffset: 1,
+    outline: on ? '2px solid var(--wb-accent-deep)' : undefined, outlineOffset: 1,
   };
 }
 
-export const boardSkin = (t: Theme | undefined): CSSProperties => ({ background: css(t?.boardBackground, 'var(--nb-bg-surface)'), backgroundImage: gradient(t?.boardGradient) });
+export const boardSkin = (t: Theme | undefined): CSSProperties => ({ background: css(t?.boardBackground, 'var(--wb-panel)'), backgroundImage: gradient(t?.boardGradient) });
 
 export const ICON: Record<string, string> = { delete: 'backspace', enter: 'arrow-elbow-down-left', shift: 'arrow-fat-up', language_switch: 'globe' };
 export const GLYPH: Record<string, string> = { delete: '⌫', enter: '↵', shift: '⇧', space: '', symbols: '?123', letters: 'ABC', language_switch: 'lang' };

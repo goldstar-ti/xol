@@ -31,7 +31,7 @@ export function Phone({ layer, theme, settings, start = 'fit', children }: Props
 
   return <>
     <div className="xo-cluster">
-      {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} className={`ng-btn ng-btn-sm ${v === mode ? 'ng-btn-primary' : 'ng-btn-quiet'}`} onClick={() => setMode(v)}>{label}</button>)}
+      {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} className="wb-btn" onClick={() => setMode(v)}>{label}</button>)}
     </div>
     <div ref={view} className="xo-phone-view">
       <div className="xo-phone" style={{ width: dev.W * zoom, height: dev.H * zoom }}>

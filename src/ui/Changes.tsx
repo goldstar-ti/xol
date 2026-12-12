@@ -27,29 +27,29 @@ export function Changes() {
   const keep = () => { if (name.trim()) s.keep(name.trim()); setName(''); setAsking(false); };
   return <div className="xo-split">
     <section><h2>{groups.size.toLocaleString()} changed areas since you opened {s.file}</h2>
-      {groups.size === 0 && <p className="ng-empty">Nothing has changed yet. Edit a layout, theme or setting to see it here.</p>}
+      {groups.size === 0 && <p className="wb-empty">Nothing has changed yet. Edit a layout, theme or setting to see it here.</p>}
       {[...groups].map(([g, list]) => <div key={g}><div className="xo-row">
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-expanded={g in open} onClick={() => setOpen(({ [g]: was, ...rest }) => was === undefined ? { ...rest, [g]: LIMIT } : rest)}><code>{g}</code></button>
+        <button className="wb-btn" aria-expanded={g in open} onClick={() => setOpen(({ [g]: was, ...rest }) => was === undefined ? { ...rest, [g]: LIMIT } : rest)}><code>{g}</code></button>
         <span>{list.length.toLocaleString()} {list.length === 1 ? 'change' : 'changes'}</span>
-        <button className="ng-icon-btn" title={`Revert ${g}`} aria-label={`Revert ${g}`} onClick={() => revert(g)}><Icon id="revert-icon" /></button></div>
+        <button className="wb-icon-bare" title={`Revert ${g}`} aria-label={`Revert ${g}`} onClick={() => revert(g)}><Icon id="revert-icon" /></button></div>
         {g in open && <>{list.slice(0, open[g]).map(c => <div key={c.path} className="xo-detail"><code className="xo-code">{c.path}</code>: {show(c.a)} to {show(c.b)}</div>)}
-          {list.length > open[g] && <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => setOpen({ ...open, [g]: open[g] + LIMIT })}>Show more</button>}</>}</div>)}</section>
+          {list.length > open[g] && <button className="wb-btn" onClick={() => setOpen({ ...open, [g]: open[g] + LIMIT })}>Show more</button>}</>}</div>)}</section>
     <aside className="xo-pane"><h2>Versions</h2>
-      {err && <p className="ng-alert" role="alert">{err}</p>}
-      <button className="ng-btn ng-btn-quiet" onClick={() => setAsking(true)}>Keep version</button>
-      {!s.versions.length && <p className="ng-empty">There are no versions yet. Select Keep version to make one.</p>}
+      {err && <p className="wb-alert wb-alert-error" role="alert">{err}</p>}
+      <button className="wb-btn" onClick={() => setAsking(true)}>Keep version</button>
+      {!s.versions.length && <p className="wb-empty">There are no versions yet. Select Keep version to make one.</p>}
       <div className="xo-list">{s.versions.map((v, i) => <div key={v.at} className="xo-row">
         <span><strong>{v.name}</strong><br />{new Date(v.at).toLocaleString('en-AU')}</span>
-        <div className="xo-equal"><button className="ng-btn ng-btn-quiet ng-btn-sm" aria-label={`Switch to ${v.name}`} onClick={() => switchTo(i)}>Switch</button>
-        <button className="ng-btn ng-btn-quiet ng-btn-sm" aria-label={`Delete ${v.name}`} onClick={() => s.set({ versions: s.versions.filter((_, j) => j !== i) })}>Delete</button></div></div>)}</div></aside>
+        <div className="xo-equal"><button className="wb-btn" aria-label={`Switch to ${v.name}`} onClick={() => switchTo(i)}>Switch</button>
+        <button className="wb-btn" aria-label={`Delete ${v.name}`} onClick={() => s.set({ versions: s.versions.filter((_, j) => j !== i) })}>Delete</button></div></div>)}</div></aside>
     {confirm}
-    <dialog ref={dlg} className="ng-dialog" onClose={() => setAsking(false)}>
+    <dialog ref={dlg} className="wb-dialog" onClose={() => setAsking(false)}>
       <form onSubmit={e => { e.preventDefault(); keep(); }}>
-        <div className="ng-dialog-head"><h2>Keep version</h2></div>
-        <label className="ng-field">Version name<input className="ng-input" autoFocus value={name} onChange={e => setName(e.target.value)} /></label>
-        <div className="ng-dialog-actions">
-          <button type="button" className="ng-btn ng-btn-quiet" onClick={() => setAsking(false)}>Cancel</button>
-          <button type="submit" className="ng-btn ng-btn-primary" disabled={!name.trim()}>Keep version</button></div>
+        <div className="wb-dialog-head"><h2>Keep version</h2></div>
+        <label className="xo-field"><span>Version name</span><input className="wb-text" autoFocus value={name} onChange={e => setName(e.target.value)} /></label>
+        <div className="wb-dialog-actions">
+          <button type="button" className="wb-btn" onClick={() => setAsking(false)}>Cancel</button>
+          <button type="submit" className="wb-btn wb-btn-primary" disabled={!name.trim()}>Keep version</button></div>
       </form></dialog>
   </div>;
 }
