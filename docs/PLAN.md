@@ -158,7 +158,7 @@ The orchestrator repeats these steps for each work package.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
 Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9, P2.10, P2.11, P2.12, P2.13, P2.14,
-P6.0, P6.1, P6.2, P6.3, P6.4, P6.5, P6.6, P6.7, P7.1, P7.2, P7.3, P7.4, P7.5, P7.6, P7.7,
+P6.0, P6.1, P6.2, P6.3, P6.4, P6.5, P6.6, P6.7, P6.8, P7.1, P7.2, P7.3, P7.4, P7.5, P7.6, P7.7,
 P4.1, P4.3, P5.1. Phases 6 and 7 run before Phase 4, P3.1 to P3.3 are replaced by P7.4 and P7.5, and P4.2 is replaced by P7.7. Packages whose middle number is not in the original plan were
 added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
 because the live editor is clipped to a 240px strip and more interface built on that cascade
@@ -1413,6 +1413,30 @@ Each card exports the list of fields it writes. New layout rules go in `src/styl
 
 Accept: `preview.ts` is covered by tests, and a test compares each card's exported field list with the "Fields:" line of its entry in `SPEC.md`, so a card writes only the fields the spec lists for it. `npm run check`, `npm run build` and `npm run audit` pass. This is the last package of Phase 6: run the reviewer, then stop at the gate.
 
+
+### P6.8 Phase 6 review fixes
+
+Added from the Phase 6 reviewer's findings over `14a7fb0..f10b70d` (P6.0 to P6.7), on 12 December 2026.
+
+Goal: every card and table row works from the keyboard, no edit happens without a change, the cards and the keyboard agree on spacing, and the Workbench CSS has no raw sizes. Each fix comes with a guard that fails if it returns.
+
+Read: `src/ui/Canvas.tsx`, `src/lib/canvas.ts`, `src/ui/KeysTable.tsx`, `src/lib/keytable.ts`, `src/ui/widgets/LongPress.tsx`, `src/ui/widgets/Hints.tsx`, `src/ui/widgets/Spacing.tsx`, `src/ui/widgets/Corners.tsx`, `src/lib/keyedit.ts`, `src/lib/preview.ts`, `src/lib/geom.ts` (`metrics`), `src/ui/ThemeEditor.tsx`, `src/ui/Field.tsx`, `src/ui/wb.tsx`, `src/styles/wb-controls.css`, `src/styles/wb-widgets.css`, `src/styles/app-shell.css`, `src/styles/app-keys.css`, `src/styles/app-widgets.css`, `scripts/audit-layout.mjs`, and the "Preview fields" lines in `docs/SCHEMA.md` for `key_gap_scale`, the side pad scales, `labelShiftY` and the hint shifts.
+
+Own: every file under Read except `docs/SCHEMA.md`, plus `src/ui/SelectBar.tsx`, `src/ui/Gallery.tsx`, `src/ui/widgets/NumberRow.tsx`, `src/ui/widgets/KeyStates.tsx`, `test/canvas.test.ts`, `test/keystable.test.ts`, `test/selectedkeys.test.ts`, `test/preview.test.ts`, and `test/css.test.ts` (new).
+
+Steps:
+
+1. Keyboard access. The card move grip and resize grip in `Canvas.tsx` become buttons with an `aria-label`; arrow keys move or resize by one snap step through the same path a drag uses. Keys table rows take focus, Space or Enter selects (with Shift and Ctrl as for clicks), and the grip is a labelled button that reorders with Alt plus Up or Down. Guard: `scripts/audit-layout.mjs` fails, naming the element, on any element whose computed cursor is `grab`, `move` or a resize cursor and that is not a `button` with an `aria-label`.
+2. No edit without a change. A long-press cell clicked without moving writes nothing. Check every drag end and drop handler in the Phase 6 widgets for the same fault. Test: a click with no movement leaves the undo history unchanged.
+3. Theme groups. The theme group buttons move from `ThemePreview` into `ThemePanel`, so every group is reachable with the preview card hidden.
+4. Saved boxes. A drag saves only the dragged card's box, so the packed layout of the others still adapts to the width. Test that after one drag at 1920 px, `pack` at 3840 px still moves the undragged cards.
+5. Keys table selection after reorder: a grip drop selects the moved keys at their new addresses, from what `ops.move` returns. Test it.
+6. Spacing and the keyboard agree. `Spacing` reads and writes the gap and side padding with the same precedence `metrics` uses (a non-null theme value wins over the setting, per `docs/SCHEMA.md`), shows which one it is editing, and both use one default from one place.
+7. Units and clamps for key drags. `hintDrag` and `labelDrag` convert pixels to each field's unit and clamp through `preview.clamp`. Test both at the range ends.
+8. Field steps. A number field's `step` comes from `preview.range(field).step` where one exists, so 0.04 is a valid side pad value. Add the compact number input the design uses for radius and size values (`.wb-step` between minus and plus spinners) as a `Field` control, and use it in Corners, Spacing, NumberRow and KeyStates so each card fits its box in `src/lib/arrangement.json` without scrolling. Show it on `?gallery`.
+9. No raw sizes. Font sizes and radii in `wb-widgets.css` use `--wb-fs*` and `--wb-radius*` tokens; the keys table column widths become named custom properties; `.xo-selbar` drops its `ng-*` selectors, with `SelectBar.tsx` moved to `wb` controls. Guard: `test/css.test.ts` fails on any `px` value in `src/styles/wb-*.css` or `src/styles/app-*.css` outside a custom property definition (`--name: value`), and on any `ng-` selector or `--nb-` token in `src/styles/app-*.css`.
+
+Accept: `npm run check`, `npm run build` and `npm run audit` pass. The new guards in steps 1 and 9 and the tests in steps 2, 4, 5 and 7 each fail when their fix is reverted once (say which you reverted and the message it gave).
 
 ## Phase 7: Preview widgets
 
