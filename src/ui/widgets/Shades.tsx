@@ -38,7 +38,7 @@ export function Shades() {
       <div className="xo-sh-extra"><span>Over a photo</span><Field compact name="Privacy shade opacity over a photo" {...p.props(PHOTO_SHADE)} /></div></section>
     <section className="xo-sh-panel"><b>Incognito tint</b>
       <Board over={tint == null ? undefined : { background: css(tint) }} />
-      <Slide f={TINT} label="Incognito tint opacity" v={a} min={0} max={1} show={tint == null ? 'Off' : percent(a)} hint={UNSURE} on={v => p.put(TINT, v === 0 ? null : withAlpha(tint, v))} />
+      <Slide f={TINT} label="Incognito tint opacity" v={a} min={0} max={1} show={tint == null ? 'Off' : percent(a)} hint={UNSURE} on={v => p.put(TINT, withAlpha(tint, v))} />
       <div className="xo-sh-extra"><span>Tint colour</span><Field compact name="Incognito tint colour" f={TINT_FIELD} value={tint} onChange={v => p.put(TINT, v)} /></div></section>
     <section className="xo-sh-panel"><b>Photo keys</b>
       <Board cls="xo-sh-photo" keys={{ opacity: shown(KEYS) }} />

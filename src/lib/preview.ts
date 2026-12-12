@@ -21,17 +21,29 @@ export function read(d: Draft, f: string, at: At = {}): Read {
   return v == null ? { value: range(f)?.def ?? undefined, from: 'default' } : { value: v, from: 'yours' };
 }
 
+// Fields where 0 means off or automatic and the phone takes nothing between 0 and A (docs/SCHEMA.md, "otherwise"): below A/2 snaps to 0, from there to A.
+const GAP: Record<string, number> = { emoji_grid_columns: 5, emoji_grid_row_height: 36, launcher_grid_columns: 3, toolbar_second_row_height: 24, voice_silence_stop_ms: 500 };
+
 export function clamp(f: string, v: unknown) {
   const r = range(f);
   if (typeof v !== 'number' || !r) return v;
-  const n = Number.isInteger(r.step) ? Math.round(v) : v;
-  return Math.min(r.max ?? n, Math.max(r.min ?? n, n));
+  const n = Number.isInteger(r.step) ? Math.round(v) : v, c = Math.min(r.max ?? n, Math.max(r.min ?? n, n)), a = GAP[route(f)[1]];
+  return a && c > 0 && c < a ? (c < a / 2 ? 0 : a) : c;
 }
 
 const kindOf = (v: unknown): Pref['type'] => typeof v === 'boolean' ? 'boolean' : typeof v === 'number' ? (Number.isInteger(v) ? 'int' : 'float') : Array.isArray(v) ? 'stringSet' : 'string';
 
+const FITS: Record<Pref['type'], (v: unknown) => boolean> = {
+  boolean: v => typeof v === 'boolean', string: v => typeof v === 'string', stringSet: v => Array.isArray(v) && v.every(x => typeof x === 'string'),
+  int: v => typeof v === 'number' && Number.isFinite(v), long: v => typeof v === 'number' && Number.isFinite(v), float: v => typeof v === 'number' && Number.isFinite(v),
+};
+const WANT: Record<Pref['type'], string> = { boolean: 'true or false', string: 'text', stringSet: 'a JSON list of text, for example ["a", "b"]', int: 'a whole number', long: 'a whole number', float: 'a number' };
+// Why a setting would not take `v`, in the words for its field's validity message, or null when it fits its catalogue type.
+export const invalid = (f: string, v: unknown): string | null => { const t = TYPE.get(f); return v == null || !t || route(f)[0] !== 'setting' || FITS[t](v) ? null : `Enter ${WANT[t]}.`; };
+
 export function write(d: Draft, f: string, v: unknown, at: At = {}) {
   if (v == null) return reset(d, [f], at);
+  if (invalid(f, v)) return;
   const value = clamp(f, v), [obj, name] = target(f, at);
   if (route(f)[0] !== 'setting') { if (obj) obj[name] = value; return; }
   const p = d.settings[f];
@@ -41,6 +53,7 @@ export function write(d: Draft, f: string, v: unknown, at: At = {}) {
 export function reset(d: Draft, fields: string[], at: At = {}) {
   for (const f of fields) {
     const [obj, name] = target(f, at), kind = route(f)[0];
+    if (f === 'theme.decals' && at.theme) for (const x of at.theme.decals ?? []) delete at.theme.assets[`decal:${x.id}`];
     if (kind === 'setting') delete d.settings[f]; else if (obj) { if (kind === 'theme') obj[name] = null; else delete obj[name]; }
   }
 }

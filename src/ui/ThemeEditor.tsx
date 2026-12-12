@@ -1,5 +1,6 @@
 // file: src/ui/ThemeEditor.tsx
 import fields from '../schema/theme.fields.json';
+import { write } from '../lib/preview';
 import { cur, useStore } from '../lib/store';
 import type { Field as F } from '../lib/types';
 import { useView } from '../lib/view';
@@ -32,8 +33,8 @@ export function ThemePanel() {
     </div>
     {!!labels.length && <><h2>Selected keys: {labels.join(' ')}</h2>
       {OVERRIDE.map(f => <Field key={f.k} f={f} value={theme.keyOverrides[labels[0]]?.[f.k]}
-        onChange={v => s.edit(d => labels.forEach(l => ((d.themes[ti].keyOverrides[l] ??= {})[f.k] = v)))} />)}</>}
+        onChange={v => s.edit(d => labels.forEach(l => write(d, `key.${f.k}`, v, { key: d.themes[ti].keyOverrides[l] ??= {} })))} />)}</>}
     <h2>{group}</h2>
-    {ALL.filter(f => f.g === group).map(f => <Field key={f.k} f={f} value={theme[f.k]} onChange={v => s.edit(d => { d.themes[ti][f.k] = v; })} />)}
+    {ALL.filter(f => f.g === group).map(f => <Field key={f.k} f={f} value={theme[f.k]} onChange={v => s.edit(d => write(d, `theme.${f.k}`, v, { theme: d.themes[ti] }))} />)}
   </>;
 }

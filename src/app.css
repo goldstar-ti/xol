@@ -1,6 +1,7 @@
 /* file: src/app.css */
 /* Layout only. Every colour, size and space comes from a --wb-* token. */
 html, body, #root { height: 100%; }
+:root { --xo-key-fs: 16px; --xo-hint-fs: 9px; --xo-hint-top: 1px; --xo-hint-x: 4px; --xo-grip: 12px; }
 .xo-app { --xo-inset: var(--wb-gap); zoom: var(--wb-zoom, 1); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100%; background: var(--wb-bg); }
 /* The shell owns all space around and between its bands (top bar, notices, empty state, stage): its padding is the inset and its gap the rhythm. A band brings no margin and no outer padding of its own. */
 .xo-shell { display: flex; flex-direction: column; gap: var(--xo-inset); box-sizing: border-box; min-width: 0; padding: var(--xo-inset) var(--xo-inset) 0; overflow: hidden; }
@@ -17,9 +18,9 @@ html, body, #root { height: 100%; }
 .xo-row > :first-child { flex: 1; }
 .xo-row[data-set] .xo-field > span { color: var(--wb-accent-deep); }
 .xo-board { position: relative; touch-action: none; user-select: none; }
-.xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: 16px; }
-.xo-key small { position: absolute; top: 1px; right: 4px; font-size: calc(9px * var(--xo-hint, 1)); opacity: 0.7; }
-.xo-key small.xo-hint-l { right: auto; left: 4px; }
+.xo-key { position: absolute; display: grid; place-items: center; box-sizing: border-box; font-size: var(--xo-key-fs); }
+.xo-key small { position: absolute; top: var(--xo-hint-top); right: var(--xo-hint-x); font-size: calc(var(--xo-hint-fs) * var(--xo-hint, 1)); opacity: 0.7; }
+.xo-key small.xo-hint-l { right: auto; left: var(--xo-hint-x); }
 .xo-board:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: var(--wb-border); }
 .xo-board:focus-visible .xo-key[data-focus] { box-shadow: 0 0 0 var(--wb-border) var(--wb-panel), 0 0 0 calc(var(--wb-border) * 2) var(--wb-text); }
 .xo-marker { position: absolute; background: var(--wb-accent-deep); pointer-events: none; }
@@ -35,7 +36,7 @@ html, body, #root { height: 100%; }
 .xo-widget-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
 /* A preview scene (.xo-scene, .xo-tw) is drawn full bleed, as in docs/design/workbench/widgets: its region starts under the title bar and spans the card, so the card is 38 px of chrome plus the region. Every other body is inset. */
 .xo-widget-body:not(:has(> .xo-scene, > .xo-tw, > .xo-bleed)) { padding: var(--xo-inset); gap: var(--wb-gap); }
-.xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; padding: 0; border: 0; background-color: transparent; cursor: nwse-resize; touch-action: none; }
+.xo-grip { position: absolute; right: 0; bottom: 0; width: var(--xo-grip); height: var(--xo-grip); padding: 0; border: 0; background-color: transparent; cursor: nwse-resize; touch-action: none; }
 .xo-grip:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: calc(var(--wb-border) * -1); }
 .xo-fill { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--wb-gap); }
 .xo-scroll { min-height: 0; overflow: auto; scrollbar-gutter: stable; }

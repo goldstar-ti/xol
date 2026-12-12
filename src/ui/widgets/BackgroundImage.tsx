@@ -7,7 +7,7 @@ import { look, STATES } from './KeyStates';
 import { Readout, Spot, useSlide } from './kit';
 import { Bar, Pick } from './themekit';
 
-export const FIELDS = ['theme.backgroundImage', 'theme.backgroundImageLandscape', 'theme.backgroundImageOpacity', 'theme.backgroundImageBrightness', 'theme.backgroundImageBlur'];
+export const FIELDS = ['theme.backgroundImageBase64', 'theme.backgroundImageLandscapeBase64', 'theme.backgroundImageOpacity', 'theme.backgroundImageBrightness', 'theme.backgroundImageBlur'];
 const PHOTO = { w: 528, h: 206 }, ROWS = [10, 9, 9, 5], SIDES: [Side, string][] = [['portrait', 'Portrait'], ['landscape', 'Landscape']];
 // Keeps a handle's whole dot inside the photo.
 const keep = (f: number) => `clamp(calc(var(--wb-handle) / 2), ${f * 100}%, calc(100% - var(--wb-handle) / 2))`;

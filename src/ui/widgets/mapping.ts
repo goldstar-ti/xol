@@ -45,8 +45,9 @@ export const dropStop = (cs: number[], i: number) => cs.length > STOPS.min ? cs.
 
 const lim = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const dp = (v: number, n = 4) => Number(v.toFixed(n));
-export const SCALE = { min: 0.05, max: 1 };
-export const clampDecal = (d: Decal): Decal => ({ ...d, x: dp(lim(d.x, 0, 1)), y: dp(lim(d.y, 0, 1)), scale: dp(lim(d.scale, SCALE.min, SCALE.max)), rotationDeg: Math.round(d.rotationDeg) % 360, opacity: dp(lim(d.opacity, 0, 1), 2) });
+// The phone sets no limit on a decal (docs/SCHEMA.md, "no clamp found"), so only what keeps it in the preview stays: the centre on the grid and a width that draws.
+export const SCALE = { min: 0.01 };
+export const clampDecal = (d: Decal): Decal => ({ ...d, x: dp(lim(d.x, 0, 1)), y: dp(lim(d.y, 0, 1)), scale: dp(Math.max(SCALE.min, d.scale)), rotationDeg: Math.round(d.rotationDeg), opacity: dp(d.opacity, 2) });
 // A drag of a corner (signs sx, sy) on a box turned by `rot` degrees, as a change of width fraction on a grid `w` px wide.
 export function scaleBy(dx: number, dy: number, sx: number, sy: number, rot: number, w: number) {
   const r = rot * Math.PI / 180, ux = sx * Math.cos(r) - sy * Math.sin(r), uy = sx * Math.sin(r) + sy * Math.cos(r);

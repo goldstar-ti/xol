@@ -1,6 +1,6 @@
 // file: src/ui/wb.tsx
 // Workbench primitives. Styles live in src/styles/wb-controls.css and wb-widgets.css.
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { toApp } from '../lib/display';
 import { useStore } from '../lib/store';
 import { Icon } from './Icon';
@@ -22,15 +22,16 @@ export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }:
 
 export const Tag = ({ children }: { children: ReactNode }) => <span className="wb-tag">{children}</span>;
 
-const steps: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+export const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 type HandleProps = { label: string; note?: string; left?: string; resize?: boolean; onDrag(dx: number, dy: number, byKey?: boolean): void; onEnd?(): void };
 export function Handle({ label, note, left, resize, onDrag, onEnd }: HandleProps) {
   const last = useRef<[number, number] | null>(null);
   const finish = () => { if (!last.current) return; last.current = null; useStore.getState().endDrag(); onEnd?.(); };
+  useEffect(() => () => { if (last.current) useStore.getState().endDrag(); }, []);   // a drag cut short by the handle leaving still closes its undo step
   const text = note ? `${label}. ${note}` : label;
   return <button className="wb-handle" aria-label={text} title={text} style={{ left }} data-resize={resize || undefined}
     onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; useStore.getState().beginDrag(); }}
     onPointerMove={e => { if (!last.current) return; onDrag(toApp(e.clientX - last.current[0]), toApp(e.clientY - last.current[1])); last.current = [e.clientX, e.clientY]; }}
     onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}
-    onKeyDown={e => { const s = steps[e.key]; if (!s) return; e.preventDefault(); useStore.getState().beginDrag(); onDrag(...s, true); useStore.getState().endDrag(); onEnd?.(); }} />;
+    onKeyDown={e => { const s = ARROWS[e.key]; if (!s) return; e.preventDefault(); useStore.getState().beginDrag(); onDrag(...s, true); useStore.getState().endDrag(); onEnd?.(); }} />;
 }

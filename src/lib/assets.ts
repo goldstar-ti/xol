@@ -15,7 +15,12 @@ export function toBase64(bytes: Uint8Array) {
 export const fileToBase64 = async (f: Blob) => toBase64(new Uint8Array(await f.arrayBuffer()));
 
 const MIME: [string, string][] = [['/9j/', 'image/jpeg'], ['R0lGOD', 'image/gif'], ['UklGR', 'image/webp'], ['iVBOR', 'image/png']];
-export const toUrl = (b64: string) => `data:${MIME.find(([m]) => b64.startsWith(m))?.[1] ?? 'image/png'};base64,${b64}`;
+export const mimeOf = (b64: string) => MIME.find(([m]) => b64.startsWith(m))?.[1] ?? null;
+export const toUrl = (b64: string) => `data:${mimeOf(b64) ?? 'application/octet-stream'};base64,${b64}`;
+export const MAX_IMAGE = 10 * 1048576;
+// Why a chosen file cannot be used, or null. `head` is its first 12 bytes, which is enough for every format `toUrl` names.
+export const imageProblem = (name: string, size: number, head: Uint8Array) =>
+  size > MAX_IMAGE ? `${name} is over 10 MB. Choose a smaller picture.` : mimeOf(toBase64(head)) ? null : `${name} is not a PNG, JPEG, GIF or WebP picture. Choose another file.`;
 export const byteSize = (b64: string | null | undefined) => b64 ? Math.floor(b64.length * 3 / 4) - (b64.match(/=+$/)?.[0].length ?? 0) : 0;
 export const sizeText = (n: number) => n < 1024 ? `${n} B` : n < 1048576 ? `${Math.round(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`;
 

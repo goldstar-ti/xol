@@ -44,7 +44,9 @@ describe('Workbench and app CSS', () => {
   });
   it('has files to check', () => { expect(files(/^wb-.*\.css$/).length).toBeGreaterThan(2); expect(files(/^app-.*\.css$/).length).toBeGreaterThan(3); });
   it('has no raw px value outside a custom property definition', () => {
-    expect(hits(/^(wb|app)-.*\.css$/, /\d(px)\b/, /--[\w-]+\s*:[^;}]*/g)).toEqual([]);
+    const drop = /--[\w-]+\s*:[^;}]*/g, appCss = readFileSync('src/app.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(hits(/^(wb|app)-.*\.css$/, /\d(px)\b/, drop)).toEqual([]);
+    expect(appCss.split('\n').flatMap((line, i) => /\d(px)\b/.test(line.replace(drop, '')) ? [`src/app.css:${i + 1} ${line.trim().slice(0, 90)}`] : [])).toEqual([]);
   });
   // PJ: pointer everywhere except a text box (text), help and a resize edge. `body` sets pointer and the rest inherit it.
   it('sets only the cursors the display rule allows', () => {

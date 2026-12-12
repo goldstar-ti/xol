@@ -1,6 +1,6 @@
 // Parts the theme widgets share: a typed value tag, a bar slider, an angle drag and an image picker.
 import { useRef, useState, type ReactNode } from 'react';
-import { fileToBase64 } from '../../lib/assets';
+import { fileToBase64, imageProblem } from '../../lib/assets';
 import { Handle } from '../wb';
 import { px } from './kit';
 import { dialAngle, dialPoint } from './mapping';
@@ -47,10 +47,17 @@ export function useTurn(deg: number, put: (d: number) => void, r: number) {
 type PickProps = { label: string; onPick(b64: string): void; children: ReactNode; disabled?: boolean; hint?: string };
 // A button that opens the file chooser and hands back the chosen image as stored base64.
 export function Pick({ label, onPick, children, disabled, hint }: PickProps) {
-  const ref = useRef<HTMLInputElement>(null);
+  const ref = useRef<HTMLInputElement>(null), [problem, setProblem] = useState<string | null>(null);
+  const choose = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]; e.target.value = '';
+    if (!f) return;
+    const why = imageProblem(f.name, f.size, new Uint8Array(await f.slice(0, 12).arrayBuffer()));
+    setProblem(why);
+    if (!why) onPick(await fileToBase64(f));
+  };
   return <>
     <button disabled={disabled} title={hint} aria-label={label} onClick={() => ref.current?.click()}>{children}</button>
-    <input ref={ref} type="file" accept="image/*" hidden aria-label={`${label} file`}
-      onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onPick(await fileToBase64(f)); }} />
+    <input ref={ref} type="file" accept="image/*" hidden aria-label={`${label} file`} onChange={choose} />
+    {problem && <small role="alert">{problem}</small>}
   </>;
 }

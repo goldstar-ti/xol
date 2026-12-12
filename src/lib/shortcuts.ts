@@ -3,7 +3,7 @@
 import { useDisplay } from './display';
 import { useStore } from './store';
 
-export type Shortcut = { id: string; keys: string; title: string; code: string; ctrl?: boolean; shift?: boolean; bare?: boolean; run(): void };
+export type Shortcut = { id: string; keys: string; title: string; code: string; ctrl?: boolean; shift?: boolean; bare?: boolean; always?: boolean; run(): void };
 type Press = { code: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean; shiftKey: boolean; target?: unknown };
 
 const d = () => useDisplay.getState();
@@ -14,8 +14,8 @@ export const SHORTCUTS: Shortcut[] = [
   { id: 'undo', keys: 'Ctrl Z', title: 'Undo', code: 'KeyZ', ctrl: true, shift: false, run: () => st().undo() },
   { id: 'redo', keys: 'Ctrl Shift Z', title: 'Redo', code: 'KeyZ', ctrl: true, shift: true, run: () => st().redo() },
   { id: 'redo-y', keys: 'Ctrl Y', title: 'Redo', code: 'KeyY', ctrl: true, run: () => st().redo() },
-  { id: 'save', keys: 'Ctrl S', title: 'Save the open file', code: 'KeyS', ctrl: true, run: () => hooks.save() },
-  { id: 'find', keys: 'Ctrl K', title: 'Find a key, a setting or a widget', code: 'KeyK', ctrl: true, run: () => hooks.find() },
+  { id: 'save', keys: 'Ctrl S', title: 'Save the open file', code: 'KeyS', ctrl: true, always: true, run: () => hooks.save() },
+  { id: 'find', keys: 'Ctrl K', title: 'Find a key, a setting or a widget', code: 'KeyK', ctrl: true, always: true, run: () => hooks.find() },
   { id: 'zoom-in', keys: '.', title: 'Zoom in', code: 'Period', shift: false, bare: true, run: () => d().by('zoom', 1) },
   { id: 'zoom-out', keys: ',', title: 'Zoom out', code: 'Comma', shift: false, bare: true, run: () => d().by('zoom', -1) },
   { id: 'zoom-reset', keys: 'm', title: 'Zoom to 100%', code: 'KeyM', shift: false, bare: true, run: () => d().reset('zoom') },
@@ -26,10 +26,13 @@ export const SHORTCUTS: Shortcut[] = [
 ];
 
 export const typing = (t: unknown) => { const e = t as HTMLElement | null; return !!e && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName ?? '') || e.isContentEditable === true); };
+const dialogOpen = () => typeof document !== 'undefined' && !!document.querySelector('dialog[open]');
+// Every entry but Save and Find leaves a text box and an open dialog alone: Ctrl Z there belongs to the box, or to the dialog's own choice.
 export const matches = (s: Shortcut, e: Press) => {
   const mod = e.ctrlKey || e.metaKey;
   if (e.code !== s.code || (s.ctrl ?? false) !== mod || (s.shift !== undefined && s.shift !== e.shiftKey)) return false;
-  return !s.bare || (!mod && !e.altKey && !typing(e.target));
+  if (!s.always && (typing(e.target) || dialogOpen())) return false;
+  return !s.bare || (!mod && !e.altKey);
 };
 export const find = (e: Press) => SHORTCUTS.find(s => matches(s, e));
 

@@ -293,9 +293,11 @@ Added for the Workbench widgets (P6.0). Extra source prefixes: T = `core/theme/s
 - `boardGradient.colors`: list of ARGB longs, required, no default: T/ThemeSpec.kt:42
 - `keyGradient`: GradientSpec, default null: T/ThemeSpec.kt:400
 - `keyGradientEveryKey`: boolean, default false: T/ThemeSpec.kt:407
-- `keyEffect`: string, default null: T/ThemeSpec.kt:764
-- `keyEffectColor`: string, default null: T/ThemeSpec.kt:782
+- `keyEffect`: string, default null; one of STARS, HEARTS, SPARKLE, CONFETTI, EMOJI (needs `keyEffectParam`), CUSTOM_IMAGE (needs `keyEffectImages`), matched ignoring case, an unknown name means no effect: T/ThemeSpec.kt:764, T/ThemeSpec.kt:1221, T/ThemeSpec.kt:1258
+- `keyEffectColor`: string, default null (natural); one of NATURAL, KEY_TEXT, ACCENT, GESTURE_TRAIL, CUSTOM (needs `keyEffectCustomColor`, a Long), RANDOM, matched ignoring case, an unknown name means NATURAL: T/ThemeSpec.kt:782, T/ThemeSpec.kt:1232, T/ThemeSpec.kt:1239
 - `backgroundImage`, `backgroundImageLandscape`: string, default null; never set in exports, travel as base64 fields: T/ThemeSpec.kt:282, T/ThemeSpec.kt:290, T/ThemeSpec.kt:312, T/ThemeSpec.kt:314
+- `backgroundImageBase64`, `backgroundImageLandscapeBase64`: string, default null; the file's bytes as Base64 NO_WRAP, the fields the editor writes: T/ThemeSpec.kt:312, T/ThemeSpec.kt:314, T/ThemeSpec.kt:1378
+- `decals[].id`: string, unique within the theme, any text; the image sits in `assets["decal:<id>"]` as the file's bytes in Base64 NO_WRAP, and the phone takes at most 6 decals: T/ThemeSpec.kt:1194, T/ThemeSpec.kt:1363, T/ThemeSpec.kt:1501, T/ThemeSpec.kt:1208, UI/KbTheme.kt:1386. How the app makes an id is not in the checkout
 - `boldKeyLabels`: boolean, default null (follows the setting): T/ThemeSpec.kt:684
 - `keyShape`: default ROUNDED; options NONE, ROUNDED, SHARP, PILL, CUT, SQUIRCLE, ARCH, LEAF, SLANT, HEXAGON, SCALLOP, TICKET, CIRCLE, COOKIE, SUNNY, FLOWER, CLOVER, OVAL, SEMICIRCLE, TRIANGLE, ARROW, FAN, DIAMOND, CLAMSHELL, PENTAGON, GEM: T/ThemeSpec.kt:359, T/ThemeSpec.kt:70
 - `popupPlacement`: string, default null (follows the setting); the only names are `key` (on the key) and `float` (detached bubble); any other name is ignored: T/ThemeSpec.kt:477, T/ThemeSpec.kt:1268

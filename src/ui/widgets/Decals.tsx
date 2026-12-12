@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { addDecal, byteSize, decalKey, decalsOf, MAX_DECALS, removeDecal, sizeText, toUrl, type Decal } from '../../lib/assets';
 import { cur, useStore } from '../../lib/store';
-import { Handle } from '../wb';
+import { ARROWS, Handle } from '../wb';
 import { Board, px, UNSURE } from './kit';
 import { clampDecal, scaleBy } from './mapping';
 import { Bar, Num, Pick, useTurn } from './themekit';
@@ -17,11 +17,14 @@ export function Decals() {
   const turn = useTurn(d?.rotationDeg ?? 0, rotationDeg => upd(() => ({ rotationDeg })), (d?.scale ?? 0) * GRID.w / 2 + SPIN);
   const add = (b64: string) => s.edit(doc => { if (addDecal(doc.themes[ti], b64)) pick(ds.length); });
   const m = (key?: boolean) => key ? 5 : 1;
+  const move = (dx: number, dy: number, k?: boolean) => upd(x => ({ x: x.x + dx * m(k) / GRID.w, y: x.y + dy * m(k) / GRID.h }));
+  const nudge = (e: React.KeyboardEvent, j: number) => { const a = ARROWS[e.key]; if (!a || j !== i) return; e.preventDefault(); s.beginDrag(); move(...a, true); s.endDrag(); };
   return <div className="xo-tw xo-s-decals">
     <div className="xo-d-grid" style={{ width: px(GRID.w), height: px(GRID.h) }}>
       <Board at={{ inset: 0 }} rows={[11, 10, 9, 5]} />
-      {ds.map((x, j) => <img key={x.id} className="xo-decal" alt={`Sticker ${j + 1}`} src={toUrl(t?.assets[decalKey(x.id)] ?? '')} onPointerDown={() => pick(j)}
-        style={{ left: pc(x.x), top: pc(x.y), width: pc(x.scale), opacity: x.opacity, transform: `translate(-50%, -50%) rotate(${x.rotationDeg}deg)` }} />)}
+      {ds.map((x, j) => <button key={x.id} className="xo-decal" aria-label={`Sticker ${j + 1}. Press the arrow keys to move it.`} aria-pressed={j === i} onFocus={() => pick(j)} onClick={() => pick(j)} onKeyDown={e => nudge(e, j)}
+        style={{ left: pc(x.x), top: pc(x.y), width: pc(x.scale), opacity: x.opacity, transform: `translate(-50%, -50%) rotate(${x.rotationDeg}deg)` }}>
+        <img alt="" src={toUrl(t?.assets[decalKey(x.id)] ?? '')} /></button>)}
       {!d && <p className="xo-d-empty">No stickers yet. Choose Add sticker to place a picture on the keys.</p>}
       {d && <div className="xo-dsel" style={{ left: pc(d.x), top: pc(d.y), width: pc(d.scale), aspectRatio: '1' }}>
         <div className="xo-dturn" style={{ transform: `rotate(${d.rotationDeg}deg)` }}>
@@ -31,7 +34,7 @@ export function Decals() {
           </span>)}
           <span className="xo-spot" style={{ left: '50%', top: px(-SPIN) }}><Handle label="Decal rotation" onDrag={turn.drag} onEnd={turn.end} /></span>
           <span className="xo-spot" style={{ left: '50%', top: '50%' }}>
-            <Handle label="Decal position" onDrag={(dx, dy, k) => upd(x => ({ x: x.x + dx * m(k) / GRID.w, y: x.y + dy * m(k) / GRID.h }))} /></span>
+            <Handle label="Decal position" onDrag={move} /></span>
         </div>
         <span className="xo-ttag xo-d-scale"><Num label="Decal scale" hint={UNSURE} value={d.scale} show={`scale ${d.scale}`} on={r => Number.isFinite(+r) && upd(() => ({ scale: +r }))} /></span>
         <span className="xo-ttag xo-d-spin"><Num label="Decal rotation" hint={UNSURE} value={d.rotationDeg} show={`${d.rotationDeg}°`} on={r => Number.isFinite(+r) && upd(() => ({ rotationDeg: +r }))} /></span>

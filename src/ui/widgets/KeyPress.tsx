@@ -7,7 +7,7 @@ import { Handle } from '../wb';
 import { look, STATES } from './KeyStates';
 import { Lane, px, Readout, UNSURE, useField } from './kit';
 import { along, burst, hexColour, type Path } from './looks';
-import { Dot, Tag, useAmount, useText } from './lookkit';
+import { Dot, Tag, useAmount } from './lookkit';
 
 const P = 'theme.keyEffect', F = { effect: P, colour: `${P}Color`, ms: `${P}DurationMs` };
 const KEY = { x: 298, y: 178 };
@@ -21,6 +21,10 @@ const ROWS: Row[] = [
   { n: 'Intensity', label: 'Effect intensity', tag: 'intensity', path: { dir: 'y', a: [358, 228], b: [358, 128] }, lim: { min: 0.2, max: 3 }, note: UNSURE },
 ];
 
+// The names the phone reads (docs/SCHEMA.md, keyEffect and keyEffectColor). EMOJI and CUSTOM_IMAGE need fields this card does not edit, and CUSTOM needs a colour whose stored form is not recorded, so none of the three is offered.
+const EFFECTS = ['STARS', 'HEARTS', 'SPARKLE', 'CONFETTI'], COLOURS = ['NATURAL', 'KEY_TEXT', 'ACCENT', 'GESTURE_TRAIL', 'RANDOM'];
+const words = (n: string) => n.charAt(0) + n.slice(1).toLowerCase().replace(/_/g, ' ');
+
 export const FIELDS = [F.effect, ...ROWS.map(r => `${P}${r.n}`), F.ms, F.colour];
 
 function Knob({ r }: { r: Row }) {
@@ -32,6 +36,11 @@ function Knob({ r }: { r: Row }) {
   </>;
 }
 
+function Names({ f, name, names }: { f: string; name: string; names: string[] }) {
+  const p = usePreview(), r = p.get(f), now = r.from === 'yours' ? String(r.value) : undefined, all = now && !names.includes(now) ? [...names, now] : names;
+  return <Field compact name={name} f={{ k: f, t: 'enum', g: '', nullable: true, opts: all }} pairs={all.map(n => [n, words(n)] as const)} value={now} onChange={v => p.put(f, v)} />;
+}
+
 export function KeyPress() {
   const p = usePreview(), t = p.theme, track = useRef<HTMLDivElement>(null), [run, setRun] = useState(0), dur = useField(F.ms, track);
   const v = (n: string): number => p.get(`${P}${n}`).value, colour = hexColour(p.get(F.colour).value), effect = p.get(F.effect).value;
@@ -39,7 +48,7 @@ export function KeyPress() {
   return <div className="xo-tw xo-s-kp">
     <div className="xo-kp-board" style={{ background: css(t?.boardBackground, 'var(--wb-hud)') }}>
       <button className="wb-key xo-kp-key" aria-label="Press the key to replay the effect" style={look(t, STATES[3])} onClick={() => setRun(n => n + 1)}>r</button>
-      <p className="xo-kp-cap">{effect ? 'The burst shows your values.' : 'No effect is set. Type a name below to turn one on; the burst shows how your values would shape it.'}</p>
+      <p className="xo-kp-cap">{effect ? 'The burst shows your values.' : 'No effect is set. Choose one below to turn it on; the burst shows how your values would shape it.'}</p>
       <span key={run} className="xo-kp-burst" style={{ left: px(KEY.x), top: px(KEY.y), '--kp-ms': `${dur.shown}ms`, '--kp-c': colour } as CSSProperties}>
         {parts.map((q, i) => <i key={i} className="xo-kp-p" style={{ '--bx': px(q.x), '--by': px(q.y), '--bg': px(q.g), '--bs': px(q.s) } as CSSProperties} />)}</span>
       {ROWS.map(r => <Knob key={r.n} r={r} />)}
@@ -47,8 +56,8 @@ export function KeyPress() {
     <div className="xo-kp-lane"><Lane label="Lasts" track={track} set={dur.set} lit={false} at={dur.shown} bar={[0, dur.shown]} text={<Readout f={F.ms} />}>
       <Handle label="Effect duration" left={dur.left} onDrag={dur.drag} onEnd={dur.end} /></Lane></div>
     <div className="xo-kp-foot">
-      <label>Effect<Field compact name="Effect name" {...useText(F.effect)} /></label>
-      <label>Colour<Field compact name="Effect colour" {...useText(F.colour)} /></label>
+      <label>Effect<Names f={F.effect} name="Effect name" names={EFFECTS} /></label>
+      <label>Colour<Names f={F.colour} name="Effect colour" names={COLOURS} /></label>
       <button className="wb-btn" onClick={() => setRun(n => n + 1)}>Replay</button>
     </div>
   </div>;

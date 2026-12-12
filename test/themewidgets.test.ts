@@ -45,10 +45,10 @@ describe('dial and gradient', () => {
 
 describe('decal geometry', () => {
   const d = { id: 'd1', x: 0.5, y: 0.5, scale: 0.25, rotationDeg: 0, opacity: 1 };
-  it('keeps every value in its range', () => {
-    expect(clampDecal({ ...d, x: -1, y: 2, scale: 5, opacity: 3 })).toMatchObject({ x: 0, y: 1, scale: 1, opacity: 1 });
-    expect(clampDecal({ ...d, scale: 0 }).scale).toBe(0.05);
-    expect(clampDecal({ ...d, rotationDeg: 360 }).rotationDeg).toBe(0);
+  it('keeps the centre on the grid and the width drawable, and limits nothing else', () => {
+    expect(clampDecal({ ...d, x: -1, y: 2, scale: 5, opacity: 3 })).toMatchObject({ x: 0, y: 1, scale: 5, opacity: 3 });
+    expect(clampDecal({ ...d, scale: 0 }).scale).toBe(0.01);
+    expect(clampDecal({ ...d, rotationDeg: 400 }).rotationDeg).toBe(400);
   });
   it('grows a decal when its corner is dragged outward, whichever way it is turned', () => {
     expect(scaleBy(28, 28, 1, 1, 0, 560)).toBeCloseTo(0.1);

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mem = new Map<string, string>();
@@ -50,5 +50,13 @@ describe('display zoom and text', () => {
   it('divides every pointer delta by the zoom', () => {
     expect(readFileSync('src/ui/wb.tsx', 'utf8')).toMatch(/onDrag\(toApp\(e\.clientX - last\.current\[0\]\), toApp\(e\.clientY - last\.current\[1\]\)\)/);
     expect(readFileSync('src/ui/Canvas.tsx', 'utf8')).toMatch(/toApp\(e\.clientX - d\.px\), toApp\(e\.clientY - d\.py\)/);
+  });
+  // LongPress and SortList compare a client position with client rects (getBoundingClientRect), so both sides are in the same px and need no zoom.
+  it('has every file that reads clientX or clientY use toApp, or be listed with a reason', () => {
+    const SAME_SPACE = ['src/ui/widgets/LongPress.tsx', 'src/ui/SortList.tsx'];
+    const reads = readdirSync('src', { recursive: true }).map(f => `src/${String(f)}`).filter(f => /\.tsx?$/.test(f) && /client[XY]/.test(readFileSync(f, 'utf8')));
+    expect(reads.length).toBeGreaterThan(6);
+    expect(reads.filter(f => !SAME_SPACE.includes(f) && !/\btoApp\(/.test(readFileSync(f, 'utf8')))).toEqual([]);
+    for (const f of SAME_SPACE) expect(readFileSync(f, 'utf8')).toMatch(/getBoundingClientRect/);
   });
 });

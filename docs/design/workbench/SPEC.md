@@ -209,7 +209,7 @@ Fields are settings keys unless marked `theme:` or `key:`. "yours" is the value 
 - Reference: `widgets/17-background-image.html`
 - What it does: Theme. Adjust the photo behind the keys while looking at it.
 - Handles: Drag on the photo (any direction).
-- Fields: `backgroundImage` = none; `backgroundImageLandscape` = none; `backgroundImageOpacity` = 1 (default); `backgroundImageBrightness` = 1 (default); `backgroundImageBlur` = 0 (default).
+- Fields: `backgroundImageBase64` = none; `backgroundImageLandscapeBase64` = none; `backgroundImageOpacity` = 1 (default); `backgroundImageBrightness` = 1 (default); `backgroundImageBlur` = 0 (default).
 
 ### 18. Flick and swipe distances
 

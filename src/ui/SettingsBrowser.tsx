@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import catalog from '../schema/settings.catalog.json';
 import { useCanvas } from '../lib/canvas';
+import { invalid, write } from '../lib/preview';
 import { useStore } from '../lib/store';
 import type { Field as F } from '../lib/types';
 import { useView } from '../lib/view';
@@ -14,7 +15,7 @@ const ROWS = catalog as Setting[], HELP = 'https://wmkeyboard.pages.dev/referenc
 const SECRET = /(_key|token|secret|password|passphrase)$/, HIDDEN = new Set(['custom_layouts', 'custom_themes']);
 export const findSettings = (q: string) => ROWS.filter(r => !HIDDEN.has(r.k) && !SECRET.test(r.k) && r.k.includes(q.toLowerCase().replace(/ /g, '_')));
 const CONTROL: Record<string, F['t']> = { boolean: 'bool', int: 'int', long: 'int', float: 'float', string: 'text', stringSet: 'json' };
-const loadFavs = (): string[] => { try { return JSON.parse(localStorage.getItem(FAV) ?? '[]'); } catch { return []; } };
+export const loadFavs = (): string[] => { try { const v = JSON.parse(localStorage.getItem(FAV) ?? '[]'); return Array.isArray(v) && v.every(x => typeof x === 'string') ? v : []; } catch { return []; } };
 
 export function SettingsBrowser({ entries }: { entries: Entry[] }) {
   const s = useStore(), q = useView(v => v.find), setFind = useView(v => v.set), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look');
@@ -49,7 +50,7 @@ export function SettingsBrowser({ entries }: { entries: Entry[] }) {
       <Head title={filtering ? 'Matching settings' : label(group ?? 'Other')} note={`${list.length.toLocaleString()}${shown.length < list.length ? ` · ${shown.length} shown` : ''}`} />
       {shown.map(r => <SettingRow key={r.k} r={r} f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set?.[r.k]?.value} help={HELP}
         owner={(o => o && o.when(doc) ? o : undefined)(owner.get(r.k))} fav={favs.includes(r.k)} onFav={() => toggleFav(r.k)} onOpen={reveal}
-        onChange={v => s.edit(d => { if (v == null) delete d.settings[r.k]; else d.settings[r.k] = { type: r.t as any, value: v }; })} />)}
+        onChange={v => { const why = invalid(r.k, v); if (why) return why; s.edit(d => write(d, r.k, v)); }} />)}
       {!shown.length && <p className="wb-empty">No settings match. Clear the filter, or turn off Changed only and Favourites.</p>}
     </section>
   </div>;

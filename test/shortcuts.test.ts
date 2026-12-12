@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useDisplay } from '../src/lib/display';
 import { find, matches, SHORTCUTS } from '../src/lib/shortcuts';
 
@@ -27,4 +27,20 @@ describe('shortcut table', () => {
     run('text-down'); expect(useDisplay.getState().text).toBe(0.95); run('text-reset'); expect(useDisplay.getState().text).toBe(1);
   });
   it('keeps . and > apart by Shift', () => { expect(find({ code: 'Period', ctrlKey: false, metaKey: false, altKey: false, shiftKey: true })?.id).toBe('text-up'); });
+  describe('in a text box or a dialog', () => {
+    afterEach(() => { vi.unstubAllGlobals(); });
+    const entry = (id: string) => SHORTCUTS.find(s => s.id === id)!;
+    it('leaves undo and redo to the text box, and still saves and finds', () => {
+      for (const id of ['undo', 'redo', 'redo-y']) expect(matches(entry(id), ev(entry(id), { target: { tagName: 'INPUT' } }))).toBe(false);
+      for (const id of ['save', 'find']) expect(matches(entry(id), ev(entry(id), { target: { tagName: 'TEXTAREA' } }))).toBe(true);
+    });
+    it('leaves every entry but save and find alone while a dialog is open', () => {
+      vi.stubGlobal('document', { querySelector: (q: string) => q === 'dialog[open]' ? {} : null });
+      for (const s of SHORTCUTS) expect(matches(s, ev(s)), s.id).toBe(!!s.always);
+    });
+    it('runs undo again once the dialog closes', () => {
+      vi.stubGlobal('document', { querySelector: () => null });
+      expect(matches(entry('undo'), ev(entry('undo')))).toBe(true);
+    });
+  });
 });
