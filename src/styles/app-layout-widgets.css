@@ -1,0 +1,65 @@
+/* file: src/styles/app-layout-widgets.css */
+/* The placement, key popup, toolbar, distances, cursor and panel height cards. Part of the app layer, after app-preview.css. One rule per line. */
+:root { --xo-key-gap: 2px; --xo-frame-r: 14px; --xo-typed-w: 64px; --xo-extra-w: 220px; --xo-help-w: 200px; --xo-popkey-w: 88px; --xo-popkey-h: 70px; --xo-pop-x: 76px; --xo-pop-y: 150px; --xo-pop-fs: 24px; --xo-tb-x: 18px; --xo-tb-y: 48px; --xo-tkeys-h: 24px; }
+:root { --xo-df-x: 170px; --xo-df-y: 122px; --xo-fk-w: 72px; --xo-fk-h: 62px; --xo-sp-x: 318px; --xo-sp-y: 156px; --xo-sp-w: 236px; --xo-sp-h: 50px; --xo-ck-h: 54px; --xo-ruler-h: 14px; --xo-back-w: 88px; --xo-ck-b: 12px; --xo-sample-t: 14px; --xo-base-h: 90px; --xo-stack-w: 300px; --xo-stack-x: 18px; --xo-tab-top: 14px; }
+.xo-scene { position: relative; height: var(--xo-scene-h); overflow: hidden; background: var(--wb-hud); color: var(--wb-faint); font: var(--wb-fs-cap) var(--wb-sans); }
+.xo-s-popup { --xo-scene-h: 236px; }
+.xo-s-toolbar { --xo-scene-h: 230px; }
+.xo-s-distances { --xo-scene-h: 244px; }
+.xo-s-cursor { --xo-scene-h: 224px; }
+.xo-s-panels { --xo-scene-h: 290px; }
+.xo-spot { position: absolute; width: 0; height: 0; }
+.xo-pin { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; max-width: calc(100% - var(--wb-pad)); padding: 0 var(--wb-mark); border: var(--wb-head-rule) solid var(--wb-text); border-radius: var(--wb-radius-s); background: var(--wb-panel); color: var(--wb-text); font: 600 var(--wb-fs-cap) / var(--wb-note-lh) var(--wb-mono); }
+.xo-typed { padding: 0; border: 0; background-color: transparent; color: inherit; font: inherit; cursor: text; }
+.xo-typed:hover { text-decoration: underline dotted; }
+.xo-typed:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); }
+.xo-typed-in { width: var(--xo-typed-w); height: var(--wb-field-h); box-sizing: border-box; padding: 0 var(--wb-mark); border: var(--wb-head-rule) solid var(--wb-accent-deep); border-radius: var(--wb-radius-s); background: var(--wb-panel); color: var(--wb-text); font: var(--wb-fs-cap) var(--wb-mono); }
+.xo-help { position: absolute; right: var(--wb-pad); bottom: var(--wb-pad); width: var(--xo-help-w); color: var(--wb-faint); }
+.xo-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--xo-extra-w), 1fr)); gap: var(--wb-pad-s); padding: var(--wb-pad); }
+.xo-placement { display: flex; flex-direction: column; gap: var(--wb-pad-s); padding: var(--wb-pad); }
+.xo-frames { display: flex; justify-content: center; gap: var(--wb-gap); }
+.xo-pframe { display: flex; flex-direction: column; gap: var(--wb-gap-s); }
+.xo-pframe > figcaption { display: flex; flex-direction: column; color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-sans); }
+.xo-pframe > figcaption > b { color: var(--wb-text); font-weight: 700; }
+.xo-pscreen { position: relative; overflow: hidden; box-sizing: content-box; border: var(--wb-border) solid var(--wb-ink); border-radius: var(--xo-frame-r); background: var(--wb-rule); }
+.xo-pkb { position: absolute; display: flex; flex-direction: column; gap: var(--xo-key-gap); box-sizing: border-box; padding: var(--xo-key-gap); border-radius: var(--wb-radius-s); }
+.xo-pkrow { display: flex; flex: 1 1 0; gap: var(--xo-key-gap); }
+.xo-pkkey { flex: 1 1 0; border-radius: var(--xo-key-gap); background: var(--key-bg, var(--wb-hud)); }
+.xo-fab { position: absolute; box-sizing: border-box; border: var(--wb-border) solid var(--wb-ink); border-radius: 50%; background: var(--wb-accent); }
+.xo-voice { position: absolute; box-sizing: border-box; border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-gap); background: var(--wb-panel); }
+.xo-poprow { position: absolute; left: var(--xo-pop-x); top: var(--xo-pop-y); display: flex; gap: var(--wb-gap-s); }
+.xo-bigkey { --wb-key-w: var(--xo-popkey-w); --wb-key-h: var(--xo-popkey-h); --wb-fs-key: var(--xo-pop-fs); display: flex; align-items: center; justify-content: center; }
+.xo-pressed { position: relative; }
+.xo-anchor { position: absolute; top: 0; left: 50%; width: 0; height: 0; }
+.xo-bubble { position: absolute; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: var(--wb-head-rule) solid var(--wb-faint); background: var(--key-bg); color: var(--key-fg); font-size: var(--xo-pop-fs); }
+.xo-tbar { position: absolute; top: var(--xo-tb-y); right: var(--xo-tb-x); left: var(--xo-tb-x); display: flex; flex-direction: column; gap: var(--wb-gap-s); }
+.xo-tstrip { position: relative; overflow: hidden; border-radius: var(--wb-radius-s) var(--wb-radius-s) 0 0; background: var(--wb-ink); }
+.xo-ttools { position: absolute; display: flex; }
+.xo-ttool { display: flex; flex: 0 1 auto; min-width: 0; align-items: center; justify-content: center; background: var(--key-bg); color: var(--key-fg); }
+.xo-ttool > span { display: flex; }
+.xo-ttool svg { width: 100%; height: 100%; }
+.xo-tkeys { display: flex; gap: var(--xo-key-gap); height: var(--xo-tkeys-h); }
+.xo-dflick { position: absolute; top: var(--xo-df-y); left: var(--xo-df-x); width: 0; height: 0; }
+.xo-dflickkey { --wb-key-w: var(--xo-fk-w); --wb-key-h: var(--xo-fk-h); position: absolute; top: 0; left: 0; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); }
+.xo-dring { position: absolute; top: 0; left: 0; box-sizing: border-box; border-width: var(--wb-head-rule); border-color: var(--wb-lime); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.xo-dring-near { border-style: solid; }
+.xo-dring-far { border-style: dashed; }
+.xo-spacekey { --wb-key-w: var(--xo-sp-w); --wb-key-h: var(--xo-sp-h); position: absolute; top: var(--xo-sp-y); left: var(--xo-sp-x); display: flex; align-items: center; justify-content: center; }
+.xo-finger { position: absolute; top: 50%; border-radius: 50%; background: var(--wb-panel); opacity: 0.85; transform: translateY(-50%); }
+.xo-swipe { position: absolute; top: 50%; height: var(--wb-head-rule); background: var(--wb-lime); transform: translateY(-50%); }
+.xo-sample { position: absolute; top: var(--xo-sample-t); right: var(--wb-pad); left: var(--wb-pad); box-sizing: border-box; padding: var(--wb-pad-s) var(--wb-pad); border-radius: var(--wb-radius); background: var(--wb-panel); color: var(--wb-text); font: var(--wb-fs-value) var(--wb-mono); white-space: pre; }
+.xo-caret { position: absolute; top: 15%; bottom: 15%; width: var(--wb-border); background: var(--wb-accent-deep); }
+.xo-cursorkeys { position: absolute; right: var(--wb-pad); bottom: var(--xo-ck-b); left: var(--wb-pad); display: flex; align-items: flex-end; gap: var(--wb-gap); }
+.xo-spacewrap { display: flex; flex: 1; flex-direction: column; gap: var(--wb-pad); }
+.xo-backwrap { display: flex; flex: none; flex-direction: column; gap: var(--wb-pad); width: var(--xo-back-w); }
+.xo-ruler { position: relative; height: var(--xo-ruler-h); }
+.xo-ticks { position: absolute; inset: 0; overflow: hidden; }
+.xo-spacebar, .xo-backkey { --wb-key-w: 100%; --wb-key-h: var(--xo-ck-h); }
+.xo-ptabs { position: absolute; top: var(--xo-tab-top); left: var(--xo-stack-x); display: flex; gap: var(--wb-gap-s); }
+.xo-ptab { height: var(--wb-btn-h); padding: 0 var(--wb-pad); border-style: solid; border-width: var(--wb-head-rule); border-radius: var(--wb-radius-s); font: var(--wb-fs-cap) var(--wb-sans); cursor: pointer; }
+.xo-ptab[aria-selected="false"] { border-color: var(--wb-faint); background-color: transparent; color: var(--wb-panel); }
+.xo-ptab[aria-selected="true"] { border-color: var(--wb-accent-deep); background-color: var(--wb-accent); color: var(--wb-text); }
+.xo-pstack { position: absolute; bottom: 0; left: var(--xo-stack-x); width: var(--xo-stack-w); }
+.xo-pband { border-top: var(--wb-head-rule) dashed var(--wb-accent); background-image: repeating-linear-gradient(135deg, var(--wb-accent) 0 var(--xo-hatch-w), transparent var(--xo-hatch-w) var(--xo-hatch)); }
+.xo-keysbase { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--xo-key-gap); box-sizing: border-box; height: var(--xo-base-h); padding: var(--xo-key-gap); background: var(--wb-ink); }
+.xo-keysbase > span { border-radius: var(--xo-key-gap); background: var(--wb-mute); }

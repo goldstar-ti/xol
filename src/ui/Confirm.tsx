@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 export type Choice = 'save' | 'skip' | 'cancel';
-type Ask = { title: string; message: string; save: string; skip: string };
+type Ask = { title: string; message: string; save: string; skip?: string };
 
 export function useConfirm(): [ReactNode, (a: Ask) => Promise<Choice>] {
   const [ask, setAsk] = useState<Ask>(), done = useRef<((c: Choice) => void) | undefined>(undefined), dlg = useRef<HTMLDialogElement>(null);
@@ -13,7 +13,7 @@ export function useConfirm(): [ReactNode, (a: Ask) => Promise<Choice>] {
       <p>{ask.message}</p>
       <div className="ng-dialog-actions">
         <button className="ng-btn ng-btn-quiet" onClick={() => choose('cancel')}>Cancel</button>
-        <button className="ng-btn ng-btn-quiet" onClick={() => choose('skip')}>{ask.skip}</button>
+        {ask.skip && <button className="ng-btn ng-btn-quiet" onClick={() => choose('skip')}>{ask.skip}</button>}
         <button className="ng-btn ng-btn-primary" autoFocus onClick={() => choose('save')}>{ask.save}</button></div></div>}
   </dialog>;
   return [node, a => new Promise(ok => { done.current = ok; setAsk(a); })];

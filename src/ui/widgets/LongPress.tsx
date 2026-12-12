@@ -13,7 +13,7 @@ export function LongPress({ keys, look, set }: Props) {
   const strip = useRef<HTMLDivElement>(null), from = useRef(-1), field = TABS[tab];
   const mixed = !agree(keys, k => k[field]), list: string[] = mixed ? [] : keys[0][field] ?? [];
   const write = async (next: string[]) => {
-    if (mixed && await ask({ title: 'Change every selected key?', message: `The ${keys.length} selected keys have different lists. This replaces the list on all of them.`, save: 'Replace all', skip: 'Keep each list' }) !== 'save') return;
+    if (mixed && await ask({ title: 'Change every selected key?', message: `The ${keys.length} selected keys have different lists. This replaces the list on all of them.`, save: 'Replace all' }) !== 'save') return;
     set(field, next);
   };
   const end = (e: React.PointerEvent, i: number) => {

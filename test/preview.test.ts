@@ -4,10 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { metrics, spacing as spacingOf } from '../src/lib/geom';
 import { clamp, range, read, reset, write } from '../src/lib/preview';
 import type { Pref, Theme } from '../src/lib/types';
-import { FIELDS as corners } from '../src/ui/widgets/Corners';
-import { FIELDS as states } from '../src/ui/widgets/KeyStates';
-import { FIELDS as numberRow } from '../src/ui/widgets/NumberRow';
-import { FIELDS as spacing } from '../src/ui/widgets/Spacing';
+import { REGISTRY } from '../src/ui/registry';
 
 const doc = (settings: Record<string, Pref> = {}) => ({ settings, theme: { keyCornerRadiusDp: null } as unknown as Theme });
 const edit = (settings: Record<string, Pref>, fn: (d: ReturnType<typeof doc>) => void) => produce(doc(settings), fn);
@@ -80,12 +77,24 @@ describe('spacing', () => {
 const spec = readFileSync('docs/design/workbench/SPEC.md', 'utf8').split(/\n(?=### )/);
 const named = (title: string) => [...spec.find(s => new RegExp(`^### \\d+\\. ${title}\\n`).test(s))!.match(/^- Fields: (.*)$/m)![1].matchAll(/`([^`]+)`/g)].map(m => m[1]);
 const flat = (s: string) => s.replace(/^theme: /, 'theme.').replace(/[^a-z.]/gi, '').toLowerCase();
+// `split_left_x, _y, _width` lists three fields: a name that starts with an underscore borrows the first name up to its last word.
+const expand = (g: string) => /^(theme|key): /.test(g) ? [g] : g.split(', ').map((x, _, all) => x.startsWith('_') ? all[0].replace(/_[^_]*$/, '') + x : x);
+const SPEC: Record<string, string[]> = {
+  corners: ['Corners'], spacing: ['Spacing'], 'number-row': ['Number row'], timing: ['Timing', 'More timing lanes'], placement: ['Keyboard placement', 'More placement'],
+  'key-popup': ['Key popup'], toolbar: ['Toolbar'], distances: ['Flick and swipe distances'], 'cursor-control': ['Cursor on the space bar'], 'panel-heights': ['Panel heights'],
+};
+const withFields = REGISTRY.filter(e => e.fields && e.id !== 'key-states');
 
 describe('each card writes only the fields the spec lists', () => {
-  it.each([['Corners', corners], ['Spacing', spacing], ['Number row', numberRow]] as const)('%s', (title, fields) => {
-    expect(fields.map(flat).sort()).toEqual(named(title).map(flat).sort());
+  it('knows the spec entry of every card that has fields', () => { expect(withFields.map(e => e.id).filter(id => !SPEC[id])).toEqual([]); });
+  it.each(withFields.map(e => [e.id, e.fields!] as const))('%s', (id, fields) => {
+    expect(fields.map(flat).sort()).toEqual((SPEC[id] ?? []).flatMap(t => named(t).flatMap(expand)).map(flat).sort());
+  });
+  it('has a numeric range for every field a layout card writes', () => {
+    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale') expect(range(f), f).toBeDefined();
   });
   it('Key states', () => {
+    const states = REGISTRY.find(e => e.id === 'key-states')!.fields!;
     expect(named('Key states').map(l => l.replace(/^theme: /, ''))).toEqual(['key, modifier, enter, pressed and popup background', 'the text colour of each', 'key and popup border colour']);
     expect([...states].sort()).toEqual(['theme.keyBackground', 'theme.modifierKeyBackground', 'theme.enterKeyBackground', 'theme.pressedKeyBackground', 'theme.popupBackground',
       'theme.keyText', 'theme.modifierKeyText', 'theme.enterKeyText', 'theme.pressedKeyText', 'theme.popupText', 'theme.keyBorderColor', 'theme.popupBorderColor'].sort());
