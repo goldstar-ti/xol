@@ -2,12 +2,13 @@
 /* The placement, key popup, toolbar, distances, cursor and panel height cards. Part of the app layer, after app-preview.css. One rule per line. */
 :root { --xo-key-gap: 2px; --xo-frame-r: 14px; --xo-typed-w: 64px; --xo-extra-w: 220px; --xo-help-w: 200px; --xo-popkey-w: 88px; --xo-popkey-h: 70px; --xo-pop-x: 76px; --xo-pop-y: 150px; --xo-pop-fs: 24px; --xo-tb-x: 18px; --xo-tb-y: 48px; --xo-tkeys-h: 24px; }
 :root { --xo-df-x: 170px; --xo-df-y: 122px; --xo-fk-w: 72px; --xo-fk-h: 62px; --xo-sp-x: 318px; --xo-sp-y: 156px; --xo-sp-w: 236px; --xo-sp-h: 50px; --xo-ck-h: 54px; --xo-ruler-h: 14px; --xo-back-w: 88px; --xo-ck-b: 12px; --xo-sample-t: 14px; --xo-base-h: 90px; --xo-stack-w: 300px; --xo-stack-x: 18px; --xo-tab-top: 14px; }
-.xo-scene { position: relative; height: var(--xo-scene-h); overflow: hidden; background: var(--wb-hud); color: var(--wb-faint); font: var(--wb-fs-cap) var(--wb-sans); }
+.xo-scene { position: relative; flex: none; height: var(--xo-scene-h); overflow: hidden; background: var(--wb-hud); color: var(--wb-faint); font: var(--wb-fs-cap) var(--wb-sans); }
 .xo-s-popup { --xo-scene-h: 236px; }
 .xo-s-toolbar { --xo-scene-h: 230px; }
 .xo-s-distances { --xo-scene-h: 244px; }
 .xo-s-cursor { --xo-scene-h: 224px; }
 .xo-s-panels { --xo-scene-h: 290px; }
+.xo-scene ~ .xo-note { padding: var(--wb-pad) var(--wb-pad) 0; }
 .xo-spot { position: absolute; width: 0; height: 0; }
 .xo-pin { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; max-width: calc(100% - var(--wb-pad)); padding: 0 var(--wb-mark); border: var(--wb-head-rule) solid var(--wb-text); border-radius: var(--wb-radius-s); background: var(--wb-panel); color: var(--wb-text); font: 600 var(--wb-fs-cap) / var(--wb-note-lh) var(--wb-mono); }
 .xo-typed { padding: 0; border: 0; background-color: transparent; color: inherit; font: inherit; cursor: text; }

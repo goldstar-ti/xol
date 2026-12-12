@@ -10,7 +10,7 @@ type Props = { keys: Key[]; look: React.CSSProperties; shift(fn: (k: Key) => Obj
 
 export function Hints({ keys, look, shift }: Props) {
   const k = keys[0], face = useRef<HTMLDivElement>(null);
-  return <div className="wb-stage xo-stage">
+  return <div className="wb-stage xo-hintstage">
     <div className="xo-arrow" style={{ transform: `translateY(calc(var(--wb-key-h) * ${k.labelShiftY ?? 0}))` }}>
       <span aria-hidden="true">↕</span>
       <Handle label="Label shift Y" left="50%" onDrag={(_, dy) => shift(x => labelDrag(x, dy, face.current!.offsetHeight))} />

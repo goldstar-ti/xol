@@ -9,9 +9,12 @@ export const snap = (n: number) => Math.round(n / STEP) * STEP;
 export type Mode = 'move' | 'size';
 export const shift = (b: Box, mode: Mode, dx: number, dy: number): Box => mode === 'move' ? { ...b, x: b.x + dx, y: b.y + dy } : { ...b, w: b.w + dx, h: b.h + dy };
 
+// The move grip sits at the left end of the title bar, so a card never starts left of the canvas, and keeps
+// REACH px inside its right edge. The left bound wins when the canvas is narrower than REACH.
+export const REACH = 64;
 export const clamp = (b: Box, canvasW: number, min: Size): Box => {
   const w = Math.max(min.w, b.w), h = Math.max(min.h, b.h);
-  return { x: Math.min(Math.max(b.x, -(w - 64)), canvasW - 64), y: Math.max(0, b.y), w, h };
+  return { x: Math.max(0, Math.min(b.x, canvasW - REACH)), y: Math.max(0, b.y), w, h };
 };
 
 // What a drag or an arrow key saves: the one card, snapped. Every other card keeps packing to the width.
@@ -35,7 +38,16 @@ export function load(id: string): Cards | null {
 export const store = (id: string, cards: Cards) => localStorage.setItem(key(id), JSON.stringify(cards));
 
 export const GAP = 16, SCREEN = 5000, MARGIN = 24, TOP = 84;
-const designed: Record<string, Box> = arrangement.cards;
+// arrangement.json owns each card's column (x), width, height and place in its column. The y is derived: a card sits
+// GAP below the lowest card above it that it overlaps sideways, so a card can grow without hand-moving the ones below.
+export function stack(cards: Record<string, Box>): Record<string, Box> {
+  const placed: Box[] = [];
+  return Object.fromEntries(Object.entries(cards).sort(([, a], [, b]) => a.y - b.y || a.x - b.x).map(([id, c]) => {
+    const y = Math.max(TOP, ...placed.filter(p => p.x < c.x + c.w && c.x < p.x + p.w).map(p => p.y + p.h + GAP));
+    const b = { x: c.x, y, w: c.w, h: c.h }; placed.push(b); return [id, b];
+  }));
+}
+const designed = stack(arrangement.cards);
 const reading = Object.entries(designed).sort(([, a], [, b]) => a.x - b.x || a.y - b.y).map(([id]) => id);
 
 type Item = Size & { id: string };
@@ -51,9 +63,11 @@ export function defaults(items: Item[]): Record<string, Box> {
 export function pack(width: number, cards: (Item & { fixed?: Box })[]): Record<string, Box> {
   const home = defaults(cards), out: Record<string, Box> = {};
   const placed: Box[] = [];
-  for (const c of cards) if (c.fixed) { out[c.id] = c.fixed; placed.push(c.fixed); }
-  const rest = cards.filter(c => !c.fixed);
-  if (width >= SCREEN) { for (const c of rest) out[c.id] = home[c.id]; return out; }
+  // At the designed width every designed card keeps its spot, and is then fixed like a pinned one, so a card
+  // the arrangement has no spot for packs into the room left over instead of starting past the last column.
+  const atHome = (c: Item) => width >= SCREEN && !!designed[c.id];
+  for (const c of cards) { const f = c.fixed ?? (atHome(c) ? home[c.id] : undefined); if (f) { out[c.id] = f; placed.push(f); } }
+  const rest = cards.filter(c => !c.fixed && !atHome(c));
   const pos = (id: string) => { const i = reading.indexOf(id); return i < 0 ? reading.length : i; };
   for (const c of [...rest].sort((a, b) => pos(a.id) - pos(b.id))) {
     const { w, h } = home[c.id], xs = [MARGIN, ...placed.map(p => p.x + p.w + GAP)].filter(x => x + w <= width - MARGIN);

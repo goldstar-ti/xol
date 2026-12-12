@@ -1,0 +1,29 @@
+/* file: src/styles/app-theme-images.css */
+/* The decals and background image cards. Part of the app layer, after app-theme-widgets.css. One rule per line. */
+:root { --xo-d-grid-y: 16px; --xo-d-foot-y: 232px; --xo-d-foot-h: 28px; --xo-d-gap: 10px; --xo-d-spin: 26px; --xo-d-tag-x: 12px; --xo-d-empty-w: 280px; --xo-ph-bars-y: 236px; --xo-ph-hint-y: 266px; --xo-ph-key-h: 34px; --xo-ph-pad-t: 50px; --xo-ph-pad: 8px; --xo-ph-inset: 26px; --xo-ph-slots-y: 4px; --xo-ph-slot-gap: 2px; --xo-ph-slot-x: 10px; --xo-ph-tag-x: 14px; --xo-ph-tag-y: 52px; --xo-ph-gap: 8px; --xo-ph-group: 10px; --xo-ph-line: 16px; }
+.xo-s-decals { --xo-tw-h: 270px; }
+.xo-s-photo { --xo-tw-h: 286px; }
+.xo-d-grid { position: absolute; top: var(--xo-d-grid-y); left: var(--xo-tw-pad); }
+.xo-decal { position: absolute; aspect-ratio: 1; object-fit: contain; cursor: pointer; user-select: none; }
+.xo-dsel { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.xo-dsel .wb-handle { pointer-events: auto; }
+.xo-dturn { position: absolute; inset: 0; box-sizing: border-box; border: var(--wb-head-rule) dashed var(--wb-lime); }
+.xo-dstem { position: absolute; bottom: 100%; left: 50%; width: var(--wb-head-rule); background: var(--wb-lime); transform: translateX(-50%); }
+.xo-d-scale { top: 0; left: 100%; margin-left: var(--xo-d-tag-x); }
+.xo-d-spin { top: calc(var(--xo-d-spin) * -1); left: 50%; margin-left: var(--xo-d-tag-x); }
+.xo-d-pos { top: 50%; left: 50%; margin-left: var(--xo-d-tag-x); transform: translateY(-50%); }
+.xo-d-empty { position: absolute; top: 50%; left: 50%; box-sizing: border-box; width: var(--xo-d-empty-w); margin: 0; padding: var(--wb-mark) var(--wb-pad-s); border-radius: var(--wb-radius); background: var(--wb-panel); color: var(--wb-text); font: var(--wb-fs-cap) var(--wb-sans); text-align: center; transform: translate(-50%, -50%); }
+.xo-d-foot { position: absolute; top: var(--xo-d-foot-y); left: var(--xo-tw-pad); display: flex; align-items: center; gap: var(--xo-d-gap); box-sizing: border-box; width: calc(100% - var(--xo-tw-pad) * 2); height: var(--xo-d-foot-h); }
+.xo-photo { position: absolute; top: var(--xo-d-grid-y); left: var(--xo-tw-pad); box-sizing: border-box; overflow: hidden; border-radius: var(--wb-card-radius); background: var(--wb-line); }
+.xo-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.xo-slots { position: absolute; top: var(--xo-ph-slots-y); left: var(--xo-ph-slot-x); display: flex; flex-direction: column; align-items: flex-start; gap: var(--xo-ph-slot-gap); }
+.xo-slot { display: inline-flex; align-items: center; gap: var(--xo-ph-gap); padding: 0 var(--wb-gap-s); border-radius: var(--wb-radius-s); background: var(--wb-panel); font: var(--wb-fs-cap) var(--wb-sans); }
+.xo-bgkeys { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: var(--xo-ph-pad-t) var(--xo-ph-pad) var(--xo-ph-pad); pointer-events: none; }
+.xo-bgrow { display: flex; flex: none; gap: var(--wb-gap-s); height: var(--xo-ph-key-h); }
+.xo-bgrow[data-inset="true"] { padding: 0 var(--xo-ph-inset); }
+.xo-ph-b[data-flip="false"] { transform: translate(var(--xo-ph-tag-x), -50%); }
+.xo-ph-b[data-flip="true"] { transform: translate(calc(-100% - var(--xo-ph-tag-x)), -50%); }
+.xo-ph-o { top: var(--xo-ph-tag-y); left: 50%; transform: translateX(-50%); }
+.xo-ph-bars { position: absolute; top: var(--xo-ph-bars-y); left: var(--xo-tw-pad); display: flex; align-items: center; gap: var(--xo-ph-gap); }
+.xo-ph-bars .xo-tlabel:not(:first-child) { margin-left: var(--xo-ph-group); }
+.xo-ph-hint { position: absolute; top: var(--xo-ph-hint-y); left: var(--xo-tw-pad); margin: 0; color: var(--wb-mute); font: var(--wb-fs-cap) / var(--xo-ph-line) var(--wb-sans); }

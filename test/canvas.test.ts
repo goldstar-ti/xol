@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { centred, clamp, defaults, dropped, load, pack, shift, snap, STEP, store, useCanvas, type Box } from '../src/lib/canvas';
+import { centred, clamp, defaults, dropped, load, pack, shift, snap, stack, STEP, store, useCanvas, type Box } from '../src/lib/canvas';
 import arrangement from '../src/lib/arrangement.json';
 
 const mem = new Map<string, string>();
@@ -12,8 +12,11 @@ describe('canvas geometry', () => {
   it('snaps to multiples of 8', () => { expect(snap(13)).toBe(16); expect(snap(11)).toBe(8); });
   it('keeps the title bar reachable', () => {
     const b = clamp({ x: -900, y: -20, w: 400, h: 300 }, 1000, { w: 100, h: 100 });
-    expect(b.x).toBe(-336); expect(b.y).toBe(0);
+    expect(b.x).toBe(0); expect(b.y).toBe(0);
     expect(clamp({ x: 5000, y: 0, w: 400, h: 300 }, 1000, { w: 100, h: 100 }).x).toBe(936);
+  });
+  it('never puts the move grip left of a canvas narrower than the reach', () => {
+    expect(clamp({ x: 24, y: 0, w: 240, h: 300 }, 32, { w: 100, h: 100 }).x).toBe(0);
   });
   it('enforces the minimum size', () => { expect(clamp({ x: 0, y: 0, w: 10, h: 10 }, 1000, { w: 360, h: 260 })).toMatchObject({ w: 360, h: 260 }); });
   it('round trips through storage', () => {
@@ -40,6 +43,13 @@ const all = ids.map(id => ({ id, ...arrangement.cards[id as keyof typeof arrange
 const hit = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 describe('pack', () => {
+  it('stacks each designed column from the heights, so arrangement.json\'s y values only order it', () => {
+    const d = stack(arrangement.cards);
+    for (const c of all) expect(d[c.id].y).toBe(c.y);
+    const taller = stack({ ...arrangement.cards, placement: { ...arrangement.cards.placement, h: arrangement.cards.placement.h + 100 } });
+    expect(taller['key-popup'].y).toBe(d['key-popup'].y + 100); expect(taller.distances.y).toBe(d.distances.y + 100);
+    expect(taller.timing.y).toBe(d.timing.y);
+  });
   it('returns the designed boxes at 5000', () => {
     const out = pack(5000, all);
     expect(out.keyboard).toEqual({ x: 280, y: 84, w: 1216, h: 731 });
@@ -63,6 +73,12 @@ describe('pack', () => {
     const out = pack(1920, [{ id: 'pinned', w: 600, h: 900, fixed }, ...all]);
     expect(out.pinned).toEqual(fixed);
     for (const c of all) expect(hit(out[c.id], fixed)).toBe(false);
+  });
+  it('packs a card with no designed spot inside the width at 5000', () => {
+    const out = pack(5000, [{ id: 'new', w: 340, h: 420 }, ...all]);
+    expect(out.keyboard).toEqual({ x: 280, y: 84, w: 1216, h: 731 });
+    expect(out.new.x + 340).toBeLessThanOrEqual(5000 - 24);
+    for (const c of all) expect(hit(out[c.id], out.new)).toBe(false);
   });
   it('puts a card with no entry after the last column', () => {
     const d = defaults([{ id: 'new', w: 300, h: 200 }, { id: 'keyboard', w: 1, h: 1 }]);

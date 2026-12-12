@@ -35,11 +35,12 @@ body { padding: 0; }
 .xo-stagebar { justify-content: flex-end; padding: var(--nb-space-2) var(--xo-inset) 0; }
 .xo-notice { grid-template-columns: 1fr auto; align-items: center; margin: var(--nb-space-3) var(--xo-inset) 0; }
 .xo-widget { position: absolute; display: flex; flex-direction: column; }
-.xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--xo-inset); display: flex; flex-direction: column; gap: var(--nb-space-4); }
-.xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; touch-action: none; }
-.xo-frame { flex: none; margin: var(--nb-space-4) auto 0; outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); }
+.xo-widget-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+/* A preview scene (.xo-scene, .xo-tw) is drawn full bleed, as in docs/design/workbench/widgets: its region starts under the title bar and spans the card, so the card is 38 px of chrome plus the region. Every other body is inset. */
+.xo-widget-body:not(:has(> .xo-scene, > .xo-tw)) { padding: var(--xo-inset); gap: var(--nb-space-4); }
+.xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; padding: 0; border: 0; background-color: transparent; cursor: nwse-resize; touch-action: none; }
+.xo-grip:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: calc(var(--wb-border) * -1); }
 .xo-fill { flex: 1; min-height: 0; max-height: none; display: flex; flex-direction: column; gap: var(--nb-space-4); }
-.xo-fill > .xo-stage > .xo-canvas { overflow: visible; }
 .xo-code { word-break: break-all; }
 .xo-detail { padding: var(--nb-space-1) 0 var(--nb-space-1) var(--nb-space-4); font-size: 0.875rem; color: var(--nb-text-secondary); }
 .xo-canvas, .xo-widget-body, .xo-split, .ng-scroll { scrollbar-width: thin; scrollbar-color: var(--nb-border-divider) transparent; }

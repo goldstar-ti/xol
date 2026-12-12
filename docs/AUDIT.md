@@ -17,6 +17,7 @@ The audit also runs these on every fixture and tab at 1280 and 1920 wide, and fa
 - A `.ng-btn` without a variant (`ng-btn-primary`, `-quiet`, `-danger`, `-secondary`, `-link` or `-subtle`).
 - A ghost button that is the first child of its container, with its label more than 1px from the container's content edge.
 - A page wider than the window (`scrollWidth` above `clientWidth`).
+- A preview scene (`.xo-scene`, `.xo-tw`) drawn shorter than its `--xo-scene-h` or `--xo-tw-h`, or a card whose preview does not fit at its size, so its body scrolls. A scene card's body is full bleed (no padding, no gap), as in `docs/design/workbench/widgets/`: the card is 38 px of chrome plus its content, and its height lives in `src/lib/arrangement.json` (or the registry, for a card with no designed spot). Every fixed-height box that clips sets `flex: none`; `test/css.test.ts` enforces that.
 
 ## Spacing contract
 

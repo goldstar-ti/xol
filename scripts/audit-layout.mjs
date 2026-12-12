@@ -1,6 +1,6 @@
 // file: scripts/audit-layout.mjs
 // Page-side check, serialised into the audit probe, so it must not use imports or outer names.
-// Returns the layout failures visible on the current screen: variantless buttons, a misaligned ghost label, sideways overflow, including content clipped by an overflow:hidden box.
+// Returns the layout failures visible on the current screen: variantless buttons, a misaligned ghost label, sideways overflow, including content clipped by an overflow:hidden box, and a preview scene squeezed below its height or cut off by its card.
 export function layoutCheck(where, ghostOk, n) {
   const out = [], de = document.documentElement;
   const name = el => el.tagName.toLowerCase() + [...el.classList].map(c => `.${c}`).join('');
@@ -26,6 +26,19 @@ export function layoutCheck(where, ghostOk, n) {
     if (!/hidden|clip/.test(getComputedStyle(e).overflowX) || e.scrollWidth <= e.clientWidth + 1) continue;
     out.push(`${where}: ${name(e)} clips content sideways (${e.scrollWidth} > ${e.clientWidth})`);
   }
+  const canvas = document.querySelector('.xo-canvas'), stage = canvas?.parentElement;   // a stray rule once shrank the canvas to its 32 px of padding, clipping every card
+  if (canvas && Math.abs(canvas.getBoundingClientRect().width - stage.getBoundingClientRect().width) > 1) out.push(`${where}: the card canvas is ${Math.round(canvas.getBoundingClientRect().width)}px wide in a ${Math.round(stage.getBoundingClientRect().width)}px stage`);
+  // A preview scene draws to fixed coordinates in a box of fixed height. Squeezed by its card's flex body it clipped
+  // handles, pins and captions with no scrollbar to show it; at the default size its card must also show all of it.
+  for (const s of document.querySelectorAll('.xo-scene, .xo-tw')) {
+    const want = parseFloat(getComputedStyle(s).getPropertyValue(s.matches('.xo-tw') ? '--xo-tw-h' : '--xo-scene-h')), got = s.getBoundingClientRect().height, card = s.closest('.xo-widget');
+    const title = card?.querySelector('h2')?.textContent;
+    n['scene heights']++;
+    if (Math.abs(got - want) > 0.5) out.push(`${where}: ${name(s)} in "${title}" is ${got}px tall, not its ${want}px`);
+    const body = s.parentElement;
+    if (body?.matches('.xo-widget-body') && body.scrollHeight > body.clientHeight + 1) out.push(`${where}: card "${title}" is ${body.scrollHeight - body.clientHeight}px too short for its preview at its size; set its height in src/lib/arrangement.json or the registry`);
+  }
+  for (const w of document.querySelectorAll('.xo-widget')) if (w.offsetLeft < 0) out.push(`${where}: card "${w.querySelector('h2')?.textContent}" starts ${-w.offsetLeft}px left of the canvas, so its move grip is out of reach`);
   if (de.scrollWidth > de.clientWidth) {
     const wide = [...document.body.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > de.clientWidth + 1).slice(0, 3).map(name);
     out.push(`${where}: page scrolls sideways (${de.scrollWidth} > ${de.clientWidth}), past the edge: ${wide.join(', ')}`);

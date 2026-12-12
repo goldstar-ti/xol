@@ -17,7 +17,7 @@
 .wb-card-bar h2 { margin: 0; font: 700 var(--wb-fs-title) var(--wb-sans); white-space: nowrap; }
 .wb-card-bar > span:not(:first-child) { overflow: hidden; color: var(--wb-mute); font: var(--wb-fs-value) var(--wb-mono); text-overflow: ellipsis; white-space: nowrap; }
 .wb-card-bar > :nth-last-child(2) { margin-left: auto; }
-.wb-stage { position: relative; overflow: hidden; height: var(--wb-stage-h); }
+.wb-stage { position: relative; flex: none; overflow: hidden; height: var(--wb-stage-h); }
 .wb-lane { position: relative; height: var(--wb-lane); }
 .wb-lane > label { position: absolute; top: 50%; left: var(--wb-pad); font-weight: 600; transform: translateY(-50%); white-space: nowrap; }
 .wb-track { position: absolute; top: 50%; right: var(--wb-lane-end); left: var(--wb-lane-label); height: var(--wb-rule-w); background: var(--wb-rule); }

@@ -29,7 +29,7 @@ const rules = appFiles.flatMap(file => readFileSync(file, 'utf8').split('\n').fl
   return split(m[1], ',').map(selector => ({ line: `${file}:${i + 1}`, selector, decls }));
 }));
 
-const counters = ['stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'inspector sweeps', 'settle samples', 'drag handles'];
+const counters = ['stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'inspector sweeps', 'settle samples', 'drag handles', 'scene heights'];
 const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
 const ghostOk = [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- ghost `([^`]+)`/gm)].map(m => m[1]);
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));

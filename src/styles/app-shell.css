@@ -26,5 +26,3 @@
 .xo-item > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .xo-item > small { color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-mono); white-space: nowrap; }
 button.xo-item { cursor: pointer; }
-.xo-grip { padding: 0; border: 0; background-color: transparent; }
-.xo-grip:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: calc(var(--wb-border) * -1); }

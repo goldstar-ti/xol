@@ -45,14 +45,14 @@
    "x": 280,
    "y": 1294,
    "w": 600,
-   "h": 338
+   "h": 406
   },
   "distances": {
    "title": "Distances",
    "x": 280,
-   "y": 1648,
+   "y": 1716,
    "w": 600,
-   "h": 282
+   "h": 324
   },
   "timing": {
    "title": "Timing",
@@ -66,14 +66,14 @@
    "x": 896,
    "y": 1221,
    "w": 600,
-   "h": 344
+   "h": 472
   },
   "cursor-control": {
    "title": "Cursor control",
    "x": 896,
-   "y": 1581,
+   "y": 1709,
    "w": 600,
-   "h": 318
+   "h": 262
   },
   "keys": {
    "title": "Keys",
@@ -178,33 +178,33 @@
    "x": 3324,
    "y": 334,
    "w": 600,
-   "h": 282
+   "h": 382
   },
   "suggestion-bar": {
    "title": "Suggestion bar",
    "x": 3324,
-   "y": 632,
+   "y": 732,
    "w": 600,
    "h": 286
   },
   "grids": {
    "title": "Grids",
    "x": 3324,
-   "y": 934,
+   "y": 1034,
    "w": 600,
    "h": 328
   },
   "emoji-panel": {
    "title": "Emoji panel",
    "x": 3324,
-   "y": 1278,
+   "y": 1378,
    "w": 600,
    "h": 300
   },
   "floating-button": {
    "title": "Floating button",
    "x": 3324,
-   "y": 1594,
+   "y": 1694,
    "w": 600,
    "h": 294
   },
@@ -234,19 +234,19 @@
    "x": 3940,
    "y": 1016,
    "w": 600,
-   "h": 320
+   "h": 328
   },
   "handwriting": {
    "title": "Handwriting",
    "x": 3940,
-   "y": 1352,
+   "y": 1360,
    "w": 600,
-   "h": 300
+   "h": 294
   },
   "shades-and-tints": {
    "title": "Shades and tints",
    "x": 3940,
-   "y": 1668,
+   "y": 1670,
    "w": 600,
    "h": 264
   },

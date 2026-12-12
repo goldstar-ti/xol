@@ -83,16 +83,23 @@ const SPEC: Record<string, string[]> = {
   corners: ['Corners'], spacing: ['Spacing'], 'number-row': ['Number row'], timing: ['Timing', 'More timing lanes'], placement: ['Keyboard placement', 'More placement'],
   'key-popup': ['Key popup'], toolbar: ['Toolbar'], distances: ['Flick and swipe distances'], 'cursor-control': ['Cursor on the space bar'], 'panel-heights': ['Panel heights'],
   'glide-typing': ['Glide typing'], trackpad: ['Trackpad'], 'sound-and-haptics': ['Key sound and haptics'], handwriting: ['Handwriting pen'], 'voice-input': ['Voice input'],
+  'auto-theme': ['Auto theme'], gradient: ['Gradient'], decals: ['Decals'], 'background-image': ['Background image'],
+};
+// These cards write a theme field; the spec names the parts of an object (`boardGradient.angleDeg`, `decals[].x`) and the card writes the object.
+const THEME_CARDS = new Set(['gradient', 'decals', 'background-image']);
+const wanted = (id: string, titles: string[]) => {
+  const all = titles.flatMap(t => named(t).flatMap(expand));
+  return THEME_CARDS.has(id) ? [...new Set(all.map(f => `theme.${f.replace(/(\[\])?\..*$/, '')}`))] : all;
 };
 const withFields = REGISTRY.filter(e => e.fields && e.id !== 'key-states');
 
 describe('each card writes only the fields the spec lists', () => {
   it('knows the spec entry of every card that has fields', () => { expect(withFields.map(e => e.id).filter(id => !SPEC[id])).toEqual([]); });
   it.each(withFields.map(e => [e.id, e.fields!] as const))('%s', (id, fields) => {
-    expect(fields.map(flat).sort()).toEqual((SPEC[id] ?? []).flatMap(t => named(t).flatMap(expand)).map(flat).sort());
+    expect(fields.map(flat).sort()).toEqual(wanted(id, SPEC[id] ?? []).map(flat).sort());
   });
   it('has a numeric range for every field a layout card writes', () => {
-    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale' && f !== 'handwriting_pen_color') expect(range(f), f).toBeDefined();
+    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale' && f !== 'handwriting_pen_color' && !/^auto_theme_(enabled|light_id|dark_id)$/.test(f)) expect(range(f), f).toBeDefined();
   });
   it('Key states', () => {
     const states = REGISTRY.find(e => e.id === 'key-states')!.fields!;

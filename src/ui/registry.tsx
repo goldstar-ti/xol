@@ -17,7 +17,11 @@ import { SelectedKeys } from './SelectedKeys';
 import { SettingsBrowser } from './SettingsBrowser';
 import { ThemePanel, ThemePreview } from './ThemeEditor';
 import { IconBtn } from './wb';
+import { AutoTheme, FIELDS as AUTO } from './widgets/AutoTheme';
+import { BackgroundImage, FIELDS as PHOTO } from './widgets/BackgroundImage';
 import { Corners, FIELDS as CORNERS } from './widgets/Corners';
+import { Decals, FIELDS as DECALS } from './widgets/Decals';
+import { Gradient, FIELDS as GRADIENT } from './widgets/Gradient';
 import { Cursor, FIELDS as CURSOR } from './widgets/Cursor';
 import { Glide, FIELDS as GLIDE } from './widgets/Glide';
 import { Handwriting, FIELDS as PEN } from './widgets/Handwriting';
@@ -72,7 +76,11 @@ export const REGISTRY: Entry[] = [
   fit(TRACKPAD, card('trackpad', 'Trackpad', 'Typing feel', [600, 290, 480, 260], config, () => <Trackpad />)),
   fit(SOUND, card('sound-and-haptics', 'Key sound and haptics', 'Typing feel', [600, 280, 480, 260], config, () => <KeySound />)),
   fit(PEN, card('handwriting', 'Handwriting pen', 'Typing feel', [600, 310, 480, 260], config, () => <Handwriting />)),
-  { ...fit(VOICE, card('voice-input', 'Voice input', 'Typing feel', [600, 380, 480, 260], config, () => <Voice />)), shown: false },
+  { ...fit(VOICE, card('voice-input', 'Voice input', 'Typing feel', [600, 364, 480, 260], config, () => <Voice />)), shown: false },
+  fit(AUTO, card('auto-theme', 'Auto theme', 'Theme', [600, 234, 480, 200], config, () => <AutoTheme />)),
+  fit(GRADIENT, card('gradient', 'Gradient', 'Theme', [600, 274, 480, 200], themes, () => <Gradient />)),
+  fit(DECALS, card('decals', 'Decals', 'Theme', [600, 308, 480, 200], themes, () => <Decals />)),
+  fit(PHOTO, card('background-image', 'Background image', 'Theme', [600, 324, 480, 200], themes, () => <BackgroundImage />)),
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser />),
 ];
 
