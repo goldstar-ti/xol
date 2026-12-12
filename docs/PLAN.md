@@ -132,6 +132,7 @@ The goal is the lowest token spend, not the fastest build. Each directive below 
 3. All document changes go through `useStore().edit()`. Layout changes go through functions in `src/lib/ops.ts`, each with a unit test.
 4. A new control type goes into `Field.tsx`. Do not build one-off inputs in a panel.
 5. Report in 120 words at most: files changed, check result, change requests, open questions. No code and no diffs.
+6. Never guess how a value is stored. If `docs/SCHEMA.md` does not record a field's stored format (a JSON string's shape, an enum's names, a colour's encoding), do not write it: show it read-only, mark it "Not confirmed on the phone", and report it. A guessed shape saves values the phone ignores.
 
 ### Schema agent (Sonnet, P0.2 only)
 
@@ -1573,7 +1574,7 @@ Goal: build these preview widgets to the reference: 19 Floating button, 20 Emoji
 
 Read: `src/ui/widgets/kit.tsx`, `src/ui/widgets/Timing.tsx` (as the pattern), `src/lib/preview.ts`, `docs/design/workbench/widgets/19-floating-button.html`, `docs/design/workbench/widgets/20-emoji-panel.html`, `docs/design/workbench/widgets/27-suggestion-bar.html`, `docs/design/workbench/widgets/28-grids.html`, the entries for these numbers in `docs/design/workbench/SPEC.md` (`grep -n '^### ' docs/design/workbench/SPEC.md` gives the lines), and their "Preview fields" lines in `docs/SCHEMA.md`.
 
-Own: one new file per widget under `src/ui/widgets/`, `src/ui/registry.tsx`, `src/app.css`, one new test file for the value mappings.
+Own: one new file per widget under `src/ui/widgets/`, `src/ui/registry.tsx`, `src/styles/app-panel-widgets.css` (new; split into a second new file if it nears 150 lines), `src/styles/index.css`, `test/preview.test.ts`, one new test file for the value mappings.
 
 Steps:
 
@@ -1583,6 +1584,8 @@ Steps:
 4. Text marked as an example in the reference is not data. Show real values from the document, or the empty state.
 5. Follow the answers P6.0 recorded for these fields. Where it wrote "not found", keep the control but mark it "Not confirmed on the phone" in its tooltip.
 6. The emoji panel preview draws discs, not emoji, as the reference does.
+
+Each widget module exports `FIELDS` and is registered with them as `fields`, which gives it the shared reset action and puts it under the field list test in `test/preview.test.ts` (add its spec entry there). A widget the spec marks "Shown by default: no" is registered hidden. New layout rules go in `src/styles/app-panel-widgets.css`, imported into layer `app` after the look widget files.
 
 Accept: each widget is mounted from the registry in its spec group and writes only the fields the spec lists for it. The mapping tests pass. `npm run check`, `npm run build` and `npm run audit` pass.
 
