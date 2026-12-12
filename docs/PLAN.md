@@ -1524,7 +1524,7 @@ Goal: build these preview widgets to the reference: 12 Auto theme, 13 Gradient, 
 
 Read: `src/ui/widgets/kit.tsx`, `src/ui/widgets/Timing.tsx` (as the pattern), `src/lib/preview.ts`, `docs/design/workbench/widgets/12-auto-theme.html`, `docs/design/workbench/widgets/13-gradient.html`, `docs/design/workbench/widgets/14-decals.html`, `docs/design/workbench/widgets/17-background-image.html`, the entries for these numbers in `docs/design/workbench/SPEC.md` (`grep -n '^### ' docs/design/workbench/SPEC.md` gives the lines), and their "Preview fields" lines in `docs/SCHEMA.md`.
 
-Own: one new file per widget under `src/ui/widgets/`, `src/ui/registry.tsx`, `src/app.css`, one new test file for the value mappings.
+Own: one new file per widget under `src/ui/widgets/`, `src/ui/widgets/kit.tsx`, `src/lib/assets.ts` (new), `src/ui/registry.tsx`, `src/styles/app-theme-widgets.css` (new; split into a second new file if it nears 150 lines), `src/styles/index.css`, `test/preview.test.ts`, one new test file for the value mappings and the image functions.
 
 Steps:
 
@@ -1533,8 +1533,10 @@ Steps:
 3. Every tag in the reference is a `Readout` that shows the live value and can be clicked to type an exact number.
 4. Text marked as an example in the reference is not data. Show real values from the document, or the empty state.
 5. Follow the answers P6.0 recorded for these fields. Where it wrote "not found", keep the control but mark it "Not confirmed on the phone" in its tooltip.
-6. Images are stored as the theme stores them today (base64 in `assets`). Reuse the existing image handling. A decal's `x`, `y`, `scale`, `rotationDeg` and `opacity` follow `DecalSpec`, with at most six decals.
+6. Images are stored as the theme stores them (see the `backgroundImage` and `decals[]` lines in `docs/SCHEMA.md`, and `Theme.assets` in `src/lib/types.ts`). No image handling exists yet: add `src/lib/assets.ts` with pure functions that turn a chosen file into the stored base64 form, put it in place and remove it, with tests, and show each image's stored size in its card. A decal's `x`, `y`, `scale`, `rotationDeg` and `opacity` follow `DecalSpec`, with at most six decals.
 7. These four replace the theme controls planned as P3.1 and P3.2. Note that in your report.
+
+Each widget module exports `FIELDS` and is registered with them as `fields`, which gives it the shared reset action and puts it under the field list test in `test/preview.test.ts` (add its spec entry there). New layout rules go in `src/styles/app-theme-widgets.css`, imported into layer `app` after `app-feel-widgets.css`.
 
 Accept: each widget is mounted from the registry in its spec group and writes only the fields the spec lists for it. The mapping tests pass. `npm run check`, `npm run build` and `npm run audit` pass.
 
