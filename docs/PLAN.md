@@ -1267,7 +1267,7 @@ Goal: the Workbench look exists as tokens, classes and a few small components, a
 
 Read: `docs/design/workbench/tokens.css`, `docs/design/workbench/SPEC.md` lines 23 to 34 ("Look"), `docs/design/workbench/regions/selected-keys.html` lines 1 to 140, `docs/design/workbench/widgets/08-timing.html`, `src/styles/index.css`, `src/ui/Field.tsx`, `src/ui/Icon.tsx`, and the "Spacing contract" section of `docs/AUDIT.md`.
 
-Own: `src/styles/wb-tokens.css` (new), `src/styles/wb-controls.css` (new), `src/styles/wb-widgets.css` (new), `src/styles/index.css`, `index.html`, `src/ui/wb.tsx` (new), `src/ui/Gallery.tsx` (new), `src/main.tsx`, `public/icons.svg`.
+Own: `src/styles/wb-tokens.css` (new), `src/styles/wb-controls.css` (new), `src/styles/wb-widgets.css` (new), `src/styles/index.css`, `index.html`, `src/ui/wb.tsx` (new), `src/ui/Gallery.tsx` (new), `src/main.tsx`, `public/icons.svg`, `scripts/audit-css.mjs`, `scripts/audit-chrome.mjs`.
 
 Steps:
 
@@ -1277,10 +1277,12 @@ Steps:
 4. `src/ui/wb.tsx`: `Row`, `Head`, `Seg`, `IconBtn`, `Tag` and `Handle`, each a few lines. `Handle` is a `<button>` with an `aria-label`; it captures the pointer and calls `onDrag(dx, dy)` and `onEnd()`. Arrow keys call `onDrag` by one step so every handle works from the keyboard.
 5. Add grip, pin, eye, eye-off and reset symbols to `public/icons.svg` if they are missing.
 6. `Gallery.tsx` renders one of every primitive. `main.tsx` shows it in place of the app when the address ends in `?gallery`.
+7. Guard the gallery: `npm run audit` also opens `/xol/?gallery` and fails, naming the class, when a `.wb-*` class defined in `wb-controls.css` or `wb-widgets.css` matches no element there. Break it once by leaving one class out of the gallery.
+8. Layer order: the minified build drops the `@layer` statement, so the order comes from each layer's first appearance in the built CSS. Confirm in `dist/assets/*.css` that `nobbie`, `app` and `wb` first appear in that order, and say so in your report.
 
 The reference uses inline styles because it is a drawing. Do not copy them: a fixed value becomes a class.
 
-Accept: `npm run check`, `npm run build` and `npm run audit` pass, the existing screens look unchanged, and `?gallery` shows every primitive.
+Accept: `npm run check`, `npm run build` and `npm run audit` pass, the existing screens look unchanged, and the audit's gallery guard passes and fails when a class is left out.
 
 ### P6.2 Canvas: hide, pin and the default arrangement
 
