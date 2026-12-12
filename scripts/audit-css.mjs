@@ -1,5 +1,5 @@
 // file: scripts/audit-css.mjs
-// Fails when a declaration in src/app.css is overridden by another rule. Serves dist/ under /xol/,
+// Fails when a declaration in an app-layer file (src/app.css and the files src/styles/index.css imports into layer app) is overridden by another rule. Serves dist/ under /xol/,
 // opens each fixture on the one screen, with every hidden card shown, in headless Chrome, and checks every app declaration against computed style.
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -19,14 +19,15 @@ const split = (s, sep) => {
   return [...out, s.slice(at).trim()].filter(Boolean);
 };
 
-const rules = readFileSync('src/app.css', 'utf8').split('\n').flatMap((text, i) => {
+const appFiles = [...readFileSync('src/styles/index.css', 'utf8').matchAll(/@import url\("([^"]+)"\) layer\(app\)/g)].map(m => join('src/styles', m[1]));
+const rules = appFiles.flatMap(file => readFileSync(file, 'utf8').split('\n').flatMap((text, i) => {
   const line = text.replace(/\/\*.*?\*\//g, '').trim();
   if (!line) return [];
   const m = /^(.+?)\s*\{(.*)\}$/.exec(line);
-  if (!m) throw new Error(`src/app.css:${i + 1} is not a one-line rule, so the audit cannot name it.`);
+  if (!m) throw new Error(`${file}:${i + 1} is not a one-line rule, so the audit cannot name it.`);
   const decls = split(m[2], ';').map(d => [d.slice(0, d.indexOf(':')).trim(), d.slice(d.indexOf(':') + 1).trim()]);
-  return split(m[1], ',').map(selector => ({ line: i + 1, selector, decls }));
-});
+  return split(m[1], ',').map(selector => ({ line: `${file}:${i + 1}`, selector, decls }));
+}));
 
 const counters = ['stack margins', 'equal rows', 'equal widths', 'control heights', 'button variants', 'inspector sweeps', 'settle samples'];
 const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
@@ -124,7 +125,7 @@ server.close(); rmSync(profile, { recursive: true, force: true });
 result.unmatched = rules.filter(r => !matched.has(`${r.line} ${r.selector}`)).length; result.total = rules.length;
 for (const k of counters) if (!counts[k]) result.layout.push(`The ${k} check examined nothing in any fixture or width, so it proves nothing. Check its selector and the fixtures.`);
 const bad = result.fails.filter(f => !allowed.has(`${f.selector} ${f.prop}`));
-for (const f of bad) console.error(`src/app.css:${f.line} ${f.selector} { ${f.prop} } is overridden on ${f.el}\n    ${f.changes.join('\n    ')}`);
+for (const f of bad) console.error(`${f.line} ${f.selector} { ${f.prop} } is overridden on ${f.el}\n    ${f.changes.join('\n    ')}`);
 console.log(`${result.total - result.unmatched} of ${result.total} selectors matched an element, ${result.unmatched} matched none. ${result.fails.length - bad.length} allowed overrides, ${bad.length} failures.`);
 for (const l of result.layout) console.error(l);
 console.log(`${result.layout.length} layout failures.`);
