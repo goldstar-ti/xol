@@ -163,6 +163,14 @@ Packages added from PJ's feedback, outside the plan's own order:
 - P2.4 selection, which depends on P2.1. PJ settled the range question: reading order is the
   default, with rectangle as a mode in a selection widget.
 
+## Gate: Phase 2 close (P2.13 and P2.14 pushed, awaiting PJ's check of the hosted page)
+- [ ] Hard refresh https://goldstar-ti.github.io/xol/ (Ctrl+Shift+R) and open your real backup.
+- [ ] Select a key, then use the Select widget's row actions: select all, none and invert act on that key's row. With the add toggle on, a row action keeps the rest of the selection. With nothing selected the row actions are disabled.
+- [ ] Resize the Select widget wider: the reading order or rectangle segment keeps its size and its last option does not stretch.
+- [ ] In Layouts, the New buttons now read Create from QWERTY and Create empty layout.
+- [ ] Still open from P2.9 to P2.12: the right-edge clipping in the header, the Add layer name box collapse, the flicker in Fit keyboard and Fit width with a small widget, and the drag cards and icon buttons. Say for each whether it is fixed, still there, or parked to the final UAT.
+- [ ] Reply with what passed and what did not. Next: the Workbench phases, starting at P6.0.
+
 ## Final UAT (parked items for docs/UAT.md, written in P5.1)
 - Change the toolbar order in Rows and toolbar, save, import on the phone, and confirm the toolbar strip above the keys shows the new order. PJ changed it at the Phase 2 gate but could not tell where to check, and parked it here.
 - Look over the 17 key field editors P2.8 added to the inspector (Hints, Icons, Long press, Advanced) and edit one of each kind. PJ parked this here.
@@ -276,3 +284,7 @@ Phase 2 gate passed for P2.1 to P2.12 (PJ, 2026-12-12): "everything looks great"
 P2.13 done 66ef1f3 | row all, none and invert on the last selected key's row via rowOf and rowPick, add toggle keeps the rest, segment no longer stretches, 109 tests | gap: row buttons and segment not seen in a browser; no DOM test for clicks; ops.ts at 148 lines, next ops change must split it
 
 Audit fix (2026-12-12): CI failed on 60df64b and 20407e9 with "preview flickers in Fit keyboard at the medium size: 149.0x320.4, 429.0x926.9", so P2.13 never deployed. The app does not flicker: a real-time browser run shows every zoom mode steady at both sizes. The fault was the harness. Chrome ran the probe under --virtual-time-budget with --dump-dom, where timers advance without frames being drawn, so the check read the small size's last frame after switching to medium. An uncommitted settle check that waits for 8 identical frames was already in the tree from an earlier attempt; under virtual time it made Chrome dump the page before the probe finished ("The probe produced no result"). audit-css.mjs now drives Chrome in real time over the DevTools protocol, with no new dependency, and the frame-based settle check is committed with it. Guard confirmed: removing Phone.tsx's border subtraction gives 12 layout failures, including a real flicker at the small size. Audit takes about 90 s.
+
+Phase 2 reviewer (d1082c4..66ef1f3, P2.8 to P2.13): ten findings. Taken into P2.14: audit-css.mjs over 150 lines, sweeps that skip silently when keys or the Name options button are missing, spacing and layout checks that pass on zero samples, the unmatched selector count, two button labels without a verb, and tidies. Not taken, with reasons in docs/plan/P2.14.md: moveRow and swapRows leave a rowHeights of rows.length - 1 alone (a mid-edit state tidy corrects), the raw 14px + 1px ghost inset and 6rem input minimum (no matching token, and P7.7 removes those ng-* rules), and the 0.2 zoom floor (below any widget minimum).
+
+P2.14 done d060c8e | Chrome driving moved to scripts/audit-chrome.mjs (audit-css.mjs 135 lines); each spacing and layout check counts what it examined and the audit fails, naming the check, when a total across all fixtures and widths is zero; fewer than two selectable keys or no Name options button is a layout failure; a selector counts as matched if it matches at any width (61 of 74); Create from QWERTY and Create empty layout; 109 tests | agent broke equal widths, equal rows, inspector sweeps and Name options, and the orchestrator broke control heights, each failing with its name; gap: the first-child ghost label test never fires on the public fixtures, so its counter counts every variantless button instead and the alignment rule itself stays unexercised
