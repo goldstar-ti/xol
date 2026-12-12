@@ -8,33 +8,16 @@ import { extname, join } from 'node:path';
 import { probeAt } from './audit-chrome.mjs';
 import { galleryCheck, gallerySource } from './audit-gallery.mjs';
 import { layoutCheck, settleCheck } from './audit-layout.mjs';
+import { dataStep } from './audit-data.mjs';
+import { rules } from './audit-rules.mjs';
 import { spacingCheck } from './audit-spacing.mjs';
 
-const split = (s, sep) => {
-  const out = []; let depth = 0, at = 0;
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === '(') depth++; else if (s[i] === ')') depth--;
-    else if (s[i] === sep && !depth) { out.push(s.slice(at, i).trim()); at = i + 1; }
-  }
-  return [...out, s.slice(at).trim()].filter(Boolean);
-};
-
-const appFiles = [...readFileSync('src/styles/index.css', 'utf8').matchAll(/@import url\("([^"]+)"\) layer\(app\)/g)].map(m => join('src/styles', m[1]));
-const rules = appFiles.flatMap(file => readFileSync(file, 'utf8').split('\n').flatMap((text, i) => {
-  const line = text.replace(/\/\*.*?\*\//g, '').trim();
-  if (!line) return [];
-  const m = /^(.+?)\s*\{(.*)\}$/.exec(line);
-  if (!m) throw new Error(`${file}:${i + 1} is not a one-line rule, so the audit cannot name it.`);
-  const decls = split(m[2], ';').map(d => [d.slice(0, d.indexOf(':')).trim(), d.slice(d.indexOf(':') + 1).trim()]);
-  return split(m[1], ',').map(selector => ({ line: `${file}:${i + 1}`, selector, decls }));
-}));
-
-const counters = ['shell bands', 'flush boxes', 'stack margins', 'equal rows', 'equal widths', 'control heights', 'button borders', 'inspector sweeps', 'settle samples', 'drag handles', 'scene heights'];
+const counters = ['shell bands', 'flush boxes', 'stack margins', 'equal rows', 'equal widths', 'control heights', 'button borders', 'inspector sweeps', 'settle samples', 'drag handles', 'scene heights', 'data viewers'];
 const allowed = new Set([...readFileSync('docs/AUDIT.md', 'utf8').matchAll(/^- `([^`]+)` `([^`]+)`/gm)].map(m => `${m[1]} ${m[2]}`));
 const spaceOk = Object.fromEntries(['margin', 'flush'].map(k => [k, [...readFileSync('docs/AUDIT.md', 'utf8').matchAll(new RegExp(`^- ${k} \`([^\`]+)\``, 'gm'))].map(m => m[1])]));
 const fixtures = readdirSync('fixtures/public').filter(f => f.endsWith('.json'));
 
-function probe(rules, fixtures, spaceOk, counters, layoutCheck, settleCheck, spacingCheck) {
+function probe(rules, fixtures, spaceOk, counters, layoutCheck, settleCheck, spacingCheck, dataStep) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async f => { for (let i = 0; i < 400 && !f(); i++) await wait(25); if (!f()) throw new Error('timed out'); };
   const snap = (el, p) => { const cs = getComputedStyle(el), o = { [p]: cs.getPropertyValue(p) }; for (const k of cs) o[k] = cs.getPropertyValue(k); return o; };
@@ -98,6 +81,7 @@ function probe(rules, fixtures, spaceOk, counters, layoutCheck, settleCheck, spa
       press(document.querySelector('.xo-board'), {}); await wait(100);
       const names = [...document.querySelectorAll('button[aria-expanded]')].find(b => b.textContent === 'Name options');
       if (names) { names.click(); await wait(300); sweep('start'); names.click(); await wait(100); } else layout.add(`start: ${f} has no Name options button for the dialog sweep`);
+      await dataStep(wait, sweep, layout, n);
       if (f === fixtures[0]) {
         (await settleCheck('start', n)).forEach(m => layout.add(m));
         await fail('error');
@@ -111,7 +95,7 @@ function probe(rules, fixtures, spaceOk, counters, layoutCheck, settleCheck, spa
 // Requests on one database run in order, so the app's own open waits until the seed has written.
 const seed = `<script>indexedDB.deleteDatabase('xol'); const r = indexedDB.open('xol', 1); r.onupgradeneeded = () => r.result.createObjectStore('s').put({ format: 'xol-session', version: 1, file: 'seed.wmlayouts.json', doc: null, base: null, versions: [], opaque: null }, 'session'); r.onsuccess = () => r.result.close();</script>`;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
-const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(spaceOk)}, ${JSON.stringify(counters)}, ${layoutCheck}, ${settleCheck}, ${spacingCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(spaceOk)}, ${JSON.stringify(counters)}, ${layoutCheck}, ${settleCheck}, ${spacingCheck}, ${dataStep}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');

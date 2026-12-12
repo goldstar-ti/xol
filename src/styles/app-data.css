@@ -1,0 +1,7 @@
+.xo-tree { margin: 0; padding: 0; list-style: none; }
+.xo-tree ul { margin: 0; padding: 0 0 0 var(--wb-pad); list-style: none; }
+.xo-node { display: flex; align-items: center; gap: var(--wb-pad-s); min-height: var(--wb-row); padding-right: var(--wb-pad-s); }
+.xo-node > .xo-item { flex: 1; min-width: 0; }
+.xo-tree-name { flex: none; padding-left: var(--wb-pad); color: var(--wb-mute); font: var(--wb-fs-cap) var(--wb-mono); }
+.xo-tree-val { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--wb-fs-cap) var(--wb-mono); }
+.xo-secret { display: flex; flex: 1; align-items: center; gap: var(--wb-pad-s); min-width: 0; }

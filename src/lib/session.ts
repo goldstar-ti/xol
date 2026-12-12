@@ -14,9 +14,9 @@ export const isSession = (text: string) => text.startsWith('{"format":"xol-sessi
 export function resume(s: Session) {
   if (s.format !== 'xol-session' || s.version !== 1) throw new Error('This is not an XOL session file.');
   opaque.set(s.opaque);
-  const doc = s.doc;
+  const withExtra = (d: Doc | null) => d && { ...d, extra: d.extra ?? {} }, doc = withExtra(s.doc);   // an older session has no extra
   useStore.setState({
-    doc, base: s.base, file: s.file, versions: s.versions, past: [], future: [], sel: [], layer: 'letters',
+    doc, base: withExtra(s.base), file: s.file, versions: s.versions.map(v => ({ ...v, doc: withExtra(v.doc)! })), past: [], future: [], sel: [], layer: 'letters',
     layoutId: doc?.layouts[0]?.id ?? '', themeId: doc?.settings.keyboard_theme_id?.value ?? doc?.themes[0]?.id ?? '',
   });
   renamed = s.renamed ?? false;             // the snapshot carries `file`, so the flag has to come with it or the bar and the save disagree

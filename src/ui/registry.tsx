@@ -6,6 +6,7 @@ import { cur, type useStore } from '../lib/store';
 import type { Doc } from '../lib/types';
 import { Widget } from './Canvas';
 import { useConfirm } from './Confirm';
+import { DataViewer } from './DataViewer';
 import { LayoutList } from './LayoutList';
 import { KeyboardCard } from './KeyboardCard';
 import { KeysTable } from './KeysTable';
@@ -61,6 +62,7 @@ export const REGISTRY: Entry[] = [
   card('outline', 'Outline', 'Panels', [240, 420, 240, 160], always, () => <Outline />),
   card('widgets', 'Widgets', 'Panels', [240, 600, 240, 160], always, () => <Widgets entries={REGISTRY} />),
   card('your-data', 'Your data', 'Panels', [240, 212, 240, 120], always, () => <YourData />),
+  { ...card('data-viewer', 'Personal data', 'Panels', [480, 420, 300, 160], config, () => <DataViewer />), shown: false },
   card('layouts', 'Layouts', 'Layout', [340, 420, 260, 200], always, () => <LayoutList />),
   card('rows', 'Rows and toolbar', 'Layout', [340, 520, 260, 200], config, () => <div className="xo-scroll xo-fill"><RowsEditor /></div>),
   card('keyboard', 'Keyboard', 'Layout', [1216, 731, 360, 260], layouts, () => <KeyboardCard />, s => cur(s).layout?.name),

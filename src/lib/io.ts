@@ -13,11 +13,11 @@ export function parse(text: string): Doc {
     const { sections, ...env } = d;
     const { settings = {}, themes = [], ...others } = sections;
     rest = others; order = Object.keys(sections);
-    return { kind: 'config', env, settings, themes, layouts: JSON.parse(settings.custom_layouts?.value ?? '[]') };
+    return { kind: 'config', env, settings, themes, layouts: JSON.parse(settings.custom_layouts?.value ?? '[]'), extra: {} };
   }
-  if (d.format === 'wmkeyboard-layouts') { const { layouts, ...env } = d; return { kind: 'layouts', env, settings: {}, themes: [], layouts }; }
-  if (d.layout?.layers) { const { layout, ...env } = d; return { kind: 'layouts', env, settings: {}, themes: [], layouts: [layout] }; }
-  if ('keyBackground' in d) return { kind: 'theme', env: {}, settings: {}, themes: [d], layouts: [] };
+  if (d.format === 'wmkeyboard-layouts') { const { layouts, ...env } = d; return { kind: 'layouts', env, settings: {}, themes: [], layouts, extra: {} }; }
+  if (d.layout?.layers) { const { layout, ...env } = d; return { kind: 'layouts', env, settings: {}, themes: [], layouts: [layout], extra: {} }; }
+  if ('keyBackground' in d) return { kind: 'theme', env: {}, settings: {}, themes: [d], layouts: [], extra: {} };
   throw new Error('This is not a WM Keyboard config, layouts or theme file.');
 }
 
@@ -30,7 +30,7 @@ export function serialise(doc: Doc, as: Doc['kind'], id?: string): string {
   }
   if (doc.kind !== 'config') throw new Error('Open a .wmconfig.json backup before saving one.');
   const settings = { ...doc.settings, custom_layouts: { type: 'string', value: JSON.stringify(doc.layouts) } };
-  const all: Obj = { ...rest, settings, themes: doc.themes };
+  const all: Obj = { ...rest, ...doc.extra, settings, themes: doc.themes };
   return JSON.stringify({ ...doc.env, sections: Object.fromEntries(order.map(k => [k, all[k]])) });
 }
 
