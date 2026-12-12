@@ -19,6 +19,11 @@ import { ThemePanel, ThemePreview } from './ThemeEditor';
 import { IconBtn } from './wb';
 import { Corners, FIELDS as CORNERS } from './widgets/Corners';
 import { Cursor, FIELDS as CURSOR } from './widgets/Cursor';
+import { Glide, FIELDS as GLIDE } from './widgets/Glide';
+import { Handwriting, FIELDS as PEN } from './widgets/Handwriting';
+import { KeySound, FIELDS as SOUND } from './widgets/KeySound';
+import { Trackpad, FIELDS as TRACKPAD } from './widgets/Trackpad';
+import { Voice, FIELDS as VOICE } from './widgets/Voice';
 import { Distances, FIELDS as DISTANCES } from './widgets/Distances';
 import { KeyPopup, FIELDS as POPUP } from './widgets/KeyPopup';
 import { KeyStates, FIELDS as STATES } from './widgets/KeyStates';
@@ -63,6 +68,11 @@ export const REGISTRY: Entry[] = [
   fit(DISTANCES, card('distances', 'Distances', 'Keys', [600, 282, 480, 260], config, () => <Distances />)),
   fit(CURSOR, card('cursor-control', 'Cursor control', 'Keys', [600, 318, 480, 260], config, () => <Cursor />)),
   fit(PANELS, card('panel-heights', 'Panel heights', 'Layout', [600, 320, 480, 260], config, () => <PanelHeights />)),
+  fit(GLIDE, card('glide-typing', 'Glide typing', 'Typing feel', [600, 450, 480, 260], config, () => <Glide />)),
+  fit(TRACKPAD, card('trackpad', 'Trackpad', 'Typing feel', [600, 290, 480, 260], config, () => <Trackpad />)),
+  fit(SOUND, card('sound-and-haptics', 'Key sound and haptics', 'Typing feel', [600, 280, 480, 260], config, () => <KeySound />)),
+  fit(PEN, card('handwriting', 'Handwriting pen', 'Typing feel', [600, 310, 480, 260], config, () => <Handwriting />)),
+  { ...fit(VOICE, card('voice-input', 'Voice input', 'Typing feel', [600, 380, 480, 260], config, () => <Voice />)), shown: false },
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser />),
 ];
 

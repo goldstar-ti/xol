@@ -82,6 +82,7 @@ const expand = (g: string) => /^(theme|key): /.test(g) ? [g] : g.split(', ').map
 const SPEC: Record<string, string[]> = {
   corners: ['Corners'], spacing: ['Spacing'], 'number-row': ['Number row'], timing: ['Timing', 'More timing lanes'], placement: ['Keyboard placement', 'More placement'],
   'key-popup': ['Key popup'], toolbar: ['Toolbar'], distances: ['Flick and swipe distances'], 'cursor-control': ['Cursor on the space bar'], 'panel-heights': ['Panel heights'],
+  'glide-typing': ['Glide typing'], trackpad: ['Trackpad'], 'sound-and-haptics': ['Key sound and haptics'], handwriting: ['Handwriting pen'], 'voice-input': ['Voice input'],
 };
 const withFields = REGISTRY.filter(e => e.fields && e.id !== 'key-states');
 
@@ -91,7 +92,7 @@ describe('each card writes only the fields the spec lists', () => {
     expect(fields.map(flat).sort()).toEqual((SPEC[id] ?? []).flatMap(t => named(t).flatMap(expand)).map(flat).sort());
   });
   it('has a numeric range for every field a layout card writes', () => {
-    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale') expect(range(f), f).toBeDefined();
+    for (const e of withFields) for (const f of e.fields!) if (!f.startsWith('theme.') && !f.startsWith('board_') && !/^number_row/.test(f) && f !== 'key_gap_scale' && f !== 'handwriting_pen_color') expect(range(f), f).toBeDefined();
   });
   it('Key states', () => {
     const states = REGISTRY.find(e => e.id === 'key-states')!.fields!;

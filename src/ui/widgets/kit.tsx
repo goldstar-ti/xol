@@ -2,6 +2,7 @@
 import { useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { css } from '../../lib/colour';
 import { range, scale, usePreview, type Read } from '../../lib/preview';
+import { Field } from '../Field';
 import { Handle } from '../wb';
 import { look, STATES } from './KeyStates';
 
@@ -102,3 +103,10 @@ export const Lane = ({ label, track, set, lit, at, bar, text, children }: LanePr
       <span className="wb-note xo-val" data-flip={at > 600} style={{ left: `${pct(at)}%` }}>{text}</span>
     </div>
   </div>;
+
+export const UNSURE = 'Not confirmed on the phone';
+// The fields a card has no drag handle for, as labelled number boxes. `note` goes in the tooltip.
+export function Extras({ items }: { items: readonly (readonly [string, string, string?])[] }) {
+  const p = usePreview();
+  return <div className="xo-extras">{items.map(([f, name, note]) => <div key={f} className="xo-cf" title={note}><span>{name}</span><Field compact {...p.props(f)} /></div>)}</div>;
+}

@@ -8,6 +8,7 @@
 @import url("./app-widgets.css") layer(app);
 @import url("./app-preview.css") layer(app);
 @import url("./app-layout-widgets.css") layer(app);
+@import url("./app-feel-widgets.css") layer(app);
 @import url("./wb-tokens.css") layer(wb);
 @import url("./wb-controls.css") layer(wb);
 @import url("./wb-widgets.css") layer(wb);
