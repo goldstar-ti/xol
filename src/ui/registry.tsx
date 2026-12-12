@@ -6,7 +6,10 @@ import type { Doc } from '../lib/types';
 import { Widget } from './Canvas';
 import { LayoutList } from './LayoutList';
 import { KeyboardCard } from './KeyboardCard';
+import { KeysTable } from './KeysTable';
+import { Landscape } from './Landscape';
 import { PanelCard } from './LayoutEditor';
+import { OtherLayers } from './OtherLayers';
 import { Outline, Widgets, YourData } from './Rail';
 import { RowsEditor } from './RowsEditor';
 import { SettingsBrowser } from './SettingsBrowser';
@@ -28,6 +31,9 @@ export const REGISTRY: Entry[] = [
   card('layouts', 'Layouts', 'Layout', [340, 420, 260, 200], always, () => <LayoutList />),
   card('rows', 'Rows and toolbar', 'Layout', [340, 520, 260, 200], d => d.kind === 'config', () => <div className="ng-scroll xo-fill"><RowsEditor /></div>),
   card('keyboard', 'Keyboard', 'Layout', [1216, 731, 360, 260], layouts, () => <KeyboardCard />, s => cur(s).layout?.name),
+  card('keys', 'Keys', 'Keys', [740, 954, 360, 200], layouts, () => <KeysTable />),
+  card('other-layers', 'Other layers', 'Keys', [740, 736, 260, 160], layouts, () => <OtherLayers />),
+  card('landscape', 'Landscape', 'Layout', [424, 215, 260, 120], layouts, () => <Landscape />),
   card('panel', 'Properties', 'Keys', [340, 620, 260, 200], layouts, () => <PanelCard />),
   card('theme-preview', 'Theme preview', 'Theme', [820, 560, 360, 260], themes, () => <ThemePreview />, s => cur(s).theme?.name),
   card('theme-panel', 'Theme properties', 'Theme', [340, 560, 260, 200], themes, () => <ThemePanel />),
