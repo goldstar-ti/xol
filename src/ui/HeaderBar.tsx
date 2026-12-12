@@ -1,7 +1,7 @@
-import { Icon } from './Icon';
 import { useState } from 'react';
 import { useStore } from '../lib/store';
 import type { Doc } from '../lib/types';
+import { Icon } from './Icon';
 import { NameDialog } from './NameDialog';
 
 const MODES = { light: 'Light', 'colourful-light': 'Colourful light', dark: 'Dark', 'colourful-dark': 'Colourful dark' };

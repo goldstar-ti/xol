@@ -154,7 +154,7 @@ The orchestrator repeats these steps for each work package.
 6. On a fail: send the tail to the same agent once. On a second fail, start a fresh agent with the tail and the one or two files involved.
 7. After the last package of a phase: run the reviewer, apply its findings as one fix package, push, write the gate checklist into `STATE.md`, and stop.
 
-Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9, P2.10, P2.11, P2.12, P2.13,
+Package order: P0.1, P0.2, P0.3, P1.1, P1.2, P1.3, P1.4, P2.1, P2.2, P2.3, P2.5, P2.6, P2.4, P2.7, P2.8, P2.9, P2.10, P2.11, P2.12, P2.13, P2.14,
 P3.1, P3.2,
 P3.3, P4.1, P4.2, P4.3, P5.1. Packages whose middle number is not in the original plan were
 added from PJ's feedback at a phase gate. P2.5 and P2.6 run before P2.4, out of numeric order,
@@ -1022,6 +1022,53 @@ Steps:
 Accept: `npm run check`, `npm run build` and `npm run audit` pass, `rowOf` is exercised by
 assertions, the row actions are rendered in the mounted Select widget, and every new icon names
 a symbol in `public/icons.svg`.
+
+### P2.14 Phase 2 review fixes, second pass
+
+Added from the Phase 2 reviewer's findings over P2.8 to P2.13 (`d1082c4..66ef1f3`), on
+12 December 2026.
+
+Goal: the audit cannot pass by checking nothing, every file is under 150 lines, and the
+interface text follows the voice rules.
+
+Read: `scripts/audit-css.mjs`, `scripts/audit-layout.mjs`, `scripts/audit-spacing.mjs`,
+`src/ui/LayoutList.tsx`, `src/ui/SelectBar.tsx`, and the import lines of `src/ui/HeaderBar.tsx`
+and `src/ui/Inspector.tsx`.
+
+Own: `scripts/audit-css.mjs`, `scripts/audit-chrome.mjs` (new), `scripts/audit-layout.mjs`,
+`scripts/audit-spacing.mjs`, `src/ui/LayoutList.tsx`, `src/ui/SelectBar.tsx`,
+`src/ui/HeaderBar.tsx`, `src/ui/Inspector.tsx`.
+
+Steps:
+
+1. `scripts/audit-css.mjs` is 157 lines. Move the Chrome driving (`probeAt` and the DevTools
+   protocol code it uses) into `scripts/audit-chrome.mjs`, so both files are under 150 lines.
+   Behaviour does not change.
+2. No vacuous sweeps. The probe's key loop stops at `if (!el) break;`, and the Name options
+   step is skipped when its button is missing, so a fixture or selector change silently drops
+   the Inspector and dialog sweeps. Record a layout failure when fewer than two keys could be
+   selected or the Name options button is not found.
+3. Each check in `scripts/audit-spacing.mjs` (stack margins, equal rows, `.xo-equal` widths,
+   control heights) and the layout guards (`settleCheck` samples, variant and ghost checks)
+   count what they examined. The audit fails, naming the check, when any check's total across
+   all fixtures and widths is zero.
+4. The unmatched selector count takes `Math.max` across widths, which counts a selector as
+   unmatched if it misses at either width. A selector is matched if it matches at any width:
+   count those that match at no width.
+5. Button labels start with a verb: "New from QWERTY" becomes "Create from QWERTY", "New empty
+   layout" becomes "Create empty layout", and the QWERTY button's disabled `title` says
+   "Use Create empty layout to start with one empty row instead."
+6. Tidy: drop the needless braces on the `Icon id={'…'}` props in `SelectBar.tsx`, and put the
+   `Icon` import in `HeaderBar.tsx` and `Inspector.tsx` in order with the other imports.
+
+Not taken: `moveRow` and `swapRows` leave `rowHeights` alone when it holds `rows.length - 1`
+numbers, which only exists mid-edit before `tidy`; the raw `14px + 1px` ghost inset and the
+`6rem` input minimum are recorded gaps with no matching token, and P7.7 removes the `ng-*`
+rules they belong to; the 0.2 zoom floor is below anything a widget's minimum size allows.
+
+Accept: `npm run check`, `npm run build` and `npm run audit` pass; every changed file is under
+150 lines; each new zero-sample guard fails when its selector is broken once (say which you
+broke and the message it gave).
 
 ## Phase 3: theme editor
 

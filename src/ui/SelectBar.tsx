@@ -18,10 +18,10 @@ export function SelectBar({ layer, sel, onSel, add, onAdd, range, onRange }: Pro
     {rowTool('Select all keys on this row', 'row-all-icon', 'all')}
     {rowTool('Select no keys on this row', 'row-none-icon', 'none')}
     {rowTool('Invert the selection on this row', 'row-invert-icon', 'invert')}
-    <button className="ng-icon-btn" title="Add clicks to the selection" aria-label="Add clicks to the selection" aria-pressed={add} onClick={() => onAdd(!add)}><Icon id={'select-add-icon'} /></button>
+    <button className="ng-icon-btn" title="Add clicks to the selection" aria-label="Add clicks to the selection" aria-pressed={add} onClick={() => onAdd(!add)}><Icon id="select-add-icon" /></button>
     <div className="ng-seg" role="group" aria-label="Shift click range">
-      <button className="ng-seg-btn" title="Select a range in reading order" aria-label="Select a range in reading order" aria-pressed={range === 'reading'} onClick={() => onRange('reading')}><Icon id={'select-reading-icon'} /></button>
-      <button className="ng-seg-btn" title="Select a rectangle of keys" aria-label="Select a rectangle of keys" aria-pressed={range === 'rect'} onClick={() => onRange('rect')}><Icon id={'select-rect-icon'} /></button>
+      <button className="ng-seg-btn" title="Select a range in reading order" aria-label="Select a range in reading order" aria-pressed={range === 'reading'} onClick={() => onRange('reading')}><Icon id="select-reading-icon" /></button>
+      <button className="ng-seg-btn" title="Select a rectangle of keys" aria-label="Select a rectangle of keys" aria-pressed={range === 'rect'} onClick={() => onRange('rect')}><Icon id="select-rect-icon" /></button>
     </div>
   </>;
 }

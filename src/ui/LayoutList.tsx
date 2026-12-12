@@ -27,9 +27,9 @@ export function LayoutList() {
     <label className="xo-field"><span>Layout</span><select className="ng-select" value={s.layoutId} onChange={e => { setDraft(null); s.set({ layoutId: e.target.value, layer: 'letters', sel: [] }); }}>
       {doc.layouts.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
     <div className="xo-equal">
-      <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={!qwerty} title={qwerty ? undefined : 'No QWERTY layout in this file. Select New empty layout to start with one empty row instead.'}
-        onClick={() => add((id, n) => ops.cloneLayout(qwerty!, id, n))}>New from QWERTY</button>
-      <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => add((id, n) => ops.emptyLayout(layout ?? doc.layouts[0], id, n))}>New empty layout</button>
+      <button className="ng-btn ng-btn-quiet ng-btn-sm" disabled={!qwerty} title={qwerty ? undefined : 'No QWERTY layout in this file. Use Create empty layout to start with one empty row instead.'}
+        onClick={() => add((id, n) => ops.cloneLayout(qwerty!, id, n))}>Create from QWERTY</button>
+      <button className="ng-btn ng-btn-quiet ng-btn-sm" onClick={() => add((id, n) => ops.emptyLayout(layout ?? doc.layouts[0], id, n))}>Create empty layout</button>
     </div>
     <NameBuilder layout={layout ?? null} taken={names} opts={opts} onOpts={setOpts} />
     {layout && <>

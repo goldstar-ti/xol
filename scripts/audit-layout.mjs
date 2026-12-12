@@ -1,12 +1,14 @@
 // file: scripts/audit-layout.mjs
 // Page-side check, serialised into the audit probe, so it must not use imports or outer names.
 // Returns the layout failures visible on the current screen: variantless buttons, a misaligned ghost label, sideways overflow, including content clipped by an overflow:hidden box.
-export function layoutCheck(where, ghostOk) {
+export function layoutCheck(where, ghostOk, n) {
   const out = [], de = document.documentElement;
   const name = el => el.tagName.toLowerCase() + [...el.classList].map(c => `.${c}`).join('');
   const variant = /\bng-btn-(primary|quiet|danger|secondary|link|subtle)\b/;
   for (const b of document.querySelectorAll('.ng-btn')) {
+    n['button variants']++;
     if (variant.test(b.className)) continue;
+    n['ghost buttons']++;
     if (!ghostOk.some(s => b.closest(s))) out.push(`${where}: ${name(b)} "${b.textContent.trim()}" has no variant`);
     const r = b.getBoundingClientRect(), p = b.parentElement, cs = getComputedStyle(p), text = document.createRange();
     if (!r.width || b.previousElementSibling) continue;
@@ -27,7 +29,7 @@ export function layoutCheck(where, ghostOk) {
 
 // Page-side and async: on the current Layouts tab, every zoom mode must stop changing the phone frame's size,
 // and a fit mode must not make the frame wider than the room, which is what starts the resize loop.
-export async function settleCheck(where) {
+export async function settleCheck(where, n) {
   const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
   const kick = document.documentElement.animate([{ opacity: 1 }, { opacity: 0.99 }], { duration: 50, iterations: Infinity });   // keeps frames coming, which is when a ResizeObserver reports
   for (let i = 0; i < 40 && !document.querySelector('.xo-phone-view'); i++) await wait(50);
@@ -43,6 +45,7 @@ export async function settleCheck(where) {
         await new Promise(requestAnimationFrame); const r = view.querySelector('.xo-phone').getBoundingClientRect(), s = `${r.width.toFixed(1)}x${r.height.toFixed(1)}`;
         same = s === sizes.at(-1) ? same + 1 : 1; sizes.push(s); if (sizes.length > 8) sizes.shift();
       }
+      n['settle samples'] += sizes.length;
       if (new Set(sizes).size > 1) out.push(`${where}: preview flickers in "${b.textContent}" at the ${label}: ${[...new Set(sizes)].join(', ')}`);
       if (fits && parseFloat(sizes[0]) > room() + 0.5) out.push(`${where}: "${b.textContent}" frame is ${sizes[0].split('x')[0]}px wide in ${room()}px of room at the ${label}, so a scrollbar can start a resize loop (view ${view.clientWidth}x${view.clientHeight}, widget ${widget.style.width} ${widget.offsetWidth}x${widget.offsetHeight})`);
     }
