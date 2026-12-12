@@ -64,7 +64,7 @@ On a screen narrower than 5000 px the page must still be usable (PJ is on 1080p 
 
 ## Not confirmed
 
-These were drawn from field names and defaults alone. Package P6.0 confirms them in the keyboard source before any widget that uses them is built.
+These were drawn from field names and defaults alone. Package P6.0 confirms them in the keyboard source before any widget that uses them is built. P6.0 has answered each one in the "Preview fields" section of `docs/SCHEMA.md`, and `src/schema/preview.ranges.json` holds every numeric range; where they differ from this file, they win.
 
 - What `floating_button_corner_roundness` 0 means (round or square).
 - What `bottom_row_height` 0 and `arrow_row_height` 0 mean (off, or same as key height).
@@ -295,7 +295,7 @@ Fields are settings keys unless marked `theme:` or `key:`. "yours" is the value 
 - Reference: `widgets/28-grids.html`
 - What it does: One widget for every panel that is laid out as a grid.
 - Handles: Columns: drag sideways (left or right); Cell spacing (diagonally); Icon size (diagonally).
-- Fields: `toolbox_columns` = 4 (default); `toolbox_cell_spacing` = Default; `clipboard_grid_columns` = Default; `gallery_columns` = Default; `gif_per_row` = Default; `sticker_per_row` = Default; `snippet_grid_columns` = Default; `launcher_grid_columns` = Default; `launcher_icon_size` = 22 dp (default); `media_grid_columns, _spacing` = Default.
+- Fields: `toolbox_columns` = 4 (default); `toolbox_cell_spacing` = Default; `clipboard_grid_columns` = Default; `gallery_columns` = Default; `gif_per_row` = Default; `sticker_per_row` = Default; `snippet_grid_columns` = Default; `launcher_grid_columns` = Default; `launcher_icon_size` = 42 dp (default); `media_grid_columns, _spacing` = Default.
 
 ### 29. Panel heights
 
