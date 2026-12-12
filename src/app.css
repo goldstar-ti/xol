@@ -37,8 +37,7 @@ body { padding: 0; }
 .xo-stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .xo-stagebar { justify-content: flex-end; padding: var(--nb-space-2) var(--xo-inset) 0; }
 .xo-notice { grid-template-columns: 1fr auto; align-items: center; margin: var(--nb-space-3) var(--xo-inset) 0; }
-.xo-widget { position: absolute; display: flex; flex-direction: column; box-sizing: border-box; background: var(--nb-bg-surface); border: 1px solid var(--nb-border-subtle); border-radius: var(--nb-radius-card); box-shadow: var(--nb-shadow-raised); }
-.xo-widget-bar { padding: var(--nb-space-2) var(--xo-inset); border-bottom: 1px solid var(--nb-border-divider); cursor: grab; user-select: none; touch-action: none; font-weight: 600; }
+.xo-widget { position: absolute; display: flex; flex-direction: column; }
 .xo-widget-body { flex: 1; min-height: 0; overflow: auto; padding: var(--xo-inset); display: flex; flex-direction: column; gap: var(--nb-space-4); }
 .xo-grip { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; touch-action: none; }
 .xo-frame { flex: none; margin: var(--nb-space-4) auto 0; outline: 1px solid var(--nb-border-strong); outline-offset: var(--nb-space-2); border-radius: var(--nb-radius-lg); }

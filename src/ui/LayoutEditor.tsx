@@ -56,7 +56,7 @@ export function LayoutEditor() {
       <Inspector layer={layer} layers={Object.keys(layout.layers)} layerName={s.layer} sel={s.sel} editable={editable} run={run} keep={keep}
         copyTo={to => s.edit(d => ops.copyTo(d.layouts[li].layers[s.layer], s.sel, d.layouts[li].layers[to]))} />
     </div>}</Widget>,
-    <Widget key="select" id="select" title="Select" w={136} h={300} minW={128} minH={160}>{() => <SelectBar layer={layer} sel={s.sel} onSel={sel => s.set({ sel })} add={add} onAdd={setAdd} range={range} onRange={setRange} />}</Widget>,
+    <Widget key="select" id="select" title="Select" w={160} h={300} minW={160} minH={160}>{() => <SelectBar layer={layer} sel={s.sel} onSel={sel => s.set({ sel })} add={add} onAdd={setAdd} range={range} onRange={setRange} />}</Widget>,
     ...rest,
   ]}</Canvas></div>;
 }
