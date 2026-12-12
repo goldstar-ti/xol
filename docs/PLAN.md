@@ -134,7 +134,7 @@ The goal is the lowest token spend, not the fastest build. Each directive below 
 5. Report in 120 words at most: files changed, check result, change requests, open questions. No code and no diffs.
 6. Never guess how a value is stored. If `docs/SCHEMA.md` does not record a field's stored format (a JSON string's shape, an enum's names, a colour's encoding), do not write it: show it read-only, mark it "Not confirmed on the phone", and report it. A guessed shape saves values the phone ignores.
 
-### Schema agent (Sonnet, P0.2 only)
+### Schema agent (Sonnet, P0.2 and P6.0 only)
 
 1. You are the only agent that reads the keyboard source. Use the sparse checkout at `../wmkeyboard-src`. Never check out more of it.
 2. Use `grep -n` with a pattern and `sed -n 'a,bp'` for ranges. Never read a whole Kotlin file: `SettingsRepository.kt` is 31,105 lines.
@@ -189,8 +189,8 @@ P2.2 done 4f1c2ab | inspector fields, add key, layout management | gap: flick ed
 | --- | --- | --- |
 | Orchestrator | Opus, medium effort | Briefs, checks, commits, gates, change requests |
 | Coding agent | Sonnet | Every package from P1.1 on |
-| Schema agent | Sonnet | P0.2 |
-| Reviewer | Sonnet | One pass at the end of Phases 2, 3 and 4 |
+| Schema agent | Sonnet | P0.2, P6.0 |
+| Reviewer | Sonnet | One pass at the end of Phases 2, 4, 6 and 7 (Phase 3 was replaced by P7.4 and P7.5) |
 
 ## Phase 0: baseline
 
@@ -1080,6 +1080,8 @@ Gate for PJ: restyle a theme with a gradient, per-key colours, a photo backgroun
 
 ### P3.1 Theme controls
 
+Replaced on 12 December 2026 by P7.4 and P7.5. Not in the package order; do not dispatch.
+
 Goal: every theme field has a fitting control, and themes can be managed.
 
 Read: `src/ui/ThemeEditor.tsx`, `src/ui/Field.tsx`, `src/lib/colour.ts`.
@@ -1098,6 +1100,8 @@ Steps:
 Accept: `test/colour.test.ts` covers hex parsing with and without alpha. `npm run check` passes.
 
 ### P3.2 Images and decals
+
+Replaced on 12 December 2026 by P7.4 and P7.5. Not in the package order; do not dispatch.
 
 Goal: backgrounds, textures and decals can be added, replaced and removed, and the preview shows them.
 
@@ -1121,6 +1125,8 @@ Steps:
 Accept: adding and then removing a decal leaves the change list empty. `npm run check` passes.
 
 ### P3.3 Effects
+
+Replaced on 12 December 2026 by P7.4 and P7.5. Not in the package order; do not dispatch.
 
 Goal: key press effects and animations are editable with an honest preview.
 
@@ -1166,6 +1172,8 @@ Steps:
 Accept: `npm run gen` prints Other under 92. `npm run check` passes.
 
 ### P4.2 Settings browser
+
+Replaced on 12 December 2026 by P7.7. Not in the package order; do not dispatch.
 
 Goal: the settings browser is fast to scan and safe to edit.
 
