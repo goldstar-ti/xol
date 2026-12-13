@@ -1673,6 +1673,14 @@ Steps:
 
 Accept: `npm run check`, `npm run build` and `npm run audit` pass. The guards in steps 3, 8 and 10 and the tests in steps 1, 2, 5, 6 and 7 each fail when their fix is reverted once (say which you reverted and the message it gave). This is the last package of Phase 7: the orchestrator then writes the Phase 7 gate checks into the final UAT list in `docs/STATE.md` and stops.
 
+## Phase 8: help, wizards, manual, Ask
+
+Approved by PJ on 14 December 2026 after 70 recorded decisions; the full plan is `docs/plan/P8.md` and is the authority on what each package contains. Each group's package files (`docs/plan/P8.<n>.md`) are written when the group starts.
+
+Package order: P8.1, P8.2, P8.3, P8.4, (stop for PJ: credentials, estimate, go), P8.5, P8.6, P8.7, P8.8, P8.9, P8.10 (Group A gate: generator and the key wizards); P8.11 to P8.18 (Group B gate: hover help); P8.19 (Group C gate: the manual); P8.20 to P8.24 (Group D: the other wizards); P8.25, P8.26 (Group E: Ask); P8.27, P8.28 (Group F: weekly task and the Phase 8 gate).
+
+Rules for this phase: no paid API call without PJ's go for that run and a `--budget`; no API key in a chat, commit, session, export or memory; both WM Keyboard checkouts are read-only.
+
 ## Later
 
 - **ADB over WebUSB.** Push a saved file to the phone and open WM Keyboard's import screen from the page. Start with a spike: restoring a full backup may still need a tap on the phone.
