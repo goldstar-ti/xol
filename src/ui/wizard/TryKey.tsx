@@ -1,36 +1,47 @@
 import { toApp } from '../../lib/display';
-// Try the one key the wizard is editing, large, with the phone's rules for taps and long presses. Edits to the key show at once.
+// Try the one key the wizard is editing, large, with the phone's rules for taps, long presses, flicks, holds and multitap. Edits to the key show at once.
 import { useEffect, useRef, useState } from 'react';
 import { start, step } from '../../lib/gesture/machine';
+import { RATES } from '../../lib/gesture/hold';
+import { HALF_KEY_DP } from '../../lib/gesture/flick';
 import type { Cfg, Ev, Out, Rect, Shift, State } from '../../lib/gesture/types';
 import { shown } from '../../lib/gesture/tap';
 import { read } from '../../lib/preview';
 import { NoKey, useTarget } from './key/useTarget';
-import { TryLog, type Line } from './TryLog';
+import { label } from '../Field';
+import { armRows, TryLog, type Line } from './TryLog';
 
 const CELL = { w: 52, h: 44 }, STEER = 12, SLOP = 24, SHIFTS: [Shift, string][] = [['off', 'Shift off'], ['on', 'Shift on'], ['lock', 'Caps lock']];
 const KEYS: Record<string, [number, number]> = { ArrowLeft: [-CELL.w, 0], ArrowRight: [CELL.w, 0], ArrowUp: [0, -CELL.h], ArrowDown: [0, CELL.h] };
 const say = (o: Out) => o.k === 'type' ? `types "${o.text}"` : o.k === 'shift' ? `shift is ${o.state}` : o.k === 'action' ? `runs the ${o.type} action (described, not performed)`
-  : o.k === 'popup' ? (o.open ? `popup open, entry ${o.selected < 0 ? 'none' : o.selected + 1} chosen of ${o.items.length}` : 'popup closed') : '';
+  : o.k === 'popup' ? (o.open ? `popup open, entry ${o.selected < 0 ? 'none' : o.selected + 1} chosen of ${o.items.length}` : 'popup closed')
+  : o.k === 'flick' ? (o.dir ? `pulling towards ${label(o.dir).toLowerCase()}${o.returned ? ', and back past halfway' : ''}` : 'back at the centre')
+  : o.k === 'repeat' ? `repeat ${o.n}` : o.k === 'multitap' ? `multitap entry ${o.step + 1} of ${o.of}` : '';
+const SETTINGS = { start: 'key_repeat_start_delay', delete: 'key_repeat_delete', space: 'key_repeat_space', custom: 'key_repeat_custom', edit: 'text_edit_repeat_ms' };
 
 export function TryKey() {
-  const t = useTarget(), key = t.key, delay = read(t.s.doc ?? { settings: {} }, 'long_press_delay'), run = useRef<State | null>(null), t0 = useRef(0);
+  const t = useTarget(), key = t.key, doc = t.s.doc ?? { settings: {} }, delay = read(doc, 'long_press_delay'), flickAt = read(doc, 'flick_distance_dp'), tapAt = read(doc, 'multitap_timeout_ms'), run = useRef<State | null>(null), t0 = useRef(0);
   const [view, setView] = useState({ shift: 'off' as Shift, pressed: false }), [pop, setPop] = useState<{ items: { label: string }[]; selected: number; rects: Rect[] } | null>(null);
-  const [text, setText] = useState(''), [log, setLog] = useState<Line[]>([]), [used, setUsed] = useState<string[]>([]);
-  const cfg = (): Cfg => ({ key: key!, delayMs: Number(delay.value), steerDp: STEER, slopDp: SLOP, w: CELL.w, h: CELL.h, columns: key!.alternateColumns ?? 0 });
+  const [text, setText] = useState(''), [status, setStatus] = useState(''), [live, setLive] = useState<{ dir: string | null; returned: boolean }>({ dir: null, returned: false }), [log, setLog] = useState<Line[]>([]), [used, setUsed] = useState<string[]>([]);
+  const cfg = (): Cfg => ({ key: key!, delayMs: Number(delay.value), steerDp: STEER, slopDp: SLOP, w: CELL.w, h: CELL.h, columns: key!.alternateColumns ?? 0,
+    flickDp: Number(flickAt.value ?? HALF_KEY_DP), multitapMs: Number(tapAt.value ?? 1000), rates: Object.fromEntries(Object.entries(SETTINGS).flatMap(([k, f]) => read(doc, f).value == null ? [] : [[k, Number(read(doc, f).value)]])) });
   const state = () => ({ ...(run.current ?? start(cfg())), cfg: cfg() });
 
   function send(e: Ev, now = performance.now()) {
-    const r = step(state(), e.k === 'down' ? { ...e, t: now } : e);
+    const r = step(state(), e.k === 'down' || e.k === 'move' ? { ...e, t: now } : e);
     run.current = r.state;
-    if (e.k === 'down') { t0.current = now; setUsed([]); }
+    if (e.k === 'down') { t0.current = now; setUsed([]); setStatus(''); }
     const at = Math.round(now - t0.current), words = r.out.map(say).filter(Boolean), ids = r.out.flatMap(o => o.k === 'rule' ? [o.id] : []);
-    if (e.k !== 'tick' && e.k !== 'move') setLog(l => [...l, { t: at, text: e.k === 'down' ? 'finger down' : e.k === 'up' ? 'finger up' : 'cancelled' }]);
+    if (e.k !== 'tick' && e.k !== 'move') setLog(l => [...l, { t: at, text: e.k === 'down' ? 'finger down' : e.k === 'up' ? 'finger up' : e.k === 'other' ? 'another key pressed, so a multitap run ends' : 'cancelled' }]);
     if (words.length) setLog(l => [...l, ...words.map(w => ({ t: at, text: w }))]);
     if (ids.length) setUsed(u => [...u, ...ids.filter(i => !u.includes(i))]);
-    const typed = r.out.flatMap(o => o.k === 'type' ? [o.text] : []).join('');
-    if (typed) setText(x => x + typed);
-    for (const o of r.out) if (o.k === 'popup') setPop(o.open ? o : null);
+    for (const o of r.out) {
+      if (o.k === 'type') setText(x => o.replaces && x.endsWith(o.replaces) ? x.slice(0, -o.replaces.length) + o.text : x + o.text);
+      else if (o.k === 'popup') setPop(o.open ? o : null);
+      else if (o.k === 'flick') setLive(o);
+      else if (o.k === 'repeat') setStatus(`Held: repeated ${o.n} times.`);
+      else if (o.k === 'multitap') setStatus(`Multitap: entry ${o.step + 1} of ${o.of}.`);
+    }
     setView({ shift: r.state.shift, pressed: r.state.phase !== 'idle' });
   }
   useEffect(() => {
@@ -48,15 +59,19 @@ export function TryKey() {
     if (e.key === ' ' && !e.repeat && phase === 'idle') send({ k: 'down', x: CELL.w / 2, y: CELL.h / 2, t: now });
     else if (e.key === 'Enter' && phase === 'idle') { send({ k: 'down', x: CELL.w / 2, y: CELL.h / 2, t: now }); send({ k: 'up', t: now }); }
     else if (e.key === 'Enter') send({ k: 'up', t: now });
-    else if (KEYS[e.key] && phase !== 'idle') send({ k: 'move', x: at.x + KEYS[e.key][0], y: at.y + KEYS[e.key][1], t: now });
+    else if (KEYS[e.key] && phase !== 'idle') {
+      const jump = (cfg().flickDp ?? HALF_KEY_DP) + 10, [dx, dy] = KEYS[e.key];
+      send({ k: 'move', x: at.x + (e.shiftKey ? Math.sign(dx) * jump : dx), y: at.y + (e.shiftKey ? Math.sign(dy) * jump : dy), t: now });
+    }
     else return;
     e.preventDefault();
   };
   const sk = view.shift;
   return <div className="xo-try">
-    <p>Press the key with the mouse or finger, or use the keyboard: Space presses it, hold Space for a long press, the arrow keys slide, and Enter lets go.</p>
+    <p>Press the key with the mouse or finger, or use the keyboard: Space presses it, hold Space for a long press, the arrow keys slide, and Enter lets go. Shift and an arrow key moves the finger one flick out, so Shift and Up flicks up and Shift and Down then brings it back.</p>
     <div className="xo-cluster" role="group" aria-label="Shift">{SHIFTS.map(([id, name]) =>
-      <button key={id} className="wb-btn" aria-pressed={sk === id} onClick={() => { run.current = { ...state(), shift: id }; setView(v => ({ ...v, shift: id })); }}>{name}</button>)}</div>
+      <button key={id} className="wb-btn" aria-pressed={sk === id} onClick={() => { run.current = { ...state(), shift: id }; setView(v => ({ ...v, shift: id })); }}>{name}</button>)}
+      <button className="wb-btn" disabled={!key.multitap?.length} onClick={() => send({ k: 'other' })}>Press another key</button></div>
     <div className="xo-try-stage" style={{ '--xo-try-rows': rows } as React.CSSProperties}>
       {pop && <div className="xo-try-pop" aria-hidden="true">{pop.items.map((it, i) => <span key={i} className="wb-key xo-try-item" data-on={i === pop.selected || undefined} style={{ ...t.look,
         left: `${pop.rects[i].l / CELL.w * 100}%`, top: `${pop.rects[i].t / CELL.h * 100}%` }}>{it.label}</span>)}</div>}
@@ -64,7 +79,10 @@ export function TryKey() {
         onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.focus(); send({ k: 'down', ...local(e), t: 0 }); }}
         onPointerMove={e => view.pressed && send({ k: 'move', ...local(e), t: 0 })} onPointerUp={() => send({ k: 'up', t: performance.now() })} onPointerCancel={() => send({ k: 'cancel' })}>{shown(key, sk)}</button>
     </div>
-    <TryLog text={text} log={log} used={used} onClear={() => { setText(''); setLog([]); }}
-      values={[['Long press delay', `${delay.value} ms (${delay.from === 'yours' ? 'from your file' : 'the default'})`], ['Alternate columns', String(cfg().columns || 'automatic')], ['Steering distance and reach', `${STEER} dp and ${SLOP} dp`]]} />
+    {status && <p className="wb-note" aria-live="polite">{status}</p>}
+    <TryLog text={text} log={log} used={used} arms={armRows(key, sk, live)} onClear={() => { setText(''); setLog([]); setStatus(''); }}
+      values={[['Long press delay', `${delay.value} ms (${delay.from === 'yours' ? 'from your file' : 'the default'})`], ['Alternate columns', String(cfg().columns || 'automatic')], ['Steering distance and reach', `${STEER} dp and ${SLOP} dp`],
+        ['Flick distance', `${cfg().flickDp} dp (${flickAt.from === 'yours' ? 'from your file' : 'the default'})`], ['Multitap timeout', `${cfg().multitapMs} ms (${tapAt.from === 'yours' ? 'from your file' : 'the default'})`],
+        ['Repeat delay and rate', `${cfg().rates?.start ?? RATES.start} ms, then every ${cfg().rates?.custom ?? RATES.custom} ms, or ${RATES.delete} ms for delete and ${RATES.space} ms for space`]]} />
   </div>;
 }

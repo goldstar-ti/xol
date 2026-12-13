@@ -6,8 +6,8 @@ import { start, step } from '../src/lib/gesture/machine';
 import { BLANK_KEY } from '../src/schema/key.fields';
 import type { Cfg, Ev, Out } from '../src/lib/gesture/types';
 
-// A fixed list of the test files in the checkout's feature/ime/src/test/java/com/wasimaster/wmkeyboard/ime/ and ime/ui/ that these stages read.
-const KOTLIN_TESTS = ['ShiftPressTest.kt', 'ShiftStateFlowTest.kt', 'ShiftStateForCaseTest.kt', 'ShiftHoldTest.kt', 'NumeralAlternateTest.kt', 'AuthoredHoldsTest.kt',
+// A fixed list of the test files in the checkout's feature/ime/src/test/java/com/wasimaster/wmkeyboard/ime/ and ime/ui/ that these stages read, and app/src/test/.../core/input/MultitapCycleTest.kt.
+const KOTLIN_TESTS = ['FlickResolveTest.kt', 'FlickLimitsTest.kt', 'HintFlickTest.kt', 'FlickGlideArbiterTest.kt', 'MultitapCycleTest.kt', 'ShiftPressTest.kt', 'ShiftStateFlowTest.kt', 'ShiftStateForCaseTest.kt', 'ShiftHoldTest.kt', 'NumeralAlternateTest.kt', 'AuthoredHoldsTest.kt',
   'AlternatesHoldTest.kt', 'AlternateRowsTest.kt', 'AlternatesFitTest.kt', 'HoldAsLaidOutTest.kt', 'PopupRoomTest.kt'];
 
 describe('the rule table', () => {
@@ -23,14 +23,18 @@ describe('the rule table', () => {
   });
   it('only reports rules that are in the table', () => {
     const cfg = (key: object): Cfg => ({ key: { ...BLANK_KEY, label: 'a', ...key }, delayMs: 300, steerDp: 12, slopDp: 24, w: 52, h: 44, columns: 0 });
-    const keys = [cfg({ longPress: ['b', 'c'], actionAlternates: [{ label: 'T', action: { type: 'enter' } }] }), cfg({}), cfg({ action: { type: 'shift' } }), cfg({ action: { type: 'caps_lock' } }), cfg({ action: { type: 'shift_off' } }), cfg({ action: { type: 'enter' } })];
+    const arms = { flick: { up: 'k', right: 'l' }, flickShift: { up: 'K' }, flickActions: { left: { label: 'Del', action: { type: 'delete' } } }, flickReturn: { right: { label: 'Tab', action: { type: 'enter' } } } };
+    const keys = [cfg({ longPress: ['b', 'c'], actionAlternates: [{ label: 'T', action: { type: 'enter' } }] }), cfg({}), cfg({ action: { type: 'shift' } }), cfg({ action: { type: 'caps_lock' } }), cfg({ action: { type: 'shift_off' } }), cfg({ action: { type: 'enter' } }),
+      cfg(arms), cfg({ holdAction: { label: 'Tab', action: { type: 'enter' } } }), cfg({ holdAction: { label: 'Del', action: { type: 'delete' } } }), cfg({ repeatOnHold: true }), cfg({ multitap: ['b', 'c'] }), cfg({ longPress: ['b'] })];
     const ids = new Set<string>();
-    for (const c of keys) for (const shift of ['off', 'on', 'lock'] as const) for (const hold of [false, true]) {
+    const strokes: Ev[][] = [[{ k: 'tick', t: 400 }, { k: 'move', x: 80, y: 20, t: 410 }, { k: 'move', x: 20, y: 300, t: 420 }], [{ k: 'move', x: 20, y: -10, t: 50 }, { k: 'move', x: 22, y: 20, t: 90 }], [{ k: 'move', x: 80, y: 20, t: 50 }, { k: 'move', x: 20, y: 20, t: 90 }],
+      [{ k: 'move', x: 22, y: 60, t: 60 }], [{ k: 'move', x: 2, y: 20, t: 50 }, { k: 'tick', t: 700 }, { k: 'tick', t: 1200 }]];
+    for (const c of keys) for (const shift of ['off', 'on', 'lock'] as const) for (const hold of [-1, 0, 1, 2, 3, 4]) {
       let s = { ...start(c), shift };
-      const evs: Ev[] = [{ k: 'down', x: 20, y: 20, t: 0 }, ...(hold ? [{ k: 'tick', t: 400 } as Ev, { k: 'move', x: 80, y: 20, t: 410 } as Ev, { k: 'move', x: 20, y: 300, t: 420 } as Ev] : []), { k: 'up', t: 500 }];
+      const evs: Ev[] = [{ k: 'down', x: 20, y: 20, t: 0 }, ...(hold >= 0 ? strokes[hold] : []), { k: 'up', t: 1300 }, { k: 'down', x: 20, y: 20, t: 1400 }, { k: 'up', t: 1450 }, { k: 'other' }];
       for (const e of evs) { const r = step(s, e); s = r.state; r.out.forEach((o: Out) => o.k === 'rule' && ids.add(o.id)); }
     }
-    expect(ids.size).toBeGreaterThan(10);
+    expect(ids.size).toBeGreaterThan(25);
     for (const id of ids) expect(RULES.map(r => r.id), id).toContain(id);
   });
 });
