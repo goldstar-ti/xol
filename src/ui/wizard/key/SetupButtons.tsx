@@ -4,16 +4,24 @@ import { exampleText } from '../../../lib/example';
 import { useRun } from '../../../lib/wizardrun';
 import { keyAt } from '../../../lib/spread';
 import { cur, useStore } from '../../../lib/store';
+import { TryKey } from '../TryKey';
 import { resetSpread } from './Spread';
 import { SETUP_KEY } from './setupKey';
 
 export function SetupButtons() {
-  const s = useStore(), { layer } = cur(s), key = layer && keyAt(layer, s.sel[0]), [text, setText] = useState<string | null>(null), [done, setDone] = useState<boolean | null>(null), dlg = useRef<HTMLDialogElement>(null);
+  const s = useStore(), { layer } = cur(s), key = layer && keyAt(layer, s.sel[0]), [text, setText] = useState<string | null>(null), [done, setDone] = useState<boolean | null>(null), dlg = useRef<HTMLDialogElement>(null), tryDlg = useRef<HTMLDialogElement>(null), [trying, setTrying] = useState(false);
   if (!key) return null;
   const open = () => { setText(exampleText(key)); setDone(null); queueMicrotask(() => dlg.current?.showModal()); };
   return <div className="xo-cluster">
     <button className="wb-btn" onClick={() => { resetSpread(); useRun.getState().begin(SETUP_KEY); }}>Set up this key</button>
     <button className="wb-btn" onClick={open}>Copy this key as an example</button>
+    <button className="wb-btn" onClick={() => { setTrying(true); queueMicrotask(() => tryDlg.current?.showModal()); }}>Try this key</button>
+    <dialog ref={tryDlg} className="wb-dialog" aria-label="Try this key" onClose={() => setTrying(false)}>
+      {trying && <div>
+        <div className="wb-dialog-head"><h2>Try this key</h2></div>
+        <TryKey />
+        <div className="wb-dialog-actions"><button className="wb-btn" autoFocus onClick={() => tryDlg.current?.close()}>Close</button></div></div>}
+    </dialog>
     <dialog ref={dlg} className="wb-dialog" onClose={() => setText(null)}>
       {text !== null && <div>
         <div className="wb-dialog-head"><h2>Copy this key as an example</h2></div>

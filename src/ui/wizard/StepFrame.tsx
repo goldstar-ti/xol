@@ -14,13 +14,14 @@ import { PressKinds } from './key/PressKinds';
 import { Spread } from './key/Spread';
 import { WhatItTypes } from './key/WhatItTypes';
 import { atOf, Presets } from './Presets';
+import { TryKey } from './TryKey';
 
 function FieldsStage({ step }: { step: Step }) {
   const s = useStore(), at = atOf(s.doc!, s.themeId);
   return <div className="xo-wiz-fields">{step.fields.map(f =>
     <Field key={f} f={fieldOf(f)} value={read(s.doc!, f, at).value} onChange={v => s.edit(d => write(d, f, v, atOf(d, s.themeId)))} row />)}</div>;
 }
-const STAGES: Record<string, (p: { step: Step }) => ReactNode> = { fields: FieldsStage, typing: WhatItTypes, presses: PressKinds, flick: FlickStep, action: ActionStep, look: LookStep, spread: Spread };
+const STAGES: Record<string, (p: { step: Step }) => ReactNode> = { fields: FieldsStage, typing: WhatItTypes, presses: PressKinds, flick: FlickStep, action: ActionStep, look: LookStep, try: TryKey, spread: Spread };
 export const STAGE_IDS = Object.keys(STAGES);
 
 export function StepFrame({ wizard, step }: { wizard: Wizard; step: Step }) {

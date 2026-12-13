@@ -9,7 +9,7 @@ export const SETUP_KEY: Wizard = {
   id: 'setup-key', title: 'Set up a key',
   goals: [
     { id: 'types', text: 'Change what a key types', steps: ['typing', 'spread'] },
-    { id: 'press', text: 'Add a long press or flicks', steps: ['presses', 'flick', 'spread'] },
+    { id: 'press', text: 'Add a long press or flicks', steps: ['presses', 'try', 'flick', 'spread'] },
     { id: 'action', text: 'Make a key do an action', steps: ['action', 'spread'] },
     { id: 'look', text: 'Change how one key looks', steps: ['look', 'spread'] },
   ],
@@ -19,6 +19,7 @@ export const SETUP_KEY: Wizard = {
     step('flick', 'Flicks', ['key:flickShift', 'key:flickActions', 'key:flickReturn', 'concept:flick']),
     step('action', 'Action', ['key:action', 'concept:choose-action']),
     step('look', 'Look', ['key:labelScale', 'key:hintScale', 'key:hint', 'key:icon']),
+    step('try', 'Try the key', ['concept:try-key']),
     { ...step('spread', 'Apply to', ['concept:apply-to-keys']), last: true },
   ],
 };

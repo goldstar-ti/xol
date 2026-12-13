@@ -8,10 +8,10 @@ describe('Set up a key wizard', () => {
   it('lists only its own steps for each goal', () => {
     const ids = (g: string) => stepsFor(SETUP_KEY, g, null).shown.map(s => s.id);
     expect(ids('types')).toEqual(['typing', 'spread']);
-    expect(ids('press')).toEqual(['presses', 'flick', 'spread']);
+    expect(ids('press')).toEqual(['presses', 'flick', 'try', 'spread']);
     expect(ids('action')).toEqual(['action', 'spread']);
     expect(ids('look')).toEqual(['look', 'spread']);
-    expect(stepsFor(SETUP_KEY, 'types', null).more.map(s => s.id)).toEqual(['presses', 'flick', 'action', 'look']);
+    expect(stepsFor(SETUP_KEY, 'types', null).more.map(s => s.id)).toEqual(['presses', 'flick', 'action', 'look', 'try']);
   });
   it('keeps Spread last after a step added from More steps', () => {
     const r = { wizard: SETUP_KEY, goal: 'types', extra: ['look'] };
