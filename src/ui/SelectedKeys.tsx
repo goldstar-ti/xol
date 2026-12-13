@@ -34,6 +34,7 @@ export function SelectedKeys() {
 
   return <div className="xo-scroll xo-fill"><fieldset disabled={!editable} className="xo-pane">
     <h2>{keys.length} key{keys.length > 1 ? 's' : ''} selected</h2>
+    <div className="xo-groups">
     <section className="xo-block"><Head title="Action" />
       <Row label="Type" set={!!type}><select className="wb-input" aria-label="Type" value={type} onChange={e => patch({ action: { type: e.target.value } })}>
         {!type && <option value="" disabled>Mixed</option>}{ACTION_TYPES.map(t => <option key={t} value={t}>{label(t)}</option>)}</select></Row>
@@ -51,5 +52,6 @@ export function SelectedKeys() {
         {g === 'Long press' && <Row label="Copy list"><button className="wb-btn" disabled={keys.length < 2} onClick={() => keep(l => ops.copyLongPress(l, sel))}>Copy from first key</button></Row>}
       </div></section>)}
     <KeyActions layers={Object.keys(layout.layers)} layerName={s.layer} run={run} sel={sel} copyTo={to => s.edit(d => ops.copyTo(d.layouts[li].layers[s.layer], sel, d.layouts[li].layers[to]))} />
+    </div>
   </fieldset></div>;
 }

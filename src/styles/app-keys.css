@@ -1,5 +1,7 @@
 /* file: src/styles/app-keys.css */
 /* The selected-keys card: hints stage, long-press strip and flick pad. Part of the app layer, after app-cards.css. One rule per line. */
+.xo-groups { --xo-group-w: 360px; columns: var(--xo-group-w); column-gap: var(--wb-gap-l); }
+.xo-groups > * { break-inside: avoid; padding-bottom: var(--wb-gap); }
 .xo-hintstage { display: flex; align-items: center; justify-content: center; gap: var(--wb-gap); }
 .xo-arrow { position: relative; display: flex; align-items: center; justify-content: center; width: var(--wb-bare); height: var(--wb-key-h); color: var(--wb-faint); }
 .xo-hintkey { position: relative; display: flex; align-items: center; justify-content: center; }
