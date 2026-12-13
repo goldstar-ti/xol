@@ -81,8 +81,8 @@ describe('the incognito tint', () => {
 
 describe('keyboard reach', () => {
   // A control a pointer can use must be a button, or a keyboard cannot reach it. Exempt: the board (it has its own arrow keys), a drawing area (data-draw),
-  // a key on that board, and a card's z-order raise on any press, which is not a control.
-  const exempt = /xo-board|data-draw|"xo-key"|xo-widget/;
+  // a key on that board, a card's z-order raise on any press, which is not a control, and a card's title bar: its grip button is the keyboard form.
+  const exempt = /xo-board|data-draw|"xo-key"|xo-widget|wb-card-bar/;
   const bad = (code: string) => [...code.matchAll(/onPointerDown/g)].flatMap(m => {
     const before = code.slice(0, m.index), at = before.lastIndexOf('<'), tag = /^<([a-z][\w]*)/.exec(code.slice(at))?.[1];
     return tag && tag !== 'button' && !exempt.test(code.slice(at, m.index! + 400)) ? [tag] : [];

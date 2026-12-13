@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useDisplay } from '../src/lib/display';
-import { find, matches, SHORTCUTS } from '../src/lib/shortcuts';
+import { find, hooks, matches, SHORTCUTS } from '../src/lib/shortcuts';
 
 const mem = new Map<string, string>();
 beforeEach(() => { mem.clear(); (globalThis as any).localStorage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k) }; useDisplay.setState({ zoom: 1, text: 1 }); });
@@ -25,6 +25,13 @@ describe('shortcut table', () => {
     run('zoom-in'); run('zoom-in'); expect(useDisplay.getState().zoom).toBe(1.1);
     run('zoom-reset'); expect(useDisplay.getState().zoom).toBe(1);
     run('text-down'); expect(useDisplay.getState().text).toBe(0.95); run('text-reset'); expect(useDisplay.getState().text).toBe(1);
+  });
+  it('runs the tidy hook on r and the theme hook on t', () => {
+    const calls: string[] = [], was = { ...hooks };
+    hooks.tidy = () => calls.push('tidy'); hooks.theme = () => calls.push('theme');
+    for (const [code, id] of [['KeyR', 'tidy'], ['KeyT', 'theme']]) { const e = { code, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, target: { tagName: 'DIV' } }; expect(find(e)?.id).toBe(id); find(e)!.run(); }
+    Object.assign(hooks, was);
+    expect(calls).toEqual(['tidy', 'theme']);
   });
   it('keeps . and > apart by Shift', () => { expect(find({ code: 'Period', ctrlKey: false, metaKey: false, altKey: false, shiftKey: true })?.id).toBe('text-up'); });
   describe('in a text box or a dialog', () => {

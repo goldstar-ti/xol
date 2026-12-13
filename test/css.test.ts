@@ -51,7 +51,7 @@ describe('Workbench and app CSS', () => {
   // PJ: the default arrow everywhere except a text box (text), help and a resize edge. wb-base.css sets default once and the rest inherit it.
   it('sets only the cursors the display rule allows', () => {
     const app = [['src/app.css', readFileSync('src/app.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')] as const, ...files(/^(wb|app)-.*\.css$/)];
-    const bad = app.flatMap(([f, css]) => css.split('\n').flatMap((line, i) => [...line.matchAll(/cursor:\s*([^;}]+)/g)].filter(m => !/^(default|text|help|nwse-resize|row-resize)$/.test(m[1].trim())).map(m => `${f}:${i + 1} cursor: ${m[1].trim()}`)));
+    const bad = app.flatMap(([f, css]) => css.split('\n').flatMap((line, i) => [...line.matchAll(/cursor:\s*([^;}]+)/g)].filter(m => !/^(default|text|help|nwse-resize|nesw-resize|row-resize)$/.test(m[1].trim())).map(m => `${f}:${i + 1} cursor: ${m[1].trim()}`)));
     expect(bad).toEqual([]);
     expect(app.flatMap(([, css]) => [...css.matchAll(/cursor:\s*default/g)]).length).toBe(1);
   });

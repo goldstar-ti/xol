@@ -7,7 +7,7 @@ import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { Canvas } from './ui/Canvas';
 import { useConfirm } from './ui/Confirm';
-import { HeaderBar } from './ui/HeaderBar';
+import { HeaderBar, MODES } from './ui/HeaderBar';
 import { cards } from './ui/registry';
 
 export default function App() {
@@ -32,6 +32,7 @@ export default function App() {
     addEventListener('beforeunload', warn); return () => removeEventListener('beforeunload', warn);
   }, []);
   useEffect(listen, []);
+  useEffect(() => { hooks.theme = () => setMode(m => { const k = Object.keys(MODES); return k[(k.indexOf(m) + 1) % k.length]; }); }, []);
   useEffect(() => { hooks.save = () => { if (s.doc) save(s.doc.kind); }; });
 
   return <div className="xo-app" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); open(e.dataTransfer.files[0]); }}>

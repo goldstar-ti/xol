@@ -27,7 +27,8 @@ export function Phone({ layer, theme, settings, start = 'fit', bar, children }: 
       setRoom({ w: el.clientWidth - p(c, 'padding-left', 'padding-right') - p(b, 'border-left-width', 'border-right-width'), h: el.clientHeight - p(c, 'padding-top', 'padding-bottom') - p(b, 'border-top-width', 'border-bottom-width') });
     };
     read();
-    const ro = new ResizeObserver(read); ro.observe(el);
+    const pin = () => { el.scrollTop = el.scrollHeight; };   // a resized card keeps the docked keyboard in view; only scrollTop is set, so no resize loop
+    const ro = new ResizeObserver(() => { read(); pin(); }); ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
@@ -39,7 +40,7 @@ export function Phone({ layer, theme, settings, start = 'fit', bar, children }: 
     <div className="xo-selbar">
       {bar}
       <div className="wb-seg" role="group" aria-label="Fit and zoom">
-        {CHOICES.map(({ v, label, icon }) => <button key={label} title={label} aria-label={label} aria-pressed={v === mode} onClick={() => setMode(v)}>{icon ? <Icon id={`${icon}-icon`} /> : label}</button>)}
+        {CHOICES.map(({ v, label, icon }) => { const name = typeof v === 'number' ? `Zoom ${label}` : label; return <button key={label} title={name} aria-label={name} aria-pressed={v === mode} onClick={() => setMode(v)}>{icon ? <Icon id={`${icon}-icon`} /> : label}</button>; })}
       </div>
     </div>
     <div ref={view} className="xo-phone-view">

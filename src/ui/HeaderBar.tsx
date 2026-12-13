@@ -12,12 +12,12 @@ import { NameDialog } from './NameDialog';
 import { REGISTRY } from './registry';
 import { Shortcuts } from './Shortcuts';
 
-const MODES = { light: 'Light', 'colourful-light': 'Colourful light', dark: 'Dark', 'colourful-dark': 'Colourful dark' };
+export const MODES = { light: 'Light', 'colourful-light': 'Colourful light', dark: 'Dark', 'colourful-dark': 'Colourful dark' };
 type Props = { onOpen(): void; onSave(as: Doc['kind']): void; onSaveSession(): void; onRename(name: string): void; mode: string; setMode(m: string): void };
 const Sep = () => <span className="xo-sep" aria-hidden="true" />;
 
 export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMode }: Props) {
-  const s = useStore(), [naming, setNaming] = useState(false), [sheet, setSheet] = useState(false), { zoom, text, by, reset } = useDisplay(), { side, set } = useView(), { hidden, show, reset: rearrange } = useCanvas();
+  const s = useStore(), [naming, setNaming] = useState(false), [sheet, setSheet] = useState(false), { zoom, text, by, reset } = useDisplay(), { side, set } = useView(), { hidden, show } = useCanvas();
   const other = side === 'portrait' ? 'landscape' : 'portrait', away = REGISTRY.filter(e => s.doc && e.when(s.doc) && hidden.includes(e.id));
   const tool = (label: string, id: string, run: () => void, disabled = false, pressed?: boolean) =>
     <button className="wb-icon" title={label} aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={run}><Icon id={`${id}-icon`} /></button>;
@@ -43,7 +43,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
       {away.map(e => <button key={e.id} className="wb-btn" onClick={() => show(e.id)}><Icon id="eye-icon" />{e.title}</button>)}
     </div>}
     <div className="xo-bar">
-      {tool('Reset arrangement', 'arrange', rearrange, !s.doc)}
+      {tool('Reset arrangement: fit every card (r)', 'arrange', () => hooks.tidy(), !s.doc)}
       <Sep />
       {tool('Zoom out (,)', 'zoom-out', () => by('zoom', -1))}
       <button className="wb-btn" title="Zoom to 100% (m)" aria-label={`Zoom ${Math.round(zoom * 100)}%. Select to reset to 100%.`} onClick={() => reset('zoom')}>{Math.round(zoom * 100)}%</button>
@@ -57,7 +57,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
       <span className="xo-note">{DEVICES[side].W} dp wide</span>
       {tool(`Show ${other}`, 'rotate', () => set({ side: other }))}
       <Sep />
-      {Object.entries(MODES).map(([k, v]) => tool(v, `mode-${k}`, () => setMode(k), false, k === mode))}
+      {Object.entries(MODES).map(([k, v]) => tool(`${v} (t)`, `mode-${k}`, () => setMode(k), false, k === mode))}
       <Sep />
       <a className="wb-icon" href="https://wmkeyboard.pages.dev/" target="_blank" rel="noreferrer" title="Help" aria-label="Help"><Icon id="documentation-icon" /></a>
     </div>

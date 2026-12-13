@@ -11,6 +11,7 @@ export function layoutCheck(where, n) {
   for (const e of document.body.querySelectorAll('*')) {   // every pointer drag sets touch-action: none, which does not inherit; the board moves its keys by its own arrow keys, and a free-drawing surface (data-draw) has no keyboard form
     if (getComputedStyle(e).touchAction !== 'none' || e.closest('.xo-board, [data-draw]')) continue;
     n['drag handles']++;
+    if (e.matches('.wb-card-bar') && e.querySelector(':scope > button.xo-grab[aria-label]')) continue;   // a card's title bar drags; its grip button is the keyboard form
     if (e.tagName !== 'BUTTON' || !e.getAttribute('aria-label')) out.push(`${where}: ${name(e)} takes a pointer drag (touch-action: none) but is not a button with an aria-label, so the keyboard cannot use it`);
   }
   for (const e of document.body.querySelectorAll('*')) {
@@ -45,19 +46,19 @@ export async function settleCheck(where, n) {
   for (let i = 0; i < 40 && !document.querySelector('.xo-phone-view'); i++) await wait(50);
   const view = document.querySelector('.xo-phone-view'), widget = view?.closest('.xo-widget');
   if (!view || !widget) return kick.cancel(), [`${where}: no phone preview to check for flicker`];
-  const saved = [widget.style.width, widget.style.height], zooms = [...view.previousElementSibling.querySelectorAll('button[aria-pressed]')];
+  const saved = [widget.style.width, widget.style.height], zooms = [...view.previousElementSibling.querySelectorAll('[role=group][aria-label="Fit and zoom"] button[aria-pressed]')];
   for (const [label, w, h] of [['saved size', ...saved], ['small size', '240px', '260px'], ['medium size', '520px', '620px']]) {
     widget.style.width = w; widget.style.height = h; await wait(600);
     for (const b of zooms) {
       b.click(); await wait(300);
-      const sizes = [], c = getComputedStyle(view), fits = !/^Zoom/.test(b.textContent), room = () => view.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+      const sizes = [], c = getComputedStyle(view), name = b.getAttribute('aria-label'), fits = !/^Zoom/.test(name), room = () => view.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
       for (let same = 0, t = performance.now(); same < 8 && performance.now() - t < 8000;) {   // settled = 8 identical frames in a row; a resize loop changes every frame, a slow runner only lags
         await new Promise(requestAnimationFrame); const r = view.querySelector('.xo-phone').getBoundingClientRect(), s = `${r.width.toFixed(1)}x${r.height.toFixed(1)}`;
         same = s === sizes.at(-1) ? same + 1 : 1; sizes.push(s); if (sizes.length > 8) sizes.shift();
       }
       n['settle samples'] += sizes.length;
-      if (new Set(sizes).size > 1) out.push(`${where}: preview flickers in "${b.textContent}" at the ${label}: ${[...new Set(sizes)].join(', ')}`);
-      if (fits && parseFloat(sizes[0]) > room() + 0.5) out.push(`${where}: "${b.textContent}" frame is ${sizes[0].split('x')[0]}px wide in ${room()}px of room at the ${label}, so a scrollbar can start a resize loop (view ${view.clientWidth}x${view.clientHeight}, widget ${widget.style.width} ${widget.offsetWidth}x${widget.offsetHeight})`);
+      if (new Set(sizes).size > 1) out.push(`${where}: preview flickers in "${name}" at the ${label}: ${[...new Set(sizes)].join(', ')}`);
+      if (fits && parseFloat(sizes[0]) > room() + 0.5) out.push(`${where}: "${name}" frame is ${sizes[0].split('x')[0]}px wide in ${room()}px of room at the ${label}, so a scrollbar can start a resize loop (view ${view.clientWidth}x${view.clientHeight}, widget ${widget.style.width} ${widget.offsetWidth}x${widget.offsetHeight})`);
     }
   }
   widget.style.width = saved[0]; widget.style.height = saved[1]; zooms[0].click(); kick.cancel();
