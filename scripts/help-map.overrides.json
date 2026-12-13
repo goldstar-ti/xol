@@ -1,0 +1,7 @@
+{
+  "advanced_open": { "cls": "internal", "reason": "SettingsRepository.kt:27778 remembers which settings fold is open or closed; the settings app writes it on its own." },
+  "ai_mcp_auth": { "cls": "credential", "reason": "core/tools McpServers.kt:97-101: McpAuthState holds each server's sign-in token." },
+  "ai_mcp_headers": { "cls": "credential", "reason": "core/tools McpServers.kt:44: a header sent with every request, such as Authorization: Bearer or an API key." },
+  "ai_provider_headers": { "cls": "credential", "reason": "Decoded by McpServerCodec.decodeHeaders (SettingsRepository.kt:18863), the same Authorization or API key headers." },
+  "voice_server_key_by_lang": { "cls": "credential", "reason": "SettingsRepository.kt:13479 stores only the per-language API keys as {lang: key}." }
+}

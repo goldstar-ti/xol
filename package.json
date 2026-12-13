@@ -13,7 +13,8 @@
     "fixtures": "node scripts/make-fixtures.mjs",
     "audit": "node scripts/audit-css.mjs",
     "e2e": "npm run build && playwright test",
-    "manual": "node scripts/manual-sync.mjs"
+    "manual": "node scripts/manual-sync.mjs",
+    "help-map": "node scripts/help-map.mjs"
   },
   "dependencies": {
     "immer": "^11.2.14",
