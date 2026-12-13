@@ -1,5 +1,5 @@
 /* The wizard stage: a dialog that fills the window. Tokens only. */
-.xo-wiz { --wb-dialog-w: 100vw; --wb-wiz-side-w: 420px; --wb-wiz-col: 720px; height: calc(100dvh / var(--wb-zoom, 1) - var(--wb-gap) * 2); }
+.xo-wiz { --wb-dialog-w: 100vw; --wb-wiz-side-w: 420px; --wb-wiz-col: 720px; --wb-wiz-key-w: 168px; --wb-wiz-key-h: 140px; --wb-wiz-key-fs: 44px; --wb-wiz-card: 320px; height: calc(100dvh / var(--wb-zoom, 1) - var(--wb-gap) * 2); }
 .xo-wiz > div { height: 100%; }
 .xo-wiz-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-pad-s); }
 .xo-wiz-top h2 { font: 700 var(--wb-fs-title) var(--wb-sans); margin-right: auto; }
@@ -16,3 +16,17 @@
 .xo-wiz-changes ul { display: flex; flex-direction: column; gap: var(--wb-gap-xs); }
 .xo-wiz h3, .xo-wiz h4 { font: 700 var(--wb-fs-title) var(--wb-sans); }
 .xo-wiz-fields, .xo-wiz-presets { max-width: var(--wb-wiz-col); }
+/* Set up a key: the key drawn large, side by side explanations, the pick lists and the board for choosing keys. */
+.xo-wiz-big { --wb-key-w: var(--wb-wiz-key-w); --wb-key-h: var(--wb-wiz-key-h); --wb-fs-key: var(--wb-wiz-key-fs); display: flex; flex-direction: column; gap: var(--wb-gap-l); }
+.xo-wiz-big .wb-stage { height: calc(var(--wb-wiz-key-h) * 1.5); }
+.xo-wiz-big .xo-flick { grid-template-columns: repeat(3, var(--wb-wiz-key-w)); justify-content: start; }
+.xo-wiz-big .xo-flick > .wb-input { width: 100%; box-sizing: border-box; }
+.xo-wiz-faces, .xo-wiz-cards, .xo-wiz-pick { display: flex; flex-wrap: wrap; gap: var(--wb-gap); }
+.xo-wiz-face { display: flex; flex-direction: column; align-items: flex-start; gap: var(--wb-pad-s); }
+.xo-wiz-face > .wb-key { display: flex; align-items: center; justify-content: center; }
+.xo-wiz-card { display: flex; flex: 1 1 var(--wb-wiz-card); flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-card); padding: var(--wb-pad); border: var(--wb-rule-w) solid var(--wb-rule); border-radius: var(--wb-radius); }
+.xo-wiz-card[data-on] { border-color: var(--wb-accent-deep); }
+.xo-wiz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--wb-wiz-card), 1fr)); gap: var(--wb-gap-xs); }
+.xo-wiz-board { display: flex; overflow: auto; padding: var(--wb-pad); }
+.xo-wiz-modes { display: flex; flex-direction: column; gap: var(--wb-pad-s); }
+.xo-wiz-json { overflow: auto; max-height: calc(var(--wb-wiz-key-h) * 3); padding: var(--wb-pad-s); border-radius: var(--wb-radius-s); background: var(--wb-input); }

@@ -40,12 +40,13 @@ describe('wizard run', () => {
     run().cancel();
   });
   it('Cancel after edits in two steps restores the document and history exactly', () => {
+    st().set({ sel: ['0:1'] });
     const doc = st().doc, past = st().past;
     goal('both');
     put('long_press_delay', 300); run().next(); put('key_height', 70); run().next();
     expect(run().dirty()).toBe(true);
     run().cancel();
-    expect(st().doc).toEqual(doc); expect(st().past).toBe(past); expect(st().future).toEqual([]); expect(run().wizard).toBeNull(); expect(st().group).toBe(false);
+    expect(st().doc).toEqual(doc); expect(st().past).toBe(past); expect(st().future).toEqual([]); expect(run().wizard).toBeNull(); expect(st().group).toBe(false); expect(st().sel).toEqual(['0:1']);
   });
   it('makes one undo step per step that changed something', () => {
     const before = st().past.length;

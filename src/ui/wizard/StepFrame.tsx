@@ -7,6 +7,12 @@ import { useStore } from '../../lib/store';
 import type { Step, Wizard } from '../../lib/wizard';
 import { Field } from '../Field';
 import { HelpEntry } from '../help/HelpEntry';
+import { ActionStep } from './key/ActionStep';
+import { FlickStep } from './key/FlickStep';
+import { LookStep } from './key/LookStep';
+import { PressKinds } from './key/PressKinds';
+import { Spread } from './key/Spread';
+import { WhatItTypes } from './key/WhatItTypes';
 import { atOf, Presets } from './Presets';
 
 function FieldsStage({ step }: { step: Step }) {
@@ -14,7 +20,8 @@ function FieldsStage({ step }: { step: Step }) {
   return <div className="xo-wiz-fields">{step.fields.map(f =>
     <Field key={f} f={fieldOf(f)} value={read(s.doc!, f, at).value} onChange={v => s.edit(d => write(d, f, v, atOf(d, s.themeId)))} row />)}</div>;
 }
-const STAGES: Record<string, (p: { step: Step }) => ReactNode> = { fields: FieldsStage };
+const STAGES: Record<string, (p: { step: Step }) => ReactNode> = { fields: FieldsStage, typing: WhatItTypes, presses: PressKinds, flick: FlickStep, action: ActionStep, look: LookStep, spread: Spread };
+export const STAGE_IDS = Object.keys(STAGES);
 
 export function StepFrame({ wizard, step }: { wizard: Wizard; step: Step }) {
   const s = useStore(), Stage = STAGES[step.stage] ?? FieldsStage;

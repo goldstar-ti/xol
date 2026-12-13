@@ -3,7 +3,7 @@ import { diff, type Change } from './io';
 import type { Doc } from './types';
 
 export type Start = { name: string; values: Record<string, unknown> };
-export type Step = { id: string; title: string; help: string[]; fields: string[]; stage: string; starts?: Start[]; skip?(doc: Doc): boolean };
+export type Step = { id: string; title: string; help: string[]; fields: string[]; stage: string; last?: boolean; starts?: Start[]; skip?(doc: Doc): boolean };
 export type Goal = { id: string; text: string; steps: string[] };
 export type TourStop = { target: string; text: string };
 export type Wizard = { id: string; title: string; goals: Goal[]; steps: Step[]; tour?: TourStop[] };
