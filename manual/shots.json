@@ -1,0 +1,3264 @@
+{
+  "shots": [
+    {
+      "id": "accessibility/color-vision-live",
+      "page": "accessibility/overview",
+      "caption": "The Deutan colour vision filter applied to a keyboard theme.",
+      "files": {
+        "light": "accessibility/color-vision-live.light.webp",
+        "dark": "accessibility/color-vision-live.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "accessibility/gestures-service-required",
+      "page": "accessibility/overview",
+      "caption": "The extra row that appears when TalkBack support is set to Gestures, before the service is granted.",
+      "files": {
+        "light": "accessibility/gestures-service-required.light.webp",
+        "dark": "accessibility/gestures-service-required.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "accessibility/high-contrast-live",
+      "page": "accessibility/overview",
+      "caption": "High contrast keys turned on: a flat board with maximum-contrast labels.",
+      "files": {
+        "light": "accessibility/high-contrast-live.light.webp",
+        "dark": "accessibility/high-contrast-live.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "accessibility/screen-reader-modes",
+      "page": "accessibility/overview",
+      "caption": "TalkBack support set to Gestures, with the four modes shown in the picker.",
+      "files": {
+        "light": "accessibility/screen-reader-modes.light.webp",
+        "dark": "accessibility/screen-reader-modes.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "accessibility/touch-group",
+      "page": "accessibility/overview",
+      "caption": "The Touch group: ignore repeated presses and long-press delay.",
+      "files": {
+        "light": "accessibility/touch-group.light.webp",
+        "dark": "accessibility/touch-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "accessibility/vision-group",
+      "page": "accessibility/overview",
+      "caption": "The Vision group at the top of the Accessibility screen.",
+      "files": {
+        "light": "accessibility/vision-group.light.webp",
+        "dark": "accessibility/vision-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "addons/addons-home",
+      "page": "addons/overview",
+      "caption": "The Addons screen: repositories you've added, plus everything you've installed from them.",
+      "files": {
+        "light": "addons/addons-home.light.webp",
+        "dark": "addons/addons-home.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "addons/apply-prompt",
+      "page": "addons/installing",
+      "caption": "The prompt after a first install, offering to switch to what you just installed.",
+      "files": {
+        "light": "addons/apply-prompt.light.webp",
+        "dark": "addons/apply-prompt.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "addons/import-from-link-confirm",
+      "page": "addons/from-a-link",
+      "caption": "Sharing a GitHub link into WM Keyboard. The dialog names the host it will ask before it asks anything.",
+      "files": {
+        "light": "addons/import-from-link-confirm.light.webp",
+        "dark": "addons/import-from-link-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "addons/plugin-trust-preview",
+      "page": "addons/overview",
+      "caption": "A plugin's detail page shows what it can do before you install it — this is the one addon type that isn't pure data.",
+      "files": {
+        "light": "addons/plugin-trust-preview.light.webp",
+        "dark": "addons/plugin-trust-preview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "addons/repo-catalogue-grid",
+      "page": "addons/installing",
+      "caption": "A repository's catalogue: search, type filters, and a two-column grid of addon cards.",
+      "files": {
+        "light": "addons/repo-catalogue-grid.light.webp",
+        "dark": "addons/repo-catalogue-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "development/diagnostics-screen",
+      "page": "development/testing",
+      "caption": "Settings → About → Diagnostics: filterable app log, crash records, and a one-tap report export.",
+      "files": {
+        "light": "development/diagnostics-screen.light.webp",
+        "dark": "development/diagnostics-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/emoji-row-own",
+      "page": "emoji/customization",
+      "caption": "The emoji row in Own row mode, above the key rows.",
+      "files": {
+        "light": "emoji/emoji-row-own.light.webp",
+        "dark": "emoji/emoji-row-own.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/gif-long-press",
+      "page": "emoji/gifs",
+      "caption": "Long-press menu over a GIF result: Copy and Report.",
+      "files": {
+        "light": "emoji/gif-long-press.light.webp",
+        "dark": "emoji/gif-long-press.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/gif-no-rich-media",
+      "page": "emoji/gifs",
+      "caption": "A field that can't accept images — the panel dims and shows the standing notice.",
+      "files": {
+        "light": "emoji/gif-no-rich-media.light.webp",
+        "dark": "emoji/gif-no-rich-media.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/gif-panel-trending",
+      "page": "emoji/gifs",
+      "caption": "The GIF panel, showing trending results on open.",
+      "files": {
+        "light": "emoji/gif-panel-trending.light.webp",
+        "dark": "emoji/gif-panel-trending.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/inline-colon-search",
+      "page": "emoji/customization",
+      "caption": "Typing a colon turns the suggestion strip into emoji search results.",
+      "files": {
+        "light": "emoji/inline-colon-search.light.webp",
+        "dark": "emoji/inline-colon-search.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/kaomoji-tab",
+      "page": "emoji/kaomoji",
+      "caption": "The emoji panel's Kaomoji tab, grouped by mood.",
+      "files": {
+        "light": "emoji/kaomoji-tab.light.webp",
+        "dark": "emoji/kaomoji-tab.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/keyword-packs",
+      "page": "emoji/customization",
+      "caption": "The Emoji keywords screen, with per-language download and delete controls.",
+      "files": {
+        "light": "emoji/keyword-packs.light.webp",
+        "dark": "emoji/keyword-packs.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/settings-overview",
+      "page": "emoji/customization",
+      "caption": "The Emoji settings screen, with the live font preview row.",
+      "files": {
+        "light": "emoji/settings-overview.light.webp",
+        "dark": "emoji/settings-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/sticker-long-press-save",
+      "page": "emoji/stickers",
+      "caption": "Long-press menu over a Klipy result: save to a pack, copy, or report.",
+      "files": {
+        "light": "emoji/sticker-long-press-save.light.webp",
+        "dark": "emoji/sticker-long-press-save.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/sticker-pack-manage",
+      "page": "emoji/stickers",
+      "caption": "A sticker pack's management screen, with reorder and export controls.",
+      "files": {
+        "light": "emoji/sticker-pack-manage.light.webp",
+        "dark": "emoji/sticker-pack-manage.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/sticker-panel-unsupported-field",
+      "page": "emoji/stickers",
+      "caption": "The standing notice a field that can't take images shows, with results dimmed underneath.",
+      "files": {
+        "light": "emoji/sticker-panel-unsupported-field.light.webp",
+        "dark": "emoji/sticker-panel-unsupported-field.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "emoji/word-suggestions",
+      "page": "emoji/customization",
+      "caption": "Emoji suggestions appended to the strip after typing a whole word.",
+      "files": {
+        "light": "emoji/word-suggestions.light.webp",
+        "dark": "emoji/word-suggestions.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/add-language-search",
+      "page": "languages/overview",
+      "caption": "Add language: search matches endonym, English name, id, and locale.",
+      "files": {
+        "light": "languages/add-language-search.light.webp",
+        "dark": "languages/add-language-search.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/ambiguous-t9-field",
+      "page": "languages/ambiguous",
+      "caption": "The T9 keypad: eight letter keys, each carrying three or four letters.",
+      "files": {
+        "light": "languages/ambiguous-t9-field.light.webp",
+        "dark": "languages/ambiguous-t9-field.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/avro-lenient-spelling",
+      "page": "languages/bengali",
+      "caption": "Avro phonetic typing: \"ami valo asi\" commits as আমি ভালো আছি.",
+      "files": {
+        "light": "languages/avro-lenient-spelling.light.webp",
+        "dark": "languages/avro-lenient-spelling.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/bengali-language-screen",
+      "page": "languages/bengali",
+      "caption": "Bengali's language screen: layout toggles, numeral system, and dictionary/emoji status.",
+      "files": {
+        "light": "languages/bengali-language-screen.light.webp",
+        "dark": "languages/bengali-language-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/cjk-candidate-grid-expanded",
+      "page": "languages/cjk",
+      "caption": "The expanded candidate grid: every ranked candidate, wrapped to fit, covering the key rows while it's open.",
+      "files": {
+        "light": "languages/cjk-candidate-grid-expanded.light.webp",
+        "dark": "languages/cjk-candidate-grid-expanded.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/cjk-cangjie-keys",
+      "page": "languages/cjk",
+      "caption": "Cangjie: radical keys build a shape code; the strip fills in once the code is complete.",
+      "files": {
+        "light": "languages/cjk-cangjie-keys.light.webp",
+        "dark": "languages/cjk-cangjie-keys.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/cjk-japanese-flick",
+      "page": "languages/cjk",
+      "caption": "Japanese Flick: kana glyphs sit on the keys themselves, with directional flicks for the rest of the row.",
+      "files": {
+        "light": "languages/cjk-japanese-flick.light.webp",
+        "dark": "languages/cjk-japanese-flick.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/cjk-pinyin-candidate-strip",
+      "page": "languages/cjk",
+      "caption": "Chinese Pinyin: the candidate strip replaces the usual word-suggestion row while you're composing a reading.",
+      "files": {
+        "light": "languages/cjk-pinyin-candidate-strip.light.webp",
+        "dark": "languages/cjk-pinyin-candidate-strip.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/conjunct-backspace-toggle",
+      "page": "languages/bengali",
+      "caption": "Conjunct-aware backspace, under Languages → Complex scripts. Off by default.",
+      "files": {
+        "light": "languages/conjunct-backspace-toggle.light.webp",
+        "dark": "languages/conjunct-backspace-toggle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/dictionary-download-progress",
+      "page": "languages/dictionaries",
+      "caption": "A dictionary mid-download, with the indeterminate progress bar and cancel action.",
+      "files": {
+        "light": "languages/dictionary-download-progress.light.webp",
+        "dark": "languages/dictionary-download-progress.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/dictionary-download-row",
+      "page": "languages/dictionaries",
+      "caption": "A language's Dictionary section: the built-in note, a size tier, and the Download button.",
+      "files": {
+        "light": "languages/dictionary-download-row.light.webp",
+        "dark": "languages/dictionary-download-row.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/download-language-data-prompt",
+      "page": "languages/downloads",
+      "caption": "Download language data? The prompt shown as you add a language, with the rough size on it.",
+      "files": {
+        "light": "languages/download-language-data-prompt.light.webp",
+        "dark": "languages/download-language-data-prompt.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/fancy-text-bold-field",
+      "page": "languages/fancy-text",
+      "caption": "The Bold style active in a text field: typing hello commits 𝐡𝐞𝐥𝐥𝐨 directly.",
+      "files": {
+        "light": "languages/fancy-text-bold-field.light.webp",
+        "dark": "languages/fancy-text-bold-field.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/globe-key-toggle",
+      "page": "languages/switching",
+      "caption": "Layout & size → Bottom-row keys: turning off Emoji key instead of 🌐 restores the language-switch key.",
+      "files": {
+        "light": "languages/globe-key-toggle.light.webp",
+        "dark": "languages/globe-key-toggle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/key-edit-sheet",
+      "page": "languages/custom-layouts",
+      "caption": "The key edit sheet — label, output, action, width, and long-press alternates.",
+      "files": {
+        "light": "languages/key-edit-sheet.light.webp",
+        "dark": "languages/key-edit-sheet.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/key-layouts-gallery",
+      "page": "languages/custom-layouts",
+      "caption": "The Key layouts screen: your own layouts, the shipped set, and an import row.",
+      "files": {
+        "light": "languages/key-layouts-gallery.light.webp",
+        "dark": "languages/key-layouts-gallery.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/language-detail-screen",
+      "page": "languages/overview",
+      "caption": "A language's own screen: layout toggles, numeral system, and other enabled languages to suggest from.",
+      "files": {
+        "light": "languages/language-detail-screen.light.webp",
+        "dark": "languages/language-detail-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/languages-screen-order",
+      "page": "languages/switching",
+      "caption": "The Languages screen: Your languages, Add language, and Switch order.",
+      "files": {
+        "light": "languages/languages-screen-order.light.webp",
+        "dark": "languages/languages-screen-order.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/layout-editor-grid",
+      "page": "languages/custom-layouts",
+      "caption": "The visual layout editor, showing the Letters layer with a key selected.",
+      "files": {
+        "light": "languages/layout-editor-grid.light.webp",
+        "dark": "languages/layout-editor-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/layout-json-editor",
+      "page": "languages/custom-layouts",
+      "caption": "The raw JSON editor, with syntax highlighting and an Apply button.",
+      "files": {
+        "light": "languages/layout-json-editor.light.webp",
+        "dark": "languages/layout-json-editor.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/list-overview",
+      "page": "languages/overview",
+      "caption": "The Languages screen: your enabled languages, plus Add language to search the full catalogue.",
+      "files": {
+        "light": "languages/list-overview.light.webp",
+        "dark": "languages/list-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/list-per-app-and-switcher",
+      "page": "languages/overview",
+      "caption": "Further down the Languages screen: per-app language memory and the Android system switcher toggle.",
+      "files": {
+        "light": "languages/list-per-app-and-switcher.light.webp",
+        "dark": "languages/list-per-app-and-switcher.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/notation-add-language-search",
+      "page": "languages/notation",
+      "caption": "Add language: searching \"morse\" finds Morse code in the full catalogue.",
+      "files": {
+        "light": "languages/notation-add-language-search.light.webp",
+        "dark": "languages/notation-add-language-search.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/notation-braille-chord",
+      "page": "languages/notation",
+      "caption": "Braille active: chording dots 1 and 4 together commits the letter c.",
+      "files": {
+        "light": "languages/notation-braille-chord.light.webp",
+        "dark": "languages/notation-braille-chord.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/notation-morse-strip",
+      "page": "languages/notation",
+      "caption": "Typing morse: the strip shows the sequence so far and, live, the letter it currently spells.",
+      "files": {
+        "light": "languages/notation-morse-strip.light.webp",
+        "dark": "languages/notation-morse-strip.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/notation-music-field",
+      "page": "languages/notation",
+      "caption": "Musical notation active in a text field: note durations, rests, and clefs on the key grid.",
+      "files": {
+        "light": "languages/notation-music-field.light.webp",
+        "dark": "languages/notation-music-field.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/probhat-key-grid",
+      "page": "languages/bengali",
+      "caption": "প্রভাত (Probhat) active: Bengali letters typed directly, no phonetic conversion.",
+      "files": {
+        "light": "languages/probhat-key-grid.light.webp",
+        "dark": "languages/probhat-key-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/spacebar-language-preview",
+      "page": "languages/switching",
+      "caption": "Mid-swipe: the language preview shows every enabled layout, current selection highlighted.",
+      "files": {
+        "light": "languages/spacebar-language-preview.light.webp",
+        "dark": "languages/spacebar-language-preview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/spacebar-resting-label",
+      "page": "languages/switching",
+      "caption": "The resting spacebar shows the current language's name, with switch-direction arrows on either side.",
+      "files": {
+        "light": "languages/spacebar-resting-label.light.webp",
+        "dark": "languages/spacebar-resting-label.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "languages/system-switcher-toggle",
+      "page": "languages/switching",
+      "caption": "Languages → System language switcher: register every enabled layout as an Android input-method subtype.",
+      "files": {
+        "light": "languages/system-switcher-toggle.light.webp",
+        "dark": "languages/system-switcher-toggle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/ai-ollama-plain-http",
+      "page": "privacy/network",
+      "caption": "AI tool settings: a self-hosted Ollama or LM Studio server address, with the plain-HTTP disclosure below it.",
+      "files": {
+        "light": "privacy/ai-ollama-plain-http.light.webp",
+        "dark": "privacy/ai-ollama-plain-http.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/backup-import-confirm",
+      "page": "privacy/backup",
+      "caption": "The import confirmation, listing what a backup file contains before anything is applied.",
+      "files": {
+        "light": "privacy/backup-import-confirm.light.webp",
+        "dark": "privacy/backup-import-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/backup-restore-screen",
+      "page": "privacy/backup",
+      "caption": "Backup & restore: pick what to include, then export or import a file.",
+      "files": {
+        "light": "privacy/backup-restore-screen.light.webp",
+        "dark": "privacy/backup-restore-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/clear-learned-words-button",
+      "page": "privacy/data",
+      "caption": "Clear learned words, under Privacy → Your data.",
+      "files": {
+        "light": "privacy/clear-learned-words-button.light.webp",
+        "dark": "privacy/clear-learned-words-button.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/clipboard-settings-passwords",
+      "page": "privacy/incognito",
+      "caption": "Passwords & codes: sensitive-clip handling and the paste-time purge, both on by default.",
+      "files": {
+        "light": "privacy/clipboard-settings-passwords.light.webp",
+        "dark": "privacy/clipboard-settings-passwords.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/incognito-toolbar-badge",
+      "page": "privacy/incognito",
+      "caption": "The incognito badge next to the toolbar, and the toolbox tool that turns it on.",
+      "files": {
+        "light": "privacy/incognito-toolbar-badge.light.webp",
+        "dark": "privacy/incognito-toolbar-badge.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/network-activity-screen",
+      "page": "privacy/network-activity",
+      "caption": "Network activity: the live line, today's totals with the chart split by feature, and the By feature and Servers contacted cards.",
+      "files": {
+        "light": "privacy/network-activity-screen.light.webp",
+        "dark": "privacy/network-activity-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/on-device-learning-toggles",
+      "page": "privacy/data",
+      "caption": "The Privacy screen: on-device learning toggles above, the Clear learned words button below.",
+      "files": {
+        "light": "privacy/on-device-learning-toggles.light.webp",
+        "dark": "privacy/on-device-learning-toggles.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/privacy-screen-groups",
+      "page": "privacy/overview",
+      "caption": "The Privacy screen: On-device learning, Android backup, and Your data groups.",
+      "files": {
+        "light": "privacy/privacy-screen-groups.light.webp",
+        "dark": "privacy/privacy-screen-groups.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/secure-field-no-suggestions",
+      "page": "privacy/incognito",
+      "caption": "A password field: no suggestion strip, no smart chips.",
+      "files": {
+        "light": "privacy/secure-field-no-suggestions.light.webp",
+        "dark": "privacy/secure-field-no-suggestions.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/smart-chips-currency-toggle",
+      "page": "privacy/overview",
+      "caption": "Convert currencies, on by default under Smart chips — the one smart chip that reaches the network.",
+      "files": {
+        "light": "privacy/smart-chips-currency-toggle.light.webp",
+        "dark": "privacy/smart-chips-currency-toggle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "privacy/tools-enabled-switches",
+      "page": "privacy/network",
+      "caption": "The Tools screen: every tool has its own Enabled switch, on by default.",
+      "files": {
+        "light": "privacy/tools-enabled-switches.light.webp",
+        "dark": "privacy/tools-enabled-switches.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/addon-link-prefilled-repo",
+      "page": "reference/deep-links",
+      "caption": "Following a wmkeyboard://repo?url=… link pre-fills the add-repository dialog — nothing is fetched until you tap Add.",
+      "files": {
+        "light": "reference/addon-link-prefilled-repo.light.webp",
+        "dark": "reference/addon-link-prefilled-repo.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/file-import-dialog",
+      "page": "reference/deep-links",
+      "caption": "The one-time confirm dialog shown before any file import goes through.",
+      "files": {
+        "light": "reference/file-import-dialog.light.webp",
+        "dark": "reference/file-import-dialog.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/gestures-typing-screen",
+      "page": "reference/gestures",
+      "caption": "The Gestures group on the Typing settings screen — home to most of the spacebar and backspace gestures below.",
+      "files": {
+        "light": "reference/gestures-typing-screen.light.webp",
+        "dark": "reference/gestures-typing-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/import-file-confirm-dialog",
+      "page": "reference/file-formats",
+      "caption": "Opening a WM Keyboard file from a file manager: one confirm dialog, then the import.",
+      "files": {
+        "light": "reference/import-file-confirm-dialog.light.webp",
+        "dark": "reference/import-file-confirm-dialog.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/plugin-import-gate",
+      "page": "reference/deep-links",
+      "caption": "Opening a plugin file while the Plugins subsystem is off — nothing installs or runs.",
+      "files": {
+        "light": "reference/plugin-import-gate.light.webp",
+        "dark": "reference/plugin-import-gate.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings-deep-link-destination",
+      "page": "reference/deep-links",
+      "caption": "A settings screen reached from a launcher shortcut — this one opened straight to Themes.",
+      "files": {
+        "light": "reference/settings-deep-link-destination.light.webp",
+        "dark": "reference/settings-deep-link-destination.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/about-screen",
+      "page": "reference/settings/about",
+      "caption": "The About screen: Share, App, Documentation, Third party, and Word lists groups.",
+      "files": {
+        "light": "reference/settings/about-screen.light.webp",
+        "dark": "reference/settings/about-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/accessibility-color-vision-picker",
+      "page": "reference/settings/accessibility",
+      "caption": "Colour vision set to Deutan, with the five filter options shown in the picker.",
+      "files": {
+        "light": "reference/settings/accessibility-color-vision-picker.light.webp",
+        "dark": "reference/settings/accessibility-color-vision-picker.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/accessibility-screen-reader-group",
+      "page": "reference/settings/accessibility",
+      "caption": "TalkBack support set to Gestures, with the Keyboard gestures service row asking to be granted.",
+      "files": {
+        "light": "reference/settings/accessibility-screen-reader-group.light.webp",
+        "dark": "reference/settings/accessibility-screen-reader-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/accessibility-touch-group",
+      "page": "reference/settings/accessibility",
+      "caption": "The Touch group: ignore repeated presses and long-press delay.",
+      "files": {
+        "light": "reference/settings/accessibility-touch-group.light.webp",
+        "dark": "reference/settings/accessibility-touch-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/accessibility-vision-group",
+      "page": "reference/settings/accessibility",
+      "caption": "The Vision group at the top of the Accessibility screen.",
+      "files": {
+        "light": "reference/settings/accessibility-vision-group.light.webp",
+        "dark": "reference/settings/accessibility-vision-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/add-language-screen",
+      "page": "reference/settings/languages",
+      "caption": "Add language: search matches endonym, English name, id, and locale tag.",
+      "files": {
+        "light": "reference/settings/add-language-screen.light.webp",
+        "dark": "reference/settings/add-language-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/addon-detail-page",
+      "page": "reference/settings/addons",
+      "caption": "An addon's detail page: previews, description, licence, and the install action.",
+      "files": {
+        "light": "reference/settings/addon-detail-page.light.webp",
+        "dark": "reference/settings/addon-detail-page.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/addons-home",
+      "page": "reference/settings/addons",
+      "caption": "The Addons screen: repositories you've added, plus everything installed from them.",
+      "files": {
+        "light": "reference/settings/addons-home.light.webp",
+        "dark": "reference/settings/addons-home.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/app-lock-screen",
+      "page": "reference/settings/app-lock",
+      "caption": "The App lock screen: the master switch, then the screens, the delete buttons and the behaviour groups.",
+      "files": {
+        "light": "reference/settings/app-lock-screen.light.webp",
+        "dark": "reference/settings/app-lock-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/appearance-keys",
+      "page": "reference/settings/appearance",
+      "caption": "The Keys sliders — corner radius, label size, and hint size.",
+      "files": {
+        "light": "reference/settings/appearance-keys.light.webp",
+        "dark": "reference/settings/appearance-keys.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/appearance-overview",
+      "page": "reference/settings/appearance",
+      "caption": "The Appearance settings screen, showing Style, Keys, and Toolbar.",
+      "files": {
+        "light": "reference/settings/appearance-overview.light.webp",
+        "dark": "reference/settings/appearance-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/appearance-toolbar",
+      "page": "reference/settings/appearance",
+      "caption": "The Toolbar group, with the confirmation dialog for turning the toolbar off.",
+      "files": {
+        "light": "reference/settings/appearance-toolbar.light.webp",
+        "dark": "reference/settings/appearance-toolbar.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/backup-import-confirm",
+      "page": "reference/settings/backup",
+      "caption": "The import confirmation dialog, listing what a backup file contains before anything is applied.",
+      "files": {
+        "light": "reference/settings/backup-import-confirm.light.webp",
+        "dark": "reference/settings/backup-import-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/backup-screen",
+      "page": "reference/settings/backup",
+      "caption": "The Backup & restore screen: what to include, plus the export and import buttons.",
+      "files": {
+        "light": "reference/settings/backup-screen.light.webp",
+        "dark": "reference/settings/backup-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/cjk-options-chinese",
+      "page": "reference/settings/languages",
+      "caption": "Chinese options: the conversion-dictionary packs, Traditional characters, Fuzzy Pinyin, and Double Pinyin.",
+      "files": {
+        "light": "reference/settings/cjk-options-chinese.light.webp",
+        "dark": "reference/settings/cjk-options-chinese.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/diagnostics-screen",
+      "page": "reference/settings/about",
+      "caption": "Diagnostics: report actions, the app log with its filter and level chips, and Clear app log at the bottom.",
+      "files": {
+        "light": "reference/settings/diagnostics-screen.light.webp",
+        "dark": "reference/settings/diagnostics-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/dictionary-blacklist",
+      "page": "reference/settings/dictionaries",
+      "caption": "The Suggestion blacklist editor, empty until you add a word.",
+      "files": {
+        "light": "reference/settings/dictionary-blacklist.light.webp",
+        "dark": "reference/settings/dictionary-blacklist.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/dictionary-custom",
+      "page": "reference/settings/dictionaries",
+      "caption": "Custom dictionaries, grouped by language, with Import and From URL actions.",
+      "files": {
+        "light": "reference/settings/dictionary-custom.light.webp",
+        "dark": "reference/settings/dictionary-custom.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/dictionary-emoji-keywords",
+      "page": "reference/settings/dictionaries",
+      "caption": "Emoji keywords: the Downloads toggle, a bundled-catalog row, and an imported pack for one language.",
+      "files": {
+        "light": "reference/settings/dictionary-emoji-keywords.light.webp",
+        "dark": "reference/settings/dictionary-emoji-keywords.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/dictionary-personal",
+      "page": "reference/settings/dictionaries",
+      "caption": "The Personal dictionary screen: learned and manually-added words, most-used first.",
+      "files": {
+        "light": "reference/settings/dictionary-personal.light.webp",
+        "dark": "reference/settings/dictionary-personal.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/emoji-categories-screen",
+      "page": "reference/settings/emoji",
+      "caption": "The Emoji categories screen: drag to reorder a tab, press the eye to hide one.",
+      "files": {
+        "light": "reference/settings/emoji-categories-screen.light.webp",
+        "dark": "reference/settings/emoji-categories-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/emoji-keywords-screen",
+      "page": "reference/settings/emoji",
+      "caption": "The Emoji keywords screen, with per-language download and import controls.",
+      "files": {
+        "light": "reference/settings/emoji-keywords-screen.light.webp",
+        "dark": "reference/settings/emoji-keywords-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/emoji-overview",
+      "page": "reference/settings/emoji",
+      "caption": "The Emoji settings screen, showing Access and Suggestions at the top.",
+      "files": {
+        "light": "reference/settings/emoji-overview.light.webp",
+        "dark": "reference/settings/emoji-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/emoji-panel-group",
+      "page": "reference/settings/emoji",
+      "caption": "The Emoji panel group, with the Emoji keywords row at the bottom.",
+      "files": {
+        "light": "reference/settings/emoji-panel-group.light.webp",
+        "dark": "reference/settings/emoji-panel-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/emoji-row-group",
+      "page": "reference/settings/emoji",
+      "caption": "The Emoji row group with Own row selected.",
+      "files": {
+        "light": "reference/settings/emoji-row-group.light.webp",
+        "dark": "reference/settings/emoji-row-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/emoji-style-group",
+      "page": "reference/settings/emoji",
+      "caption": "The Emoji style group, with the live font preview row and font choices.",
+      "files": {
+        "light": "reference/settings/emoji-style-group.light.webp",
+        "dark": "reference/settings/emoji-style-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/fonts-english-section",
+      "page": "reference/settings/fonts",
+      "caption": "The Keyboard font screen: English font section with Google Fonts, each row previewed in its own face.",
+      "files": {
+        "light": "reference/settings/fonts-english-section.light.webp",
+        "dark": "reference/settings/fonts-english-section.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/home-screen",
+      "page": "reference/settings",
+      "caption": "The Home screen: Typing, Keyboard, Features, Accessibility, Data and About, each its own card.",
+      "files": {
+        "light": "reference/settings/home-screen.light.webp",
+        "dark": "reference/settings/home-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/icons-delete-confirm",
+      "page": "reference/settings/icons",
+      "caption": "Confirming deletion of an installed icon pack.",
+      "files": {
+        "light": "reference/settings/icons-delete-confirm.light.webp",
+        "dark": "reference/settings/icons-delete-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/icons-overview",
+      "page": "reference/settings/icons",
+      "caption": "The Icons screen: the active pack (with export and delete on each installed row), then the slot list.",
+      "files": {
+        "light": "reference/settings/icons-overview.light.webp",
+        "dark": "reference/settings/icons-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/key-edit-sheet",
+      "page": "reference/settings/keymaps",
+      "caption": "The key edit sheet: label, output, action, width, and long-press alternates.",
+      "files": {
+        "light": "reference/settings/key-edit-sheet.light.webp",
+        "dark": "reference/settings/key-edit-sheet.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/key-layouts-delete-confirm",
+      "page": "reference/settings/keymaps",
+      "caption": "Confirming a reset on an edited built-in layout.",
+      "files": {
+        "light": "reference/settings/key-layouts-delete-confirm.light.webp",
+        "dark": "reference/settings/key-layouts-delete-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/key-layouts-list",
+      "page": "reference/settings/keymaps",
+      "caption": "The Key layouts screen: your own layouts, an import row, and the enabled built-ins.",
+      "files": {
+        "light": "reference/settings/key-layouts-list.light.webp",
+        "dark": "reference/settings/key-layouts-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/keypress-haptic-custom-sliders",
+      "page": "reference/settings/keypress",
+      "caption": "Haptic style set to Custom, showing the strength and intensity sliders.",
+      "files": {
+        "light": "reference/settings/keypress-haptic-custom-sliders.light.webp",
+        "dark": "reference/settings/keypress-haptic-custom-sliders.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/keypress-long-press-shortcuts",
+      "page": "reference/settings/keypress",
+      "caption": "Long-press shortcuts: the currency keys field and the Hold-letter toggles.",
+      "files": {
+        "light": "reference/settings/keypress-long-press-shortcuts.light.webp",
+        "dark": "reference/settings/keypress-long-press-shortcuts.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/keypress-overview",
+      "page": "reference/settings/keypress",
+      "caption": "The top of the Key press screen: the Haptic feedback group with its style chips.",
+      "files": {
+        "light": "reference/settings/keypress-overview.light.webp",
+        "dark": "reference/settings/keypress-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/keypress-popup-timing",
+      "page": "reference/settings/keypress",
+      "caption": "Key popup and Timing groups, mid-screen.",
+      "files": {
+        "light": "reference/settings/keypress-popup-timing.light.webp",
+        "dark": "reference/settings/keypress-popup-timing.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/language-detail-bengali",
+      "page": "reference/settings/languages",
+      "caption": "Bengali's own screen: Layouts, Numerals, Also suggest from, Dictionary, and Emoji.",
+      "files": {
+        "light": "reference/settings/language-detail-bengali.light.webp",
+        "dark": "reference/settings/language-detail-bengali.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/languages-bottom",
+      "page": "reference/settings/languages",
+      "caption": "Further down the screen: Per-app language, System language switcher, and Complex scripts.",
+      "files": {
+        "light": "reference/settings/languages-bottom.light.webp",
+        "dark": "reference/settings/languages-bottom.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/languages-top",
+      "page": "reference/settings/languages",
+      "caption": "The Languages screen: Your languages, Add language, and (once more than one layout is enabled) Switch order.",
+      "files": {
+        "light": "reference/settings/languages-top.light.webp",
+        "dark": "reference/settings/languages-top.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/layout-bottom-row-keys",
+      "page": "reference/settings/layout",
+      "caption": "The Bottom-row keys group: Comma key opens emoji and Emoji key instead of the globe key.",
+      "files": {
+        "light": "reference/settings/layout-bottom-row-keys.light.webp",
+        "dark": "reference/settings/layout-bottom-row-keys.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/layout-editor-grid",
+      "page": "reference/settings/keymaps",
+      "caption": "The visual layout editor: the Letters layer, a key selected, and its row action bar.",
+      "files": {
+        "light": "reference/settings/layout-editor-grid.light.webp",
+        "dark": "reference/settings/layout-editor-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/layout-json",
+      "page": "reference/settings/keymaps",
+      "caption": "The Layout JSON screen: the stored layout as text, with syntax highlighting.",
+      "files": {
+        "light": "reference/settings/layout-json.light.webp",
+        "dark": "reference/settings/layout-json.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/layout-one-handed-split-floating",
+      "page": "reference/settings/layout",
+      "caption": "One-handed mode set to Right, with the Portrait width, height, and side sliders below it.",
+      "files": {
+        "light": "reference/settings/layout-one-handed-split-floating.light.webp",
+        "dark": "reference/settings/layout-one-handed-split-floating.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/layout-overview",
+      "page": "reference/settings/layout",
+      "caption": "The Layout & size screen, opening on the Number row and Numerals groups.",
+      "files": {
+        "light": "reference/settings/layout-overview.light.webp",
+        "dark": "reference/settings/layout-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/layout-per-screen-editor",
+      "page": "reference/settings/layout",
+      "caption": "A Per-screen sizing row expanded, with Keyboard scale and the other override sliders.",
+      "files": {
+        "light": "reference/settings/layout-per-screen-editor.light.webp",
+        "dark": "reference/settings/layout-per-screen-editor.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/licenses-screen",
+      "page": "reference/settings/about",
+      "caption": "The open-source licences list, grouped by bundled components, downloadable data packs, and online services.",
+      "files": {
+        "light": "reference/settings/licenses-screen.light.webp",
+        "dark": "reference/settings/licenses-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/mode-editor-activation",
+      "page": "reference/settings/modes",
+      "caption": "Field-type chips and the bound app list at the bottom of the mode editor.",
+      "files": {
+        "light": "reference/settings/mode-editor-activation.light.webp",
+        "dark": "reference/settings/mode-editor-activation.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/mode-editor-custom-tools",
+      "page": "reference/settings/modes",
+      "caption": "A mode's Custom pinned tools turned on, with its own tool chips and reorder option.",
+      "files": {
+        "light": "reference/settings/mode-editor-custom-tools.light.webp",
+        "dark": "reference/settings/mode-editor-custom-tools.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/mode-editor-top",
+      "page": "reference/settings/modes",
+      "caption": "Edit mode: name, icon, and the What this mode changes group.",
+      "files": {
+        "light": "reference/settings/mode-editor-top.light.webp",
+        "dark": "reference/settings/mode-editor-top.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/modes-list",
+      "page": "reference/settings/modes",
+      "caption": "Keyboard modes: the six default modes, each with its auto-activation summary, plus New mode.",
+      "files": {
+        "light": "reference/settings/modes-list.light.webp",
+        "dark": "reference/settings/modes-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/permissions-screen",
+      "page": "reference/settings/permissions",
+      "caption": "The Permissions screen: runtime permissions, special access, and the ones that come with the install.",
+      "files": {
+        "light": "reference/settings/permissions-screen.light.webp",
+        "dark": "reference/settings/permissions-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/phone-formats-screen",
+      "page": "reference/settings/phone-formats",
+      "caption": "Phone number formats: the explanation, Add a format, the saved masks, and the Test a number field.",
+      "files": {
+        "light": "reference/settings/phone-formats-screen.light.webp",
+        "dark": "reference/settings/phone-formats-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/plugin-detail-screen",
+      "page": "reference/settings/addons",
+      "caption": "A plugin's own screen: enabled switch, capabilities, stored data, and the log.",
+      "files": {
+        "light": "reference/settings/plugin-detail-screen.light.webp",
+        "dark": "reference/settings/plugin-detail-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/plugins-screen",
+      "page": "reference/settings/addons",
+      "caption": "Plugins: the Allow plugins switch and what a plugin can and can't do.",
+      "files": {
+        "light": "reference/settings/plugins-screen.light.webp",
+        "dark": "reference/settings/plugins-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/privacy-backup-info-dialog",
+      "page": "reference/settings/backup",
+      "caption": "The info dialog for Back up with Android, listing what's included and excluded.",
+      "files": {
+        "light": "reference/settings/privacy-backup-info-dialog.light.webp",
+        "dark": "reference/settings/privacy-backup-info-dialog.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/privacy-clear-learned-words",
+      "page": "reference/settings/privacy",
+      "caption": "Clear learned words, the only control in the Your data group.",
+      "files": {
+        "light": "reference/settings/privacy-clear-learned-words.light.webp",
+        "dark": "reference/settings/privacy-clear-learned-words.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/privacy-screen-groups",
+      "page": "reference/settings/privacy",
+      "caption": "The Privacy screen: On-device learning, Android backup, and Your data groups.",
+      "files": {
+        "light": "reference/settings/privacy-screen-groups.light.webp",
+        "dark": "reference/settings/privacy-screen-groups.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/rows-overview",
+      "page": "reference/settings/rows",
+      "caption": "The Rows & bars screen: Symbol row, Row order, and Symbol sets groups.",
+      "files": {
+        "light": "reference/settings/rows-overview.light.webp",
+        "dark": "reference/settings/rows-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/rows-symbol-sets",
+      "page": "reference/settings/rows",
+      "caption": "The Symbol sets group, with the edit icon open on Coding.",
+      "files": {
+        "light": "reference/settings/rows-symbol-sets.light.webp",
+        "dark": "reference/settings/rows-symbol-sets.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/search-results",
+      "page": "reference/settings",
+      "caption": "Typing a query in Settings search — each result carries a breadcrumb to the screen it lives on.",
+      "files": {
+        "light": "reference/settings/search-results.light.webp",
+        "dark": "reference/settings/search-results.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/statistics-screen",
+      "page": "reference/settings/statistics",
+      "caption": "Statistics: the all-time tiles, the history chart with its period and metric chips, and the hour-of-day chart.",
+      "files": {
+        "light": "reference/settings/statistics-screen.light.webp",
+        "dark": "reference/settings/statistics-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/sticker-packs-list",
+      "page": "reference/settings/addons",
+      "caption": "Sticker packs: your own packs, plus New pack and Import a pack.",
+      "files": {
+        "light": "reference/settings/sticker-packs-list.light.webp",
+        "dark": "reference/settings/sticker-packs-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/themes-auto-schedule",
+      "page": "reference/settings/themes",
+      "caption": "Auto theme on, with Time of day chosen and both clock rows visible.",
+      "files": {
+        "light": "reference/settings/themes-auto-schedule.light.webp",
+        "dark": "reference/settings/themes-auto-schedule.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/themes-delete-confirm",
+      "page": "reference/settings/themes",
+      "caption": "Deleting a custom theme asks for confirmation before removing it.",
+      "files": {
+        "light": "reference/settings/themes-delete-confirm.light.webp",
+        "dark": "reference/settings/themes-delete-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/themes-gallery-overview",
+      "page": "reference/settings/themes",
+      "caption": "The theme gallery: Mode, Auto (light + dark), and the Themes grid.",
+      "files": {
+        "light": "reference/settings/themes-gallery-overview.light.webp",
+        "dark": "reference/settings/themes-gallery-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/themes-random-dark",
+      "page": "reference/settings/themes",
+      "caption": "The dark theme picker set to Random, with a family ticked whole.",
+      "files": {
+        "light": "reference/settings/themes-random-dark.light.webp",
+        "dark": "reference/settings/themes-random-dark.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/tool-detail-top",
+      "page": "reference/settings/tools",
+      "caption": "A tool's own detail screen: Enabled, Icon colour, and its keyword shortcut field above the tool's own settings.",
+      "files": {
+        "light": "reference/settings/tool-detail-top.light.webp",
+        "dark": "reference/settings/tool-detail-top.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/tools-list",
+      "page": "reference/settings/tools",
+      "caption": "The Tools screen: Colorful tool icons, then every tool grouped by what it does.",
+      "files": {
+        "light": "reference/settings/tools-list.light.webp",
+        "dark": "reference/settings/tools-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-gestures-group",
+      "page": "reference/settings/typing",
+      "caption": "The Gestures group: the spacebar's Quick swipe and Hold + swipe pickers.",
+      "files": {
+        "light": "reference/settings/typing-gestures-group.light.webp",
+        "dark": "reference/settings/typing-gestures-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-hwshortcuts-screen",
+      "page": "reference/settings/typing",
+      "caption": "The Tool shortcuts list screen: every tool with its assigned letter.",
+      "files": {
+        "light": "reference/settings/typing-hwshortcuts-screen.light.webp",
+        "dark": "reference/settings/typing-hwshortcuts-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-overview",
+      "page": "reference/settings/typing",
+      "caption": "The Typing settings screen, scrolled to the Automatic corrections group.",
+      "files": {
+        "light": "reference/settings/typing-overview.light.webp",
+        "dark": "reference/settings/typing-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-physical-keyboard-group",
+      "page": "reference/settings/typing",
+      "caption": "The Physical keyboard group, with Tool shortcuts list showing the current shortcut key.",
+      "files": {
+        "light": "reference/settings/typing-physical-keyboard-group.light.webp",
+        "dark": "reference/settings/typing-physical-keyboard-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-smart-chips-group",
+      "page": "reference/settings/typing",
+      "caption": "The Smart chips group: the master switch and its four per-family toggles.",
+      "files": {
+        "light": "reference/settings/typing-smart-chips-group.light.webp",
+        "dark": "reference/settings/typing-smart-chips-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-suggestions-group",
+      "page": "reference/settings/typing",
+      "caption": "The Suggestions group, including the three dictionary and blacklist navigation rows.",
+      "files": {
+        "light": "reference/settings/typing-suggestions-group.light.webp",
+        "dark": "reference/settings/typing-suggestions-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/settings/typing-volume-keys-group",
+      "page": "reference/settings/typing",
+      "caption": "Volume cursor control and its media-aware release toggle.",
+      "files": {
+        "light": "reference/settings/typing-volume-keys-group.light.webp",
+        "dark": "reference/settings/typing-volume-keys-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/shortcuts-cheat-sheet",
+      "page": "reference/shortcuts",
+      "caption": "The cheat sheet after pressing the shortcut key twice, then ?, showing every bound letter.",
+      "files": {
+        "light": "reference/shortcuts-cheat-sheet.light.webp",
+        "dark": "reference/shortcuts-cheat-sheet.dark.webp"
+      },
+      "width": 1078,
+      "height": 2334
+    },
+    {
+      "id": "reference/troubleshooting-diagnostics-screen",
+      "page": "reference/troubleshooting",
+      "caption": "The Diagnostics screen: report actions at the top, the filterable app log below.",
+      "files": {
+        "light": "reference/troubleshooting-diagnostics-screen.light.webp",
+        "dark": "reference/troubleshooting-diagnostics-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/troubleshooting-empty-dictionary-state",
+      "page": "reference/troubleshooting",
+      "caption": "A language with no built-in or downloaded dictionary yet — suggestions come only from what you've typed.",
+      "files": {
+        "light": "reference/troubleshooting-empty-dictionary-state.light.webp",
+        "dark": "reference/troubleshooting-empty-dictionary-state.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "reference/troubleshooting-panel-captures-input",
+      "page": "reference/troubleshooting",
+      "caption": "An open tool panel capturing input — the toolbox button has become a back arrow.",
+      "files": {
+        "light": "reference/troubleshooting-panel-captures-input.light.webp",
+        "dark": "reference/troubleshooting-panel-captures-input.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/autocorrect-backspace-undo",
+      "page": "smart/autocorrect",
+      "caption": "Backspace right after a correction restores what you originally typed.",
+      "files": {
+        "light": "smart/autocorrect-backspace-undo.light.webp",
+        "dark": "smart/autocorrect-backspace-undo.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/autocorrect-confidence-fix",
+      "page": "smart/autocorrect",
+      "caption": "A mistyped word corrected inline as the next word begins.",
+      "files": {
+        "light": "smart/autocorrect-confidence-fix.light.webp",
+        "dark": "smart/autocorrect-confidence-fix.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/autocorrect-options",
+      "page": "smart/autocorrect",
+      "caption": "The Automatic corrections group in Typing settings, including the confidence slider.",
+      "files": {
+        "light": "smart/autocorrect-options.light.webp",
+        "dark": "smart/autocorrect-options.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/autocorrect-skip-allcaps",
+      "page": "smart/autocorrect",
+      "caption": "ALL-CAPS words pass through untouched next to a corrected lowercase one.",
+      "files": {
+        "light": "smart/autocorrect-skip-allcaps.light.webp",
+        "dark": "smart/autocorrect-skip-allcaps.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/blacklist-editor",
+      "page": "smart/blacklist",
+      "caption": "The suggestion blacklist editor, reached from Typing settings.",
+      "files": {
+        "light": "smart/blacklist-editor.light.webp",
+        "dark": "smart/blacklist-editor.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/clipboard-entity-strip",
+      "page": "smart/chips",
+      "caption": "The Clipboard panel: dashed entity chips above the history, pulled out of several different clips.",
+      "files": {
+        "light": "smart/clipboard-entity-strip.light.webp",
+        "dark": "smart/clipboard-entity-strip.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/contact-name-suggestion",
+      "page": "smart/contacts",
+      "caption": "A contact name completing in the suggestion strip, mid-word.",
+      "files": {
+        "light": "smart/contact-name-suggestion.light.webp",
+        "dark": "smart/contact-name-suggestion.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/currency-chip",
+      "page": "smart/chips",
+      "caption": "A currency chip: amount and source on the left, the converted amount on the right, gear button to open the full converter.",
+      "files": {
+        "light": "smart/currency-chip.light.webp",
+        "dark": "smart/currency-chip.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/grammar-settings",
+      "page": "smart/grammar",
+      "caption": "The Grammar check settings screen: dialect, re-check delay, and the system-wide group.",
+      "files": {
+        "light": "smart/grammar-settings.light.webp",
+        "dark": "smart/grammar-settings.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/grammar-toolbox-entry",
+      "page": "smart/grammar",
+      "caption": "Grammar check in the toolbox, with the dialect chip and a live issue count.",
+      "files": {
+        "light": "smart/grammar-toolbox-entry.light.webp",
+        "dark": "smart/grammar-toolbox-entry.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/keyword-chip",
+      "page": "smart/chips",
+      "caption": "Typing wiki offers a narrow chip to open Wikipedia, leaving room for word candidates.",
+      "files": {
+        "light": "smart/keyword-chip.light.webp",
+        "dark": "smart/keyword-chip.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/language-detection-switch",
+      "page": "smart/mixed-language",
+      "caption": "The suggestion strip following a message mid-switch: English words, then Banglish ones.",
+      "files": {
+        "light": "smart/language-detection-switch.light.webp",
+        "dark": "smart/language-detection-switch.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/options",
+      "page": "smart/chips",
+      "caption": "Smart chips settings under Typing: master switch and the four per-family toggles.",
+      "files": {
+        "light": "smart/options.light.webp",
+        "dark": "smart/options.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/otp-fresh-copy-chip",
+      "page": "smart/chips",
+      "caption": "Copying a verification text offers just the code, not the whole message, right on the suggestion strip.",
+      "files": {
+        "light": "smart/otp-fresh-copy-chip.light.webp",
+        "dark": "smart/otp-fresh-copy-chip.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/personal-dictionary-backup-toggle",
+      "page": "smart/personal-dictionary",
+      "caption": "The Dictionary section of a manual export, off by default.",
+      "files": {
+        "light": "smart/personal-dictionary-backup-toggle.light.webp",
+        "dark": "smart/personal-dictionary-backup-toggle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/personal-dictionary-clear",
+      "page": "smart/personal-dictionary",
+      "caption": "The 'Your data' group on the Privacy screen, with the one-tap clear button.",
+      "files": {
+        "light": "smart/personal-dictionary-clear.light.webp",
+        "dark": "smart/personal-dictionary-clear.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/personal-dictionary-list",
+      "page": "smart/personal-dictionary",
+      "caption": "The Personal dictionary screen: learned and manually-added words, most-used first.",
+      "files": {
+        "light": "smart/personal-dictionary-list.light.webp",
+        "dark": "smart/personal-dictionary-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/punctuation-chips",
+      "page": "smart/suggestions",
+      "caption": "Punctuation chips riding after the word candidates.",
+      "files": {
+        "light": "smart/punctuation-chips.light.webp",
+        "dark": "smart/punctuation-chips.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/selection-actions-case",
+      "page": "smart/selection-actions",
+      "caption": "Format on plain text: the four case options, with the arrow back to the actions.",
+      "files": {
+        "light": "smart/selection-actions-case.light.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/selection-actions-phone",
+      "page": "smart/selection-actions",
+      "caption": "A selected phone number, and the bar the keyboard offers for it.",
+      "files": {
+        "light": "smart/selection-actions-phone.light.webp",
+        "dark": "smart/selection-actions-phone.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/selection-actions-replace",
+      "page": "smart/selection-actions",
+      "caption": "The Find and replace panel: two fields, the toggles, the buttons and the count.",
+      "files": {
+        "light": "smart/selection-actions-replace.light.webp",
+        "dark": "smart/selection-actions-replace.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/spell-checker-options",
+      "page": "smart/spell-checker",
+      "caption": "The System-wide group on the Grammar check screen: Use Harper everywhere, and Underline only for Android 12 and up.",
+      "files": {
+        "light": "smart/spell-checker-options.light.webp",
+        "dark": "smart/spell-checker-options.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/suggestion-strip-ambiguous-correction",
+      "page": "smart/suggestions",
+      "caption": "A genuinely ambiguous typo offered as two tappable candidates instead of being auto-corrected.",
+      "files": {
+        "light": "smart/suggestion-strip-ambiguous-correction.light.webp",
+        "dark": "smart/suggestion-strip-ambiguous-correction.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/suggestion-strip-anatomy",
+      "page": "smart/suggestions",
+      "caption": "Word candidates in the suggestion strip, mid-word.",
+      "files": {
+        "light": "smart/suggestion-strip-anatomy.light.webp",
+        "dark": "smart/suggestion-strip-anatomy.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/suggestion-strip-emoji-tail",
+      "page": "smart/suggestions",
+      "caption": "Word candidates followed by predicted emoji.",
+      "files": {
+        "light": "smart/suggestion-strip-emoji-tail.light.webp",
+        "dark": "smart/suggestion-strip-emoji-tail.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/suggestion-strip-shift-recase",
+      "page": "smart/suggestions",
+      "caption": "Suggestion chips re-cased to Title Case while Shift is held.",
+      "files": {
+        "light": "smart/suggestion-strip-shift-recase.light.webp",
+        "dark": "smart/suggestion-strip-shift-recase.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "smart/suggestions-settings-group",
+      "page": "smart/suggestions",
+      "caption": "The Suggestions group on the Typing settings screen.",
+      "files": {
+        "light": "smart/suggestions-settings-group.light.webp",
+        "dark": "smart/suggestions-settings-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/editions-about-version",
+      "page": "start/editions",
+      "caption": "Settings → About → Version names the flavor, build type, and version code.",
+      "files": {
+        "light": "start/editions-about-version.light.webp",
+        "dark": "start/editions-about-version.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/editions-toolbox-full",
+      "page": "start/editions",
+      "caption": "The Tools panel on a Full build: Handwriting, Text scan, QR & barcode, Document scanner and Grammar check all appear.",
+      "files": {
+        "light": "start/editions-toolbox-full.light.webp",
+        "dark": "start/editions-toolbox-full.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/faq-personal-dictionary",
+      "page": "start/faq",
+      "caption": "Personal dictionary: every learned word, with per-word delete and an Add word button.",
+      "files": {
+        "light": "start/faq-personal-dictionary.light.webp",
+        "dark": "start/faq-personal-dictionary.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/faq-privacy-summary",
+      "page": "start/faq",
+      "caption": "The Privacy screen's on-device summary, with the data-clearing controls below it.",
+      "files": {
+        "light": "start/faq-privacy-summary.light.webp",
+        "dark": "start/faq-privacy-summary.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/first-launch",
+      "page": "start/installation",
+      "caption": "First launch after install, before the setup wizard starts.",
+      "files": {
+        "light": "start/first-launch.light.webp",
+        "dark": "start/first-launch.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/migrating-personal-dictionary",
+      "page": "start/migrating",
+      "caption": "The personal dictionary screen — words you add show 'Added by you'; words picked up from typing show a use count. There's no bulk-import button here.",
+      "files": {
+        "light": "start/migrating-personal-dictionary.light.webp",
+        "dark": "start/migrating-personal-dictionary.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/migrating-suggestion-center",
+      "page": "start/migrating",
+      "caption": "Suggestions default to the top pick in the center slot, the same layout Gboard uses.",
+      "files": {
+        "light": "start/migrating-suggestion-center.light.webp",
+        "dark": "start/migrating-suggestion-center.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/migrating-tools-recommended",
+      "page": "start/migrating",
+      "caption": "Settings → Tools: every tool starts on. Recommended switches to the curated 17-tool set the setup wizard offers.",
+      "files": {
+        "light": "start/migrating-tools-recommended.light.webp",
+        "dark": "start/migrating-tools-recommended.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/setup-card-not-enabled",
+      "page": "start/setup",
+      "caption": "The setup card before WM Keyboard is enabled — 'Enable keyboard' opens system settings, 'Switch keyboard' opens the picker.",
+      "files": {
+        "light": "start/setup-card-not-enabled.light.webp",
+        "dark": "start/setup-card-not-enabled.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "start/wizard-gestures-page",
+      "page": "start/setup",
+      "caption": "The Spacebar & keys page — one choice sets both swipe directions at once.",
+      "files": {
+        "light": "start/wizard-gestures-page.light.webp",
+        "dark": "start/wizard-gestures-page.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/amoled-default-theme",
+      "page": "themes/overview",
+      "caption": "Mode set to Amoled: a true-black board under the Default theme.",
+      "files": {
+        "light": "themes/amoled-default-theme.light.webp",
+        "dark": "themes/amoled-default-theme.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/auto-theme-sun",
+      "page": "themes/overview",
+      "caption": "Auto theme on, with Sunrise & sunset chosen as the trigger.",
+      "files": {
+        "light": "themes/auto-theme-sun.light.webp",
+        "dark": "themes/auto-theme-sun.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/editor-delete-confirm",
+      "page": "themes/editor",
+      "caption": "Deleting a custom theme asks for confirmation before removing it.",
+      "files": {
+        "light": "themes/editor-delete-confirm.light.webp",
+        "dark": "themes/editor-delete-confirm.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/font-picker-english",
+      "page": "themes/fonts",
+      "caption": "The Keyboard font screen: curated Google Fonts, each row previewed in its own face.",
+      "files": {
+        "light": "themes/font-picker-english.light.webp",
+        "dark": "themes/font-picker-english.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/font-picker-script",
+      "page": "themes/fonts",
+      "caption": "A script-specific picker (Devanagari): the automatic Noto face, a short curated list, and any installed fonts that declare coverage for the script.",
+      "files": {
+        "light": "themes/font-picker-script.light.webp",
+        "dark": "themes/font-picker-script.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/gallery-export-import",
+      "page": "themes/sharing",
+      "caption": "The theme gallery, with export and import actions above the cards.",
+      "files": {
+        "light": "themes/gallery-export-import.light.webp",
+        "dark": "themes/gallery-export-import.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/gallery-grid",
+      "page": "themes/overview",
+      "caption": "The theme gallery: custom themes on top, built-in themes below.",
+      "files": {
+        "light": "themes/gallery-grid.light.webp",
+        "dark": "themes/gallery-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/icons-addon-apply-prompt",
+      "page": "themes/icon-packs",
+      "caption": "After installing an icon pack from an addon repository, the app asks whether to switch to it.",
+      "files": {
+        "light": "themes/icons-addon-apply-prompt.light.webp",
+        "dark": "themes/icons-addon-apply-prompt.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/icons-screen-overview",
+      "page": "themes/icon-packs",
+      "caption": "The Icons screen: the active pack, and every replaceable slot grouped by where it appears.",
+      "files": {
+        "light": "themes/icons-screen-overview.light.webp",
+        "dark": "themes/icons-screen-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "themes/random-picker-light",
+      "page": "themes/overview",
+      "caption": "The light theme picker in Random mode, with four themes ticked.",
+      "files": {
+        "light": "themes/random-picker-light.light.webp",
+        "dark": "themes/random-picker-light.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-chat-conversation",
+      "page": "tools/ai-chat",
+      "caption": "Model chips over a conversation, with an answer streaming in.",
+      "files": {
+        "light": "tools/ai-chat-conversation.light.webp",
+        "dark": "tools/ai-chat-conversation.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-chat-keyboard",
+      "page": "tools/ai-chat",
+      "caption": "Chat mode on the AI panel: the conversation, the newest answer's buttons, and the composer.",
+      "files": {
+        "light": "tools/ai-chat-keyboard.light.webp",
+        "dark": "tools/ai-chat-keyboard.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-chat-list",
+      "page": "tools/ai-chat",
+      "caption": "The conversation list, newest first, with the New chat button at the top.",
+      "files": {
+        "light": "tools/ai-chat-list.light.webp",
+        "dark": "tools/ai-chat-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-need-setup",
+      "page": "tools/ai",
+      "caption": "The empty state shown before any provider or local model is set up.",
+      "files": {
+        "light": "tools/ai-need-setup.light.webp",
+        "dark": "tools/ai-need-setup.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-panel-idle",
+      "page": "tools/ai",
+      "caption": "The AI panel's action chips, ready to run against the text in the field.",
+      "files": {
+        "light": "tools/ai-panel-idle.light.webp",
+        "dark": "tools/ai-panel-idle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-result-changes",
+      "page": "tools/ai",
+      "caption": "A Fix grammar result in the Changes view, with the old spellings struck through.",
+      "files": {
+        "light": "tools/ai-result-changes.light.webp",
+        "dark": "tools/ai-result-changes.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-result-ready",
+      "page": "tools/ai",
+      "caption": "A streamed result with Replace, Insert, and the strip-markdown checkbox.",
+      "files": {
+        "light": "tools/ai-result-ready.light.webp",
+        "dark": "tools/ai-result-ready.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-settings-local-catalog",
+      "page": "tools/ai",
+      "caption": "The on-device model catalog, with tier badges and a size/RAM subtitle per model.",
+      "files": {
+        "light": "tools/ai-settings-local-catalog.light.webp",
+        "dark": "tools/ai-settings-local-catalog.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/ai-settings-providers",
+      "page": "tools/ai",
+      "caption": "The provider row and a cloud provider's API key and model fields.",
+      "files": {
+        "light": "tools/ai-settings-providers.light.webp",
+        "dark": "tools/ai-settings-providers.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/app-launcher-grid",
+      "page": "tools/app-launcher",
+      "caption": "The app grid with a pinned row on top and search in the header.",
+      "files": {
+        "light": "tools/app-launcher-grid.light.webp",
+        "dark": "tools/app-launcher-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/calculator-panel",
+      "page": "tools/utilities",
+      "caption": "The Calculator panel: live expression and result, the scientific function row, and the custom digit keypad.",
+      "files": {
+        "light": "tools/calculator-panel.light.webp",
+        "dark": "tools/calculator-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/calendar-day-events",
+      "page": "tools/calendar",
+      "caption": "A day with events: colored stripe per calendar, time, and location.",
+      "files": {
+        "light": "tools/calendar-day-events.light.webp",
+        "dark": "tools/calendar-day-events.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/calendar-month-grid",
+      "page": "tools/calendar",
+      "caption": "The Calendar panel: month grid with Bengali day numbers, today's events listed below.",
+      "files": {
+        "light": "tools/calendar-month-grid.light.webp",
+        "dark": "tools/calendar-month-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/calendar-options",
+      "page": "tools/calendar",
+      "caption": "Calendar options: First and second calendar pickers, and the Hijri day adjustment slider.",
+      "files": {
+        "light": "tools/calendar-options.light.webp",
+        "dark": "tools/calendar-options.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/camera-options",
+      "page": "tools/camera",
+      "caption": "Camera's Options screen: selfie camera, mirroring, gallery saving, shutter sound and haptics.",
+      "files": {
+        "light": "tools/camera-options.light.webp",
+        "dark": "tools/camera-options.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/camera-permission-gate",
+      "page": "tools/camera",
+      "caption": "The permission gate shown before camera access is granted, with the Allow camera pill.",
+      "files": {
+        "light": "tools/camera-permission-gate.light.webp",
+        "dark": "tools/camera-permission-gate.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/clipboard-entity-chips",
+      "page": "tools/clipboard",
+      "caption": "Entity chips above the history grid: an OTP and a phone number pulled out of a longer message.",
+      "files": {
+        "light": "tools/clipboard-entity-chips.light.webp",
+        "dark": "tools/clipboard-entity-chips.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/clipboard-info-popup",
+      "page": "tools/clipboard",
+      "caption": "Long-pressing a clip: the info popup shows when it was copied, its type and its size.",
+      "files": {
+        "light": "tools/clipboard-info-popup.light.webp",
+        "dark": "tools/clipboard-info-popup.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/clipboard-panel",
+      "page": "tools/clipboard",
+      "caption": "The clipboard panel: staggered two-column cards, entity chips for a fresh code or link, and a search pill.",
+      "files": {
+        "light": "tools/clipboard-panel.light.webp",
+        "dark": "tools/clipboard-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/clipboard-rich-media",
+      "page": "tools/clipboard",
+      "caption": "A file, video, and folder clip side by side — each keeps only a reference to the source, not the bytes.",
+      "files": {
+        "light": "tools/clipboard-rich-media.light.webp",
+        "dark": "tools/clipboard-rich-media.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/clipboard-settings",
+      "page": "tools/clipboard",
+      "caption": "Clipboard settings: the History group and, below it, Passwords & codes.",
+      "files": {
+        "light": "tools/clipboard-settings.light.webp",
+        "dark": "tools/clipboard-settings.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/compass-panel-qibla",
+      "page": "tools/instruments",
+      "caption": "The compass panel: rotating rose, degree readout, and the qibla marker pointing toward Mecca.",
+      "files": {
+        "light": "tools/compass-panel-qibla.light.webp",
+        "dark": "tools/compass-panel-qibla.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/currency-converter-panel",
+      "page": "tools/utilities",
+      "caption": "The Currency converter panel: a From/To currency pair, live converted amount, and the refresh icon.",
+      "files": {
+        "light": "tools/currency-converter-panel.light.webp",
+        "dark": "tools/currency-converter-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/dictionary-entry",
+      "page": "tools/search",
+      "caption": "A dictionary entry — serif headword, pronunciation audio, numbered definitions and synonym chips.",
+      "files": {
+        "light": "tools/dictionary-entry.light.webp",
+        "dark": "tools/dictionary-entry.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/flashlight-toggled-on",
+      "page": "tools/instruments",
+      "caption": "Flashlight is a direct toggle — no panel opens; the toolbox tile lights up while the torch is on.",
+      "files": {
+        "light": "tools/flashlight-toggled-on.light.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/handwriting-model-manager",
+      "page": "tools/handwriting",
+      "caption": "Recognition models: one row per enabled language, each with its own download status.",
+      "files": {
+        "light": "tools/handwriting-model-manager.light.webp",
+        "dark": "tools/handwriting-model-manager.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/image-search-grid",
+      "page": "tools/search",
+      "caption": "Image search — tap a thumbnail to insert the image itself; long-press to insert its link instead.",
+      "files": {
+        "light": "tools/image-search-grid.light.webp",
+        "dark": "tools/image-search-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/instruments-settings-utilities-group",
+      "page": "tools/instruments",
+      "caption": "The Utilities group under Settings → Tools: Flashlight, Compass, Bubble level, Calendar, Weather and Moon phase.",
+      "files": {
+        "light": "tools/instruments-settings-utilities-group.light.webp",
+        "dark": "tools/instruments-settings-utilities-group.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/learn-from-text",
+      "page": "tools/learn-from-text",
+      "caption": "Learn from text listing the new words in a note, all checked, with Add 5 in the header.",
+      "files": {
+        "light": "tools/learn-from-text.light.webp",
+        "dark": "tools/learn-from-text.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/level-panel",
+      "page": "tools/instruments",
+      "caption": "Bubble level: a bullseye bubble plus a vertical and horizontal tube vial, with an angle readout below.",
+      "files": {
+        "light": "tools/level-panel.light.webp",
+        "dark": "tools/level-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/media-access-prompt",
+      "page": "tools/media",
+      "caption": "The access prompt shown before notification-listener access is granted.",
+      "files": {
+        "light": "tools/media-access-prompt.light.webp",
+        "dark": "tools/media-access-prompt.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/media-now-playing",
+      "page": "tools/media",
+      "caption": "Media controls showing album art, track info, a seek bar, and the play/pause/skip transport.",
+      "files": {
+        "light": "tools/media-now-playing.light.webp",
+        "dark": "tools/media-now-playing.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/moon-phase-panel",
+      "page": "tools/instruments",
+      "caption": "Moon phase: the current lit fraction, phase name, and next full/new moon dates — computed on-device.",
+      "files": {
+        "light": "tools/moon-phase-panel.light.webp",
+        "dark": "tools/moon-phase-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/numpad-panel",
+      "page": "tools/text-editing",
+      "caption": "The numpad panel: a 4×4 grid in phone or calculator digit order, with Backspace repeating on hold.",
+      "files": {
+        "light": "tools/numpad-panel.light.webp",
+        "dark": "tools/numpad-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/password-generator-panel",
+      "page": "tools/utilities",
+      "caption": "The Password generator panel: generated result, entropy estimate, and the Password/Passphrase tabs.",
+      "files": {
+        "light": "tools/password-generator-panel.light.webp",
+        "dark": "tools/password-generator-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/qr-generator-panel",
+      "page": "tools/utilities",
+      "caption": "The QR generator panel: editable content line, live QR preview, and Send as image.",
+      "files": {
+        "light": "tools/qr-generator-panel.light.webp",
+        "dark": "tools/qr-generator-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/resize-overlay",
+      "page": "tools/resize",
+      "caption": "Resize mode: the keyboard dimmed behind its outline, with drag handles on all four edges and the Reset / move / Done row in the middle.",
+      "files": {
+        "light": "tools/resize-overlay.light.webp",
+        "dark": "tools/resize-overlay.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/search-needs-key",
+      "page": "tools/search",
+      "caption": "The web search panel before a Brave API key is configured.",
+      "files": {
+        "light": "tools/search-needs-key.light.webp",
+        "dark": "tools/search-needs-key.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/snippets-add-dialog",
+      "page": "tools/snippets",
+      "caption": "Adding a snippet: label, text with variables, and a Word or Pattern trigger.",
+      "files": {
+        "light": "tools/snippets-add-dialog.light.webp",
+        "dark": "tools/snippets-add-dialog.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/snippets-panel",
+      "page": "tools/snippets",
+      "caption": "The snippets panel: saved snippets as two-column cards, ready to insert with a tap.",
+      "files": {
+        "light": "tools/snippets-panel.light.webp",
+        "dark": "tools/snippets-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/snippets-settings",
+      "page": "tools/snippets",
+      "caption": "Snippets settings: the variable reference card, saved snippets with live insert previews, and Add / Import / Export.",
+      "files": {
+        "light": "tools/snippets-settings.light.webp",
+        "dark": "tools/snippets-settings.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/symbols-panel",
+      "page": "tools/utilities",
+      "caption": "The Symbols panel: category chips over an adaptive grid, with a Recents chip once you've used a few.",
+      "files": {
+        "light": "tools/symbols-panel.light.webp",
+        "dark": "tools/symbols-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/text-edit-panel",
+      "page": "tools/text-editing",
+      "caption": "The text-editing panel: a d-pad for moving the cursor, Select/Select all/Copy/Paste on the right, and Home/End/Backspace along the bottom.",
+      "files": {
+        "light": "tools/text-edit-panel.light.webp",
+        "dark": "tools/text-edit-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/toolbar-and-toolbox",
+      "page": "tools/overview",
+      "caption": "The toolbar's default row (Emoji, Clipboard, Settings) with the toolbox grid open below it.",
+      "files": {
+        "light": "tools/toolbar-and-toolbox.light.webp",
+        "dark": "tools/toolbar-and-toolbox.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/trackpad-panel",
+      "page": "tools/trackpad",
+      "caption": "The trackpad panel: the pointing surface over an abc / space / backspace row. The trail and crosshair follow your finger.",
+      "files": {
+        "light": "tools/trackpad-panel.light.webp",
+        "dark": "tools/trackpad-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/typing-test-panel",
+      "page": "tools/utilities",
+      "caption": "A typing test in progress: the prompt with per-character correctness coloring, above the live key rows.",
+      "files": {
+        "light": "tools/typing-test-panel.light.webp",
+        "dark": "tools/typing-test-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/typing-test-results",
+      "page": "tools/utilities",
+      "caption": "Typing test results: WPM, accuracy, consistency, and the Insert score chip.",
+      "files": {
+        "light": "tools/typing-test-results.light.webp",
+        "dark": "tools/typing-test-results.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/unit-converter-panel",
+      "page": "tools/utilities",
+      "caption": "The Unit converter panel: category chips, From/To unit rows, the swap icon, and the shared digit keypad.",
+      "files": {
+        "light": "tools/unit-converter-panel.light.webp",
+        "dark": "tools/unit-converter-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/vocabulary-card",
+      "page": "tools/vocabulary",
+      "caption": "The card for abhor: pronunciation, senses, synonyms and antonyms, the word family, and where the word came from.",
+      "files": {
+        "light": "tools/vocabulary-card.light.webp",
+        "dark": "tools/vocabulary-card.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/voice-panel-listening",
+      "page": "tools/voice",
+      "caption": "The voice panel: a pulsing mic button on the left, the handwriting-style action rail on the right.",
+      "files": {
+        "light": "tools/voice-panel-listening.light.webp",
+        "dark": "tools/voice-panel-listening.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/weather-options-location",
+      "page": "tools/instruments",
+      "caption": "Weather's settings: a location search or coordinate entry, and the Fahrenheit toggle.",
+      "files": {
+        "light": "tools/weather-options-location.light.webp",
+        "dark": "tools/weather-options-location.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/weather-panel-ready",
+      "page": "tools/instruments",
+      "caption": "Weather: current conditions plus a stat grid — feels-like, humidity, wind, and whatever else Open-Meteo returns for that location.",
+      "files": {
+        "light": "tools/weather-panel-ready.light.webp",
+        "dark": "tools/weather-panel-ready.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/web-search-results",
+      "page": "tools/search",
+      "caption": "Web search results — tap a row to insert its link, or tap the open icon to launch it in your browser.",
+      "files": {
+        "light": "tools/web-search-results.light.webp",
+        "dark": "tools/web-search-results.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/whisper-catalog",
+      "page": "tools/whisper",
+      "caption": "Model catalog with size and language filters, grouped by tier.",
+      "files": {
+        "light": "tools/whisper-catalog.light.webp",
+        "dark": "tools/whisper-catalog.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/whisper-engine-choice",
+      "page": "tools/whisper",
+      "caption": "Recognition engine choice on the Voice typing screen.",
+      "files": {
+        "light": "tools/whisper-engine-choice.light.webp",
+        "dark": "tools/whisper-engine-choice.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tools/wikipedia-article",
+      "page": "tools/search",
+      "caption": "An open Wikipedia article, with its Summary, Links and Full article tabs.",
+      "files": {
+        "light": "tools/wikipedia-article.light.webp",
+        "dark": "tools/wikipedia-article.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tour/anatomy-default",
+      "page": "start/tour",
+      "caption": "Fresh install: the top bar shows pinned tools, not an empty suggestion strip, until you type something.",
+      "files": {
+        "light": "tour/anatomy-default.light.webp",
+        "dark": "tour/anatomy-default.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tour/long-press-alternates",
+      "page": "start/tour",
+      "caption": "Long-pressing a key with alternates pops up the accented and symbol variants.",
+      "files": {
+        "light": "tour/long-press-alternates.light.webp",
+        "dark": "tour/long-press-alternates.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tour/settings-entry",
+      "page": "start/tour",
+      "caption": "The Settings tool opens the full settings app to its home screen.",
+      "files": {
+        "light": "tour/settings-entry.light.webp",
+        "dark": "tour/settings-entry.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tour/toolbar-pinned",
+      "page": "start/tour",
+      "caption": "The toolbar: back-to-keyboard chevron, the Toolbox launcher, then your pinned tools.",
+      "files": {
+        "light": "tour/toolbar-pinned.light.webp",
+        "dark": "tour/toolbar-pinned.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "tour/toolbox-grid",
+      "page": "start/tour",
+      "caption": "The Toolbox grid — every enabled tool, four to a row, drag to pin or reorder.",
+      "files": {
+        "light": "tour/toolbox-grid.light.webp",
+        "dark": "tour/toolbox-grid.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/backspace-word-swipe",
+      "page": "typing/gestures",
+      "caption": "Dragging backspace to the left deletes text a word at a time instead of a character at a time.",
+      "files": {
+        "light": "typing/backspace-word-swipe.light.webp",
+        "dark": "typing/backspace-word-swipe.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/enter-action-icons",
+      "page": "typing/basics",
+      "caption": "Enter drawing a field's own action icon.",
+      "files": {
+        "light": "typing/enter-action-icons.light.webp",
+        "dark": "typing/enter-action-icons.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/field-adaptation-email",
+      "page": "typing/field-adaptation",
+      "caption": "An email field: the bottom-row comma has become @, and the period key's long-press offers .com, .net, .org, .edu, .co.",
+      "files": {
+        "light": "typing/field-adaptation-email.light.webp",
+        "dark": "typing/field-adaptation-email.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/field-adaptation-numpad",
+      "page": "typing/field-adaptation",
+      "caption": "A phone-number field: a 4-by-4 dial pad in phone order, not calculator order.",
+      "files": {
+        "light": "typing/field-adaptation-numpad.light.webp",
+        "dark": "typing/field-adaptation-numpad.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/field-adaptation-password",
+      "page": "typing/field-adaptation",
+      "caption": "A password field: the suggestion strip stays hidden, and pasting into it wipes the clip afterward.",
+      "files": {
+        "light": "typing/field-adaptation-password.light.webp",
+        "dark": "typing/field-adaptation-password.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/field-adaptation-uri",
+      "page": "typing/field-adaptation",
+      "caption": "A URL field: the comma key has become /, with ? # & = on its long-press.",
+      "files": {
+        "light": "typing/field-adaptation-uri.light.webp",
+        "dark": "typing/field-adaptation-uri.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/glide-settings-gestures",
+      "page": "typing/glide-typing",
+      "caption": "The Gestures group on the Typing settings screen.",
+      "files": {
+        "light": "typing/glide-settings-gestures.light.webp",
+        "dark": "typing/glide-settings-gestures.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/haptic-style-custom-sliders",
+      "page": "typing/feedback",
+      "caption": "Haptic style chips, with the strength and intensity sliders shown for Custom.",
+      "files": {
+        "light": "typing/haptic-style-custom-sliders.light.webp",
+        "dark": "typing/haptic-style-custom-sliders.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/hardware-focus-ring",
+      "page": "typing/hardware-keyboard",
+      "caption": "The focus ring highlighting a result inside an open panel after an arrow-key press.",
+      "files": {
+        "light": "typing/hardware-focus-ring.light.webp",
+        "dark": "typing/hardware-focus-ring.dark.webp"
+      },
+      "width": 1078,
+      "height": 2334
+    },
+    {
+      "id": "typing/hardware-shortcuts-list",
+      "page": "typing/hardware-keyboard",
+      "caption": "The Tool shortcuts list screen: every tool with the letter that opens it.",
+      "files": {
+        "light": "typing/hardware-shortcuts-list.light.webp",
+        "dark": "typing/hardware-shortcuts-list.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/hardware-tool-picker",
+      "page": "typing/hardware-keyboard",
+      "caption": "The tool-picker overlay after double-tapping Ctrl, showing the bound letters.",
+      "files": {
+        "light": "typing/hardware-tool-picker.light.webp",
+        "dark": "typing/hardware-tool-picker.dark.webp"
+      },
+      "width": 1078,
+      "height": 2334
+    },
+    {
+      "id": "typing/hardware-typing-live",
+      "page": "typing/hardware-keyboard",
+      "caption": "Typing on a physical keyboard: a word underlined mid-correction in the field.",
+      "files": {
+        "light": "typing/hardware-typing-live.light.webp",
+        "dark": "typing/hardware-typing-live.dark.webp"
+      },
+      "width": 1078,
+      "height": 2334
+    },
+    {
+      "id": "typing/keypress-settings-overview",
+      "page": "typing/feedback",
+      "caption": "The Key press screen: haptic style chips above the key press sound group.",
+      "files": {
+        "light": "typing/keypress-settings-overview.light.webp",
+        "dark": "typing/keypress-settings-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/keysound-style-chips",
+      "page": "typing/feedback",
+      "caption": "Sound style chips with the volume slider below.",
+      "files": {
+        "light": "typing/keysound-style-chips.light.webp",
+        "dark": "typing/keysound-style-chips.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/long-press-popup",
+      "page": "typing/basics",
+      "caption": "Holding a letter opens its accent and symbol alternates.",
+      "files": {
+        "light": "typing/long-press-popup.light.webp",
+        "dark": "typing/long-press-popup.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/modes-manual-picker",
+      "page": "typing/modes",
+      "caption": "The Modes tool open, showing the manual override list.",
+      "files": {
+        "light": "typing/modes-manual-picker.light.webp",
+        "dark": "typing/modes-manual-picker.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/modes-tool-panel",
+      "page": "typing/modes",
+      "caption": "The Modes tool: Automatic at the top, then one row per mode with its auto-activation summary.",
+      "files": {
+        "light": "typing/modes-tool-panel.light.webp",
+        "dark": "typing/modes-tool-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/number-row",
+      "page": "typing/basics",
+      "caption": "The number row above the letters.",
+      "files": {
+        "light": "typing/number-row.light.webp",
+        "dark": "typing/number-row.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/octopus-keys",
+      "page": "typing/words-on-the-keys",
+      "caption": "Words floating over the keys that reach them: the typed part is faded, the part still to come is in the accent colour.",
+      "files": {
+        "light": "typing/octopus-keys.light.webp",
+        "dark": "typing/octopus-keys.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/power-saving-settings-triggers",
+      "page": "typing/power-saving",
+      "caption": "The Power saving group: the switch, the automatic trigger picker, and the battery slider.",
+      "files": {
+        "light": "typing/power-saving-settings-triggers.light.webp",
+        "dark": "typing/power-saving-settings-triggers.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/power-saving-toolbar-toggle",
+      "page": "typing/power-saving",
+      "caption": "The Power saving tile on the toolbar, lit after a tap.",
+      "files": {
+        "light": "typing/power-saving-toolbar-toggle.light.webp",
+        "dark": "typing/power-saving-toolbar-toggle.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/power-saving-what-to-drop",
+      "page": "typing/power-saving",
+      "caption": "The What to drop group — eleven independent switches.",
+      "files": {
+        "light": "typing/power-saving-what-to-drop.light.webp",
+        "dark": "typing/power-saving-what-to-drop.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/size-position-floating",
+      "page": "typing/size-position",
+      "caption": "The floating panel's handle bar: dock button, drag pill, and resize grip.",
+      "files": {
+        "light": "typing/size-position-floating.light.webp",
+        "dark": "typing/size-position-floating.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/size-position-one-handed",
+      "page": "typing/size-position",
+      "caption": "One-handed mode docked to the right edge, with the flip and exit rail.",
+      "files": {
+        "light": "typing/size-position-one-handed.light.webp",
+        "dark": "typing/size-position-one-handed.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/size-position-per-screen",
+      "page": "typing/size-position",
+      "caption": "Per-screen sizing: Landscape expanded, showing the Keyboard scale slider.",
+      "files": {
+        "light": "typing/size-position-per-screen.light.webp",
+        "dark": "typing/size-position-per-screen.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/size-position-settings-overview",
+      "page": "typing/size-position",
+      "caption": "The Size & position group: key height, key spacing, width and position sliders.",
+      "files": {
+        "light": "typing/size-position-settings-overview.light.webp",
+        "dark": "typing/size-position-settings-overview.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/size-position-split",
+      "page": "typing/size-position",
+      "caption": "Split keyboard: each row divided into left and right halves with a center gap.",
+      "files": {
+        "light": "typing/size-position-split.light.webp",
+        "dark": "typing/size-position-split.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/sound-haptics-toolbar-panel",
+      "page": "typing/feedback",
+      "caption": "The Sound & haptics toolbar panel, with the ringer warning banner shown.",
+      "files": {
+        "light": "typing/sound-haptics-toolbar-panel.light.webp",
+        "dark": "typing/sound-haptics-toolbar-panel.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/spacebar-cursor-swipe",
+      "page": "typing/gestures",
+      "caption": "Dragging the spacebar moves the text cursor a character at a time.",
+      "files": {
+        "light": "typing/spacebar-cursor-swipe.light.webp",
+        "dark": "typing/spacebar-cursor-swipe.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/symbol-row-picker",
+      "page": "typing/modes",
+      "caption": "The symbol row above the key grid, with its set picker open.",
+      "files": {
+        "light": "typing/symbol-row-picker.light.webp",
+        "dark": "typing/symbol-row-picker.dark.webp"
+      },
+      "width": 1080,
+      "height": 2340
+    },
+    {
+      "id": "typing/symbols-page-open",
+      "page": "typing/modes",
+      "caption": "The symbol page open over a message field, with the second symbol page one tap away.",
+      "files": {
+        "light": "typing/symbols-page-open.light.webp",
+        "dark": "typing/symbols-page-open.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    },
+    {
+      "id": "typing/volume-cursor-control",
+      "page": "typing/gestures",
+      "caption": "With Volume cursor control on, the hardware volume keys move the text cursor instead of the volume.",
+      "files": {
+        "light": "typing/volume-cursor-control.light.webp",
+        "dark": "typing/volume-cursor-control.dark.webp"
+      },
+      "width": 1078,
+      "height": 2337
+    }
+  ],
+  "missing": [
+    "addons/add-repository-dialog",
+    "addons/detail-page-actions",
+    "addons/detail-page-licence",
+    "addons/update-chip-catalogue",
+    "emoji/animated-popup",
+    "emoji/dual-tone-picker",
+    "emoji/favourites-reorder",
+    "emoji/history-tab",
+    "emoji/panel-overview",
+    "emoji/panel-search",
+    "emoji/sticker-panel-search",
+    "emoji/variant-popup",
+    "languages/hold-drag-picker-list",
+    "privacy/clipboard-sensitive-masked",
+    "reference/settings/icons-slot-picker",
+    "smart/autofill-chips-strip",
+    "smart/autofill-dismiss",
+    "smart/calc-chip",
+    "smart/grammar-filter-open",
+    "smart/grammar-fix-chips",
+    "smart/grammar-panel-open",
+    "smart/otp-notification-chip",
+    "smart/spell-checker-picker",
+    "smart/spell-checker-underline",
+    "start/editions-toolbox-lite",
+    "themes/file-import-confirm",
+    "tools/camera-confirm",
+    "tools/camera-viewfinder",
+    "tools/doc-scan-capture",
+    "tools/gallery-editor",
+    "tools/gallery-grid",
+    "tools/gallery-viewer",
+    "tools/handwriting-panel-writing",
+    "tools/kde-connect-input",
+    "tools/ocr-result-chips",
+    "tools/ocr-viewfinder",
+    "tools/qr-scan-live",
+    "tools/send-compose",
+    "tools/send-nearby",
+    "tools/translate-panel",
+    "tools/voice-collapsed-bar",
+    "tools/voice-mic-chip",
+    "tools/voice-offline-model-chip",
+    "tools/voice-undo",
+    "typing/glide-alternates",
+    "typing/glide-live-preview",
+    "typing/glide-multiword",
+    "typing/glide-trail"
+  ]
+}
