@@ -9,7 +9,7 @@ export type Item = { label: string; text?: string; action?: Obj };
 export type Hold = { cell: Rect; origin: Pt; rects: Rect[]; anchor: Pt | null; steering: boolean; aim: Pt | null; selected: number };
 // Milliseconds: the wait before a hold repeats, then the gap between repeats of each kind of key (the phone's own defaults).
 export type Rates = { start: number; delete: number; space: number; custom: number; edit: number };
-export type Cfg = { key: Key; delayMs: number; steerDp: number; slopDp: number; w: number; h: number; columns: number; flickDp?: number; multitapMs?: number; rates?: Partial<Rates> };
+export type Cfg = { key: Key; delayMs: number; steerDp: number; slopDp: number; w: number; h: number; columns: number; capsLockMs?: number; flickDp?: number; multitapMs?: number; rates?: Partial<Rates> };
 
 export type Ev = { k: 'down' | 'move'; x: number; y: number; t: number } | { k: 'up' | 'tick'; t: number } | { k: 'cancel' } | { k: 'other' };
 export type Out =
@@ -30,6 +30,6 @@ export type Run = { key: Key | null; at: number; step: number };
 
 export type State = {
   cfg: Cfg; shift: Shift; phase: 'idle' | 'down' | 'popup'; t0: number; at: Pt; hold: Hold | null; items: Item[];
-  trail: Stamp[]; fl: Flick; rep: Rep | null; run: Run; ran: string;
+  trail: Stamp[]; fl: Flick; rep: Rep | null; run: Run; ran: string; now: number; shiftAt: number | null;
 };
 export type Result = { state: State; out: Out[] };

@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 
 const secret = new RegExp(readFileSync(new URL('../../src/lib/personal.ts', import.meta.url), 'utf8').match(/SECRET = \/(.*)\/;/)[1]);
 const WORDS = /(?:^|_)(?:api_?key|token|secret|credentials?|bearer)(?:_|$)|_key_id$|_(?:user|username|auth)$/;
+// Whole name parts that name a credential, wherever the key is edited.
+const NAMED = /(?:^|_)(?:account|login|email|pass|passcode|pw|pat)(?:_|$)/;
 const ALWAYS = /(?:password|passphrase|secret|token)$/;
 const TEXT = /^(?:TextFieldSetting|ApiKeyField|StoredTextField|SheetField|DialogField|ControlSetting)$/;
 const STATE = [
@@ -17,7 +19,7 @@ const STATE = [
 export function classify(key, type, row) {
   const strLike = type === 'string' || type === 'stringSet';
   // A password, passphrase, secret or token is a credential whatever row edits it; `_key` names also cover choices, so those need a text row.
-  if (strLike && ALWAYS.test(key)) return { cls: 'credential', why: 'holds a password, secret or token' };
+  if (strLike && (ALWAYS.test(key) || NAMED.test(key))) return { cls: 'credential', why: 'holds a password, secret, token or account name' };
   if (strLike && (secret.test(key) || WORDS.test(key)) && (!row || !row.comp || TEXT.test(row.comp)))
     return { cls: 'credential', why: 'holds a key, token, password or account name' };
   if (row) return { cls: 'yours' };

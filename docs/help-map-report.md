@@ -1,14 +1,14 @@
 # Help map report
 
-Coverage of yours to set: 86.5% (1519 mapped yours of 1756 yours plus unmapped).
+Coverage of yours to set: 86.5% (1518 mapped yours of 1755 yours plus unmapped).
 
 Source: wmkeyboard checkout 7284a43f9. Catalogue: 1831 keys.
 
 | Class | Keys |
 | --- | ---: |
-| yours | 1519 |
+| yours | 1518 |
 | internal | 46 |
-| credential | 29 |
+| credential | 30 |
 | unmapped | 237 |
 
 By route of tracing: source 1573, name 16, override 5.

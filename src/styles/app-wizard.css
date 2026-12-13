@@ -1,5 +1,5 @@
 /* The wizard stage: a dialog that fills the window. Tokens only. */
-.xo-wiz { --wb-dialog-w: 100vw; --wb-wiz-side-w: 420px; --wb-wiz-col: 720px; --wb-wiz-key-w: 168px; --wb-wiz-key-h: 140px; --wb-wiz-key-fs: 44px; --wb-wiz-card: 320px; height: calc(100dvh / var(--wb-zoom, 1) - var(--wb-gap) * 2); }
+.xo-wiz { --wb-dialog-w: 100vw; --wb-wiz-side-w: 420px; --wb-wiz-col: 720px; --wb-wiz-key-w: max(168px, 6vw); --wb-wiz-key-h: max(140px, 5vw); --wb-wiz-key-fs: max(44px, 1.6vw); --wb-wiz-card: 320px; height: calc(100dvh / var(--wb-zoom, 1) - var(--wb-gap) * 2); }
 .xo-wiz > div { height: 100%; }
 .xo-wiz-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-pad-s); }
 .xo-wiz-top h2 { font: 700 var(--wb-fs-title) var(--wb-sans); margin-right: auto; }
@@ -32,7 +32,13 @@
 .xo-wiz-json { overflow: auto; max-height: calc(var(--wb-wiz-key-h) * 3); padding: var(--wb-pad-s); border-radius: var(--wb-radius-s); background: var(--wb-input); }
 /* Try the key: the key drawn large, its popup above it, then the text, the values, the rules and the events. */
 .xo-try { --wb-key-w: var(--wb-try-key-w); --wb-key-h: var(--wb-try-key-h); --wb-fs-key: var(--wb-try-key-fs); --wb-try-key-w: 168px; --wb-try-key-h: 140px; --wb-try-key-fs: 44px; --wb-try-col: 720px; display: flex; flex-direction: column; gap: var(--wb-gap); }
-.xo-try-stage { position: relative; align-self: flex-start; padding-top: calc(var(--wb-key-h) * var(--xo-try-rows, 0)); }
+.xo-try-arms { display: grid; grid-template-columns: auto var(--wb-key-w) auto; align-self: flex-start; align-items: center; justify-items: center; }
+.xo-try-arm { padding: var(--wb-pad-s); color: var(--wb-mute); font-size: var(--wb-fs-cap); }
+.xo-try-arm[data-on] { outline: var(--wb-border) solid var(--wb-accent-deep); color: var(--wb-ink); }
+.xo-try-arm[data-dir="up_left"] { grid-area: 1 / 1; } .xo-try-arm[data-dir="up"] { grid-area: 1 / 2; } .xo-try-arm[data-dir="up_right"] { grid-area: 1 / 3; }
+.xo-try-arm[data-dir="left"] { grid-area: 2 / 1; } .xo-try-arm[data-dir="right"] { grid-area: 2 / 3; }
+.xo-try-arm[data-dir="down_left"] { grid-area: 3 / 1; } .xo-try-arm[data-dir="down"] { grid-area: 3 / 2; } .xo-try-arm[data-dir="down_right"] { grid-area: 3 / 3; }
+.xo-try-stage { grid-area: 2 / 2; position: relative; padding-top: calc(var(--wb-key-h) * var(--xo-try-rows, 0)); }
 .xo-try-pop { position: absolute; bottom: 0; left: 0; width: var(--wb-key-w); height: var(--wb-key-h); pointer-events: none; }
 .xo-try-key, .xo-try-item { display: flex; align-items: center; justify-content: center; }
 .xo-try-item { position: absolute; box-sizing: border-box; }

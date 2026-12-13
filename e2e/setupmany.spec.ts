@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 const FIXTURE = 'fixtures/public/mini.wmconfig.json';
 const card = (p: Page) => p.locator('section.xo-widget').filter({ has: p.getByRole('group', { name: 'Layers' }) });
 const keys = (p: Page) => card(p).locator('.xo-board .xo-key');
+// Backspace, ?123 and globe: the mini fixture's only keys with no long-press list, so a pattern has them to fill.
+const K = [27, 28, 30];
 
 async function open(page: Page) {
   await page.addInitScript('delete window.showSaveFilePicker');
@@ -15,8 +17,8 @@ async function open(page: Page) {
 
 test('gives two of three keys a long-press list from a pattern and undoes it step by step', async ({ page }) => {
   await open(page);
-  await keys(page).nth(0).click();
-  await keys(page).nth(2).click({ modifiers: ['Shift'] });
+  await keys(page).nth(K[0]).click();
+  for (const n of K.slice(1)) await keys(page).nth(n).click({ modifiers: ['Control'] });
   await page.getByRole('button', { name: /^Wizards/ }).click();
   await page.getByRole('button', { name: 'Start Set up several keys' }).click();
   const wiz = page.getByRole('dialog', { name: 'Set up several keys' });
@@ -58,7 +60,7 @@ test('gives two of three keys a long-press list from a pattern and undoes it ste
   await expect(tour).toBeHidden();
   await expect(page.locator('[data-tour]')).toHaveCount(0);
   await expect(wiz).toBeHidden();
-  const one = async (n: number) => { await card(page).locator('.xo-board').click({ position: { x: 1, y: 1 } }); await keys(page).nth(n).click(); };
+  const one = async (n: number) => { await card(page).locator('.xo-board').click({ position: { x: 1, y: 1 } }); await keys(page).nth(K[n]).click(); };
   const lp = (n: number, c: string) => one(n).then(() => page.getByRole('button', { name: `Long press character ${c}` }));
   await expect(await lp(0, 'a')).toBeVisible();
   await expect(await lp(1, 'd')).toBeVisible();

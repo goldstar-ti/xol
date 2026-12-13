@@ -1,9 +1,11 @@
 // `apply <notes.json>`: writes the edits and approvals from the Help review card into src/schema/help/<area>.json and keeps the notes for the next rewrite.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { applyEdit } from '../../src/lib/helpreview.ts';
 import { CliError } from './cli.mjs';
 import { loadEntries, saveEntries } from './runs.mjs';
+
+const AREA = /^[a-z]+$/;
 
 export function apply(ctx, o) {
   if (!o.file) throw new CliError('apply needs a notes file: npm run helpgen -- apply <notes.json>. Export one from the Help review card.');
@@ -13,6 +15,7 @@ export function apply(ctx, o) {
   const files = new Map(), report = [];
   let applied = 0;
   for (const n of notes.entries) {
+    if (!AREA.test(n.area ?? '') || !existsSync(join(ctx.work, 'src', 'schema', 'help', `${n.area}.json`))) { report.push(`${n.id}: no help file for area ${n.area}, skipped.`); continue; }
     if (!files.has(n.area)) files.set(n.area, loadEntries(ctx.work, n.area));
     const e = files.get(n.area)[n.id];
     if (!e) { report.push(`${n.id}: not found in ${n.area}, skipped.`); continue; }

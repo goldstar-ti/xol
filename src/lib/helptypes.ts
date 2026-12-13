@@ -23,5 +23,6 @@ export type Entry = {
   basis: string;
   reasons?: string[];
   generated?: Pick<Entry, 'summary' | 'tryIt'> & Partial<Pick<Entry, 'values' | 'options' | 'onOff'>>;
+  previous?: Omit<Entry, 'previous'>;
   sourceHash: string;
 };

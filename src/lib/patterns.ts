@@ -14,5 +14,5 @@ export const PATTERNS: Pattern[] = [
 
 const empty = (p: Pattern, k: Key) => p.get(k).trim() === '';
 export const toFill = (l: Layer, sel: string[], p: Pattern) => sel.filter(a => { const k = keyAt(l, a); return k && empty(p, k); });
-export const applyPattern = (l: Layer, sel: string[], p: Pattern) => sel.forEach(a => { const k = keyAt(l, a); if (k) ops.patch(l, [a], p.shape(k)); });
+export const applyPattern = (l: Layer, sel: string[], p: Pattern) => toFill(l, sel, p).forEach(a => ops.patch(l, [a], p.shape(keyAt(l, a)!)));
 export const fillCell = (l: Layer, a: string, c: Pick<Pattern, 'set'>, text: string) => { const k = keyAt(l, a); if (k) ops.patch(l, [a], c.set(k, text)); };

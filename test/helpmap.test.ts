@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 // @ts-expect-error a plain script with no types
 import { build } from '../scripts/helpmap/build.mjs';
+// @ts-expect-error a plain script with no types
+import { classify } from '../scripts/helpmap/classes.mjs';
 
 type Entry = { cls: string; via: string; title?: string; res?: string; why?: string; basis: string[]; help?: string; description?: string };
 const read = (p: string) => readFileSync(join(__dirname, '..', p), 'utf8');
 const map: Record<string, Entry> = JSON.parse(read('src/schema/help.map.json'));
-const catalog: { k: string }[] = JSON.parse(read('src/schema/settings.catalog.json'));
+const catalog: { k: string; t?: string }[] = JSON.parse(read('src/schema/settings.catalog.json'));
 const overrides: Record<string, { reason?: string }> = JSON.parse(read('scripts/help-map.overrides.json'));
 const report = read('docs/help-map-report.md');
 const unmapped = [...report.slice(report.indexOf('## Unmapped keys'), report.indexOf('## Twenty')).matchAll(/^- `([a-z0-9_]+)`/gm)].map(m => m[1]);
@@ -15,6 +17,14 @@ const unmapped = [...report.slice(report.indexOf('## Unmapped keys'), report.ind
 describe('help map', () => {
   it('classes every stored password, secret or token as a credential', () => {
     const leaks = catalog.filter(e => /(?:password|passphrase|secret|token)$/.test(e.k) && map[e.k] && map[e.k].cls !== 'credential').map(e => e.k);
+    expect(leaks).toEqual([]);
+  });
+  it('classes a string key named for an account, login, email or pass as a credential, whatever row edits it', () => {
+    const row = { comp: 'ListSetting' };
+    for (const k of ['invite_mobilizon_email', 'bluesky_account', 'sync_login', 'wifi_pass', 'ftp_passcode', 'smtp_pw', 'git_pat']) expect(classify(k, 'string', row).cls, k).toBe('credential');
+    for (const k of ['passage_style', 'patience', 'compass_mode']) expect(classify(k, 'string', row).cls, k).toBe('yours');
+    expect(classify('email_enabled', 'boolean', row).cls).toBe('yours');
+    const leaks = catalog.filter(e => (e.t === 'string' || e.t === 'stringSet') && /(?:^|_)(?:account|login|email|pass|passcode|pw|pat)(?:_|$)/.test(e.k) && map[e.k] && map[e.k].cls !== 'credential').map(e => e.k);
     expect(leaks).toEqual([]);
   });
   it('covers every catalogue key in the map or the unmapped list', () => {

@@ -16,6 +16,9 @@ export function saveRun(work, run) {
 
 export const inflight = (run, kind) => new Set(run.batches.filter(b => !b.collected && (!kind || b.kind === kind)).flatMap(b => b.ids));
 
+// Estimated dollars of batches not yet collected, counted as spent until they are.
+export const pending = run => run.batches.filter(b => !b.collected).reduce((s, b) => s + (b.estimate ?? 0), 0);
+
 const helpFile = (work, area) => join(work, 'src', 'schema', 'help', `${area}.json`);
 export const loadEntries = (work, area) => existsSync(helpFile(work, area)) ? JSON.parse(readFileSync(helpFile(work, area), 'utf8')) : {};
 export function saveEntries(work, area, entries) {

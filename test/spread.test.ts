@@ -21,6 +21,12 @@ describe('spread', () => {
     const hits = spread(l, 'letters', '0:0', 'layers');
     expect(hits.map(h => h.layer)).toEqual(['letters', 'symbols']);
   });
+  it('matches against the layout as the run started, not the renamed key', () => {
+    const start = layout(), l = structuredClone(start);
+    l.layers.letters.rows[0][0].label = 'zzz';
+    expect(spread(l, 'letters', '0:0', 'label', [], start).length).toBe(spread(start, 'letters', '0:0', 'label').length);
+    expect(spread(l, 'letters', '0:0', 'label').map(h => h.a)).toEqual(['0:0']);
+  });
   it('adds the keys that were picked, once, and drops addresses that are not on the layer', () => {
     const hits = spread(layout(), 'letters', '0:0', 'pick', ['0:1', '0:1', '0:0', '9:9']);
     expect(hits.map(h => h.a)).toEqual(['0:0', '0:1']);

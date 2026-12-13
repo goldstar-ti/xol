@@ -13193,7 +13193,7 @@
    "Access token"
   ],
   "since": null,
-  "why": "holds a password, secret or token"
+  "why": "holds a password, secret, token or account name"
  },
  "hide_composing_underline": {
   "cls": "yours",
@@ -14076,7 +14076,7 @@
   "why": "remembers the last thing used"
  },
  "invite_mobilizon_email": {
-  "cls": "yours",
+  "cls": "credential",
   "via": "source",
   "basis": [
    "core/settings/src/main/java/com/wasimaster/wmkeyboard/core/settings/InviteSettings.kt:55",
@@ -14090,7 +14090,8 @@
   "path": [
    "Sign in to Mobilizon"
   ],
-  "since": null
+  "since": null,
+  "why": "holds a password, secret, token or account name"
  },
  "invite_mobilizon_url": {
   "cls": "yours",
@@ -22057,7 +22058,7 @@
    "Password"
   ],
   "since": "0.6.2",
-  "why": "holds a password, secret or token"
+  "why": "holds a password, secret, token or account name"
  },
  "send_share_sheet": {
   "cls": "yours",
@@ -25648,7 +25649,7 @@
    "Bot token"
   ],
   "since": null,
-  "why": "holds a password, secret or token"
+  "why": "holds a password, secret, token or account name"
  },
  "text_edit_repeat_ms": {
   "cls": "yours",

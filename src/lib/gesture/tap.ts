@@ -4,8 +4,9 @@ import type { Out, Result, Shift, State } from './types';
 
 const rule = (id: string): Out => ({ k: 'rule', id });
 
-// Shift is one-shot, then caps lock, then off (ShiftPressTest.kt, "two taps with nothing between them still lock").
-const NEXT: Record<Shift, Shift> = { off: 'on', on: 'lock', lock: 'off' };
+// WMKeyboardService.kt:19269-19277: a second shift tap within the caps lock interval locks; otherwise off goes to on and on or lock go to off.
+export const CAPS_LOCK_MS = 350;
+const nextShift = (s: State): Shift => s.shiftAt != null && s.now - s.shiftAt < (s.cfg.capsLockMs ?? CAPS_LOCK_MS) && s.shift !== 'lock' ? 'lock' : s.shift === 'off' ? 'on' : 'off';
 
 export const shown = (key: Key, shift: Shift): string => shift !== 'off' && key.shiftLabel ? key.shiftLabel : key.label ?? '';
 
@@ -23,8 +24,13 @@ export function typeOut(s: State, text: string, rules: string[]): Result {
 }
 
 export function tap(s: State): Result {
+  if (s.cfg.key.action.type !== 'shift') return other({ ...s, shiftAt: null });
+  const to = nextShift(s), id = to === 'lock' ? 'shift-double' : to === 'on' ? 'shift-on' : s.shift === 'lock' ? 'shift-lock-off' : 'shift-late';
+  return { state: { ...s, shift: to, shiftAt: s.now }, out: [{ k: 'shift', state: to }, rule(id)] };
+}
+
+function other(s: State): Result {
   const key = s.cfg.key, type = key.action.type, set = (shift: Shift, id: string): Result => ({ state: { ...s, shift }, out: [{ k: 'shift', state: shift }, rule(id)] });
-  if (type === 'shift') return set(NEXT[s.shift], s.shift === 'off' ? 'shift-on' : s.shift === 'on' ? 'shift-double' : 'shift-lock-off');
   if (type === 'caps_lock') return set('lock', 'caps-lock-action');
   if (type === 'shift_off') return set('off', 'shift-off-action');
   if (type === 'text') {

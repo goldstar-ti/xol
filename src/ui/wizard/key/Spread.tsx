@@ -14,8 +14,8 @@ export const resetSpread = () => useSpread.setState(fresh);
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
 export function Spread() {
-  const { s, key, a, layout, li } = useTarget(), { mode, picks } = useSpread(), live = useRun(r => r.live), json = JSON.stringify(key);
-  const hits = useMemo(() => layout && key ? spread(layout, s.layer, a, mode, picks) : [], [layout, s.layer, a, mode, picks, key]);
+  const { s, key, a, layout, li } = useTarget(), { mode, picks } = useSpread(), live = useRun(r => r.live), begun = useRun(r => r.start?.layouts[li]), json = JSON.stringify(key);
+  const hits = useMemo(() => layout && key ? spread(layout, s.layer, a, mode, picks, begun) : [], [layout, s.layer, a, mode, picks, key, begun]);
   const apply = useRef(() => {});
   useEffect(() => { apply.current = () => {
     const { start } = useRun.getState(), now = layout && key;

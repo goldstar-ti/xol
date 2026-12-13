@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { DIRECTIONS } from '../src/schema/key.fields';
 import { RULES } from '../src/lib/gesture/rules';
 import { UNSURE } from '../src/ui/widgets/kit';
 import { ruleRows } from '../src/ui/wizard/TryLog';
@@ -36,5 +38,11 @@ describe('the rule table', () => {
     }
     expect(ids.size).toBeGreaterThan(25);
     for (const id of ids) expect(RULES.map(r => r.id), id).toContain(id);
+  });
+  it('places each of the eight flick arms around the Try key and draws the stage key by the screen width', () => {
+    const css = readFileSync('src/styles/app-wizard.css', 'utf8');
+    expect(DIRECTIONS).toHaveLength(8);
+    for (const d of DIRECTIONS) expect(css, d).toMatch(new RegExp(`\\.xo-try-arm\\[data-dir="${d}"\\] \\{ grid-area`));
+    expect(css).toMatch(/--wb-wiz-key-w: max\(\d+px, \d+vw\)/);
   });
 });

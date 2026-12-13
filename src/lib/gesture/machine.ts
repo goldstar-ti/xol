@@ -14,7 +14,7 @@ const none = (s: State, out: Out[] = []): Result => ({ state: s, out });
 const rates = (s: State): Rates => ({ ...RATES, ...s.cfg.rates });
 const text = (k: Key, output: string, extra: object = {}) => ({ ...k, action: { type: 'text' }, output, shiftLabel: null, shiftText: null, ...extra }) as Key;
 
-export const start = (cfg: State['cfg'], shift: Shift = 'off'): State => ({ cfg, shift, phase: 'idle', t0: 0, at: { x: 0, y: 0 }, hold: null, items: [], trail: [], fl: NONE, rep: null, run: NO_RUN, ran: '' });
+export const start = (cfg: State['cfg'], shift: Shift = 'off'): State => ({ cfg, shift, phase: 'idle', t0: 0, at: { x: 0, y: 0 }, hold: null, items: [], trail: [], fl: NONE, rep: null, run: NO_RUN, ran: '', now: 0, shiftAt: null });
 const idle = (s: State): State => ({ ...s, phase: 'idle', hold: null, items: [], trail: [], fl: NONE, rep: null });
 
 // A press of a key other than the one being tried, such as an arm's: the tap rules with that key in place of this one.
@@ -90,10 +90,11 @@ function lift(s: State, t: number): Result {
   return { state: r.state, out: [...(late ? [rule('plain-hold')] : []), ...r.out] };
 }
 
-export function step(s: State, e: Ev): Result {
+export function step(s0: State, e: Ev): Result {
+  const s = 't' in e ? { ...s0, now: e.t } : s0;
   if (e.k === 'down') return down(s, e);
   if (e.k === 'cancel') return none(idle(s), [...(s.phase === 'popup' ? [closed] : []), ...(s.fl.dir ? [{ k: 'flick', dir: null, returned: false } as Out] : [])]);
-  if (e.k === 'other') return none({ ...s, run: NO_RUN }, s.run.key ? [rule('multitap-end')] : []);
+  if (e.k === 'other') return none({ ...s, run: NO_RUN, shiftAt: null }, s.run.key ? [rule('multitap-end')] : []);
   if (e.k === 'tick') return tick(s, e.t);
   if (s.phase === 'idle') return none(s);
   if (e.k === 'move') {

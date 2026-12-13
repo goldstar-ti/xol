@@ -13,12 +13,13 @@ export const keyAt = (l: Layer, a: string): Key | undefined => { const [r, i] = 
 // A key with no label is matched by its action type too, so one blank key does not reach every other blank key.
 export const sameKey = (a: Key, b: Key) => a.label === b.label && (a.label !== null || a.action.type === b.action.type);
 
-export function spread(layout: Layout, layer: string, target: string, mode: Mode, picks: string[] = []): Hit[] {
-  const key = layout.layers[layer] && keyAt(layout.layers[layer], target);
-  if (!key) return [];
-  const here = { layer, a: target }, within = (name: string) => order(layout.layers[name]).filter(a => sameKey(keyAt(layout.layers[name], a)!, key)).map(a => ({ layer: name, a }));
+// Same label and same key are matched against `start`, the layout as the run began, so renaming the key does not change which keys match.
+export function spread(layout: Layout, layer: string, target: string, mode: Mode, picks: string[] = [], start: Layout = layout): Hit[] {
+  const key = start.layers[layer] && keyAt(start.layers[layer], target);
+  if (!key || !layout.layers[layer] || !keyAt(layout.layers[layer], target)) return [];
+  const here = { layer, a: target }, within = (name: string) => start.layers[name] ? order(start.layers[name]).filter(a => sameKey(keyAt(start.layers[name], a)!, key)).map(a => ({ layer: name, a })) : [];
   if (mode === 'label') return within(layer);
-  if (mode === 'layers') return Object.keys(layout.layers).flatMap(within);
+  if (mode === 'layers') return Object.keys(start.layers).flatMap(within);
   if (mode === 'pick') return [here, ...[...new Set(picks)].filter(a => a !== target && keyAt(layout.layers[layer], a)).map(a => ({ layer, a }))];
   return [here];
 }

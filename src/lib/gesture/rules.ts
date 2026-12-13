@@ -3,9 +3,10 @@ export type Rule = { id: string; text: string; test: string | null };
 
 export const RULES: Rule[] = [
   { id: 'shift-on', text: 'Shift tapped with it off puts it on for one key.', test: 'ShiftPressTest.kt:57' },
-  { id: 'shift-double', text: 'Shift tapped twice with nothing typed between locks it.', test: 'ShiftPressTest.kt:49' },
-  { id: 'shift-lock-off', text: 'Shift tapped while locked turns it off.', test: null },
-  { id: 'caps-lock-action', text: 'A caps lock key locks shift.', test: 'ShiftPressTest.kt:77' },
+  { id: 'shift-double', text: 'Shift tapped twice within the caps lock interval, with nothing typed between, locks it.', test: 'ShiftPressTest.kt:49' },
+  { id: 'shift-late', text: 'Shift tapped while on, after the caps lock interval or with a key between, turns it off.', test: null },
+  { id: 'shift-lock-off', text: 'Shift tapped while locked turns it off.', test: 'ShiftPressTest.kt:77' },
+  { id: 'caps-lock-action', text: 'A caps lock key locks shift.', test: null },
   { id: 'shift-off-action', text: 'A shift off key turns shift off.', test: null },
   { id: 'shift-capital', text: 'With shift on, a key with no shift text types its output or label in capitals.', test: 'ShiftStateFlowTest.kt:29' },
   { id: 'shift-fields', text: 'With shift on, a key types its shift text, or else its shift label, in place of its output.', test: null },
