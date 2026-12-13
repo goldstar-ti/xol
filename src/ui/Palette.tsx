@@ -18,7 +18,7 @@ export function Palette({ onDrag, onAdd }: Props) {
       {icon ? <Icon id={`${icon}-icon`} /> : ARROWS.has(t.id) ? t.key.label : (TEXT[t.id] ?? t.name)}
     </button>;
   };
-  const groups = GROUPS.map((ids, i) => <div className="wb-seg" key={i}>{ids.map(id => tile(byId.get(id)!))}</div>);
+  const groups = GROUPS.map((ids, i) => <div className="xo-cluster" key={i}>{ids.map(id => tile(byId.get(id)!))}</div>);
   return <div className="xo-palette" role="group" aria-label="Key templates">
     {groups.flatMap((g, i) => i === 0 ? [g] : [<i key={`sep${i}`} className="xo-sep" aria-hidden="true" />, g])}
   </div>;
