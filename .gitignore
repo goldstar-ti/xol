@@ -7,3 +7,7 @@ fixtures/private/
 *.wm*.json
 # The small hand-written fixtures the tests read are the one exception.
 !fixtures/public/*.wm*.json
+
+# Help generator: credentials and run state stay local.
+.env.local
+.helpgen/

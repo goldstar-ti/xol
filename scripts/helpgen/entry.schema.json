@@ -1,0 +1,29 @@
+{
+  "$comment": "The stored help entry. The writer fills the fields marked writer in request.mjs; the generator fills the rest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "kind", "summary", "tryIt", "technical", "path", "route", "since", "depends", "affects", "manual", "shots", "status", "confirmed", "basis", "sourceHash"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "kind": { "type": "string", "enum": ["setting", "key", "concept", "action", "theme"] },
+    "summary": { "type": "string" },
+    "tryIt": { "type": "string" },
+    "values": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["value", "meaning"], "properties": { "value": { "type": "string" }, "meaning": { "type": "string" } } } },
+    "options": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "meaning"], "properties": { "name": { "type": "string" }, "meaning": { "type": "string" } } } },
+    "onOff": { "type": "object", "additionalProperties": false, "required": ["on", "off"], "properties": { "on": { "type": "string" }, "off": { "type": "string" } } },
+    "technical": { "type": "string" },
+    "path": { "type": "array", "items": { "type": "string" } },
+    "route": { "type": ["string", "null"] },
+    "since": { "type": ["string", "null"] },
+    "depends": { "type": "array", "items": { "type": "string" } },
+    "affects": { "type": "array", "items": { "type": "string" } },
+    "manual": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["page", "anchor"], "properties": { "page": { "type": "string" }, "anchor": { "type": "string" } } } },
+    "shots": { "type": "array", "items": { "type": "string" } },
+    "status": { "type": "string", "enum": ["draft", "checked", "flagged", "refused", "approved", "edited", "stale"] },
+    "confirmed": { "type": "boolean" },
+    "basis": { "type": "string" },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "sourceHash": { "type": "string" }
+  }
+}

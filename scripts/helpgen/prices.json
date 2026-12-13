@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "note": "Dollars per million tokens, from the Claude API model table cached 2026-11-03. Check the pricing page before a paid run.",
+  "batchDiscount": 0.5,
+  "assume": { "writerOutput": 1500, "checkerOutput": 500, "surveyOutput": 12000 },
+  "models": {
+    "claude-opus-5-5": { "input": 4, "output": 20, "cacheRead": 0.2, "cacheWrite1h": 8 },
+    "claude-fable-5-2": { "input": 8, "output": 40, "cacheRead": 0.2, "cacheWrite1h": 16 }
+  }
+}
