@@ -35,3 +35,15 @@ Run this on the hosted page before a release. Hard refresh https://goldstar-ti.g
 ## Theme
 
 - [ ] Theme: Auto theme (day and night pickers show theme names), Gradient, Decals, Background image (add a photo, then Remove), Key press effect, Fonts, Borders and elevation, Shades and tints, and Look switches (hidden by default).
+
+## Phase 8 Group A gate
+
+Use your own backup on the hosted page. Each wizard opens from the Wizards icon in the top bar (or `w`) or from Set up this key on Selected keys.
+
+- [ ] Set up a key: pick a key on your own layout, run Add a long press or flicks and Make a key do an action to the end, and check the review lists exactly what you changed. Save, import on the phone, and confirm the key behaves as the review said.
+- [ ] Set up several keys: select three or more keys, run Give several keys the same thing, then Give each key its own version of one thing with a pattern; fill the grid with Tab and Enter. Keys that already had a long-press list keep it.
+- [ ] Try the key: pick three keys (one with a long press, one with flicks, Shift) and press each in Try this key with the mouse and the keyboard. Compare what it types, the popup and the flick arms with the same key on your phone, and note any rule marked Not confirmed on the phone that you can confirm or correct.
+- [ ] Cancel: start either wizard, change several things, press Cancel, and confirm the file, the change list and the selection are as they were.
+- [ ] Undo: finish a wizard, then press Ctrl Z once per step it took; each press undoes one step, in order, until the file is back where it started.
+- [ ] Closing tour: after Finish, Show me where these live? spotlights each card the wizard used; Esc or Done ends it and nothing changes.
+- [ ] Help review (only if the 45 key entries were generated): open the Help review card from Hidden widgets, read each entry against the manual excerpt beside it, and approve, edit or reject it.
