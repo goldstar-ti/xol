@@ -15,6 +15,7 @@
 @import url("./app-panel-widgets.css") layer(app);
 @import url("./app-data.css") layer(app);
 @import url("./app-help.css") layer(app);
+@import url("./app-wizard.css") layer(app);
 @import url("./wb-tokens.css") layer(wb);
 @import url("./wb-modes.css") layer(wb);
 @import url("./wb-controls.css") layer(wb);

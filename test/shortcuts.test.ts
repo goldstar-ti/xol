@@ -33,6 +33,12 @@ describe('shortcut table', () => {
     Object.assign(hooks, was);
     expect(calls).toEqual(['tidy', 'theme']);
   });
+  it('runs the wizards hook on w', () => {
+    const was = hooks.wizards; let n = 0; hooks.wizards = () => { n++; };
+    const e = { code: 'KeyW', ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, target: { tagName: 'DIV' } };
+    expect(find(e)?.id).toBe('wizards'); find(e)!.run(); hooks.wizards = was;
+    expect(n).toBe(1);
+  });
   it('keeps . and > apart by Shift', () => { expect(find({ code: 'Period', ctrlKey: false, metaKey: false, altKey: false, shiftKey: true })?.id).toBe('text-up'); });
   describe('in a text box or a dialog', () => {
     afterEach(() => { vi.unstubAllGlobals(); });

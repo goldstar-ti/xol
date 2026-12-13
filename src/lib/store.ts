@@ -12,11 +12,12 @@ const mergeable = (prev: Step | undefined, redo: Patch[], now: number) =>
 export type Version = { name: string; at: number; doc: Doc };
 type State = {
   doc: Doc | null; base: Doc | null; file: string;
-  past: Step[]; future: Step[]; versions: Version[]; drag: Pick<Step, 'redo' | 'undo'> | null;
+  past: Step[]; future: Step[]; versions: Version[]; drag: Pick<Step, 'redo' | 'undo'> | null; group: boolean;
   layoutId: string; layer: string; themeId: string; sel: string[];
   open(doc: Doc, file: string): void;
   edit(fn: (d: Doc) => void): void;
   beginDrag(): void; endDrag(): void;
+  beginGroup(): void; endGroup(): void;
   undo(): void; redo(): void;
   startBackup(): void;
   keep(name: string): void; restore(i: number): void;
@@ -24,9 +25,9 @@ type State = {
 };
 
 export const useStore = create<State>((set, get) => ({
-  doc: null, base: null, file: '', past: [], future: [], versions: [], drag: null, layoutId: '', layer: 'letters', themeId: '', sel: [],
+  doc: null, base: null, file: '', past: [], future: [], versions: [], drag: null, group: false, layoutId: '', layer: 'letters', themeId: '', sel: [],
   open: (doc, file) => set({
-    doc, base: doc, file, past: [], future: [], versions: [], drag: null, sel: [], layer: 'letters',
+    doc, base: doc, file, past: [], future: [], versions: [], drag: null, group: false, sel: [], layer: 'letters',
     layoutId: doc.layouts[0]?.id ?? '', themeId: doc.settings.keyboard_theme_id?.value ?? doc.themes[0]?.id ?? '',
   }),
   edit: fn => {
@@ -37,10 +38,12 @@ export const useStore = create<State>((set, get) => ({
     const now = Date.now(), prev = past.at(-1);
     set({ doc: next, future: [], past: mergeable(prev, redo, now) ? [...past.slice(0, -1), { redo, undo: prev!.undo, at: now }] : [...past, { redo, undo, at: now }].slice(-200) });
   },
-  beginDrag: () => { get().endDrag(); set({ drag: { redo: [], undo: [] } }); },
-  endDrag: () => { const { drag, past } = get(); if (drag) set({ drag: null, past: drag.redo.length ? [...past, { ...drag, at: -Infinity }].slice(-200) : past }); },
-  undo: () => { get().endDrag(); const { doc, past, future } = get(), s = past.at(-1), p = past.slice(0, -1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: p.length ? [...p.slice(0, -1), { ...p[p.length - 1], at: -Infinity }] : p, future: [s, ...future], sel: [] }); },
-  redo: () => { get().endDrag(); const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, { ...s, at: -Infinity }], future: future.slice(1), sel: [] }); },
+  beginDrag: () => { if (get().group) return; get().endDrag(); set({ drag: { redo: [], undo: [] } }); },
+  endDrag: () => { const { drag, past, group } = get(); if (drag && !group) set({ drag: null, past: drag.redo.length ? [...past, { ...drag, at: -Infinity }].slice(-200) : past }); },
+  beginGroup: () => { get().endGroup(); get().endDrag(); set({ drag: { redo: [], undo: [] }, group: true }); },
+  endGroup: () => { set({ group: false }); get().endDrag(); },
+  undo: () => { if (get().group) return; get().endDrag(); const { doc, past, future } = get(), s = past.at(-1), p = past.slice(0, -1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: p.length ? [...p.slice(0, -1), { ...p[p.length - 1], at: -Infinity }] : p, future: [s, ...future], sel: [] }); },
+  redo: () => { if (get().group) return; get().endDrag(); const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, { ...s, at: -Infinity }], future: future.slice(1), sel: [] }); },
   startBackup: () => {
     const { doc } = get(); if (!doc || doc.kind !== 'layouts') return;
     const { appVersion, appVersionName } = doc.env;

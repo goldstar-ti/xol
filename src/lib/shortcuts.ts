@@ -8,7 +8,7 @@ type Press = { code: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean
 
 const d = () => useDisplay.getState();
 const st = () => useStore.getState();
-export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {} };
+export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {} };
 
 export const SHORTCUTS: Shortcut[] = [
   { id: 'undo', keys: 'Ctrl Z', title: 'Undo', code: 'KeyZ', ctrl: true, shift: false, run: () => st().undo() },
@@ -24,6 +24,7 @@ export const SHORTCUTS: Shortcut[] = [
   { id: 'text-reset', keys: 'M', title: 'Text to 100%', code: 'KeyM', shift: true, bare: true, run: () => d().reset('text') },
   { id: 'tidy', keys: 'r', title: 'Reset arrangement: fit every card', code: 'KeyR', shift: false, bare: true, run: () => hooks.tidy() },
   { id: 'theme', keys: 't', title: 'Next colour mode', code: 'KeyT', shift: false, bare: true, run: () => hooks.theme() },
+  { id: 'wizards', keys: 'w', title: 'Open the wizards', code: 'KeyW', shift: false, bare: true, run: () => hooks.wizards() },
   { id: 'sheet', keys: '?', title: 'Keyboard shortcuts', code: 'Slash', shift: true, bare: true, run: () => hooks.sheet() },
 ];
 

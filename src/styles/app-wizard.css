@@ -1,0 +1,18 @@
+/* The wizard stage: a dialog that fills the window. Tokens only. */
+.xo-wiz { --wb-dialog-w: 100vw; --wb-wiz-side-w: 420px; --wb-wiz-col: 720px; height: calc(100dvh / var(--wb-zoom, 1) - var(--wb-gap) * 2); }
+.xo-wiz > div { height: 100%; }
+.xo-wiz-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-pad-s); }
+.xo-wiz-top h2 { font: 700 var(--wb-fs-title) var(--wb-sans); margin-right: auto; }
+.xo-wiz-steps, .xo-wiz-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-xs); }
+.xo-wiz-more > summary { font-weight: 600; }
+.xo-wiz-main { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, var(--wb-wiz-side-w)); gap: var(--wb-gap-l); }
+.xo-wiz-stage, .xo-wiz-side { display: flex; flex-direction: column; gap: var(--wb-gap); min-height: 0; overflow: auto; }
+.xo-wiz-side { border-left: var(--wb-rule-w) solid var(--wb-rule); padding-left: var(--wb-gap-l); }
+.xo-wiz-stage > *, .xo-wiz-side > * { flex: none; }
+.xo-wiz-step, .xo-wiz-goal, .xo-wiz-review, .xo-wiz-presets, .xo-wiz-changes, .xo-wiz-help, .xo-wiz-fields { display: flex; flex-direction: column; gap: var(--wb-pad-s); }
+.xo-wiz-goals { display: flex; flex-wrap: wrap; gap: var(--wb-pad-s); }
+.xo-wiz-preset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-pad-s); }
+.xo-wiz-tick { display: flex; align-items: flex-start; gap: var(--wb-pad-s); }
+.xo-wiz-changes ul { display: flex; flex-direction: column; gap: var(--wb-gap-xs); }
+.xo-wiz h3, .xo-wiz h4 { font: 700 var(--wb-fs-title) var(--wb-sans); }
+.xo-wiz-fields, .xo-wiz-presets { max-width: var(--wb-wiz-col); }

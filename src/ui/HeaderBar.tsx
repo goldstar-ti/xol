@@ -44,6 +44,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
     </div>}
     <div className="xo-bar">
       {tool('Reset arrangement: fit every card (r)', 'arrange', () => hooks.tidy(), !s.doc)}
+      {tool('Wizards (w)', 'wizard', () => hooks.wizards(), !s.doc)}
       <Sep />
       {tool('Zoom out (,)', 'zoom-out', () => by('zoom', -1))}
       <button className="wb-btn" title="Zoom to 100% (m)" aria-label={`Zoom ${Math.round(zoom * 100)}%. Select to reset to 100%.`} onClick={() => reset('zoom')}>{Math.round(zoom * 100)}%</button>
