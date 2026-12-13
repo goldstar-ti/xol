@@ -6,11 +6,13 @@ import { keyAt } from '../../../lib/spread';
 import { cur, useStore } from '../../../lib/store';
 import { TryKey } from '../TryKey';
 import { resetSpread } from './Spread';
+import { startMany } from '../many/setupMany';
 import { SETUP_KEY } from './setupKey';
 
 export function SetupButtons() {
   const s = useStore(), { layer } = cur(s), key = layer && keyAt(layer, s.sel[0]), [text, setText] = useState<string | null>(null), [done, setDone] = useState<boolean | null>(null), dlg = useRef<HTMLDialogElement>(null), tryDlg = useRef<HTMLDialogElement>(null), [trying, setTrying] = useState(false);
   if (!key) return null;
+  if (s.sel.length >= 2) return <button className="wb-btn" onClick={startMany}>Set up these keys</button>;
   const open = () => { setText(exampleText(key)); setDone(null); queueMicrotask(() => dlg.current?.showModal()); };
   return <div className="xo-cluster">
     <button className="wb-btn" onClick={() => { resetSpread(); useRun.getState().begin(SETUP_KEY); }}>Set up this key</button>

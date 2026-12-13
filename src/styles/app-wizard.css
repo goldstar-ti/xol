@@ -28,7 +28,7 @@
 .xo-wiz-card[data-on] { border-color: var(--wb-accent-deep); }
 .xo-wiz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--wb-wiz-card), 1fr)); gap: var(--wb-gap-xs); }
 .xo-wiz-board { display: flex; overflow: auto; padding: var(--wb-pad); }
-.xo-wiz-modes { display: flex; flex-direction: column; gap: var(--wb-pad-s); }
+.xo-wiz-modes { display: flex; flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-col); }
 .xo-wiz-json { overflow: auto; max-height: calc(var(--wb-wiz-key-h) * 3); padding: var(--wb-pad-s); border-radius: var(--wb-radius-s); background: var(--wb-input); }
 /* Try the key: the key drawn large, its popup above it, then the text, the values, the rules and the events. */
 .xo-try { --wb-key-w: var(--wb-try-key-w); --wb-key-h: var(--wb-try-key-h); --wb-fs-key: var(--wb-try-key-fs); --wb-try-key-w: 168px; --wb-try-key-h: 140px; --wb-try-key-fs: 44px; --wb-try-col: 720px; display: flex; flex-direction: column; gap: var(--wb-gap); }
@@ -39,3 +39,9 @@
 .xo-try-item[data-on] { outline: var(--wb-border) solid var(--wb-accent-deep); }
 .xo-try-log { display: flex; flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-try-col); }
 .xo-try-log ul, .xo-try-log ol { display: flex; flex-direction: column; gap: var(--wb-gap-xs); }
+/* Set up several keys: a row per key, a column per thing that differs. */
+.xo-many { --wb-many-key-w: 96px; --wb-many-key-h: 56px; --wb-many-cell-w: 160px; display: flex; flex-direction: column; gap: var(--wb-gap); }
+.xo-many-grid { display: grid; grid-template-columns: var(--wb-many-key-w) repeat(var(--xo-cols), minmax(0, var(--wb-many-cell-w))) auto; align-items: center; gap: var(--wb-gap-xs) var(--wb-pad-s); }
+.xo-many-key { --wb-key-w: var(--wb-many-key-w); --wb-key-h: var(--wb-many-key-h); display: flex; }
+.xo-many-cell { justify-content: flex-start; min-height: var(--wb-control); }
+.xo-many-fill { color: var(--wb-mute); font-style: italic; }

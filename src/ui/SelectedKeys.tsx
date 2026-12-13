@@ -35,7 +35,7 @@ export function SelectedKeys() {
 
   return <div className="xo-scroll xo-fill"><fieldset disabled={!editable} className="xo-pane">
     <h2>{keys.length} key{keys.length > 1 ? 's' : ''} selected</h2>
-    {keys.length === 1 && <SetupButtons />}
+    <SetupButtons />
     <div className="xo-groups">
     <section className="xo-block"><Head title="Action" />
       <Row label="Type" set={!!type}><select className="wb-input" aria-label="Type" value={type} onChange={e => patch({ action: { type: e.target.value } })}>
