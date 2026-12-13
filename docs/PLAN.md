@@ -1677,6 +1677,7 @@ Accept: `npm run check`, `npm run build` and `npm run audit` pass. The guards in
 
 - **ADB over WebUSB.** Push a saved file to the phone and open WM Keyboard's import screen from the page. Start with a spike: restoring a full backup may still need a tap on the phone.
 - **Windows wrapper.** Only if WebUSB proves unreliable on PJ's hardware.
+- **Shortcut settings.** A future package; none of it is built yet. One screen lists every shortcut, and PJ can set or change the keys for each. What can get a shortcut: XOL's own functions (zoom, text size, reset arrangement, colour mode, open, save, undo, fit, and showing or hiding each card) and WM Keyboard features (toggling or stepping a setting such as the number row, switching layout or theme, and jumping to a card). It builds on today's code: `SHORTCUTS` in `src/lib/shortcuts.ts` becomes the default table and PJ's own keys are saved as overrides; the keyboard-shortcuts sheet (`?`) becomes the editor and flags two actions that share a key. Open questions for PJ: which WM Keyboard settings are worth a shortcut, and whether a setting's shortcut toggles it in the open backup or only jumps to its card.
 
 ## Baseline code
 
