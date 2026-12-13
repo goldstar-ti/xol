@@ -50,6 +50,7 @@ html, body, #root { height: 100%; }
 .xo-dock { position: absolute; bottom: 0; }
 
 .xo-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-pad-s); }
+.xo-palette { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--wb-pad-s); }
 .xo-sep { flex: none; width: var(--wb-border); height: var(--wb-head); margin-inline: var(--wb-rule-w); background: var(--wb-line); }
 .xo-block, .xo-list { display: flex; flex-direction: column; }
 .xo-block { gap: var(--wb-pad-s); }

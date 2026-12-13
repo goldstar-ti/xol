@@ -6,9 +6,14 @@ import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'reac
 import { DEVICES, metrics, place, type Metrics } from '../lib/geom';
 import { useView } from '../lib/view';
 import type { Layer, Pref, Theme } from '../lib/types';
+import { Icon } from './Icon';
 
 type Mode = 'fit' | 'phone' | 'width' | number;
-const CHOICES: [Mode, string][] = [['fit', 'Fit keyboard'], ['phone', 'Fit phone'], [1, 'Zoom 1x'], [1.5, 'Zoom 1.5x'], [1.6, 'Zoom 1.6x'], [2, 'Zoom 2x'], ['width', 'Fit width']];
+const CHOICES: { v: Mode; label: string; icon?: string }[] = [
+  { v: 'fit', label: 'Fit keyboard', icon: 'keyboard' }, { v: 'phone', label: 'Fit phone', icon: 'phone' },
+  { v: 1, label: '1x' }, { v: 1.5, label: '1.5x' }, { v: 1.6, label: '1.6x' }, { v: 2, label: '2x' },
+  { v: 'width', label: 'Width' },
+];
 type Props = { layer: Layer; theme?: Theme; settings: Record<string, Pref>; start?: Mode; bar?: ReactNode; children: (m: Metrics, zoom: number) => ReactNode };
 
 export function Phone({ layer, theme, settings, start = 'fit', bar, children }: Props) {
@@ -34,7 +39,7 @@ export function Phone({ layer, theme, settings, start = 'fit', bar, children }: 
     <div className="xo-selbar">
       {bar}
       <div className="wb-seg" role="group" aria-label="Fit and zoom">
-        {CHOICES.map(([v, label]) => <button key={label} aria-pressed={v === mode} onClick={() => setMode(v)}>{label}</button>)}
+        {CHOICES.map(({ v, label, icon }) => <button key={label} title={label} aria-label={label} aria-pressed={v === mode} onClick={() => setMode(v)}>{icon ? <Icon id={`${icon}-icon`} /> : label}</button>)}
       </div>
     </div>
     <div ref={view} className="xo-phone-view">

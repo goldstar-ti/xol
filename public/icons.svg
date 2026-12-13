@@ -141,4 +141,22 @@
   <symbol id="fit-height-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 3h16M4 21h16M12 6v12M9 9l3-3 3 3M9 15l3 3 3-3"/>
   </symbol>
+  <symbol id="keyboard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>
+  </symbol>
+  <symbol id="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/>
+  </symbol>
+  <symbol id="space-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9v4h16V9"/>
+  </symbol>
+  <symbol id="shift-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    <path d="M12 3 4 12h4.5v7h7v-7H20Z"/>
+  </symbol>
+  <symbol id="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h12m0 0-4-4m4 4-4 4M20 5v14"/>
+  </symbol>
+  <symbol id="enter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 10 4 15l5 5M20 4v7a4 4 0 0 1-4 4H4"/>
+  </symbol>
 </svg>
