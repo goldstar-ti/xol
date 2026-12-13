@@ -27,9 +27,6 @@ export function KeyboardCard() {
   const addLayer = () => { let n = 1; while (layout.layers[`${s.layer} ${n}`]) n++; s.edit(d => { ops.copyLayer(d.layouts[li], s.layer, `${s.layer} ${n}`); }); };
   const bs = bands(doc.settings, theme), writable = doc.kind === 'config';
   return <div className="xo-scroll xo-fill">
-    <div className="xo-cluster">
-      <Seg label="Orientation" options={['Portrait', 'Landscape']} value={side === 'portrait' ? 'Portrait' : 'Landscape'} onChange={v => set({ side: v === 'Portrait' ? 'portrait' : 'landscape' })} />
-    </div>
     <div className="xo-tabs" role="group" aria-label="Layers">
       {Object.entries(layout.layers).map(([n, l]) => <button key={n} className="xo-tab" aria-pressed={n === s.layer} onClick={() => s.set({ layer: n, sel: [] })}>
         {n} <small>{count(l)}</small></button>)}
@@ -38,6 +35,7 @@ export function KeyboardCard() {
     <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings} start={SCALE} bar={<>
       <b>{s.sel.length === 1 ? '1 key selected' : `${s.sel.length} keys selected`}</b>
       <SelectBar layer={layer} sel={s.sel} onSel={sel => s.set({ sel })} add={add} onAdd={add => set({ add })} range={range} onRange={range => set({ range })} />
+      <Seg label="Orientation" options={['Portrait', 'Landscape']} value={side === 'portrait' ? 'Portrait' : 'Landscape'} onChange={v => set({ side: v === 'Portrait' ? 'portrait' : 'landscape' })} />
     </>}>{(mt, zoom) =>
       <RowHandles layer={layer} m={mt} bands={bs} zoom={zoom} writable={writable} onSet={(k, dp) => s.edit(d => setHeight(d, k, dp))}>
         <Keyboard layer={layer} theme={theme} m={mt} sel={s.sel} zoom={zoom} range={range} add={add}
@@ -53,7 +51,7 @@ export function KeyboardCard() {
 
 function Heights({ layer, bs, side, m }: { layer: Layer; bs: Band[]; side: string; m: ReturnType<typeof metrics> }) {
   const total = Math.round(place(layer, m).H + outside(bs)), pct = Math.min(100, Math.round(share(total, side) * 100));
-  return <div className="xo-block">
+  return <div className="xo-heights">
     <ul className="xo-legend" aria-label="Row heights">
       {bs.map(b => <li key={b.key}><b>{b.off ? 'off' : `${Math.round(b.dp)} dp`}</b><span>{b.name}</span><code>{b.key}</code><Tag>{b.from === 'theme' ? "the theme's" : b.from}</Tag></li>)}
     </ul>

@@ -65,6 +65,12 @@ Source paths are relative to `../wmkeyboard-src`. K = `core/language/src/main/ja
 - The file's settings section is a typed map of `{ type, value }`: S/SettingsBackup.kt:431, 454.
 - Types written back are `boolean`, `int`, `long`, `float`, `double`, `string`, `stringSet`: S/SettingsBackup.kt:454.
 - A restore is read back and rolled back if the settings no longer load: S/SettingsRepository.kt:23591.
+- The config envelope is `format` "wmkeyboard-config" (`FORMAT`, ConfigBackup.kt:45) and `version` 1 (`VERSION = 1`, ConfigBackup.kt:46), written with `appVersion`, `appVersionName` and `sections`: ConfigBackup.kt:241.
+- The phone writes a bundle of the chosen sections only; a section not chosen is skipped: ConfigBackup.kt:223-228.
+- A parsed bundle knows which sections it carries: `Parsed.has(section)`, ConfigBackup.kt:414.
+- Sections other than settings restore by replacing what is there: ConfigBackup.kt:433.
+- Open: the code that calls `has` and so skips an absent section is not in the sparse checkout, so a file with only `sections.settings` is assumed, not confirmed, to leave the other sections alone.
+- XOL's partial backup (Start a backup on a layouts file) writes only `sections.settings`, holding just the settings set in XOL, and no `custom_layouts`: `custom_layouts` is one setting holding every layout, so writing it would replace all the layouts on the phone.
 
 ## Toolbar
 

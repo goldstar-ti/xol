@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { parse } from '../src/lib/io';
+import { diff, parse, serialise } from '../src/lib/io';
 import { useStore } from '../src/lib/store';
 
 const config = JSON.stringify({
@@ -43,5 +43,30 @@ describe('undo coalescing', () => {
     useStore.getState().undo(); set('keyBackground', 7);
     useStore.getState().undo();
     expect(val('keyBackground')).toBe(5);
+  });
+});
+
+describe('startBackup', () => {
+  const layouts = JSON.stringify({ format: 'wmkeyboard-layouts', version: 1, appVersion: 7, appVersionName: '1.2', layouts: [{ id: 'a', name: 'A', layers: {} }], icons: [] });
+  beforeEach(() => useStore.getState().open(parse(layouts), 'a.wmlayouts.json'));
+
+  it('converts a layouts file to an empty partial backup with an empty change list', () => {
+    useStore.getState().startBackup();
+    const { doc, base } = useStore.getState();
+    expect(doc).toBe(base);
+    expect(doc).toMatchObject({ kind: 'config', settings: {}, themes: [], partial: true, env: { format: 'wmkeyboard-config', version: 1, appVersion: 7, appVersionName: '1.2' } });
+    expect(diff(base, doc)).toEqual([]);
+    useStore.getState().edit(d => { d.settings.key_height = { type: 'float', value: 50 }; });
+    expect(diff(useStore.getState().base, useStore.getState().doc).map(c => c.path)).toEqual(['settings.key_height']);
+  });
+
+  it('serialises a partial backup with only sections.settings', () => {
+    useStore.getState().startBackup();
+    useStore.getState().edit(d => { d.settings.key_height = { type: 'float', value: 50 }; });
+    const out = JSON.parse(serialise(useStore.getState().doc!, 'config'));
+    expect(out.format).toBe('wmkeyboard-config');
+    expect(Object.keys(out.sections)).toEqual(['settings']);
+    expect(out.sections.settings).toEqual({ key_height: { type: 'float', value: 50 } });
+    expect(JSON.stringify(out)).not.toContain('custom_layouts');
   });
 });

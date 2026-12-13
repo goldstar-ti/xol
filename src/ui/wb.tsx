@@ -23,13 +23,13 @@ export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }:
 export const Tag = ({ children }: { children: ReactNode }) => <span className="wb-tag">{children}</span>;
 
 export const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-type HandleProps = { label: string; note?: string; left?: string; resize?: boolean; onDrag(dx: number, dy: number, byKey?: boolean): void; onEnd?(): void };
-export function Handle({ label, note, left, resize, onDrag, onEnd }: HandleProps) {
+type HandleProps = { label: string; note?: string; left?: string; resize?: boolean; line?: boolean; onDrag(dx: number, dy: number, byKey?: boolean): void; onEnd?(): void };
+export function Handle({ label, note, left, resize, line, onDrag, onEnd }: HandleProps) {
   const last = useRef<[number, number] | null>(null);
   const finish = () => { if (!last.current) return; last.current = null; useStore.getState().endDrag(); onEnd?.(); };
   useEffect(() => () => { if (last.current) useStore.getState().endDrag(); }, []);   // a drag cut short by the handle leaving still closes its undo step
   const text = note ? `${label}. ${note}` : label;
-  return <button className="wb-handle" aria-label={text} title={text} style={{ left }} data-resize={resize || undefined}
+  return <button className="wb-handle" aria-label={text} title={text} style={{ left }} data-resize={resize || undefined} data-line={line || undefined}
     onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; useStore.getState().beginDrag(); }}
     onPointerMove={e => { if (!last.current) return; onDrag(toApp(e.clientX - last.current[0]), toApp(e.clientY - last.current[1])); last.current = [e.clientX, e.clientY]; }}
     onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}

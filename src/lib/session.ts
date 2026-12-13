@@ -57,7 +57,7 @@ export async function saveDoc(as: Doc['kind']) {
   if (!doc) return false;
   const layout = doc.layouts.find(l => l.id === s.layoutId) ?? doc.layouts[0], theme = doc.themes.find(t => t.id === s.themeId) ?? doc.themes[0];
   const ext = as === 'layouts' ? 'wmlayouts.json' : as === 'theme' ? 'wmtheme.json' : 'wmconfig.json';
-  const name = renamed && s.file ? fileName(s.file.replace(/(\.wm[a-z]+)?\.json$/, ''), ext) : as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
+  const name = renamed && s.file ? fileName(s.file.replace(/(\.wm[a-z]+)?\.json$/, ''), ext) : as === 'layouts' ? fileName(layout?.name ?? 'layout', 'wmlayouts.json') : as === 'theme' ? fileName(theme?.name ?? 'theme', 'wmtheme.json') : doc.partial && s.file ? fileName(s.file.replace(/(\.wm[a-z]+)?\.json$/, ''), ext) : `wmkeyboard-backup-${stamp()}.wmconfig.json`;
   const ok = await saveFile(name, serialise(doc, as, as === 'theme' ? s.themeId : as === 'layouts' && doc.kind !== 'layouts' ? s.layoutId : undefined));
   if (ok) markSaved();
   return ok;

@@ -29,6 +29,7 @@ export function serialise(doc: Doc, as: Doc['kind'], id?: string): string {
     return JSON.stringify({ format: 'wmkeyboard-layouts', version: 1, appVersion, appVersionName, layouts, icons });
   }
   if (doc.kind !== 'config') throw new Error('Open a .wmconfig.json backup before saving one.');
+  if (doc.partial) return JSON.stringify({ ...doc.env, sections: { settings: doc.settings } });
   const settings = { ...doc.settings, custom_layouts: { type: 'string', value: JSON.stringify(doc.layouts) } };
   const all: Obj = { ...rest, ...doc.extra, settings, themes: doc.themes };
   return JSON.stringify({ ...doc.env, sections: Object.fromEntries(order.map(k => [k, all[k]])) });

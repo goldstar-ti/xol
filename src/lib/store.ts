@@ -18,6 +18,7 @@ type State = {
   edit(fn: (d: Doc) => void): void;
   beginDrag(): void; endDrag(): void;
   undo(): void; redo(): void;
+  startBackup(): void;
   keep(name: string): void; restore(i: number): void;
   set(p: Partial<State>): void;
 };
@@ -40,6 +41,12 @@ export const useStore = create<State>((set, get) => ({
   endDrag: () => { const { drag, past } = get(); if (drag) set({ drag: null, past: drag.redo.length ? [...past, { ...drag, at: -Infinity }].slice(-200) : past }); },
   undo: () => { get().endDrag(); const { doc, past, future } = get(), s = past.at(-1), p = past.slice(0, -1); if (doc && s) set({ doc: applyPatches(doc, s.undo), past: p.length ? [...p.slice(0, -1), { ...p[p.length - 1], at: -Infinity }] : p, future: [s, ...future], sel: [] }); },
   redo: () => { get().endDrag(); const { doc, past, future } = get(), s = future[0]; if (doc && s) set({ doc: applyPatches(doc, s.redo), past: [...past, { ...s, at: -Infinity }], future: future.slice(1), sel: [] }); },
+  startBackup: () => {
+    const { doc } = get(); if (!doc || doc.kind !== 'layouts') return;
+    const { appVersion, appVersionName } = doc.env;
+    const next: Doc = { kind: 'config', env: { format: 'wmkeyboard-config', version: 1, appVersion, appVersionName }, settings: {}, themes: [], layouts: doc.layouts, extra: {}, partial: true };
+    set({ doc: next, base: next, past: [], future: [], drag: null });
+  },
   keep: name => { const { doc, versions } = get(); if (doc) set({ versions: [...versions, { name, at: Date.now(), doc }] }); },
   restore: i => { get().endDrag(); const v = get().versions[i]; if (v) set({ doc: v.doc, past: [], future: [], sel: [] }); },
   set,
