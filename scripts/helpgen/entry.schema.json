@@ -24,6 +24,7 @@
     "confirmed": { "type": "boolean" },
     "basis": { "type": "string" },
     "reasons": { "type": "array", "items": { "type": "string" } },
+    "generated": { "type": "object", "additionalProperties": false, "properties": { "summary": { "type": "string" }, "tryIt": { "type": "string" }, "values": { "type": "array" }, "options": { "type": "array" }, "onOff": { "type": "object" } } },
     "sourceHash": { "type": "string" }
   }
 }

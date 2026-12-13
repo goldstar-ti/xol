@@ -10,6 +10,7 @@ export function parse(argv) {
   const [cmd, ...rest] = argv, o = { cmd: cmd?.startsWith('--') ? undefined : cmd };
   if (cmd?.startsWith('--')) rest.unshift(cmd);
   for (let i = 0; i < rest.length; i++) {
+    if (o.cmd === 'apply' && !rest[i].startsWith('--') && !o.file) { o.file = rest[i]; continue; }
     const k = rest[i].replace(/^--/, '');
     if (BOOL.has(k)) o[k] = true;
     else if (VALUE.has(k) && i + 1 < rest.length) o[k] = rest[++i];
@@ -29,6 +30,7 @@ Commands
   estimate --area <area> [--survey]   Count tokens and print entries, tokens and dollars. Spends nothing.
   send --area <area> --budget <usd> [--changed] [--only id,id]   Submit the writer batch. Refuses without a budget or over it.
   collect --area <area>               Fetch finished batches, write drafts, submit the checker batch.
+  apply <notes.json>                  Write the edits and approvals exported by the Help review card into src/schema/help/. A note on an entry whose source changed is reported, not applied.
   status [--area <area>]              Counts by status and the spend so far.
   survey --budget <usd> [--approve]   One pass per manual area for the guide, glossary and dependency map. --approve copies the result to src/schema/help/concepts.json.
 

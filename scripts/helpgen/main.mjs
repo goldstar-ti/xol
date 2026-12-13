@@ -5,6 +5,7 @@ import { CliError, HELP, parse } from './cli.mjs';
 import { estimate, summary } from './estimate.mjs';
 import { writerRequest } from './request.mjs';
 import { status } from './status.mjs';
+import { apply } from './apply.mjs';
 import { approve, estimateSurvey, survey, surveyRequests } from './survey.mjs';
 
 async function estimateCmd(ctx, o) {
@@ -23,6 +24,7 @@ export async function main(argv, ctx) {
     if (o.cmd === 'estimate') return await estimateCmd(ctx, o);
     if (o.cmd === 'send') return await send(ctx, o);
     if (o.cmd === 'collect') return await collect(ctx, o);
+    if (o.cmd === 'apply') return apply(ctx, o);
     if (o.cmd === 'status') return status(ctx, o);
     if (o.cmd === 'survey') return o.approve ? approve(ctx) : await survey(ctx, o);
     throw new CliError(`Unknown command ${o.cmd}. Run with --help.`);

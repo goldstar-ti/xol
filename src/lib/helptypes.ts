@@ -22,5 +22,6 @@ export type Entry = {
   confirmed: boolean;
   basis: string;
   reasons?: string[];
+  generated?: Pick<Entry, 'summary' | 'tryIt'> & Partial<Pick<Entry, 'values' | 'options' | 'onOff'>>;
   sourceHash: string;
 };

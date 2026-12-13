@@ -17,6 +17,7 @@ import { RowsEditor } from './RowsEditor';
 import { SelectedKeys } from './SelectedKeys';
 import { SettingsBrowser } from './SettingsBrowser';
 import { ThemePanel, ThemePreview } from './ThemeEditor';
+import { HelpReview } from './help/HelpReview';
 import { IconBtn } from './wb';
 import { AutoTheme, FIELDS as AUTO } from './widgets/AutoTheme';
 import { BackgroundImage, FIELDS as PHOTO } from './widgets/BackgroundImage';
@@ -63,6 +64,7 @@ export const REGISTRY: Entry[] = [
   card('widgets', 'Widgets', 'Panels', [240, 600, 240, 160], always, () => <Widgets entries={REGISTRY} />),
   card('your-data', 'Your data', 'Panels', [240, 212, 240, 120], always, () => <YourData />),
   { ...card('data-viewer', 'Personal data', 'Panels', [480, 420, 300, 160], config, () => <DataViewer />), shown: false },
+  { ...card('help-review', 'Help review', 'Panels', [900, 560, 480, 260], always, () => <HelpReview />), shown: false },
   card('layouts', 'Layouts', 'Layout', [340, 420, 260, 200], always, () => <LayoutList />),
   card('rows', 'Rows and toolbar', 'Layout', [340, 520, 260, 200], config, () => <div className="xo-scroll xo-fill"><RowsEditor /></div>),
   card('keyboard', 'Keyboard', 'Layout', [1216, 731, 360, 260], layouts, () => <KeyboardCard />, s => cur(s).layout?.name),
