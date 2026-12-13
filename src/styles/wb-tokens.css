@@ -1,4 +1,4 @@
-/* Workbench tokens. Source: the design reference in this folder. Light mode only; dark mode is not designed yet. */
+/* Workbench tokens. Source: the design reference in this folder. Light mode. wb-modes.css overrides every colour token for dark, colourful-light and colourful-dark. */
 :root {
   --wb-bg: #d7dfe3;            /* page ground */
   --wb-dot: #b3bec5;           /* dot grid on the ground, 26 px pitch, 1.5 px dots */
@@ -20,6 +20,10 @@
   --wb-input: #eef0f2;         /* input fill. Inputs have no border */
   --wb-danger: #c0271f;
   --wb-hud: #0e1a1f;           /* the dark selection bar */
+  --wb-on-hud: #ffffff;        /* text and icons on the HUD */
+  --wb-on-hud-mute: #aebbc3;   /* secondary text on the HUD */
+  --wb-on-lime: #0e1a1f;       /* text on lime */
+  --wb-backdrop: color-mix(in srgb, var(--wb-hud) 40%, transparent);   /* dialog backdrop */
   --wb-shadow: 0 6px 18px rgba(14, 26, 31, .12);
   --wb-sans: 'Figtree', system-ui, sans-serif;
   --wb-mono: 'Geist Mono', ui-monospace, monospace;

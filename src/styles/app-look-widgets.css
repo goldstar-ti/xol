@@ -51,5 +51,5 @@
 .xo-bd-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-style: solid; border-radius: inherit; background: var(--key-bg, var(--wb-hud)); color: var(--key-fg, var(--wb-panel)); font-size: var(--xo-bd-fs); }
 .xo-bd-dash { position: absolute; border: var(--wb-head-rule) dashed var(--wb-lime); border-radius: inherit; pointer-events: none; }
 .xo-bd-stem { position: absolute; top: 100%; left: 50%; width: var(--wb-border); background: var(--wb-lime); transform: translateX(-50%); }
-.xo-bd-name { color: var(--wb-panel); font-size: var(--wb-fs); }
+.xo-bd-name { color: var(--wb-on-hud); font-size: var(--wb-fs); }
 .xo-bd-val { font: var(--wb-fs-cap) / var(--wb-note-lh) var(--wb-mono); white-space: nowrap; }

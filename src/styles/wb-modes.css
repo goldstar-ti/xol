@@ -1,0 +1,31 @@
+/* Colour modes, set as data-theme on <html> (MODES in HeaderBar.tsx). Light is :root in wb-tokens.css.
+   Each block overrides every colour token and no sizes. test/modes.test.ts keeps the three in step with light and checks contrast. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --wb-bg: #14191d; --wb-dot: #262e34; --wb-panel: #1f272d; --wb-raise: #28323a;
+  --wb-ink: #aebcc6; --wb-line: #4a5963; --wb-rule: #2f3a42;
+  --wb-text: #e6eef1; --wb-mute: #aab8c1; --wb-faint: #8a9aa5; --wb-placeholder: #8d9ba5;
+  --wb-accent: #7fffd4; --wb-on-accent: #06281f; --wb-accent-deep: #5ee6bd; --wb-lime: #b6f23a;
+  --wb-sel: #1d3b36; --wb-input: #11171b; --wb-danger: #ff8078; --wb-hud: #060b0d;
+  --wb-on-hud: #e6eef1; --wb-on-hud-mute: #9aa9b3; --wb-on-lime: #0e1a1f;
+  --wb-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}
+html[data-theme="colourful-light"] {
+  --wb-bg: #c4ece0; --wb-dot: #8fcbb9; --wb-panel: #fbfffd; --wb-raise: #e6f8c4;
+  --wb-ink: #134a45; --wb-line: #6fa597; --wb-rule: #cfe8df;
+  --wb-text: #0a1f1c; --wb-mute: #2f5550; --wb-faint: #4d6e68; --wb-placeholder: #43645e;
+  --wb-accent: #7fffd4; --wb-on-accent: #06281f; --wb-accent-deep: #08775f; --wb-lime: #b6f23a;
+  --wb-sel: #cdf7b0; --wb-input: #e3f2ee; --wb-danger: #b3231b; --wb-hud: #0b2f2b;
+  --wb-on-hud: #ffffff; --wb-on-hud-mute: #b4d8cf; --wb-on-lime: #0e1a1f;
+  --wb-shadow: 0 6px 18px rgba(11, 47, 43, .16);
+}
+html[data-theme="colourful-dark"] {
+  color-scheme: dark;
+  --wb-bg: #0b2a2b; --wb-dot: #164042; --wb-panel: #123638; --wb-raise: #1b4749;
+  --wb-ink: #8fe9cf; --wb-line: #3f7d78; --wb-rule: #1f4f50;
+  --wb-text: #e3fff6; --wb-mute: #a9d4c8; --wb-faint: #87b5a8; --wb-placeholder: #8dbcae;
+  --wb-accent: #7fffd4; --wb-on-accent: #06281f; --wb-accent-deep: #6ff0c8; --wb-lime: #b6f23a;
+  --wb-sel: #1f5a4a; --wb-input: #0a2425; --wb-danger: #ff8f86; --wb-hud: #031512;
+  --wb-on-hud: #e3fff6; --wb-on-hud-mute: #9fcdc0; --wb-on-lime: #0e1a1f;
+  --wb-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}

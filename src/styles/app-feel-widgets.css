@@ -18,7 +18,7 @@
 .xo-pointer { position: absolute; width: var(--xo-f-pointer); height: var(--xo-f-pointer); border-radius: 50%; background: var(--wb-text); transform: translate(-50%, -50%); }
 .xo-padbar { position: absolute; width: var(--xo-f-bar-w); border-radius: var(--xo-f-bar-w); background: var(--wb-rule); }
 .xo-padbar > span { position: absolute; right: 0; left: 0; border-radius: var(--xo-f-bar-w); background: var(--wb-accent-deep); }
-.xo-ftitle { position: absolute; top: var(--xo-f-top); color: var(--wb-panel); font: 700 var(--wb-fs) var(--wb-sans); }
+.xo-ftitle { position: absolute; top: var(--xo-f-top); color: var(--wb-on-hud); font: 700 var(--wb-fs) var(--wb-sans); }
 .xo-ftitle-a { left: var(--xo-f-skey-x); }
 .xo-ftitle-b { left: var(--xo-f-pulse-x); }
 .xo-soundkey { --wb-key-w: var(--xo-f-skey-w); --wb-key-h: var(--xo-f-skey-h); --wb-fs-key: var(--xo-f-skey-fs); position: absolute; top: var(--xo-f-skey-y); left: var(--xo-f-skey-x); display: flex; align-items: center; justify-content: center; }

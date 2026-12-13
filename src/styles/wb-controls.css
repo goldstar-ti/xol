@@ -4,7 +4,7 @@
   --wb-radius-s: 3px; --wb-rule-w: 1px; --wb-head-rule: 1.5px;
   --wb-fs-value: calc(12px * var(--wb-tscale, 1)); --wb-fs-cap: calc(11px * var(--wb-tscale, 1)); --wb-fs-help: calc(10px * var(--wb-tscale, 1)); --wb-fs-title: calc(14px * var(--wb-tscale, 1)); --wb-fs-key: 20px; --wb-radius-xs: 2px;
   --wb-toggle-w: 26px; --wb-toggle-h: 14px; --wb-knob: 8px; --wb-tag-h: 16px;
-  --wb-gap-xs: 4px; --wb-gap-l: 24px; --wb-split-w: 1120px; --wb-aside-w: 308px; --wb-label-w: 112px; --wb-input-min: 84px; --wb-value-wide: 240px; --wb-dialog-w: 560px; --wb-backdrop: rgba(14, 26, 31, .4);
+  --wb-gap-xs: 4px; --wb-gap-l: 24px; --wb-split-w: 1120px; --wb-aside-w: 308px; --wb-label-w: 112px; --wb-input-min: 84px; --wb-value-wide: 240px; --wb-dialog-w: 560px;
 }
 .wb-btn, .wb-seg button {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0 var(--wb-pad-s);
@@ -79,7 +79,7 @@ a.wb-help:hover { color: var(--wb-text); }
 .wb-head > div { display: flex; align-items: center; gap: var(--wb-gap-s); margin-left: auto; }
 .wb-tag {
   display: inline-flex; align-items: center; height: var(--wb-tag-h); box-sizing: border-box; padding: 0 var(--wb-gap-s);
-  border-radius: var(--wb-tag-h); background: var(--wb-lime); color: var(--wb-text); font: 600 var(--wb-fs-cap) var(--wb-mono);
+  border-radius: var(--wb-tag-h); background: var(--wb-lime); color: var(--wb-on-lime); font: 600 var(--wb-fs-cap) var(--wb-mono);
 }
 .wb-btn-danger { border-color: var(--wb-danger); color: var(--wb-danger); }
 .wb-btn-danger:hover:not(:disabled) { background: var(--wb-danger); color: var(--wb-panel); }
