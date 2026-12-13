@@ -31,6 +31,8 @@ test('changes a label on three keys in one wizard and undoes it', async ({ page 
   await expect(wiz.getByText('3 keys will change.')).toBeVisible();
   await wiz.getByRole('button', { name: 'Next' }).click();
   await wiz.getByRole('button', { name: 'Finish' }).click();
+  const offer = page.getByRole('dialog').filter({ hasText: 'Show me where these live?' });
+  await offer.getByRole('button', { name: 'Cancel' }).click();
   await expect(wiz).toBeHidden();
   for (const n of [0, 1, 2]) await expect(keys(page).nth(n)).toContainText('Z');
   await page.locator('body').click({ position: { x: 5, y: 5 } });

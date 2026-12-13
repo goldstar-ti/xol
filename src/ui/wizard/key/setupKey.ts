@@ -1,5 +1,6 @@
 // The Set up a key wizard as data. Each step draws its own stage (see STAGES in StepFrame.tsx) and edits the one selected key.
 import { BLANK_KEY } from '../../../schema/key.fields';
+import type { Stop } from '../../../lib/tour';
 import type { Wizard } from '../../../lib/wizard';
 import type { Key } from '../../../lib/types';
 
@@ -23,6 +24,17 @@ export const SETUP_KEY: Wizard = {
     { ...step('spread', 'Apply to', ['concept:apply-to-keys']), last: true },
   ],
 };
+
+// Where the controls the wizard used live on the cards. Steps name the wizard steps that make a stop worth showing.
+export const KEY_TOUR: Stop[] = [
+  { card: 'selected-keys', steps: ['typing'], text: 'The label, the typed text and the shifted label for the selected key are here, under the typing group.' },
+  { card: 'selected-keys', steps: ['presses'], text: 'Long press, multi-tap and hold action are here, under the press group.' },
+  { card: 'selected-keys', steps: ['flick'], text: 'Flicks are here, under the flick group.' },
+  { card: 'selected-keys', steps: ['action'], text: 'The key action is here, under the action group.' },
+  { card: 'selected-keys', steps: ['look'], text: 'Label size, hint and icon are here, under the look group.' },
+  { card: 'keyboard', text: 'Click a key on the keyboard to choose which key the Selected keys card edits.' },
+  { card: 'keys', text: 'The same key has a row in the Keys table, where you can scan every key at once.' },
+];
 
 // Starting points for the What it types step: the fields each one sets, from the key as it is now.
 export const STARTS: { name: string; set(k: Key): Partial<Key> }[] = [

@@ -50,6 +50,13 @@ test('gives two of three keys a long-press list from a pattern and undoes it ste
   await expect(wiz.getByText('to fill')).toHaveCount(1);
   await wiz.getByRole('button', { name: 'Next' }).click();
   await wiz.getByRole('button', { name: 'Finish' }).click();
+  await page.getByRole('dialog').filter({ hasText: 'Show me where these live?' }).getByRole('button', { name: 'Show me where' }).click();
+  const tour = page.getByRole('dialog', { name: 'Tour' });
+  await expect(tour).toContainText('1 of');
+  await expect(page.locator('[data-tour]')).toHaveCount(1);
+  await tour.getByRole('button', { name: 'Done' }).first().click();
+  await expect(tour).toBeHidden();
+  await expect(page.locator('[data-tour]')).toHaveCount(0);
   await expect(wiz).toBeHidden();
   const one = async (n: number) => { await card(page).locator('.xo-board').click({ position: { x: 1, y: 1 } }); await keys(page).nth(n).click(); };
   const lp = (n: number, c: string) => one(n).then(() => page.getByRole('button', { name: `Long press character ${c}` }));

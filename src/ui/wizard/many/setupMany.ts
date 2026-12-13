@@ -1,5 +1,6 @@
 // The Set up several keys wizard as data. Its stages are registered in STAGES in StepFrame.tsx; the selection is the reach.
 import { useRun } from '../../../lib/wizardrun';
+import type { Stop } from '../../../lib/tour';
 import type { Wizard } from '../../../lib/wizard';
 import { resetMany } from './useMany';
 
@@ -14,3 +15,8 @@ export const SETUP_MANY: Wizard = {
   steps: [step('shared', 'Shared'), step('pattern', 'Pattern'), step('grid', 'Grid')],
 };
 export const startMany = () => { resetMany(); useRun.getState().begin(SETUP_MANY); };
+
+export const MANY_TOUR: Stop[] = [
+  { card: 'keyboard', text: 'The selection bar above the keyboard chooses several keys at once: row, column, invert and add.' },
+  { card: 'selected-keys', text: 'With several keys chosen, this card edits what they share.' },
+];

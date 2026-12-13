@@ -45,3 +45,7 @@
 .xo-many-key { --wb-key-w: var(--wb-many-key-w); --wb-key-h: var(--wb-many-key-h); display: flex; }
 .xo-many-cell { justify-content: flex-start; min-height: var(--wb-control); }
 .xo-many-fill { color: var(--wb-mute); font-style: italic; }
+/* The closing tour: a bar over the canvas, and the spotlit card above its neighbours. */
+.xo-tour { position: fixed; right: var(--wb-gap-l); bottom: var(--wb-gap-l); z-index: 200; display: flex; flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-card); padding: var(--wb-pad); box-shadow: var(--wb-shadow); }
+.xo-tour h2 > span { color: var(--wb-mute); font-weight: 400; }
+[data-tour] { z-index: 150 !important; outline: calc(var(--wb-border) * 2) solid var(--wb-accent-deep); outline-offset: var(--wb-gap-xs); }
