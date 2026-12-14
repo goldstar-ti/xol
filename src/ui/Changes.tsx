@@ -31,7 +31,7 @@ export function Changes() {
       {[...groups].map(([g, list]) => <div key={g}><div className="xo-row">
         <button className="wb-btn" aria-expanded={g in open} onClick={() => setOpen(({ [g]: was, ...rest }) => was === undefined ? { ...rest, [g]: LIMIT } : rest)}><code>{g}</code></button>
         <span>{list.length.toLocaleString()} {list.length === 1 ? 'change' : 'changes'}</span>
-        <button className="wb-icon-bare" title={`Revert ${g}`} aria-label={`Revert ${g}`} onClick={() => revert(g)}><Icon id="revert-icon" /></button></div>
+        <button className="wb-icon-bare" aria-label={`Revert ${g}`} onClick={() => revert(g)}><Icon id="revert-icon" /></button></div>
         {g in open && <>{list.slice(0, open[g]).map(c => <div key={c.path} className="xo-detail"><code className="xo-code">{c.path}</code>: {show(c.a)} to {show(c.b)}</div>)}
           {list.length > open[g] && <button className="wb-btn" onClick={() => setOpen({ ...open, [g]: open[g] + LIMIT })}>Show more</button>}</>}</div>)}</section>
     <aside className="xo-pane"><h2>Versions</h2>

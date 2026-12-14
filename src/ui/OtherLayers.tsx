@@ -18,7 +18,7 @@ export function OtherLayers() {
         <span className="xo-tile-head"><b>{n}</b><small>{order(l).length} keys</small></span>
         <span className="xo-thumb" inert><Keyboard layer={l} theme={theme} m={m} sel={[]} zoom={ZOOM} onSel={none} /></span>
       </button>)}
-      <button className="xo-tile xo-tile-add" disabled={!editable} title={editable ? 'Add a layer as a copy of this one' : 'Duplicate this layout in Layouts to add a layer.'} onClick={add}>Add a layer</button>
+      <button className="xo-tile xo-tile-add" disabled={!editable} data-tip={editable ? 'Add a layer as a copy of this one' : 'Duplicate this layout in Layouts to add a layer.'} onClick={add}>Add a layer</button>
     </div>
   </div>;
 }

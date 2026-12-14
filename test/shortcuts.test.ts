@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useDisplay } from '../src/lib/display';
+import { useHelp } from '../src/lib/helpstate';
 import { find, hooks, matches, SHORTCUTS } from '../src/lib/shortcuts';
 
 const mem = new Map<string, string>();
@@ -37,6 +38,16 @@ describe('shortcut table', () => {
     const was = hooks.wizards; let n = 0; hooks.wizards = () => { n++; };
     const e = { code: 'KeyW', ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, target: { tagName: 'DIV' } };
     expect(find(e)?.id).toBe('wizards'); find(e)!.run(); hooks.wizards = was;
+    expect(n).toBe(1);
+  });
+  it('toggles hover help on h, and opens help on F1 even inside a text box', () => {
+    useHelp.setState({ hover: true });
+    const e = { code: 'KeyH', ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, target: { tagName: 'DIV' } };
+    expect(find(e)?.id).toBe('hover-help'); find(e)!.run(); expect(useHelp.getState().hover).toBe(false); find(e)!.run(); expect(useHelp.getState().hover).toBe(true);
+    expect(find({ ...e, code: 'KeyH', target: { tagName: 'INPUT' } })).toBeUndefined();
+    const was = hooks.help; let n = 0; hooks.help = () => { n++; };
+    const f1 = { ...e, code: 'F1', target: { tagName: 'INPUT' } };
+    expect(find(f1)?.id).toBe('help'); find(f1)!.run(); hooks.help = was;
     expect(n).toBe(1);
   });
   it('keeps . and > apart by Shift', () => { expect(find({ code: 'Period', ctrlKey: false, metaKey: false, altKey: false, shiftKey: true })?.id).toBe('text-up'); });

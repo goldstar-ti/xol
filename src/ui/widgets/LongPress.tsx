@@ -33,7 +33,7 @@ export function LongPress({ keys, look, set }: Props) {
         {list.map((c, i) => <button key={`${i}${c}`} data-cell className="xo-cell" aria-label={`${tab} character ${c}`}
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); from.current = i; }} onPointerUp={e => end(e, i)}
           onKeyDown={e => { const to = e.key === 'ArrowLeft' ? i - 1 : e.key === 'ArrowRight' ? i + 1 : e.key === 'Delete' ? null : i; if (to !== i) { e.preventDefault(); const next = dropCell(list, i, to); if (next) write(next); } }}>{c}</button>)}
-        {text === null ? <button className="xo-cell xo-cell-add" aria-label="Add a character" title="Add a character" onClick={() => setText('')}>+</button>
+        {text === null ? <button className="xo-cell xo-cell-add" aria-label="Add a character" onClick={() => setText('')}>+</button>
           : <input className="wb-input xo-cell-input" autoFocus aria-label="Characters to add" placeholder="Type, then press Enter" value={text}
               onChange={e => setText(e.target.value)} onBlur={add} onKeyDown={e => { if (e.key === 'Enter') add(); if (e.key === 'Escape') setText(null); }} />}
       </div>

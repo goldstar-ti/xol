@@ -21,7 +21,7 @@ export function DataViewer() {
     <div className="xo-block xo-inset">
       <Head title={sec.name} note={`${sec.count.toLocaleString()} · ${sizeText(sec.size)}`}><Tag>{sec.editable ? 'Editable' : 'Read-only'}</Tag></Head>
       <Row label="Allow editing" set={sec.editable}>
-        <input className="wb-toggle" type="checkbox" aria-label="Allow editing" checked={sec.editable} disabled={sec.editable} title={sec.editable ? 'Undo the edits to go back to the original' : undefined} onChange={allow} />
+        <input className="wb-toggle" type="checkbox" aria-label="Allow editing" checked={sec.editable} disabled={sec.editable} data-tip={sec.editable ? 'Undo the edits to go back to the original' : undefined} onChange={allow} />
       </Row>
     </div>
     <section className="xo-scroll">

@@ -2,6 +2,7 @@
 // A field is a setting key, `theme.name` or `key.name`; a theme or key write needs the draft in `at`.
 import ranges from '../schema/preview.ranges.json';
 import catalog from '../schema/settings.catalog.json';
+import { helpId } from './help';
 import { cur, useStore } from './store';
 import type { Doc, Field, Obj, Pref, Theme } from './types';
 
@@ -73,6 +74,6 @@ export function usePreview() {
   const get = (f: string) => read(doc, f, { theme }), put = (f: string, v: unknown) => s.edit(d => write(d, f, v, { theme: d.themes[ti] }));
   return {
     theme, settings: doc.settings, get, put, clear: (fs: string[]) => s.edit(d => reset(d, fs, { theme: d.themes[ti] })),
-    props: (f: string) => { const r = get(f); return { f: fieldOf(f), value: r.from === 'yours' ? r.value : undefined, onChange: (v: unknown) => put(f, v) }; },
+    props: (f: string) => { const r = get(f); return { f: fieldOf(f), value: r.from === 'yours' ? r.value : undefined, onChange: (v: unknown) => put(f, v), help: helpId(f) }; },
   };
 }

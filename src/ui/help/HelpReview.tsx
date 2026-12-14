@@ -52,7 +52,7 @@ export function HelpReview() {
           <button className="wb-btn wb-btn-primary" disabled={cur.status === 'approved'} onClick={() => set(x => approve(x, gen, area))}>Approve</button>
           <button className="wb-btn" onClick={() => setMode('edit')}>Edit text</button>
           <button className="wb-btn" onClick={() => setMode('note')}>Note that it did not help</button>
-          <button className="wb-btn" disabled={!Object.keys(s).length} title={Object.keys(s).length ? undefined : 'Approve, edit or add a note first'} onClick={() => void out()}>Export notes</button>
+          <button className="wb-btn" disabled={!Object.keys(s).length} data-tip={Object.keys(s).length ? undefined : 'Approve, edit or add a note first'} onClick={() => void out()}>Export notes</button>
         </div>
       </>}
     </div>

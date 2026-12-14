@@ -35,6 +35,6 @@ export function ThemePanel() {
       {OVERRIDE.map(f => <Field key={f.k} f={f} value={theme.keyOverrides[labels[0]]?.[f.k]}
         onChange={v => s.edit(d => labels.forEach(l => write(d, `key.${f.k}`, v, { key: d.themes[ti].keyOverrides[l] ??= {} })))} />)}</>}
     <h2>{group}</h2>
-    {ALL.filter(f => f.g === group).map(f => <Field key={f.k} f={f} value={theme[f.k]} onChange={v => s.edit(d => write(d, `theme.${f.k}`, v, { theme: d.themes[ti] }))} />)}
+    {ALL.filter(f => f.g === group).map(f => <Field key={f.k} f={f} help={`theme:${f.k}`} value={theme[f.k]} onChange={v => s.edit(d => write(d, `theme.${f.k}`, v, { theme: d.themes[ti] }))} />)}
   </>;
 }

@@ -29,7 +29,7 @@ export function EmojiPanel() {
     <Spot label="Emoji size" at={pt(GRID.x + cw / 2 + d / 2, GRID.y + rh / 2 + d / 2)} a={em} />
     <Spot label="Tab minimum width" at={pt(GRID.x + tw, 31)} a={tab} />
     <Spot label="Panel extra height" at={['50%', px(H)]} a={extra} />
-    <Pin at={pt(GRID.x + cw + 14, GRID.y + rh / 2 - 8)}><Readout f="emoji_grid_cell_size" pre="cell" /><span title="0 lets the phone choose."><Readout f="emoji_grid_columns" pre="columns" /></span></Pin>
+    <Pin at={pt(GRID.x + cw + 14, GRID.y + rh / 2 - 8)}><Readout f="emoji_grid_cell_size" pre="cell" /><span data-tip="0 lets the phone choose."><Readout f="emoji_grid_columns" pre="columns" /></span></Pin>
     <Pin at={pt(GRID.x + cw / 2 + 14, GRID.y + rh + 8)}><Readout f="emoji_grid_row_height" pre="row" /></Pin>
     <Pin at={pt(GRID.x + tw + 14, 22)}><Readout f="emoji_tab_min_width" pre="tab width" /></Pin>
     <Pin at={pt(GRID.x + 57, 44)}><Readout f="emoji_grid_emoji_size" pre="emoji" /></Pin>

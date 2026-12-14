@@ -32,8 +32,8 @@ export function SuggestionBar() {
     </div>
     <Pin at={[px(134), px(30)]}><Readout f="suggestion_chip_padding" pre="padding" /></Pin>
     <Pin at={[px(242), px(30)]}><Readout f="suggestion_text_scale" pre="text" /></Pin>
-    <Pin at={[px(440), px(114)]}><span title={UNSURE}><Readout f="suggestion_smallest_text" pre="smallest text" /></span></Pin>
-    <Pin at={[px(18), px(114)]}><span title={UNSURE}><Readout f="suggestion_narrowest_letters" pre="narrowest letters" /></span></Pin>
+    <Pin at={[px(440), px(114)]}><span data-tip={UNSURE}><Readout f="suggestion_smallest_text" pre="smallest text" /></span></Pin>
+    <Pin at={[px(18), px(114)]}><span data-tip={UNSURE}><Readout f="suggestion_narrowest_letters" pre="narrowest letters" /></span></Pin>
     <div className="xo-pw-colours">
       {COLOURS.map(({ label, ...f }) => { const c = p.get(f.k); return <label key={f.k}><b>{label}</b>
         <Field compact f={f} value={c.from === 'yours' ? c.value : undefined} onChange={v => p.put(f.k, v)} /></label>; })}</div>

@@ -5,8 +5,8 @@ import { toApp } from '../lib/display';
 import { useStore } from '../lib/store';
 import { Icon } from './Icon';
 
-export const Row = ({ label, set, children }: { label: string; set?: boolean; children?: ReactNode }) =>
-  <div className={set ? 'wb-row wb-row-set' : 'wb-row'}><label>{label}</label><div>{children}</div></div>;
+export const Row = ({ label, set, help, children }: { label: string; set?: boolean; help?: string; children?: ReactNode }) =>
+  <div className={set ? 'wb-row wb-row-set' : 'wb-row'} data-help={help} data-tip={help ? label : undefined}><label>{label}</label><div>{children}</div></div>;
 
 export const Head = ({ title, note, children }: { title: string; note?: string; children?: ReactNode }) =>
   <div className="wb-head"><h3>{title}</h3>{note && <span>{note}</span>}<div>{children}</div></div>;
@@ -18,7 +18,7 @@ export const Seg = ({ label, options, value, onChange }: { label: string; option
 
 type IconBtnProps = { icon: string; label: string; onClick?(e: MouseEvent<HTMLButtonElement>): void; bare?: boolean; pressed?: boolean; disabled?: boolean; hint?: string };
 export const IconBtn = ({ icon, label, onClick, bare, pressed, disabled, hint }: IconBtnProps) =>
-  <button className={bare ? 'wb-icon-bare' : 'wb-icon'} aria-label={label} title={hint ?? label} aria-pressed={pressed} disabled={disabled} onClick={onClick}><Icon id={`${icon}-icon`} /></button>;
+  <button className={bare ? 'wb-icon-bare' : 'wb-icon'} aria-label={label} data-tip={hint} aria-pressed={pressed} disabled={disabled} onClick={onClick}><Icon id={`${icon}-icon`} /></button>;
 
 export const Tag = ({ children }: { children: ReactNode }) => <span className="wb-tag">{children}</span>;
 
@@ -29,7 +29,7 @@ export function Handle({ label, note, left, resize, line, onDrag, onEnd }: Handl
   const finish = () => { if (!last.current) return; last.current = null; useStore.getState().endDrag(); onEnd?.(); };
   useEffect(() => () => { if (last.current) useStore.getState().endDrag(); }, []);   // a drag cut short by the handle leaving still closes its undo step
   const text = note ? `${label}. ${note}` : label;
-  return <button className="wb-handle" aria-label={text} title={text} style={{ left }} data-resize={resize || undefined} data-line={line || undefined}
+  return <button className="wb-handle" aria-label={text} style={{ left }} data-resize={resize || undefined} data-line={line || undefined}
     onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); last.current = [e.clientX, e.clientY]; useStore.getState().beginDrag(); }}
     onPointerMove={e => { if (!last.current) return; onDrag(toApp(e.clientX - last.current[0]), toApp(e.clientY - last.current[1])); last.current = [e.clientX, e.clientY]; }}
     onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}

@@ -29,13 +29,13 @@ export function Stops({ g, set }: { g: Gradient; set(colors: number[]): void }) 
     setLive(null);
   };
   return <>
-    <div className="xo-gbar" style={{ width: px(BAR.w), background: bar }} title="Click the bar to add a stop"
+    <div className="xo-gbar" style={{ width: px(BAR.w), background: bar }} data-tip="Click the bar to add a stop"
       onKeyDown={e => { const out = stopKey(g.colors, [...e.currentTarget.children].indexOf(e.target as Element), e.key); if (out) { e.preventDefault(); if (out !== g.colors) set(out); } }}
       onClick={e => { if (e.target === e.currentTarget) set(addStop(g.colors, toApp(e.clientX - e.currentTarget.getBoundingClientRect().left) / BAR.w)); }}>
       {g.colors.map((_, i) => <Handle key={i} label={`Colour stop ${i + 1}`} left={`${frac(i) * 100}%`} onDrag={drag(i)} onEnd={end(i)} />)}
     </div>
     <p className="xo-gnote">Drag a stop along the bar. Drag it off to remove it. Click the bar to add one, up to {STOPS.max}. With a stop focused, press Insert to add one beside it and Delete to remove it.</p>
-    <div className="xo-gcolours">{g.colors.map((c, i) => <div key={i} className="xo-gcolour" title={`Colour ${i + 1}`}>
+    <div className="xo-gcolours">{g.colors.map((c, i) => <div key={i} className="xo-gcolour" data-tip={`Colour ${i + 1}`}>
       <Field compact f={COLOUR} value={c} onChange={v => v != null && set(g.colors.map((x, j) => j === i ? v : x))} /></div>)}</div>
   </>;
 }

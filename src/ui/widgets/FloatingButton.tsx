@@ -26,7 +26,7 @@ export function FloatingButton() {
     <Spot label="Button size" at={pt(BTN[0] + B, BTN[1] + B / 2)} a={sz} />
     <Spot label="Corner roundness" at={pt(BTN[0] + B / 2 * (1 + CORNER), BTN[1] + B / 2 * (1 - CORNER))} a={rd} />
     <Pin at={pt(BTN[0] + B + 12, BTN[1] + B / 2 - 8)}><Readout f="floating_button_size" pre="size" /><Readout f="floating_button_opacity" pre="opacity" /></Pin>
-    <Pin at={pt(BTN[0] + B + 12, BTN[1] - 8)}><span title="A circle has no corners to round."><Readout f="floating_button_corner_roundness" pre="roundness" /></span></Pin>
+    <Pin at={pt(BTN[0] + B + 12, BTN[1] - 8)}><span data-tip="A circle has no corners to round."><Readout f="floating_button_corner_roundness" pre="roundness" /></span></Pin>
     <Disc x={IDLE[0]} y={IDLE[1]} d={B} o={idle.shown} />
     <Spot label="Idle opacity" at={pt(IDLE[0] + B / 2, IDLE[1] + B * (1 - idle.shown))} a={idle} />
     <Pin at={pt(IDLE[0] + B + 12, IDLE[1] + B / 2 - 8)}><Readout f="floating_button_idle_opacity" pre="idle" /></Pin>

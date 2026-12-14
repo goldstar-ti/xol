@@ -7,6 +7,7 @@ import { useStore } from '../lib/store';
 import type { Doc } from '../lib/types';
 import { useView } from '../lib/view';
 import { CommandBar } from './CommandBar';
+import { HelpGroup } from './help/HelpGroup';
 import { Icon } from './Icon';
 import { NameDialog } from './NameDialog';
 import { REGISTRY } from './registry';
@@ -19,8 +20,10 @@ const Sep = () => <span className="xo-sep" aria-hidden="true" />;
 export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMode }: Props) {
   const s = useStore(), [naming, setNaming] = useState(false), [sheet, setSheet] = useState(false), { zoom, text, by, reset } = useDisplay(), { side, set } = useView(), { hidden, show } = useCanvas();
   const other = side === 'portrait' ? 'landscape' : 'portrait', away = REGISTRY.filter(e => s.doc && e.when(s.doc) && hidden.includes(e.id));
-  const tool = (label: string, id: string, run: () => void, disabled = false, pressed?: boolean) =>
-    <button className="wb-icon" title={label} aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={run}><Icon id={`${id}-icon`} /></button>;
+  const tool = (label: string, id: string, run: () => void, disabled = false, pressed?: boolean) => {
+    const [, name, keys] = /^(.*?)(?: \((.+)\))?$/.exec(label)!;   // a trailing (k) is the shortcut, read out apart from the name
+    return <button className="wb-icon" aria-label={name} data-keys={keys} aria-pressed={pressed} disabled={disabled} onClick={run}><Icon id={`${id}-icon`} /></button>;
+  };
   useEffect(() => { hooks.sheet = () => setSheet(true); }, []);
   const save = (label: string, ok: boolean | undefined, run: () => void, primary = false) =>
     <button className={primary ? 'wb-btn wb-btn-primary' : 'wb-btn'} disabled={!ok} onClick={run}>{label}</button>;
@@ -35,7 +38,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
       {save('Save layout', !!s.doc?.layouts.length, () => onSave('layouts'))}
       {save('Save theme', !!s.doc?.themes.length, () => onSave('theme'))}
       {save('Save session', !!s.doc, onSaveSession)}
-      {s.file && <><Sep /><button className="xo-file" title="Rename file" onClick={() => setNaming(true)}>{s.file}</button></>}
+      {s.file && <><Sep /><button className="xo-file" data-tip="Rename file" onClick={() => setNaming(true)}>{s.file}</button></>}
     </div>
     <CommandBar />
     {!!away.length && <div className="xo-bar xo-shelf" role="group" aria-label="Hidden widgets">
@@ -44,14 +47,13 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
     </div>}
     <div className="xo-bar">
       {tool('Reset arrangement: fit every card (r)', 'arrange', () => hooks.tidy(), !s.doc)}
-      {tool('Wizards (w)', 'wizard', () => hooks.wizards(), !s.doc)}
       <Sep />
       {tool('Zoom out (,)', 'zoom-out', () => by('zoom', -1))}
-      <button className="wb-btn" title="Zoom to 100% (m)" aria-label={`Zoom ${Math.round(zoom * 100)}%. Select to reset to 100%.`} onClick={() => reset('zoom')}>{Math.round(zoom * 100)}%</button>
+      <button className="wb-btn" data-tip="Zoom to 100%" data-keys="m" aria-label={`Zoom ${Math.round(zoom * 100)}%. Select to reset to 100%.`} onClick={() => reset('zoom')}>{Math.round(zoom * 100)}%</button>
       {tool('Zoom in (.)', 'zoom-in', () => by('zoom', 1))}
       <Sep />
       {tool('Smaller text (<)', 'text-smaller', () => by('text', -1))}
-      <button className="wb-btn" title="Text to 100% (M)" aria-label={`Text ${Math.round(text * 100)}%. Select to reset to 100%.`} onClick={() => reset('text')}>{Math.round(text * 100)}%</button>
+      <button className="wb-btn" data-tip="Text to 100%" data-keys="M" aria-label={`Text ${Math.round(text * 100)}%. Select to reset to 100%.`} onClick={() => reset('text')}>{Math.round(text * 100)}%</button>
       {tool('Larger text (>)', 'text-larger', () => by('text', 1))}
       {tool('Keyboard shortcuts (?)', 'shortcuts', () => setSheet(true))}
       <Sep />
@@ -60,7 +62,7 @@ export function HeaderBar({ onOpen, onSave, onSaveSession, onRename, mode, setMo
       <Sep />
       {Object.entries(MODES).map(([k, v]) => tool(`${v} (t)`, `mode-${k}`, () => setMode(k), false, k === mode))}
       <Sep />
-      <a className="wb-icon" href="https://wmkeyboard.pages.dev/" target="_blank" rel="noreferrer" title="Help" aria-label="Help"><Icon id="documentation-icon" /></a>
+      <HelpGroup tool={tool} hasDoc={!!s.doc} />
     </div>
     <Shortcuts open={sheet} onClose={() => setSheet(false)} />
     <NameDialog key={s.file} file={s.file} open={naming} onSave={onRename} onClose={() => setNaming(false)} />

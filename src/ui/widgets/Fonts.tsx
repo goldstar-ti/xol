@@ -29,8 +29,8 @@ const Tag = ({ f, pre }: { f: string; pre: string }) => <span className="xo-fs-t
 function Axis({ name, axis, font, raw }: { name: string; axis: 'wght' | 'wdth'; font: string; raw: unknown }) {
   const p = usePreview(), g = AXES[axis], v = axisOf(raw, font, axis), set = (n: number) => p.put('font_axes', withAxis(raw, font, axis, Math.min(g.max, Math.max(g.min, n))));
   return <div className="xo-fs-axis"><span className="xo-tlabel">{name}</span>
-    <Bar label={`${name} axis`} hint={UNSURE} v={v ?? g.rest} min={g.min} max={g.max} step={g.step} w={150} on={set} />
-    <Num label={`${name} axis`} hint={UNSURE} value={v ?? g.rest} show={v == null ? 'Default' : String(v)} on={raw => Number.isFinite(+raw) && set(+raw)} /></div>;
+    <Bar label={`${name} axis`} help="setting:font_axes" hint={UNSURE} v={v ?? g.rest} min={g.min} max={g.max} step={g.step} w={150} on={set} />
+    <Num label={`${name} axis`} help="setting:font_axes" hint={UNSURE} value={v ?? g.rest} show={v == null ? 'Default' : String(v)} on={raw => Number.isFinite(+raw) && set(+raw)} /></div>;
 }
 
 export function Fonts() {
@@ -50,7 +50,7 @@ export function Fonts() {
         <Axis name="Weight" axis="wght" font={font} raw={raw} /><Axis name="Width" axis="wdth" font={font} raw={raw} />
       </div>
       <div className="xo-fs-side"><span className="xo-fs-sample">Aa 123</span>
-        <button className="wb-btn" aria-pressed={!!t?.boldKeyLabels} disabled={!t} title={t ? 'Follows the setting until you change it' : 'Open a theme to set this'} onClick={() => p.put('theme.boldKeyLabels', !t?.boldKeyLabels)}>Bold labels</button></div>
+        <button className="wb-btn" aria-pressed={!!t?.boldKeyLabels} disabled={!t} data-tip={t ? 'Follows the setting until you change it' : 'Open a theme to set this'} onClick={() => p.put('theme.boldKeyLabels', !t?.boldKeyLabels)}>Bold labels</button></div>
     </div>
   </div>;
 }

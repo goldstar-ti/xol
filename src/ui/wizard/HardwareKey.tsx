@@ -28,7 +28,7 @@ export function HardwareKey({ keyCode, meta, onChange }: Props) {
       {note && <p className="wb-alert" role="status">{note}</p>}</>}
     {tab === TABS[1] && <>
       <input className="wb-text" aria-label="Search key names" placeholder="Search by name or number" value={q} onChange={e => setQ(e.target.value)} />
-      <div className="xo-wiz-list">{findCodes(q).map(x => <button key={x.code} className="wb-btn" aria-pressed={x.code === keyCode} title={x.source}
+      <div className="xo-wiz-list">{findCodes(q).map(x => <button key={x.code} className="wb-btn" aria-pressed={x.code === keyCode} data-tip={x.source}
         onClick={() => onChange({ keyCode: x.code })}>{x.name} ({x.code})</button>)}</div>
       {!findCodes(q).length && <p className="wb-empty">No key has that name. Clear the search to see the whole list.</p>}</>}
     {tab === TABS[2] && ACTION_EXTRA.send_key.map(f => <Field row key={f.k} f={f} value={f.k === 'keyCode' ? keyCode : meta} onChange={v => v != null && onChange({ [f.k]: v })} />)}

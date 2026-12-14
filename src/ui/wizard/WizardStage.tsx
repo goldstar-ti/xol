@@ -37,7 +37,7 @@ export function WizardStage() {
           <nav className="xo-wiz-steps" aria-label="Steps">{at >= 0 && steps.map((s, i) => nav(i, s.title))}{at >= 0 && nav(steps.length, 'Review')}</nav>
           {left.length > 0 && at >= 0 && <details className="xo-wiz-more"><summary>More steps</summary>
             {left.map(s => <button key={s.id} className="wb-btn" disabled={!!live} onClick={() => run.more(s.id)}>Add {s.title}</button>)}</details>}
-          <button className="wb-btn" aria-pressed={!!live} title="Hold to see the document as it was when you started" onPointerDown={() => run.compare(true)} onPointerUp={() => run.compare(false)}
+          <button className="wb-btn" aria-pressed={!!live} data-tip="Hold to see the document as it was when you started" onPointerDown={() => run.compare(true)} onPointerUp={() => run.compare(false)}
             onPointerCancel={() => run.compare(false)} onPointerLeave={() => run.compare(false)} onBlur={() => run.compare(false)} onKeyDown={hold(true)} onKeyUp={hold(false)}>Hold to compare</button>
           <button className="wb-btn" onClick={leave}>Cancel</button>
         </header>

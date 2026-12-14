@@ -44,3 +44,12 @@
 .xo-mt-table th { border-bottom-color: var(--wb-line); font-weight: 700; }
 .xo-mt-card { display: flex; flex-direction: column; gap: var(--wb-gap-xs); padding: var(--wb-pad-s); border: var(--wb-rule-w) solid var(--wb-rule); border-radius: var(--wb-radius-s); }
 .xo-help-groups .xo-item { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: var(--wb-gap-xs); }
+/* The quick label, the help popover and the Help group in the top bar. Fixed boxes sit in the zoomed app, so helpplace works in app px. */
+:root { --wb-help-pop-w: 480px; --wb-help-tip-w: 360px; }
+.xo-helpgroup { display: flex; align-items: center; gap: var(--wb-gap-s); }
+.xo-help-tip, .xo-help-pop { position: fixed; z-index: 300; box-sizing: border-box; border-radius: var(--wb-radius); box-shadow: var(--wb-shadow); }
+.xo-help-tip:not([data-placed]), .xo-help-pop:not([data-placed]) { visibility: hidden; }
+.xo-help-tip { max-width: var(--wb-help-tip-w); padding: var(--wb-gap-xs) var(--wb-pad-s); background: var(--wb-hud); color: var(--wb-on-hud); font: var(--wb-fs-value) / 1.4 var(--wb-sans); pointer-events: none; }
+.xo-help-pop { display: flex; flex-direction: column; gap: var(--wb-pad-s); width: var(--wb-help-pop-w); overflow: auto; padding: var(--wb-pad); border: var(--wb-border) solid var(--wb-ink); background: var(--wb-panel); color: var(--wb-text); }
+.xo-help-pop > * { flex: none; }
+.xo-help-note { color: var(--wb-mute); font-size: var(--wb-fs-cap); }

@@ -40,7 +40,7 @@ export function Phone({ layer, theme, settings, start = 'fit', bar, children }: 
     <div className="xo-selbar">
       {bar}
       <div className="wb-seg" role="group" aria-label="Fit and zoom">
-        {CHOICES.map(({ v, label, icon }) => { const name = typeof v === 'number' ? `Zoom ${label}` : label; return <button key={label} title={name} aria-label={name} aria-pressed={v === mode} onClick={() => setMode(v)}>{icon ? <Icon id={`${icon}-icon`} /> : label}</button>; })}
+        {CHOICES.map(({ v, label, icon }) => { const name = typeof v === 'number' ? `Zoom ${label}` : label; return <button key={label} aria-label={name} aria-pressed={v === mode} onClick={() => setMode(v)}>{icon ? <Icon id={`${icon}-icon`} /> : label}</button>; })}
       </div>
     </div>
     <div ref={view} className="xo-phone-view">

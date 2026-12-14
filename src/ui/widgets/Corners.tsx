@@ -17,7 +17,7 @@ export function Corners() {
     <div className="xo-cboard" style={{ ...look(t, STATES[0]), background: css(t?.boardBackground, 'var(--wb-hud)'), borderRadius: `${top('TOP_LEFT')}px ${top('TOP_RIGHT')}px ${bottom('BOTTOM_RIGHT')}px ${bottom('BOTTOM_LEFT')}px` }}>
       {[0, 1].map(n => <div key={n} className="xo-minirow">{Array.from({ length: 6 }, (_, i) => <span key={i} className="xo-mini" />)}</div>)}
       {CORNERS.map(([c, name]) => { const state = on.includes(c) ? 'rounded' : 'square'; return <button key={c} className="xo-dot" data-at={c} aria-pressed={on.includes(c)}
-        aria-label={`${name} corner, ${state}`} title={`${name} corner, ${state}`} onClick={() => toggle(c)} />; })}
+        aria-label={`${name} corner, ${state}`} onClick={() => toggle(c)} />; })}
     </div>
     <div className="xo-block" role="group" aria-label="Board outline, a setting">
       {BOARD.map(([f, name]) => <div key={f} className="xo-cf"><span>{name}</span><Field compact {...p.props(f)} /></div>)}</div>

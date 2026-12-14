@@ -13,7 +13,7 @@ export function Palette({ onDrag, onAdd }: Props) {
   const byId = new Map(TEMPLATES.map(t => [t.id, t]));
   const tile = (t: Template) => {
     const icon = ICONS[t.id];
-    return <button key={t.id} draggable className="wb-btn" title={`Drag ${t.name.toLowerCase()} onto the keyboard, or select it to add it after the selected key`} aria-label={t.name}
+    return <button key={t.id} draggable className="wb-btn" data-tip={`Drag ${t.name.toLowerCase()} onto the keyboard, or select it to add it after the selected key`} aria-label={t.name}
       onDragStart={e => { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'copy'; onDrag(t); }} onDragEnd={() => onDrag(null)} onClick={() => onAdd(t)}>
       {icon ? <Icon id={`${icon}-icon`} /> : ARROWS.has(t.id) ? t.key.label : (TEXT[t.id] ?? t.name)}
     </button>;

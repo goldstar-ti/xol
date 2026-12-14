@@ -41,6 +41,9 @@ export function sectionOf(body: MNode[], anchor: string): MNode[] {
 // A setting, key or theme entry id as the field name preview.ts knows it.
 export const fieldOf = (id: string) => { const [kind, ...rest] = id.split(':'), n = rest.join(':'); return kind === 'theme' ? `theme.${n}` : kind === 'key' ? `key.${n}` : n; };
 
+// The inverse of fieldOf: the help id of a field name preview.ts knows.
+export const helpId = (f: string) => f.startsWith('theme.') ? `theme:${f.slice(6)}` : f.startsWith('key.') ? `key:${f.slice(4)}` : `setting:${f}`;
+
 export function rangeText(id: string): string | undefined {
   const r = range(fieldOf(id)) as { min: number | null; max: number | null; step: number; unit?: string } | undefined;
   return r && r.min != null && r.max != null ? `${r.min} to ${r.max}${r.unit ? ` ${r.unit}` : ''}, in steps of ${r.step}` : undefined;

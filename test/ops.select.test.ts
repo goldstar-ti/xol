@@ -51,7 +51,7 @@ describe('rowOf', () => {
 describe('SelectBar row actions', () => {
   const html = (sel: string[]) => renderToStaticMarkup(createElement(SelectBar, { layer: layer(), sel, onSel: () => {}, add: false, onAdd: () => {}, range: 'reading', onRange: () => {} }));
   it('renders the row actions, disabled until a key is selected', () => {
-    expect(html([])).toMatch(/title="Select a key first to act on its row\."[^>]*disabled/);
+    expect(html([])).toMatch(/data-tip="Select a key first to act on its row\."[^>]*disabled/);
     expect(html(['0:1'])).not.toContain('Select a key first');
     expect(html(['0:1'])).toContain('row-all-icon');
   });

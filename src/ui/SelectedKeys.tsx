@@ -28,7 +28,7 @@ export function SelectedKeys() {
   const sk = skin(keys[0], theme, false), look = { '--key-bg': sk.background, '--key-fg': sk.color } as React.CSSProperties;
   const field = (f: (typeof KEY_FIELDS)[number]) => {
     const ok = agree(keys, k => k[f.k]);
-    return <Field row key={`${at}|${f.k}`} f={f} value={ok ? keys[0][f.k] : undefined} mixed={!ok}
+    return <Field row key={`${at}|${f.k}`} f={f} help={`key:${f.k}`} value={ok ? keys[0][f.k] : undefined} mixed={!ok}
       onChange={v => { if (v == null && !f.nullable) { if (f.t === 'json') patch({ [f.k]: BLANK_KEY[f.k] }); return; } patch({ [f.k]: f.k === 'rowSpan' ? Math.max(1, v) : v }); }} />;
   };
   const fields = (g: string, use: (f: F) => boolean = () => true) => KEY_FIELDS.filter(f => f.g === g && !PICTURED.includes(f.k) && use(f)).map(field);
@@ -38,10 +38,10 @@ export function SelectedKeys() {
     <SetupButtons />
     <div className="xo-groups">
     <section className="xo-block"><Head title="Action" />
-      <Row label="Type" set={!!type}><select className="wb-input" aria-label="Type" value={type} onChange={e => patch({ action: { type: e.target.value } })}>
+      <Row label="Type" set={!!type} help={type ? `action:${type}` : undefined}><select className="wb-input" aria-label="Type" value={type} onChange={e => patch({ action: { type: e.target.value } })}>
         {!type && <option value="" disabled>Mixed</option>}{ACTION_TYPES.map(t => <option key={t} value={t}>{label(t)}</option>)}</select></Row>
       {type && (ACTION_EXTRA[type] ?? []).map(f => { const ok = agree(keys, k => k.action[f.k]);
-        return <Field row key={`${at}|${type}|${f.k}`} f={f} value={ok ? keys[0].action[f.k] : undefined} mixed={!ok} onChange={v => v == null && !f.nullable ? undefined : merge('action', { [f.k]: v })} />; })}</section>
+        return <Field row key={`${at}|${type}|${f.k}`} f={f} help={`action:${type}`} value={ok ? keys[0].action[f.k] : undefined} mixed={!ok} onChange={v => v == null && !f.nullable ? undefined : merge('action', { [f.k]: v })} />; })}</section>
     {GROUPS.map(g => <section key={g} className="xo-block"><Head title={g} />
       {g === 'Hints' && <Hints keys={keys} look={look} shift={shift} />}
       {g === 'Long press' && <LongPress keys={keys} look={look} set={(f, list) => patch({ [f]: list })} />}

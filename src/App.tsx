@@ -7,6 +7,7 @@ import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { Canvas } from './ui/Canvas';
 import { useConfirm } from './ui/Confirm';
+import { HelpLayer } from './ui/help/HelpLayer';
 import { HeaderBar, MODES } from './ui/HeaderBar';
 import { cards } from './ui/registry';
 import { WizardStage } from './ui/wizard/WizardStage';
@@ -50,5 +51,6 @@ export default function App() {
       <Wizards /><WizardStage />
       {s.doc ? <Canvas id="workbench">{cards(s)}</Canvas> : <p className="wb-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
     </main>
+    <HelpLayer />
   </div>;
 }

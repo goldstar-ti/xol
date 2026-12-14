@@ -14,7 +14,7 @@ export function NumberRow() {
   return <div className="xo-nr" style={look(p.theme, STATES[0])}>
     {BOARDS.map(([f, name, aria, cols]) => <div key={f} className="xo-nr-board">
       <div className="xo-nr-keys">
-        <button className="xo-nr-strip" data-state={word(flag(f))} aria-label={`${aria}: ${word(flag(f))}`} title={`${aria}: ${word(flag(f))}`} onClick={() => cycle(f)}>123456</button>
+        <button className="xo-nr-strip" data-state={word(flag(f))} aria-label={`${aria}: ${word(flag(f))}`} onClick={() => cycle(f)}>123456</button>
         {[0, 1, 2].map(r => <div key={r} className="xo-minirow-s">{Array.from({ length: cols }, (_, i) => <span key={i} className="xo-mini" />)}</div>)}
       </div>
       <b>{name}</b></div>)}

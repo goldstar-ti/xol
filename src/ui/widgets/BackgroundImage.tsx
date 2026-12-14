@@ -1,4 +1,5 @@
 // The photo behind the keys. Drag across it for brightness, up and down for opacity; the mouse wheel sets the blur.
+import { helpId } from '../../lib/help';
 import { useEffect, useRef } from 'react';
 import { background, byteSize, clearBackground, setBackground, sizeText, toUrl, type Side } from '../../lib/assets';
 import { usePreview } from '../../lib/preview';
@@ -40,9 +41,9 @@ export function BackgroundImage() {
       <span className="xo-ttag xo-ph-o"><Readout f={OP} pre="opacity" /></span>
     </div>
     <div className="xo-ph-bars">
-      <span className="xo-tlabel">Opacity</span><Bar label="Opacity" v={op.shown} min={0} max={1} step={0.01} w={64} on={v => p.put(OP, v)} /><span className="xo-tvalue">{pct(op.shown)}</span>
-      <span className="xo-tlabel">Brightness</span><Bar label="Brightness" v={bright} min={0.2} max={1} step={0.01} w={64} on={v => p.put(BR, v)} /><span className="xo-tvalue">{pct(bright)}</span>
-      <span className="xo-tlabel">Blur</span><Bar label="Blur" v={blur} min={0} max={25} step={1} w={64} on={v => p.put(BL, v)} /><span className="xo-tvalue">{blur}</span>
+      <span className="xo-tlabel">Opacity</span><Bar label="Opacity" help={helpId(OP)} v={op.shown} min={0} max={1} step={0.01} w={64} on={v => p.put(OP, v)} /><span className="xo-tvalue">{pct(op.shown)}</span>
+      <span className="xo-tlabel">Brightness</span><Bar label="Brightness" help={helpId(BR)} v={bright} min={0.2} max={1} step={0.01} w={64} on={v => p.put(BR, v)} /><span className="xo-tvalue">{pct(bright)}</span>
+      <span className="xo-tlabel">Blur</span><Bar label="Blur" help={helpId(BL)} v={blur} min={0} max={25} step={1} w={64} on={v => p.put(BL, v)} /><span className="xo-tvalue">{blur}</span>
     </div>
     <p className="xo-ph-hint">Drag across the photo for brightness, up and down for opacity. The mouse wheel sets blur.</p>
   </div>;

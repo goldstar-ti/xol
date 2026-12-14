@@ -1,4 +1,5 @@
 // Overlays that sit on top of the keyboard, each on its own small preview. Slide the bar to set how strong the overlay is.
+import { helpId } from '../../lib/help';
 import type { CSSProperties, ReactNode } from 'react';
 import { css } from '../../lib/colour';
 import { range, usePreview } from '../../lib/preview';
@@ -24,8 +25,8 @@ function Board({ cls, over, keys, children }: { cls?: string; over?: CSSProperti
 type SlideProps = { f: string; label: string; v: number; on(v: number): void; show: string; hint?: string; min?: number; max?: number };
 function Slide({ f, label, v, on, show, hint, min, max }: SlideProps) {
   const rg = range(f);
-  return <div className="xo-sh-bar"><Bar label={label} v={v} min={min ?? rg!.min!} max={max ?? rg!.max!} step={rg?.step ?? 0.01} w={150} hint={hint} on={on} />
-    <Num label={label} value={Math.round(v * 100)} show={show} hint={hint} on={raw => Number.isFinite(+raw) && on(+raw / 100)} /></div>;
+  return <div className="xo-sh-bar"><Bar label={label} v={v} min={min ?? rg!.min!} max={max ?? rg!.max!} step={rg?.step ?? 0.01} w={150} hint={hint} help={helpId(f)} on={on} />
+    <Num label={label} value={Math.round(v * 100)} show={show} hint={hint} help={helpId(f)} on={raw => Number.isFinite(+raw) && on(+raw / 100)} /></div>;
 }
 
 export function Shades() {

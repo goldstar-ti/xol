@@ -32,6 +32,6 @@ export function Distances() {
       </div>
       <p className="xo-help">Pull a ring outwards to need a longer movement. Then flick the key to test it.</p>
     </div>
-    <div className="xo-extras"><div className="xo-cf"><span title="How far a stroke may travel and still be a flick, in percent of the key diagonal. Past it the stroke is a glide.">Flick reach</span><Field compact {...p.props('flick_reach_pct')} /></div></div>
+    <div className="xo-extras"><div className="xo-cf"><span data-tip="How far a stroke may travel and still be a flick, in percent of the key diagonal. Past it the stroke is a glide.">Flick reach</span><Field compact {...p.props('flick_reach_pct')} /></div></div>
   </>;
 }

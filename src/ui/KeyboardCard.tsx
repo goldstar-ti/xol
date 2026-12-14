@@ -30,7 +30,7 @@ export function KeyboardCard() {
     <div className="xo-tabs" role="group" aria-label="Layers">
       {Object.entries(layout.layers).map(([n, l]) => <button key={n} className="xo-tab" aria-pressed={n === s.layer} onClick={() => s.set({ layer: n, sel: [] })}>
         {n} <small>{count(l)}</small></button>)}
-      <button className="xo-tab xo-tab-add" aria-label="Add a layer" title={editable ? 'Add a layer as a copy of this one' : 'Duplicate this layout in Layouts to add a layer.'} disabled={!editable} onClick={addLayer}>+</button>
+      <button className="xo-tab xo-tab-add" aria-label="Add a layer" data-tip={editable ? 'Add a layer as a copy of this one' : 'Duplicate this layout in Layouts to add a layer.'} disabled={!editable} onClick={addLayer}>+</button>
     </div>
     <Phone key={s.layoutId} layer={layer} theme={theme} settings={doc.settings} start={SCALE} bar={<>
       <b>{s.sel.length === 1 ? '1 key selected' : `${s.sel.length} keys selected`}</b>

@@ -1,4 +1,5 @@
 // A day on one strip, midnight to midnight. Drag either edge to set when the day theme and the night theme take over.
+import { helpId } from '../../lib/help';
 import { css } from '../../lib/colour';
 import { usePreview } from '../../lib/preview';
 import { useStore } from '../../lib/store';
@@ -25,7 +26,7 @@ export function AutoTheme() {
   const look = (id: string) => themes.find(t => t.id === p.get(id).value);
   const [lit, dark] = [look('auto_theme_light_id'), look('auto_theme_dark_id')];
   const time = (f: string, s: typeof day, name: string) => <span className="xo-ttag xo-at-tag" style={{ left: pc(s.shown) }}>
-    <Num label={name} value={hhmm(s.shown)} show={`${s.from === 'yours' ? '' : 'Default, '}${hhmm(s.shown)}`} on={raw => { const m = parseTime(raw); if (m != null) p.put(f, m); }} /></span>;
+    <Num label={name} help={helpId(f)} value={hhmm(s.shown)} show={`${s.from === 'yours' ? '' : 'Default, '}${hhmm(s.shown)}`} on={raw => { const m = parseTime(raw); if (m != null) p.put(f, m); }} /></span>;
   return <div className="xo-tw xo-s-auto">
     <div className="xo-at-top">
       <span>Drag either edge. The strip is one day, midnight to midnight.</span>

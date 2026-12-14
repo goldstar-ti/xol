@@ -1,6 +1,7 @@
 // The parts every time-line preview widget shares: a stage, lanes on one axis, tick labels and a value readout.
 import { useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { css } from '../../lib/colour';
+import { helpId } from '../../lib/help';
 import { range, scale, usePreview, type Read } from '../../lib/preview';
 import { Field } from '../Field';
 import { Handle } from '../wb';
@@ -46,7 +47,7 @@ function Typed({ f, pre }: { f: string; pre?: string }) {
   if (open) return <input className="xo-typed-in" type="number" autoFocus aria-label={pre ?? f} defaultValue={r.value ?? ''} step={range(f)?.step}
     onBlur={e => done(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') done(e.currentTarget.value); if (e.key === 'Escape') { live.current = false; setOpen(false); } }} />;
   const text = r.value == null ? 'Default' : r.from === 'yours' ? fmt(r.value, u) : `Default, ${fmt(r.value, u)}`;
-  return <button className="xo-typed" title="Click to type an exact value" onClick={() => { live.current = true; setOpen(true); }}>{pre && `${pre} `}{text}</button>;
+  return <button className="xo-typed" data-tip="Click to type an exact value" data-help={helpId(f)} onClick={() => { live.current = true; setOpen(true); }}>{pre && `${pre} `}{text}</button>;
 }
 
 type ReadoutProps = { r?: Read; unit?: string; f?: string; pre?: string };
@@ -108,5 +109,5 @@ export const UNSURE = 'Not confirmed on the phone';
 // The fields a card has no drag handle for, as labelled number boxes. `note` goes in the tooltip.
 export function Extras({ items }: { items: readonly (readonly [string, string, string?])[] }) {
   const p = usePreview();
-  return <div className="xo-extras">{items.map(([f, name, note]) => <div key={f} className="xo-cf" title={note}><span>{name}</span><Field compact {...p.props(f)} /></div>)}</div>;
+  return <div className="xo-extras">{items.map(([f, name, note]) => <div key={f} className="xo-cf" data-tip={note}><span>{name}</span><Field compact {...p.props(f)} /></div>)}</div>;
 }

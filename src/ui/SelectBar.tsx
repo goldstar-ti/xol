@@ -13,7 +13,7 @@ export function SelectBar({ layer, sel, onSel, add, onAdd, range, onRange }: Pro
   const last = sel.at(-1), rowKeys = last ? rowOf(layer, last) : [];
   const rowTool = (label: string, icon: string, op: 'all' | 'none' | 'invert') =>
     <IconBtn bare icon={icon} label={label} hint={last ? undefined : 'Select a key first to act on its row.'} disabled={!last} onClick={() => onSel(rowPick(rowKeys, sel, op, add))} />;
-  const shape = (label: string, icon: string, r: Range) => <button title={label} aria-label={label} aria-pressed={range === r} onClick={() => onRange(r)}><Icon id={`${icon}-icon`} /></button>;
+  const shape = (label: string, icon: string, r: Range) => <button aria-label={label} aria-pressed={range === r} onClick={() => onRange(r)}><Icon id={`${icon}-icon`} /></button>;
   return <>
     <IconBtn bare icon="select-all" label="Select all keys" onClick={() => onSel(all)} />
     <IconBtn bare icon="select-none" label="Select no keys" onClick={() => onSel([])} />
