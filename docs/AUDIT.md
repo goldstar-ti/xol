@@ -8,7 +8,7 @@ One line each, in the form: `` - `selector` `property`: why ``. The selector is 
 
 - `.xo-canvas` `overflow`: the later `.xo-fill > .xo-stage > .xo-canvas` rule makes the canvas grow instead of scroll.
 - `.xo-split` `grid-template-columns`: the later `.xo-outline .xo-split` rule in `src/styles/app-shell.css` stacks the columns inside the narrow Outline card.
-- `.xo-field > span` `color`: the later `.xo-row[data-set] .xo-field > span` rule tints a label whose value is set.
+- `.xo-field > span:first-child` `color`: the later `.xo-row[data-set] .xo-field > span:first-child` rule tints a label whose value is set.
 
 ## Layout checks
 

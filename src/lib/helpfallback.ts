@@ -6,7 +6,7 @@ import { label } from '../ui/Field';
 
 export type MapEntry = { cls: string; title: string; res?: string; route?: string; path?: string[]; since?: string; manual?: string };
 export type LinkRow = { name: string; description?: string; help?: string };
-export type Found = { entry: Entry; fallback: boolean };
+export type Found = { entry: Entry; fallback: boolean; area: string };
 
 const KINDS = { setting: 'setting', theme: 'theme', key: 'key', action: 'action' } as const;
 const BASIS = "The app's own description; no help has been written for this setting yet.";
@@ -32,6 +32,9 @@ let map: Promise<Record<string, MapEntry>> | undefined, links: Promise<Map<strin
 const loadMap = () => map ??= import('../schema/help.map.json').then(m => m.default as unknown as Record<string, MapEntry>);
 const loadLinks = () => links ??= import('../../manual/settings-links.json').then(m => new Map((m.default as LinkRow[]).map(r => [r.name, r])));
 
+export const mapEntry = async (key: string): Promise<MapEntry | undefined> => (await loadMap())[key];
+export const classes = async () => new Set(Object.entries(await loadMap()).filter(([, m]) => m.cls === 'internal').map(([k]) => k));
+
 export async function fallback(id: string): Promise<Entry> {
   if (!id.startsWith('setting:')) return buildFallback(id);
   const m = (await loadMap())[id.slice(8)];
@@ -41,8 +44,8 @@ export async function fallback(id: string): Promise<Entry> {
 const found = new Map<string, Promise<Found>>();
 export function findEntry(id: string): Promise<Found> {
   if (!found.has(id)) found.set(id, (async () => {
-    for (const a of areaNames()) { const entry = (await loadArea(a)).find(e => e.id === id); if (entry) return { entry, fallback: false }; }
-    return { entry: await fallback(id), fallback: true };
+    for (const a of areaNames()) { const entry = (await loadArea(a)).find(e => e.id === id); if (entry) return { entry, fallback: false, area: a }; }
+    return { entry: await fallback(id), fallback: true, area: 'fallback' };
   })());
   return found.get(id)!;
 }

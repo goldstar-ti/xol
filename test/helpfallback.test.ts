@@ -36,3 +36,14 @@ describe('helpId', () => {
     expect([helpId('theme.x'), helpId('key.x'), helpId('x')]).toEqual(['theme:x', 'key:x', 'setting:x']);
   });
 });
+
+describe('map access', () => {
+  it('finds a stored key and lists the internal ones', async () => {
+    const { mapEntry, classes } = await import('../src/lib/helpfallback');
+    expect((await mapEntry('adapt_to_taps'))?.title).toBeTruthy();
+    expect(await mapEntry('no_such_key')).toBeUndefined();
+    const internal = await classes();
+    expect(internal.size).toBe(46);
+    expect(internal.has('advanced_open')).toBe(true);
+  });
+});

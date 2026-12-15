@@ -87,7 +87,7 @@ export function HelpLayer() {
 
     const ac = new AbortController(), { signal } = ac, cap = { capture: true, signal };
     addEventListener('pointerover', over, { signal }); addEventListener('pointerout', out, { signal });
-    addEventListener('focusin', focus, { signal }); addEventListener('focusout', e => { if (cur?.el === e.target) close(); }, { signal });
+    addEventListener('focusin', focus, { signal }); addEventListener('focusout', e => { if (cur?.el === e.target && !inside(e.relatedTarget)) close(); }, { signal });   // focus moving into the help itself keeps it open
     addEventListener('pointerdown', down, { signal }); addEventListener('mousedown', middle, { signal }); addEventListener('auxclick', middle, { signal });
     addEventListener('click', alt, cap); addEventListener('keydown', key, cap);
     addEventListener('scroll', e => { if (!inside(e.target)) follow(); }, cap); addEventListener('resize', () => { close(); st().refit(); }, { signal });

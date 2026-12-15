@@ -2,8 +2,10 @@
 // One generic control for theme fields and settings. `t` picks the input; null means "use the default".
 import { useState } from 'react';
 import { alpha, argb, hex } from '../lib/colour';
+import { scaleText } from '../lib/helpextra';
 import { range } from '../lib/preview';
 import type { Field as F } from '../lib/types';
+import { Scale } from './Scale';
 import { IconBtn, Row } from './wb';
 
 type Pair = readonly [value: string, label: string];
@@ -40,7 +42,8 @@ export function Field({ f, value: v, onChange, mixed, row, compact, pairs, name,
     {(f.nullable || mixed) && <option value="">{ph ?? 'Default'}</option>}{(pairs ?? f.opts!.map(o => [o, o] as const)).map(([o, text]) => <option key={o} value={o}>{text}</option>)}</select>;
   else if (f.t === 'int' || f.t === 'float') {
     const n = <NumBox {...attrs} className={compact ? 'wb-step' : cls} int={f.t === 'int'} step={step} min={r?.min ?? undefined} max={r?.max ?? undefined} value={v} placeholder={ph ?? 'Default'} onChange={onChange} />;
-    input = compact ? <><IconBtn bare icon="narrower" label={`Decrease ${label(f.k).toLowerCase()}`} onClick={() => bump(-1)} />{n}<IconBtn bare icon="wider" label={`Increase ${label(f.k).toLowerCase()}`} onClick={() => bump(1)} /></> : n;
+    const boxed = r && typeof r.min === 'number' && typeof r.max === 'number' && !mixed ? <span className="xo-numcell" data-fixed={compact || undefined} data-tip={scaleText(r)}>{n}<Scale r={r} value={typeof v === 'number' ? v : r.def} own={typeof v === 'number'} under /></span> : n;
+    input = compact ? <><IconBtn bare icon="narrower" label={`Decrease ${label(f.k).toLowerCase()}`} onClick={() => bump(-1)} />{boxed}<IconBtn bare icon="wider" label={`Increase ${label(f.k).toLowerCase()}`} onClick={() => bump(1)} /></> : boxed;
   }
   else if (f.t === 'json') {
     const p = { ...attrs, className: cls, defaultValue: v == null ? '' : JSON.stringify(v), placeholder: ph ?? 'null',

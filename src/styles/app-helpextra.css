@@ -1,0 +1,24 @@
+/* Entry extras: the thin scale under a bounded number, the value guide marks, the QR block and the note confirmation. Tokens only; no vertical margins. */
+:root { --wb-scale-h: 4px; --wb-scale-w: 80px; --wb-scale-dot: 6px; --wb-qr-w: 168px; }
+/* The QR code sits on --wb-accent in --wb-on-accent: both are the same in every colour mode, so it stays dark on light and a phone can read it. */
+/* Every selector pair below is disjoint (:not([data-fixed]), :not([data-under])), so no rule here overrides another: npm run audit fails on any override. */
+.xo-numcell { position: relative; display: flex; }
+.xo-numcell:not([data-fixed]) { flex: 1 1 0; min-width: 0; }
+.xo-numcell[data-fixed] { flex: none; }
+.xo-numcell:not([data-fixed]) > :not(.xo-scale) { flex: 1 1 auto; min-width: 0; }
+.xo-numcell[data-fixed] > :not(.xo-scale) { flex: none; }
+.xo-scale { height: var(--wb-scale-h); }
+.xo-scale:not([data-under]) { position: relative; display: inline-block; flex: none; width: var(--wb-scale-w); vertical-align: middle; }
+.xo-scale[data-under] { position: absolute; inset: auto 0 0; pointer-events: none; }
+.xo-scale::before { content: ""; position: absolute; inset: 50% 0 auto; height: var(--wb-rule-w); background: var(--wb-line); }
+.xo-scale-def { position: absolute; inset: 0 auto 0 calc(var(--xo-def) * 100%); width: var(--wb-rule-w); background: var(--wb-ink); }
+.xo-scale-dot { position: absolute; top: 50%; left: calc(var(--xo-at) * 100%); box-sizing: border-box; width: var(--wb-scale-dot); height: var(--wb-scale-dot); transform: translate(-50%, -50%); border: var(--wb-rule-w) solid var(--wb-accent-deep); border-radius: 50%; }
+.xo-scale-dot[data-own] { background: var(--wb-accent-deep); }
+.xo-help-from { margin-left: var(--wb-gap-s); }
+.xo-help-from[data-own] { background: var(--wb-accent); color: var(--wb-on-accent); }
+.xo-help-since { color: var(--wb-mute); }
+.xo-help-where { display: flex; flex-direction: column; align-items: flex-start; gap: var(--wb-gap-xs); color: var(--wb-mute); }
+.xo-qr { display: flex; flex-direction: column; align-items: flex-start; gap: var(--wb-pad-s); }
+.xo-qr-code { width: var(--wb-qr-w); height: var(--wb-qr-w); background: var(--wb-accent); fill: var(--wb-on-accent); }
+.xo-qr > a { color: var(--wb-accent-deep); text-decoration: underline; overflow-wrap: anywhere; }
+.xo-help-noted { color: var(--wb-mute); }

@@ -1,7 +1,9 @@
 // The All settings card: every catalogue setting in the Workbench look, with group chips, a filter, favourites and changed only.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import catalog from '../schema/settings.catalog.json';
 import { useCanvas } from '../lib/canvas';
+import { classes } from '../lib/helpfallback';
+import { useHelp } from '../lib/helpstate';
 import { SECRET, usePersonal } from '../lib/personal';
 import { invalid, write } from '../lib/preview';
 import { useStore } from '../lib/store';
@@ -22,9 +24,11 @@ export const loadFavs = (): string[] => { try { const v = JSON.parse(localStorag
 export function SettingsBrowser({ entries }: { entries: Entry[] }) {
   const s = useStore(), q = useView(v => v.find), setFind = useView(v => v.set), [by, setBy] = useState<'g' | 'p'>('g'), [open, setOpen] = useState('Look');
   const show = usePersonal(p => p.show), [changed, setChanged] = useState(false), [onlyFav, setOnlyFav] = useState(false), [favs, setFavs] = useState(loadFavs);
+  const internal = useHelp(h => h.internal), setInternal = useHelp(h => h.setInternal), [inner, setInner] = useState<Set<string>>();
+  useEffect(() => { void classes().then(setInner, () => undefined); }, []);
   const set = s.doc?.settings, base = s.base?.settings;    // the objects themselves, so the memo below survives a render
   const owner = useMemo(() => { const m = new Map<string, Entry>(); for (const e of entries) for (const k of e.fields ?? []) if (!m.has(k)) m.set(k, e); return m; }, [entries]);
-  const rows = useMemo(() => findSettings(q, true).filter(r => (!changed || set?.[r.k] !== base?.[r.k]) && (!onlyFav || favs.includes(r.k))), [q, changed, onlyFav, favs, set, base]);
+  const rows = useMemo(() => findSettings(q, true).filter(r => (internal || !inner?.has(r.k)) && (!changed || set?.[r.k] !== base?.[r.k]) && (!onlyFav || favs.includes(r.k))), [q, changed, onlyFav, favs, set, base, internal, inner]);
   if (s.doc?.kind !== 'config') return <p className="wb-empty">Open a .wmconfig.json backup to browse settings.</p>;
   const doc = s.doc, grp = (r: Setting) => r[by] || 'Other', groups = [...new Set(rows.map(grp))].sort(), filtering = !!q || changed || onlyFav;
   const group = groups.includes(open) ? open : groups[0], list = filtering ? rows : rows.filter(r => grp(r) === group), shown = list.slice(0, CAP);
@@ -41,6 +45,7 @@ export function SettingsBrowser({ entries }: { entries: Entry[] }) {
         <input className="wb-text" type="search" aria-label="Filter settings" placeholder="Filter settings" value={q} onChange={e => setFind({ find: e.target.value })} />
         <button className="wb-btn" aria-pressed={onlyFav} onClick={() => setOnlyFav(!onlyFav)}>Favourites</button>
         <button className="wb-btn" aria-pressed={changed} onClick={() => setChanged(!changed)}>Changed only</button>
+        <button className="wb-btn" aria-pressed={internal} onClick={() => setInternal(!internal)}>Show internal settings</button>
         <button className="wb-btn" aria-pressed={by === 'p'} onClick={() => setBy(by === 'g' ? 'p' : 'g')}>By app screen</button>
       </div>
       <div className="wb-seg" role="group" aria-label="Setting groups">

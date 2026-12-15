@@ -7,11 +7,11 @@ import { EDGES, MIN_DOCK, type Edge } from './helpwin';
 
 export type Open = { id?: string; text: string; anchor: Rect; stage: 'label' | 'rich' };
 type Docks = Record<Edge, number>;
-type Saved = { hover: boolean; labelDelay: number; richDelay: number; follow: boolean; panels: Panel[]; docks: Docks };
+type Saved = { hover: boolean; labelDelay: number; richDelay: number; follow: boolean; panels: Panel[]; docks: Docks; internal: boolean };
 
 const KEY = 'wmks.help', MAX = 5000, GRID = 100;
 const SIDES: Docks = { left: 480, right: 480, top: 320, bottom: 320 };
-const DEFAULTS = (): Saved => ({ hover: true, labelDelay: 500, richDelay: 2000, follow: true, panels: [], docks: { ...SIDES } });
+const DEFAULTS = (): Saved => ({ hover: true, labelDelay: 500, richDelay: 2000, follow: true, panels: [], docks: { ...SIDES }, internal: false });
 export const snapMs = (v: number) => Math.min(MAX, Math.max(0, Math.round(v / GRID) * GRID));
 const ms = (v: unknown, d: number) => typeof v === 'number' && Number.isFinite(v) ? snapMs(v) : d;
 // The rich delay is never below the label delay.
@@ -23,7 +23,7 @@ export function load(): Saved {
     const d = DEFAULTS();
     return {
       hover: typeof v?.hover === 'boolean' ? v.hover : d.hover, ...ordered(ms(v?.labelDelay, d.labelDelay), ms(v?.richDelay, d.richDelay)),
-      follow: typeof v?.follow === 'boolean' ? v.follow : d.follow,
+      follow: typeof v?.follow === 'boolean' ? v.follow : d.follow, internal: typeof v?.internal === 'boolean' ? v.internal : d.internal,
       panels: Array.isArray(v?.panels) ? v.panels.flatMap((p: unknown) => panelOf(p) ?? []) : [],
       docks: Object.fromEntries(EDGES.map(e => [e, typeof v?.docks?.[e] === 'number' && Number.isFinite(v.docks[e]) ? Math.max(MIN_DOCK, v.docks[e]) : d.docks[e]])) as Docks,
     };
@@ -33,7 +33,7 @@ export function load(): Saved {
 type State = Saved & {
   open: Open | null; setHover(on: boolean): void; setDelay(which: 'label' | 'rich', v: number): void; show(o: Open | null): void;
   pin(id: string, box: Box): void; close(key: string): void; move(key: string, box: Box): void; dock(key: string, edge: Edge | undefined, box?: Box): void;
-  lock(key: string): void; nav(key: string, to: 'back' | 'forward'): void; setFollow(on: boolean): void; setDock(edge: Edge, size: number): void;
+  lock(key: string): void; nav(key: string, to: 'back' | 'forward'): void; setFollow(on: boolean): void; setInternal(on: boolean): void; go(key: string, id: string): void; setDock(edge: Edge, size: number): void;
   route(id: string): boolean; refit(): void;
 };
 export const useHelp = create<State>((set, get) => ({
@@ -48,6 +48,8 @@ export const useHelp = create<State>((set, get) => ({
   lock: key => set(s => ({ panels: locked(s.panels, key) })),
   nav: (key, to) => set(s => ({ panels: navigated(s.panels, key, to) })),
   setFollow: follow => set({ follow }),
+  setInternal: internal => set({ internal }),
+  go: (key, id) => set(s => ({ panels: routed(s.panels, key, id) })),
   setDock: (edge, size) => set(s => ({ docks: { ...s.docks, [edge]: size } })),
   route: id => {
     const s = get(), p = s.follow ? target(s.panels) : undefined;
@@ -57,6 +59,6 @@ export const useHelp = create<State>((set, get) => ({
   refit: () => set(s => ({ panels: refit(s.panels) })),
 }));
 
-useHelp.subscribe(({ hover, labelDelay, richDelay, follow, panels, docks }) => {
-  try { localStorage.setItem(KEY, JSON.stringify({ hover, labelDelay, richDelay, follow, panels, docks })); } catch { /* storage is optional */ }
+useHelp.subscribe(({ hover, labelDelay, richDelay, follow, panels, docks, internal }) => {
+  try { localStorage.setItem(KEY, JSON.stringify({ hover, labelDelay, richDelay, follow, panels, docks, internal })); } catch { /* storage is optional */ }
 });

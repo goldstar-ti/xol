@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { load, ordered, snapMs, useHelp } from '../src/lib/helpstate';
 
-const D = { follow: true, panels: [], docks: { left: 480, right: 480, top: 320, bottom: 320 } };
+const D = { follow: true, internal: false, panels: [], docks: { left: 480, right: 480, top: 320, bottom: 320 } };
 const box = { x: 100, y: 100, w: 400, h: 300 };
 
 const mem = new Map<string, string>();
@@ -17,6 +17,19 @@ describe('help state', () => {
     expect([snapMs(-300), snapMs(7000), snapMs(449), snapMs(451), snapMs(0)]).toEqual([0, 5000, 400, 500, 0]);
     mem.set('wmks.help', JSON.stringify({ labelDelay: 90000, richDelay: -5 }));
     expect(load()).toMatchObject({ labelDelay: 5000, richDelay: 5000 });
+  });
+  it('hides internal settings by default, and saves the switch', () => {
+    expect(load().internal).toBe(false);
+    useHelp.getState().setInternal(true);
+    expect(load().internal).toBe(true);
+  });
+  it('gives the default for a bad saved internal switch', () => {
+    for (const v of ['yes', 1, null]) { mem.set('wmks.help', JSON.stringify({ internal: v })); expect(load().internal).toBe(false); }
+  });
+  it('moves a panel to another entry with history', () => {
+    const h = useHelp.getState(); h.pin('setting:a', box);
+    const key = useHelp.getState().panels[0].key; h.go(key, 'setting:b');
+    expect(useHelp.getState().panels[0].hist).toEqual({ ids: ['setting:a', 'setting:b'], at: 1 });
   });
   it('falls back for a bad saved value', () => {
     for (const raw of ['not json', '5', 'null', JSON.stringify({ hover: 'yes', labelDelay: 'soon', richDelay: null })]) {

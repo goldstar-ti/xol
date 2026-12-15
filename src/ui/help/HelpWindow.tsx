@@ -8,13 +8,14 @@ import { MIN_BOX, type Pt } from '../../lib/helpwin';
 import { Icon } from '../Icon';
 import { ARROWS } from '../wb';
 import { HelpEntry } from './HelpEntry';
+import { useValue } from './useValue';
 
 const DEAD = 4;
 export type Drop = { mode: Mode; p?: Pt; travel: number };
 type Drag = { mode: Mode; x: number; y: number; from: Box; on: boolean; last?: Box; travel: number };
 type Props = {
   found?: Found | 'failed'; bar: ReactNode; className?: string; box?: Box; z?: number; docked?: boolean;
-  onDrop(b: Box, how: Drop): void; onPointer?(p: Pt | null): void; onRaise?(): void;
+  onDrop(b: Box, how: Drop): void; onPointer?(p: Pt | null): void; onRaise?(): void; onOpen?(id: string): void;
 };
 
 export function useFound(id: string) {
@@ -27,8 +28,8 @@ const styled = (b?: Box, z?: number): CSSProperties | undefined => b || z !== un
 export const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { x: toApp(r.x), y: toApp(r.y), w: toApp(r.width), h: toApp(r.height) }; };
 const pt = (e: PointerEvent): Pt => ({ x: toApp(e.clientX), y: toApp(e.clientY) });
 
-export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise }: Props) {
-  const ref = useRef<HTMLElement>(null), drag = useRef<Drag | null>(null), [live, setLive] = useState<Box>();
+export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen }: Props) {
+  const value = useValue(typeof found === 'object' ? found.entry.id : ''), ref = useRef<HTMLElement>(null), drag = useRef<Drag | null>(null), [live, setLive] = useState<Box>();
   const down = (mode: Mode) => (e: PointerEvent<HTMLElement>) => {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -70,7 +71,7 @@ export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop,
       {found === 'failed' && <p>Help could not load. Check your connection, then hover the control again.</p>}
       {typeof found === 'object' && <>
         {found.fallback && <p className="xo-help-note">No help has been written for this yet, so this is built from the app's own text.</p>}
-        <HelpEntry entry={found.entry} />
+        <HelpEntry entry={found.entry} value={value} area={found.area} onOpen={onOpen} />
       </>}
     </div>
     {!docked && <button className="xo-grip" aria-label="Resize help window. Drag, or press an arrow key." onPointerDown={down('size')} {...handlers} onKeyDown={key('size')} />}

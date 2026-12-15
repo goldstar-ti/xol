@@ -7,9 +7,9 @@ import { IconBtn } from '../wb';
 import { HelpWindow, useFound } from './HelpWindow';
 
 export function PanelWindow({ p, docked, z, onRaise, onPointer }: { p: Panel; docked?: boolean; z?: number; onRaise?(): void; onPointer?(pt: { x: number; y: number } | null): void }) {
-  const { follow, nav, lock, setFollow, close, move, dock } = useHelp(), found = useFound(current(p));
+  const { follow, nav, lock, setFollow, close, move, dock, go } = useHelp(), found = useFound(current(p));
   return <HelpWindow found={found} className={docked ? 'xo-help-panel xo-help-docked' : 'xo-help-panel'} box={docked ? undefined : p.box} z={z} docked={docked}
-    onRaise={onRaise} onPointer={onPointer}
+    onRaise={onRaise} onPointer={onPointer} onOpen={id => go(p.key, id)}
     onDrop={(b, { mode, p: pt, travel }) => {
       const edge = mode === 'move' && pt ? edgeNear(pt, appView(), REACH) : undefined, box = fitBox(b, appView(), MIN_BOX);
       if (edge) dock(p.key, edge);
