@@ -1,0 +1,34 @@
+/* The help window frame (popover and pinned panels), the dock grid with its splitters, and the dock hint. Tokens only; no vertical margins. */
+:root { --xo-panel-z: 100; --xo-help-bar: calc(22px * var(--wb-tscale, 1)); }
+.xo-help-win { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden; border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-radius); background: var(--wb-panel); box-shadow: var(--wb-shadow); color: var(--wb-text); }
+.xo-help-pop > .xo-help-win { flex: 1 1 auto; }
+.xo-help-panel { position: fixed; z-index: calc(var(--xo-panel-z) + var(--xo-z, 0)); }
+.xo-help-docked { position: relative; z-index: auto; flex: 1 1 0; }
+.xo-help-win[data-live] { position: fixed; z-index: calc(var(--xo-panel-z) + 50); }
+.xo-help-bar { display: flex; flex: none; align-items: center; gap: var(--wb-gap-s); box-sizing: border-box; min-height: var(--xo-help-bar); padding: 0 var(--wb-gap-s); border-bottom: var(--wb-border) solid var(--wb-ink); user-select: none; --wb-bare: calc(16px * var(--wb-tscale, 1)); --wb-icon-s: calc(12px * var(--wb-tscale, 1)); }
+.xo-help-grab { display: flex; flex: 1; align-items: center; gap: var(--wb-gap-s); min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: 600 var(--wb-fs-value) var(--wb-sans); text-align: left; touch-action: none; }
+.xo-help-grab:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: var(--wb-rule-w); }
+.xo-help-grab svg { flex: none; width: var(--wb-icon-s); height: var(--wb-icon-s); color: var(--wb-faint); }
+.xo-help-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xo-help-body { display: flex; flex: 1; flex-direction: column; gap: var(--wb-pad-s); min-height: 0; overflow: auto; padding: var(--wb-pad); }
+.xo-help-body > * { flex: none; }
+.xo-hdock { display: grid; min-width: 0; grid-template-areas: "top top top" "left stage right" "bottom bottom bottom"; }
+.xo-hdock > .xo-stage { display: flex; flex-direction: column; grid-area: stage; min-width: 0; }
+.xo-hdock-area { display: flex; min-width: 0; min-height: 0; overflow: hidden; background: var(--wb-bg); }
+.xo-hdock-area[data-edge="right"] { flex-direction: row-reverse; }
+.xo-hdock-area[data-edge="top"] { flex-direction: column; }
+.xo-hdock-area[data-edge="bottom"] { flex-direction: column-reverse; }
+.xo-hdock-stack { display: flex; flex: 1; gap: var(--wb-gap-xs); min-width: 0; min-height: 0; padding: var(--wb-gap-xs); }
+.xo-hdock-area[data-edge="left"] > .xo-hdock-stack, .xo-hdock-area[data-edge="right"] > .xo-hdock-stack { flex-direction: column; }
+.xo-hdock-split { position: relative; flex: none; background: var(--wb-line); }
+.xo-hdock-drag { position: absolute; inset: 0; padding: 0; border: 0; background: transparent; touch-action: none; }
+.xo-hdock-split:focus-visible { outline: var(--wb-border) solid var(--wb-accent-deep); outline-offset: calc(var(--wb-border) * -1); }
+.xo-hdock-area[data-edge="left"] > .xo-hdock-split, .xo-hdock-area[data-edge="right"] > .xo-hdock-split { width: var(--wb-gap-s); }
+.xo-hdock-area[data-edge="left"] .xo-hdock-drag, .xo-hdock-area[data-edge="right"] .xo-hdock-drag { cursor: col-resize; }
+.xo-hdock-area[data-edge="top"] > .xo-hdock-split, .xo-hdock-area[data-edge="bottom"] > .xo-hdock-split { height: var(--wb-gap-s); }
+.xo-hdock-area[data-edge="top"] .xo-hdock-drag, .xo-hdock-area[data-edge="bottom"] .xo-hdock-drag { cursor: row-resize; }
+.xo-dock-hint { position: fixed; z-index: calc(var(--xo-panel-z) - 1); box-sizing: border-box; border: var(--wb-border) dashed var(--wb-accent-deep); background: var(--wb-sel); opacity: 0.5; pointer-events: none; }
+.xo-dock-hint[data-edge="left"] { top: 0; bottom: 0; left: 0; width: var(--xo-dock); }
+.xo-dock-hint[data-edge="right"] { top: 0; right: 0; bottom: 0; width: var(--xo-dock); }
+.xo-dock-hint[data-edge="top"] { top: 0; right: 0; left: 0; height: var(--xo-dock); }
+.xo-dock-hint[data-edge="bottom"] { right: 0; bottom: 0; left: 0; height: var(--xo-dock); }

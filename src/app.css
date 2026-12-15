@@ -29,7 +29,7 @@ html, body, #root { height: 100%; }
 .xo-sortlist [data-drag="from"] { opacity: 0.5; }
 .xo-sortlist [data-drag="over"] { outline: var(--wb-border) solid var(--wb-accent-deep); }
 .xo-canvas { position: relative; flex: 1; overflow: auto; padding: var(--wb-gap); }
-.xo-stage { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.xo-stage { flex: 1; min-height: 0; }
 .xo-notice { grid-template-columns: 1fr auto; align-items: center; }
 .xo-widget { position: absolute; display: flex; flex-direction: column; }
 .xo-widget-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }

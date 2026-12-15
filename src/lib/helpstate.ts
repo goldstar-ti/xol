@@ -1,11 +1,17 @@
-// Help settings (hover on or off, the two delays) saved under wmks.help, and the help that is open right now (not saved).
+// Help settings (hover, the two delays, Follow or Stay, dock sizes) and the pinned panels, saved under wmks.help; and the help that is open right now (not saved).
 import { create } from 'zustand';
+import type { Box } from './box';
+import { docked, locked, moved, navigated, panelOf, pinned, refit, routed, target, type Panel } from './helppanels';
 import type { Rect } from './helpplace';
+import { EDGES, MIN_DOCK, type Edge } from './helpwin';
 
 export type Open = { id?: string; text: string; anchor: Rect; stage: 'label' | 'rich' };
-type Saved = { hover: boolean; labelDelay: number; richDelay: number };
+type Docks = Record<Edge, number>;
+type Saved = { hover: boolean; labelDelay: number; richDelay: number; follow: boolean; panels: Panel[]; docks: Docks };
 
-const KEY = 'wmks.help', MAX = 5000, GRID = 100, DEFAULTS: Saved = { hover: true, labelDelay: 500, richDelay: 2000 };
+const KEY = 'wmks.help', MAX = 5000, GRID = 100;
+const SIDES: Docks = { left: 480, right: 480, top: 320, bottom: 320 };
+const DEFAULTS = (): Saved => ({ hover: true, labelDelay: 500, richDelay: 2000, follow: true, panels: [], docks: { ...SIDES } });
 export const snapMs = (v: number) => Math.min(MAX, Math.max(0, Math.round(v / GRID) * GRID));
 const ms = (v: unknown, d: number) => typeof v === 'number' && Number.isFinite(v) ? snapMs(v) : d;
 // The rich delay is never below the label delay.
@@ -14,18 +20,43 @@ export const ordered = (label: number, rich: number) => ({ labelDelay: label, ri
 export function load(): Saved {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    return { hover: typeof v?.hover === 'boolean' ? v.hover : DEFAULTS.hover, ...ordered(ms(v?.labelDelay, DEFAULTS.labelDelay), ms(v?.richDelay, DEFAULTS.richDelay)) };
-  } catch { return DEFAULTS; }
+    const d = DEFAULTS();
+    return {
+      hover: typeof v?.hover === 'boolean' ? v.hover : d.hover, ...ordered(ms(v?.labelDelay, d.labelDelay), ms(v?.richDelay, d.richDelay)),
+      follow: typeof v?.follow === 'boolean' ? v.follow : d.follow,
+      panels: Array.isArray(v?.panels) ? v.panels.flatMap((p: unknown) => panelOf(p) ?? []) : [],
+      docks: Object.fromEntries(EDGES.map(e => [e, typeof v?.docks?.[e] === 'number' && Number.isFinite(v.docks[e]) ? Math.max(MIN_DOCK, v.docks[e]) : d.docks[e]])) as Docks,
+    };
+  } catch { return DEFAULTS(); }
 }
 
-type State = Saved & { open: Open | null; setHover(on: boolean): void; setDelay(which: 'label' | 'rich', v: number): void; show(o: Open | null): void };
+type State = Saved & {
+  open: Open | null; setHover(on: boolean): void; setDelay(which: 'label' | 'rich', v: number): void; show(o: Open | null): void;
+  pin(id: string, box: Box): void; close(key: string): void; move(key: string, box: Box): void; dock(key: string, edge: Edge | undefined, box?: Box): void;
+  lock(key: string): void; nav(key: string, to: 'back' | 'forward'): void; setFollow(on: boolean): void; setDock(edge: Edge, size: number): void;
+  route(id: string): boolean; refit(): void;
+};
 export const useHelp = create<State>((set, get) => ({
   ...load(), open: null,
   setHover: hover => set({ hover, ...(hover ? {} : { open: null }) }),
   setDelay: (which, v) => { const s = get(), n = snapMs(v); set(which === 'label' ? ordered(n, s.richDelay) : ordered(s.labelDelay, n)); },
   show: open => set({ open }),
+  pin: (id, box) => set(s => ({ panels: pinned(s.panels, id, box), open: null })),
+  close: key => set(s => ({ panels: s.panels.filter(p => p.key !== key) })),
+  move: (key, box) => set(s => ({ panels: moved(s.panels, key, box) })),
+  dock: (key, edge, box) => set(s => ({ panels: docked(s.panels, key, edge, box) })),
+  lock: key => set(s => ({ panels: locked(s.panels, key) })),
+  nav: (key, to) => set(s => ({ panels: navigated(s.panels, key, to) })),
+  setFollow: follow => set({ follow }),
+  setDock: (edge, size) => set(s => ({ docks: { ...s.docks, [edge]: size } })),
+  route: id => {
+    const s = get(), p = s.follow ? target(s.panels) : undefined;
+    if (p) set({ panels: routed(s.panels, p.key, id) });
+    return !!p;
+  },
+  refit: () => set(s => ({ panels: refit(s.panels) })),
 }));
 
-useHelp.subscribe(({ hover, labelDelay, richDelay }) => {
-  try { localStorage.setItem(KEY, JSON.stringify({ hover, labelDelay, richDelay })); } catch { /* storage is optional */ }
+useHelp.subscribe(({ hover, labelDelay, richDelay, follow, panels, docks }) => {
+  try { localStorage.setItem(KEY, JSON.stringify({ hover, labelDelay, richDelay, follow, panels, docks })); } catch { /* storage is optional */ }
 });

@@ -4,11 +4,12 @@ import { visible } from '../../lib/helpplace';
 import { useHelp } from '../../lib/helpstate';
 import { describe, type Target } from '../../lib/helptarget';
 import { hooks } from '../../lib/shortcuts';
+import { HelpPanels } from './HelpPanels';
 import { HelpPopover } from './HelpPopover';
 import { HelpTip } from './HelpTip';
 
 const CONTROL = '[data-help],[data-tip],button,a[href],input,select,textarea';
-const OWN = '.xo-help-pop,.xo-help-tip', CLOSE_MS = 200;
+const OWN = '.xo-help-pop,.xo-help-tip,.xo-help-win', CLOSE_MS = 200;
 type Hit = { el: HTMLElement; box: HTMLElement; id?: string; line: string };
 
 function valueOf(el: HTMLElement): Target['value'] {
@@ -46,10 +47,12 @@ export function HelpLayer() {
       const a = rectOf(o.stage === 'rich' ? cur.box : cur.el);
       if (visible(a, { x: 0, y: 0, w: innerWidth, h: innerHeight })) st().show({ ...o, anchor: a }); else close();
     };
-    const rich = (h: Hit | null) => { if (!h) return; stop(); show(h, h.id ? 'rich' : 'label'); };
+    // A pinned panel in Follow mode takes the help instead of a popover; the quick label still shows.
+    const deep = (h: Hit) => show(h, h.id && !st().route(h.id) ? 'rich' : 'label');
+    const rich = (h: Hit | null) => { if (!h) return; stop(); deep(h); };
     const hover = (h: Hit) => {
       close(); cur = h;
-      timers = [setTimeout(() => st().hover && show(h, 'label'), st().labelDelay), ...(h.id ? [setTimeout(() => st().hover && show(h, 'rich'), st().richDelay)] : [])];
+      timers = [setTimeout(() => st().hover && show(h, 'label'), st().labelDelay), ...(h.id ? [setTimeout(() => st().hover && deep(h), st().richDelay)] : [])];
     };
 
     const over = (e: PointerEvent) => {
@@ -87,10 +90,12 @@ export function HelpLayer() {
     addEventListener('focusin', focus, { signal }); addEventListener('focusout', e => { if (cur?.el === e.target) close(); }, { signal });
     addEventListener('pointerdown', down, { signal }); addEventListener('mousedown', middle, { signal }); addEventListener('auxclick', middle, { signal });
     addEventListener('click', alt, cap); addEventListener('keydown', key, cap);
-    addEventListener('scroll', e => { if (!inside(e.target)) follow(); }, cap); addEventListener('resize', close, { signal });
+    addEventListener('scroll', e => { if (!inside(e.target)) follow(); }, cap); addEventListener('resize', () => { close(); st().refit(); }, { signal });
     return () => { ac.abort(); hooks.help = () => {}; close(); };
   }, []);
 
-  if (!open) return null;
-  return open.stage === 'label' ? <HelpTip key={open.text} text={open.text} anchor={open.anchor} /> : open.id ? <HelpPopover key={open.id} id={open.id} anchor={open.anchor} /> : null;
+  return <>
+    <HelpPanels />
+    {open?.stage === 'label' ? <HelpTip key={open.text} text={open.text} anchor={open.anchor} /> : open?.id ? <HelpPopover key={open.id} id={open.id} anchor={open.anchor} /> : null}
+  </>;
 }

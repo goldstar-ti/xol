@@ -7,6 +7,7 @@ import { useStore } from './lib/store';
 import type { Doc } from './lib/types';
 import { Canvas } from './ui/Canvas';
 import { useConfirm } from './ui/Confirm';
+import { HelpDock } from './ui/help/HelpDock';
 import { HelpLayer } from './ui/help/HelpLayer';
 import { HeaderBar, MODES } from './ui/HeaderBar';
 import { cards } from './ui/registry';
@@ -49,7 +50,7 @@ export default function App() {
       {err && <div className="wb-alert wb-alert-error xo-notice" role="alert"><p className="wb-alert-title">{err}</p></div>}
       {confirm}
       <Wizards /><WizardStage />
-      {s.doc ? <Canvas id="workbench">{cards(s)}</Canvas> : <p className="wb-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
+      {s.doc ? <HelpDock><Canvas id="workbench">{cards(s)}</Canvas></HelpDock> : <p className="wb-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
     </main>
     <HelpLayer />
   </div>;
