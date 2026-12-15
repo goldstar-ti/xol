@@ -17,6 +17,7 @@
 @import url("./app-help.css") layer(app);
 @import url("./app-helpwin.css") layer(app);
 @import url("./app-helpextra.css") layer(app);
+@import url("./app-reading.css") layer(app);
 @import url("./app-wizard.css") layer(app);
 @import url("./wb-tokens.css") layer(wb);
 @import url("./wb-modes.css") layer(wb);

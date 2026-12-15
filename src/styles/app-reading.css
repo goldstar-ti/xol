@@ -1,0 +1,18 @@
+/* The reading bar, its panels and the .xo-read wrapper. Tokens only; no vertical margins. The settings arrive as --xo-read-* variables that the help rules read with their own value as the fallback, so no rule here overrides another. */
+.xo-readbar, .xo-readcol { display: flex; flex-direction: column; gap: var(--wb-gap-s); }
+.xo-readrow, .xo-readmore { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-xs); }
+.xo-readpanel { display: flex; flex-direction: column; gap: var(--wb-gap-s); padding: var(--wb-pad-s); border: var(--wb-rule-w) solid var(--wb-line); border-radius: var(--wb-radius-s); background: var(--wb-raise); }
+.xo-readlabel { flex: none; width: var(--wb-label-w); color: var(--wb-mute); }
+.xo-readrange { flex: 1 1 var(--wb-input-min); min-width: var(--wb-input-min); accent-color: var(--wb-accent-deep); }
+.xo-readval { min-width: var(--wb-input-min); font: var(--wb-fs-value) var(--wb-mono); }
+.xo-readcolour { flex: none; box-sizing: border-box; width: var(--wb-control); height: var(--wb-control); padding: 0; border: 0; background: transparent; }
+.xo-readnote { color: var(--wb-mute); font-size: var(--wb-fs-cap); }
+.xo-greyed { opacity: 0.5; }
+.xo-read { min-width: 0; column-count: var(--xo-read-cols, auto); column-gap: var(--wb-gap-l); background: var(--xo-read-bg, var(--xo-read-theme-bg, transparent)); color: var(--xo-read-text, var(--xo-read-theme-text, inherit)); }
+.xo-read { font-family: var(--xo-read-font, inherit); font-weight: var(--xo-read-weight, inherit); font-stretch: var(--xo-read-width, inherit); font-optical-sizing: var(--xo-read-opsz, inherit); font-variation-settings: var(--xo-read-grade, inherit); }
+.xo-read { text-align: var(--xo-read-align, inherit); hyphens: var(--xo-read-hyphens, inherit); }
+.xo-read[data-boxed] { padding: var(--wb-pad-s); border-radius: var(--wb-radius-s); }
+.xo-read[data-theme="paper"] { --xo-read-theme-bg: var(--wb-read-paper-bg); --xo-read-theme-text: var(--wb-read-paper-text); --xo-read-theme-link: var(--wb-read-paper-link); }
+.xo-read[data-theme="sepia"] { --xo-read-theme-bg: var(--wb-read-sepia-bg); --xo-read-theme-text: var(--wb-read-sepia-text); --xo-read-theme-link: var(--wb-read-sepia-link); }
+.xo-read[data-theme="night"] { --xo-read-theme-bg: var(--wb-read-night-bg); --xo-read-theme-text: var(--wb-read-night-text); --xo-read-theme-link: var(--wb-read-night-link); --wb-mute: var(--wb-read-night-mute); --wb-input: var(--wb-read-night-input); --wb-rule: var(--wb-read-night-rule); --wb-line: var(--wb-read-night-rule); }
+.xo-read-note { color: var(--wb-mute); font-size: var(--wb-fs-cap); }

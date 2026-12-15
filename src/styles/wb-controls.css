@@ -79,7 +79,7 @@ a.wb-help:hover { color: var(--wb-text); }
 .wb-head > div { display: flex; align-items: center; gap: var(--wb-gap-s); margin-left: auto; }
 .wb-tag {
   display: inline-flex; align-items: center; height: var(--wb-tag-h); box-sizing: border-box; padding: 0 var(--wb-gap-s);
-  border-radius: var(--wb-tag-h); background: var(--wb-lime); color: var(--wb-on-lime); font: 600 var(--wb-fs-cap) var(--wb-mono);
+  border-radius: var(--wb-tag-h); background: var(--wb-lime); color: var(--wb-on-lime); font: 600 var(--wb-fs-cap) var(--wb-mono); white-space: nowrap;
 }
 .wb-btn-danger { border-color: var(--wb-danger); color: var(--wb-danger); }
 .wb-btn-danger:hover:not(:disabled) { background: var(--wb-danger); color: var(--wb-panel); }

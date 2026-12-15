@@ -40,3 +40,9 @@
   --wb-handle: 14px;           /* lime dot, 2 px ink border */
 }
 /* Keyboard colours (board, key, modifier, enter, pressed, popup, hint) are not tokens: they come from the open theme. */
+/* Reading themes. Their own block, apart from the colour tokens above, because they are the same in every colour mode (wb-modes.css overrides none of them). */
+:root {
+  --wb-read-paper-bg: #fbf8f1; --wb-read-paper-text: #1f1d1a; --wb-read-paper-link: #0b5394;   /* reading themes: the same in every colour mode */
+  --wb-read-sepia-bg: #f3e9d2; --wb-read-sepia-text: #433422; --wb-read-sepia-link: #8a4b0f;
+  --wb-read-night-bg: #14181b; --wb-read-night-text: #d9dfe2; --wb-read-night-link: #8ec5ff; --wb-read-night-mute: #a9b6bd; --wb-read-night-input: #232a2f; --wb-read-night-rule: #33404a;
+}

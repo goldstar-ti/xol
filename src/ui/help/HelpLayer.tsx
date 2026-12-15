@@ -80,7 +80,7 @@ export function HelpLayer() {
     const alt = (e: MouseEvent) => { const h = e.altKey ? hitOf(e.target) : null; if (!h) return; e.preventDefault(); e.stopPropagation(); rich(h); };
     const key = (e: KeyboardEvent) => {
       keyboard = true;
-      if (e.key !== 'Escape' || !st().open) return;
+      if (e.key !== 'Escape' || !st().open || (e.target instanceof Element && e.target.closest('[data-read-open]'))) return;
       e.preventDefault(); e.stopPropagation(); close();
     };
     hooks.help = () => rich(under ?? hitOf(document.activeElement));

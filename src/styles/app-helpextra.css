@@ -20,5 +20,5 @@
 .xo-help-where { display: flex; flex-direction: column; align-items: flex-start; gap: var(--wb-gap-xs); color: var(--wb-mute); }
 .xo-qr { display: flex; flex-direction: column; align-items: flex-start; gap: var(--wb-pad-s); }
 .xo-qr-code { width: var(--wb-qr-w); height: var(--wb-qr-w); background: var(--wb-accent); fill: var(--wb-on-accent); }
-.xo-qr > a { color: var(--wb-accent-deep); text-decoration: underline; overflow-wrap: anywhere; }
+.xo-qr > a { color: var(--xo-read-link, var(--xo-read-theme-link, var(--wb-accent-deep))); text-decoration: underline; overflow-wrap: anywhere; }
 .xo-help-noted { color: var(--wb-mute); }
