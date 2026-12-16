@@ -32,5 +32,8 @@ const apply = ({ zoom, text }: Values) => {
 useDisplay.subscribe(apply);
 apply(useDisplay.getState());
 
+// A card drawn scaled inside a wizard stage sets this to its scale while a pointer is down, so a drag still moves by the pointer's distance.
+let stage = 1;
+export const withStage = (k: number) => { stage = k; };
 // A distance measured in client px (pointer deltas, rect offsets) becomes the app's own px.
-export const toApp = (px: number) => px / useDisplay.getState().zoom;
+export const toApp = (px: number) => px / (useDisplay.getState().zoom * stage);

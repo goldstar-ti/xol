@@ -6,6 +6,17 @@ import type { Key } from '../../../lib/types';
 
 const step = (id: string, title: string, help: string[], stage = id) => ({ id, title, help, fields: [] as string[], stage });
 
+// Where the controls the wizard used live on the cards. Steps name the wizard steps that make a stop worth showing.
+export const KEY_TOUR: Stop[] = [
+  { card: 'selected-keys', steps: ['typing'], text: 'The label, the typed text and the shifted label for the selected key are here, under the typing group.' },
+  { card: 'selected-keys', steps: ['presses'], text: 'Long press, multi-tap and hold action are here, under the press group.' },
+  { card: 'selected-keys', steps: ['flick'], text: 'Flicks are here, under the flick group.' },
+  { card: 'selected-keys', steps: ['action'], text: 'The key action is here, under the action group.' },
+  { card: 'selected-keys', steps: ['look'], text: 'Label size, hint and icon are here, under the look group.' },
+  { card: 'keyboard', text: 'Click a key on the keyboard to choose which key the Selected keys card edits.' },
+  { card: 'keys', text: 'The same key has a row in the Keys table, where you can scan every key at once.' },
+];
+
 export const SETUP_KEY: Wizard = {
   id: 'setup-key', title: 'Set up a key',
   goals: [
@@ -23,18 +34,9 @@ export const SETUP_KEY: Wizard = {
     step('try', 'Try the key', ['concept:try-key']),
     { ...step('spread', 'Apply to', ['concept:apply-to-keys']), last: true },
   ],
+  tour: KEY_TOUR,
 };
 
-// Where the controls the wizard used live on the cards. Steps name the wizard steps that make a stop worth showing.
-export const KEY_TOUR: Stop[] = [
-  { card: 'selected-keys', steps: ['typing'], text: 'The label, the typed text and the shifted label for the selected key are here, under the typing group.' },
-  { card: 'selected-keys', steps: ['presses'], text: 'Long press, multi-tap and hold action are here, under the press group.' },
-  { card: 'selected-keys', steps: ['flick'], text: 'Flicks are here, under the flick group.' },
-  { card: 'selected-keys', steps: ['action'], text: 'The key action is here, under the action group.' },
-  { card: 'selected-keys', steps: ['look'], text: 'Label size, hint and icon are here, under the look group.' },
-  { card: 'keyboard', text: 'Click a key on the keyboard to choose which key the Selected keys card edits.' },
-  { card: 'keys', text: 'The same key has a row in the Keys table, where you can scan every key at once.' },
-];
 
 // Starting points for the What it types step: the fields each one sets, from the key as it is now.
 export const STARTS: { name: string; set(k: Key): Partial<Key> }[] = [

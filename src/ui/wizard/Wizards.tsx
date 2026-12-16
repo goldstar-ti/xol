@@ -2,14 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { hooks } from '../../lib/shortcuts';
 import { openManual } from '../../lib/showme';
 import { useStore } from '../../lib/store';
-import { WIZARDS } from '../../lib/wizard';
 import { useRun } from '../../lib/wizardrun';
-import { DEMO } from './demo';
 import { KeyPicker } from './key/KeyPicker';
 import { SETUP_KEY } from './key/setupKey';
+import { wizards } from './list';
 import { SETUP_MANY, startMany } from './many/setupMany';
-
-export const wizards = () => [...WIZARDS, SETUP_KEY, SETUP_MANY, ...(typeof location !== 'undefined' && /[?&]wizarddemo\b/.test(location.search) ? [DEMO] : [])];
 
 export function Wizards() {
   const [open, setOpen] = useState(false), [pick, setPick] = useState(false), dlg = useRef<HTMLDialogElement>(null), has = useStore(s => !!s.doc), several = useStore(s => s.sel.length >= 2), list = wizards();

@@ -47,6 +47,12 @@ describe('display zoom and text', () => {
     for (let i = 0; i < 10; i++) useDisplay.getState().by('zoom', -1);
     expect(toApp(100)).toBe(200);
   });
+  it('divides by a stage factor while one is set, and by 1 once reset', async () => {
+    const { toApp, withStage } = await fresh();
+    withStage(0.5); expect(toApp(40)).toBe(80);
+    withStage(2); expect(toApp(40)).toBe(20);
+    withStage(1); expect(toApp(40)).toBe(40);
+  });
   it('divides every pointer delta by the zoom', () => {
     expect(readFileSync('src/ui/wb.tsx', 'utf8')).toMatch(/onDrag\(toApp\(e\.clientX - last\.current\[0\]\), toApp\(e\.clientY - last\.current\[1\]\)\)/);
     expect(readFileSync('src/ui/Canvas.tsx', 'utf8')).toMatch(/toApp\(e\.clientX - d\.px\), toApp\(e\.clientY - d\.py\)/);

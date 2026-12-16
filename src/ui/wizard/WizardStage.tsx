@@ -8,12 +8,8 @@ import { REGISTRY } from '../registry';
 import { ChangeList } from './ChangeList';
 import { GoalScreen } from './GoalScreen';
 import { Review } from './Review';
-import { KEY_TOUR, SETUP_KEY } from './key/setupKey';
-import { MANY_TOUR, SETUP_MANY } from './many/setupMany';
 import { StepFrame, StepHelp } from './StepFrame';
 import { Tour } from './Tour';
-
-const TOURS: Record<string, Stop[]> = { [SETUP_KEY.id]: KEY_TOUR, [SETUP_MANY.id]: MANY_TOUR };
 
 export function WizardStage() {
   const run = useRun(), doc = useStore(s => s.doc), { wizard, at, live } = run, dlg = useRef<HTMLDialogElement>(null), [confirm, ask] = useConfirm(), [tour, setTour] = useState<Stop[]>([]);
@@ -22,7 +18,7 @@ export function WizardStage() {
   useEffect(() => () => useRun.getState().compare(false), []);
   const leave = async () => { run.compare(false); if (!run.dirty() || await ask({ title: 'Cancel this wizard?', message: 'Select Discard my changes to put the document back exactly as it was when you started. Select Cancel to keep editing.', save: 'Discard my changes' }) === 'save') run.cancel(); };
   const finish = async () => {
-    const { stops } = tourFor(TOURS[wizard!.id] ?? [], steps.map(s => s.id), REGISTRY.map(e => e.id));
+    const { stops } = tourFor(wizard!.tour ?? [], steps.map(s => s.id), REGISTRY.map(e => e.id));
     run.finish();
     if (stops.length && await ask({ title: 'Show me where these live?', message: 'The tour shows, card by card, where the controls you used sit on the canvas. It changes nothing.', save: 'Show me where' }) === 'save') setTour(stops);
   };

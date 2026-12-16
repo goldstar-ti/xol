@@ -26,6 +26,9 @@
 .xo-wiz-face > .wb-key { display: flex; align-items: center; justify-content: center; }
 .xo-wiz-card { display: flex; flex: 1 1 var(--wb-wiz-card); flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-card); padding: var(--wb-pad); border: var(--wb-rule-w) solid var(--wb-rule); border-radius: var(--wb-radius); }
 .xo-wiz-card[data-on] { border-color: var(--wb-accent-deep); }
+.xo-wiz-cardstage { display: flex; justify-content: center; overflow: hidden; border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-card-radius); background: var(--wb-panel); }
+.xo-wiz-cardfit { flex: none; overflow: hidden; }
+.xo-wiz-cardbody { transform-origin: top left; }
 .xo-wiz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--wb-wiz-card), 1fr)); gap: var(--wb-gap-xs); }
 .xo-wiz-board { display: flex; overflow: auto; padding: var(--wb-pad); }
 .xo-wiz-modes { display: flex; flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-col); }
