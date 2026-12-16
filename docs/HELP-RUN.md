@@ -21,3 +21,16 @@ Flagged (first reason):
 - `concept:press-kinds`: summary says a popup of alternates, one action and repeat all take turns rather than combine; the facts only say Repeat while held and Action on press and hold each remove the alternates fields, and say nothing about repeat and a hold action excluding each other.
 - `concept:apply-to-keys`: summary repeats the concept label back and tells the reader that the facts do not say which settings carry across; that is a note about the evidence, not help text that says what the control does.
 
+## actions
+
+40 entries: 33 checked, 7 flagged. Not confirmed by the writer: 36. Left unwritten: none.
+
+Flagged (first reason):
+- `action:broadcast`: "Nothing is typed" is not stated anywhere in the facts.
+- `action:delete`: tryIt says a leftward drag takes off whole words as the finger moves, but the facts give no default for Swipe deletes (words or characters) and do not say Swipe to delete is on by default.
+- `action:double_consonant`: The link to Korean is not in the facts; the concept guide only says Korean composes syllables, not that this action belongs to Korean layouts.
+- `action:field`: "Ties the key to one field kind" states no behaviour the facts support; nothing says the `kind` value is one of the eight field kinds from the glossary or what a press does.
+- `action:han_script`: That this action changes the Traditional characters setting, the same one the 繁 button changes, is not stated in the facts; Han script could equally relate to Hanja or kanji.
+- `action:mod`: The claim that a modifier changes what the next key sends is not in the facts; the only modifier fact is Modifier drag, where you drag from Shift, Ctrl, Alt or Meta onto a key and lift.
+- `action:reading_column`: The claim that the action works on the held reading is a guess from the name alone; no fact says what reading_column does, and the name could equally refer to something else, such as a kana column.
+

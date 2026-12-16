@@ -1,0 +1,1084 @@
+{
+ "action:add_stroke": {
+  "id": "action:add_stroke",
+  "title": "Add stroke",
+  "kind": "action",
+  "summary": "Adds one stroke for typing Chinese by strokes, so the candidates can be narrowed by the strokes you enter. Without the Stroke dictionary download, narrowing by strokes narrows nothing.",
+  "tryIt": "Open a Chinese layout that has stroke keys in the layout editor, select a key with this action and check what it is set to type.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `add_stroke` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and the glossary's note that narrowing by strokes needs the Stroke dictionary; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5b405a64e5ce",
+  "reasons": []
+ },
+ "action:braille_dot": {
+  "id": "action:braille_dot",
+  "title": "Braille dot",
+  "kind": "action",
+  "summary": "Makes the key one dot of a braille cell. On a chorded braille layout you press dot keys together and the cell types when the last finger lifts.",
+  "tryIt": "Add the braille catalogue entry under Languages & layouts, then press two dot keys together and lift to see one cell typed.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `braille_dot` with two extra fields: `dot`, a whole number naming the dot, and `release`, true or false, which is false when left out.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's field list and the glossary entry for chorded braille; no manual section describes the action or what `release` changes.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "39889f9e9eee",
+  "reasons": []
+ },
+ "action:broadcast": {
+  "id": "action:broadcast",
+  "title": "Broadcast",
+  "kind": "action",
+  "summary": "Sends an Android broadcast with the action name you give when the key is pressed, so another app or automation can react to it. Nothing is typed.",
+  "tryIt": "In the layout editor, tap a key, set its action to send a broadcast, enter an action name your automation app listens for, then press the key.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `broadcast` with one extra field, `action`, a string naming the broadcast action.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and its `action` string field; the manual's automation section covers commands sent to the keyboard, not broadcasts sent from a key.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "reference/automation",
+    "anchor": "sending-a-command"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "938bc6895162",
+  "reasons": [
+   "\"Nothing is typed\" is not stated anywhere in the facts.",
+   "That the broadcast goes to another app or automation that can react to it is not given; the only manual section covers broadcasts sent to the keyboard, not from a key."
+  ]
+ },
+ "action:caps_lock": {
+  "id": "action:caps_lock",
+  "title": "Caps lock",
+  "kind": "action",
+  "summary": "Locks Shift on so every letter types as a capital until you tap Shift once. Normally you reach this state with a double tap or a long hold of Shift.",
+  "tryIt": "Press a key with this action, type a word and see it all in capitals, then tap Shift once to go back to lower case.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `caps_lock` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary entry for Caps Lock; that a key with this action locks Shift directly is inferred from its name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "367da0a52d26",
+  "reasons": []
+ },
+ "action:delete": {
+  "id": "action:delete",
+  "title": "Delete",
+  "kind": "action",
+  "summary": "Makes the key a backspace: a press deletes the character before the cursor and a hold keeps deleting. A leftward drag takes off more, as Swipe deletes sets under Key press / Delete keys.",
+  "tryIt": "Type a sentence, then drag left from the delete key and watch whole words come off as your finger moves.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `delete` with no extra fields. The swipe, preview, word clearing and repeat settings under Key press / Delete keys apply wherever the key is placed.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Delete keys section under Key press / Delete keys.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/keypress",
+    "anchor": "delete-keys"
+   },
+   {
+    "page": "typing/gestures",
+    "anchor": "deleting-forward-with-"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "a2bd783c3bf2",
+  "reasons": [
+   "tryIt says a leftward drag takes off whole words as the finger moves, but the facts give no default for Swipe deletes (words or characters) and do not say Swipe to delete is on by default.",
+   "tryIt says text comes off as the finger moves, but with Show what you will delete on the text is only selected and is deleted on the lift; the facts give no default for that switch."
+  ]
+ },
+ "action:double_consonant": {
+  "id": "action:double_consonant",
+  "title": "Double consonant",
+  "kind": "action",
+  "summary": "Turns the consonant you just typed into its doubled form, for a script that builds syllables as you type, such as Korean.",
+  "tryIt": "On a Korean layout that has this key, type a consonant, press the key and check whether the consonant doubles.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `double_consonant` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the action's name and the concept guide's note that Korean composes syllables; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "ca327aec03f0",
+  "reasons": [
+   "The link to Korean is not in the facts; the concept guide only says Korean composes syllables, not that this action belongs to Korean layouts.",
+   "That the action turns the consonant just typed into its doubled form is a behaviour inferred from the name, with no fact behind it."
+  ]
+ },
+ "action:edit": {
+  "id": "action:edit",
+  "title": "Edit",
+  "kind": "action",
+  "summary": "Runs one text editing command on the field instead of typing a character. The command is named by the key's `op` value.",
+  "tryIt": "In the layout editor, open the Text editing panel tab, tap one of its keys and look at the action it runs.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `edit` with one extra field, `op`, naming the editing command to run.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and its `op` field; the manual sections given cover the sticker editor and the layout list, not this action, and the list of commands is not given.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "emoji/stickers",
+    "anchor": "the-sticker-editor"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-layout"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c2e9cf9c5d07",
+  "reasons": []
+ },
+ "action:edit_sequence": {
+  "id": "action:edit_sequence",
+  "title": "Edit sequence",
+  "kind": "action",
+  "summary": "Runs several text editing commands one after another from a single press, so one key can do a short chain of edits.",
+  "tryIt": "In the layout editor, give a key a list of two editing commands, then press it on a line of text and watch both happen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `edit_sequence` with one extra field, `ops`, a list of editing commands run in order.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and its `ops` list field; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c10f54f96d6e",
+  "reasons": []
+ },
+ "action:editor_action": {
+  "id": "action:editor_action",
+  "title": "Editor action",
+  "kind": "action",
+  "summary": "Runs the text field's own action, the one the Enter key shows for that field, rather than typing anything.",
+  "tryIt": "Put a key with this action on a layout, open a search box in any app, type a word and press the key.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `editor_action` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and the concept guide's note that the Enter key shows the field's own action; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ff4db48bf9c0",
+  "reasons": []
+ },
+ "action:emoji": {
+  "id": "action:emoji",
+  "title": "Emoji",
+  "kind": "action",
+  "summary": "Opens the emoji panel in place of the keys. A fresh install puts an emoji key in the globe key's slot.",
+  "tryIt": "Press the emoji key on the bottom row, pick an emoji, then return to the letters.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `emoji` with no extra fields. The panel's grid, tabs and history are set under Emoji / Emoji panel.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary entries for the emoji key and panels and the manual's Emoji panel section; that this action opens the panel is inferred from its name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/emoji",
+    "anchor": "emoji-panel"
+   },
+   {
+    "page": "emoji/mixes",
+    "anchor": "where-mixes-show"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "498501eb6ece",
+  "reasons": []
+ },
+ "action:enter": {
+  "id": "action:enter",
+  "title": "Enter",
+  "kind": "action",
+  "summary": "Makes the key an Enter key, which shows the field's own action. With Shift and Enter type a new line on, it shows both the action and a new line, and arming Shift swaps them.",
+  "tryIt": "Open a search box and then a message box, and compare what the Enter key shows in each.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `enter` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the concept guide's note that Enter shows the field's own action and the Shift and Enter dependency; the manual sections given are about importing Gboard themes.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/importing-other-keyboards",
+    "anchor": "gboard-themes-and-rboard-packs"
+   },
+   {
+    "page": "reference/importing-other-keyboards",
+    "anchor": "how-much-comes-across"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b5c7a1a569f0",
+  "reasons": []
+ },
+ "action:field": {
+  "id": "action:field",
+  "title": "Field",
+  "kind": "action",
+  "summary": "Ties the key to one field kind, named by its `kind` value. The keyboard sorts every field into one of eight kinds from the app's own description.",
+  "tryIt": "In the layout editor, tap a key with this action and check which field kind it names.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `field` with one extra field, `kind`, naming a field kind.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the action's `kind` field and the glossary entry for field kind; the manual sections given do not say what a press does.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/modes",
+    "anchor": "how-a-mode-gets-picked"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "77311e2bd877",
+  "reasons": [
+   "\"Ties the key to one field kind\" states no behaviour the facts support; nothing says the `kind` value is one of the eight field kinds from the glossary or what a press does."
+  ]
+ },
+ "action:fn": {
+  "id": "action:fn",
+  "title": "Fn",
+  "kind": "action",
+  "summary": "Switches the keyboard to the Fn layer, one of the pages a layout can hold beside Letters and the symbol pages.",
+  "tryIt": "Open a layout in the layout editor, look at its Fn tab, then press a key with this action to bring that page up.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `fn` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary's list of layers, which includes Fn; that this action opens it is inferred from its name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "bdba2c74dc01",
+  "reasons": []
+ },
+ "action:forward_delete": {
+  "id": "action:forward_delete",
+  "title": "Forward delete",
+  "kind": "action",
+  "summary": "Deletes the character after the cursor, the opposite direction to backspace.",
+  "tryIt": "Put the cursor in the middle of a word and press a key with this action to see the next letter go.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `forward_delete` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the action's name; no manual section was given for this action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c4b9bb1daaa8",
+  "reasons": []
+ },
+ "action:han_script": {
+  "id": "action:han_script",
+  "title": "Han script",
+  "kind": "action",
+  "summary": "Changes whether Chinese and Cantonese write Traditional characters, the same setting the 繁 button changes.",
+  "tryIt": "On a Chinese layout, type a reading, press the key and compare the characters on the candidate bar.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `han_script` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and the glossary note that the 繁 button changes the Traditional characters setting; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "cc7d78bcef9b",
+  "reasons": [
+   "That this action changes the Traditional characters setting, the same one the 繁 button changes, is not stated in the facts; Han script could equally relate to Hanja or kanji.",
+   "Basis cites a glossary note, but the 繁 button fact is in the dependencies list."
+  ]
+ },
+ "action:input_method_picker": {
+  "id": "action:input_method_picker",
+  "title": "Input method picker",
+  "kind": "action",
+  "summary": "Opens Android's list of keyboards so you can switch to another keyboard app.",
+  "tryIt": "Press a key with this action and pick a different keyboard from the list Android shows.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `input_method_picker` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the action's name; no manual section was given for this action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "380babf0a4aa",
+  "reasons": []
+ },
+ "action:kana_variant": {
+  "id": "action:kana_variant",
+  "title": "Kana variant",
+  "kind": "action",
+  "summary": "Changes the kana you just typed to another form of the same kana, such as one with marks.",
+  "tryIt": "On a Japanese kana layout, type a kana, press the key and watch the kana change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `kana_variant` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the action's name and the glossary's mention of kana with and without marks; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b0548c90c28b",
+  "reasons": []
+ },
+ "action:keyman_key": {
+  "id": "action:keyman_key",
+  "title": "Keyman key",
+  "kind": "action",
+  "summary": "A key carried over from a converted Keyman layout. Its typing rules decide what it types, and until they are downloaded a mnemonic layout types its key caps.",
+  "tryIt": "Add a Keyman layout, type a few keys, then download its typing rules and type the same keys again.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `keyman_key` with the fields `vkey` and `modifiers` (whole numbers) plus `nextLayer`, `id`, `text`, `longPress`, `flick` and `multitap`, carried over from the Keyman key.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's field list and the concept guide's note on converted Keyman layouts; no manual section describes the action or its fields.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "99f723a344f8",
+  "reasons": []
+ },
+ "action:language_switch": {
+  "id": "action:language_switch",
+  "title": "Language switch",
+  "kind": "action",
+  "summary": "Moves to the next enabled layout in the switching cycle, in the order Switch order sets on the Languages screen.",
+  "tryIt": "Turn on two languages under Languages & layouts, then press a key with this action and watch the layout change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `language_switch` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name and the glossary entry for Switch order; no manual section describes the action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3c5ffd90283c",
+  "reasons": []
+ },
+ "action:layer": {
+  "id": "action:layer",
+  "title": "Layer",
+  "kind": "action",
+  "summary": "Switches the keyboard to the layer the key names, such as Symbols or Number. Keep this layer open on that layer decides whether the keyboard goes back to the letters by itself.",
+  "tryIt": "In the layout editor, add a key with this action to Letters, point it at the Number layer and press it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a key action of type `layer` with one extra field, `layer`, a string naming the target layer.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary entries for layer and Keep this layer open; the manual sections given cover the layer list and copying a layer, not this action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-layout"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "copying-a-layer"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e70f6f11b2a2",
+  "reasons": []
+ },
+ "action:layout": {
+  "id": "action:layout",
+  "title": "Open a layout",
+  "kind": "action",
+  "summary": "Pressing the key opens the layout named by its id. Secondary layouts, grids of your own that are not languages, are opened from a key like this.",
+  "tryIt": "In the layout editor, tap a key, give it this action with the id of one of your layouts, then press it to see which grid opens.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `layout` with one string field, `id`, naming the layout to open. The `switch_input_method`, `mode` and `plugin` actions use the same single-string `id` shape.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the action's name, its one string id field and the concept guide's note that secondary layouts open from a key; the manual sections found cover managing and editing layouts, not this action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/keymaps",
+    "anchor": "managing-your-layouts"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a5ee80d953ff",
+  "reasons": []
+ },
+ "action:letters": {
+  "id": "action:letters",
+  "title": "Back to letters",
+  "kind": "action",
+  "summary": "Takes the keyboard back to the letters layer, the job the ABC key does on the symbol pages.",
+  "tryIt": "Open ?123, then press the key with this action and check the letters come back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `letters` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name and the concept guide's line that ABC returns to the letters; the manual sections given do not describe this action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/fancy-text",
+    "anchor": "details--edge-cases"
+   },
+   {
+    "page": "typing/glide-typing",
+    "anchor": "how-it-picks-a-word"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "19e325ed27df",
+  "reasons": []
+ },
+ "action:mod": {
+  "id": "action:mod",
+  "title": "Modifier",
+  "kind": "action",
+  "summary": "Makes the key a modifier, named in its key field. Modifiers such as Shift, Ctrl, Alt or Meta change what the next key sends, for example a capital or a key combination.",
+  "tryIt": "Give a key this action with a modifier name, then press it with a letter and watch what the app does with the combination.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `mod` with one field, `key`, holding a modifier name.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests on the action's key field and the glossary's list of modifiers in Modifier drag.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "6b87fc0537f3",
+  "reasons": [
+   "The claim that a modifier changes what the next key sends is not in the facts; the only modifier fact is Modifier drag, where you drag from Shift, Ctrl, Alt or Meta onto a key and lift.",
+   "Naming Shift, Ctrl, Alt and Meta as the modifiers this action takes goes beyond the facts, which say only that `key` holds a modifier name and do not list its values.",
+   "tryIt assumes the key is pressed and then a letter pressed after it (a latching modifier), which nothing in the facts supports."
+  ]
+ },
+ "action:mode": {
+  "id": "action:mode",
+  "title": "Switch keyboard mode",
+  "kind": "action",
+  "summary": "Pressing the key switches to the keyboard mode named by its id. A mode is a profile of theme, tools, symbol row, layout and typing switches.",
+  "tryIt": "Turn on Use modes under Advanced / Keyboard modes, give a key this action with one of your modes' ids, and press it to see the theme and tools change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `mode` with one string field, `id`, naming the mode.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name and id field together with the manual's Keyboard modes sections, which describe modes but not this key action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/modes",
+    "anchor": "how-a-mode-gets-picked"
+   },
+   {
+    "page": "typing/modes",
+    "anchor": "keyboard-modes"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "cb53ed48ce9e",
+  "reasons": []
+ },
+ "action:morse_dash": {
+  "id": "action:morse_dash",
+  "title": "Morse dash",
+  "kind": "action",
+  "summary": "Enters a dash on a Morse layout. Morse is one of the entries in the language list that is not a spoken language.",
+  "tryIt": "Add Morse under Languages & layouts and press the key with this action to enter a dash.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `morse_dash` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests on the action's name and the concept guide's mention of Morse in the language list.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6382c58454cf",
+  "reasons": []
+ },
+ "action:morse_dot": {
+  "id": "action:morse_dot",
+  "title": "Morse dot",
+  "kind": "action",
+  "summary": "Enters a dot on a Morse layout. Morse is one of the entries in the language list that is not a spoken language.",
+  "tryIt": "Add Morse under Languages & layouts and press the key with this action to enter a dot.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `morse_dot` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests on the action's name and the concept guide's mention of Morse in the language list.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7180fabf83a5",
+  "reasons": []
+ },
+ "action:newline": {
+  "id": "action:newline",
+  "title": "New line",
+  "kind": "action",
+  "summary": "Types a line break in the field. Enter follows the field's own action, such as Send or Search, while this key only starts a new line.",
+  "tryIt": "In a chat app where Enter shows Send, press a key with this action and see a new line start instead of the message going.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `newline` with no extra fields. It is a separate action type from `enter` and `editor_action`.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name and the manual's Enter key sections, which describe forcing a line break with Shift and Enter but not this action itself.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/basics",
+    "anchor": "the-enter-key"
+   },
+   {
+    "page": "reference/settings/typing",
+    "anchor": "enter-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "565bb5ca6f63",
+  "reasons": []
+ },
+ "action:none": {
+  "id": "action:none",
+  "title": "No action",
+  "kind": "action",
+  "summary": "The key does nothing when pressed.",
+  "tryIt": "Set a key to this action and press it: nothing is typed.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `none` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name alone; the manual sections given are about dictionary sizes and snippet import and do not describe it.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/dictionaries",
+    "anchor": "choosing-a-size"
+   },
+   {
+    "page": "tools/snippets",
+    "anchor": "import-and-export"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "930d543c39bf",
+  "reasons": []
+ },
+ "action:numpad": {
+  "id": "action:numpad",
+  "title": "Number pad",
+  "kind": "action",
+  "summary": "Opens the number pad panel in place of the keys, from any field. This is the Numpad tool you open on purpose, not the keypad a number field brings up by itself.",
+  "tryIt": "In an ordinary text field, press a key with this action and type a few digits on the pad that appears.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `numpad` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name and the glossary entry for the Numpad tool; the manual sections given do not describe this key action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "themes/editor",
+    "anchor": "single-key-styles"
+   },
+   {
+    "page": "tools/text-editing",
+    "anchor": "details--edge-cases"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "279b219f2dd1",
+  "reasons": []
+ },
+ "action:plugin": {
+  "id": "action:plugin",
+  "title": "Open a plugin",
+  "kind": "action",
+  "summary": "Pressing the key opens the plugin named by its id. A plugin is a small sandboxed Python program that draws a tool panel, and none runs unless Allow plugins is on.",
+  "tryIt": "Turn on Allow plugins under Tools / Plugins, install a plugin, then give a key this action with its id and press it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `plugin` with one string field, `id`, naming the plugin.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name and id field together with the manual's plugin sections, which describe Allow plugins but not this key action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/addons",
+    "anchor": "turning-on-plugins"
+   },
+   {
+    "page": "plugins/security",
+    "anchor": "the-invariants"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5c9a1abfd5ff",
+  "reasons": []
+ },
+ "action:reading_column": {
+  "id": "action:reading_column",
+  "title": "Reading column",
+  "kind": "action",
+  "summary": "Works on the reading, the letters or kana held before they convert to characters. The facts available do not say exactly how it changes the reading.",
+  "tryIt": "On a conversion layout, type a short reading and press the key with this action to see how the reading changes.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `reading_column` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests only on the action's name and the glossary meaning of a reading.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "715f326f0bcb",
+  "reasons": [
+   "The claim that the action works on the held reading is a guess from the name alone; no fact says what reading_column does, and the name could equally refer to something else, such as a kana column.",
+   "tryIt says pressing the key changes a typed reading on a conversion layout, a behaviour no fact supports.",
+   "The summary tells the reader that 'the facts available do not say' how it works. That is a note about the evidence, not what the control does, and it belongs in basis."
+  ]
+ },
+ "action:send_key": {
+  "id": "action:send_key",
+  "title": "Send a key code",
+  "kind": "action",
+  "summary": "Sends one key press given by a numeric key code, with an optional meta value for modifiers. Use it for keys that have no character of their own.",
+  "tryIt": "Set a key to this action with a key code, press it in a text field and watch what the app does with it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `send_key` with `keyCode` (an integer) and `meta` (an integer, default 0).",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests on the action's two integer fields and the default of 0 for meta.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d18af298a49d",
+  "reasons": []
+ },
+ "action:shift": {
+  "id": "action:shift",
+  "title": "Shift",
+  "kind": "action",
+  "summary": "A tap capitalises the next letter only. A double tap or a long hold locks capitals until one plain tap, and automatic capitals can arm it for you at the start of a sentence.",
+  "tryIt": "Tap Shift once and type two letters to see only the first come out as a capital, then double-tap it to lock capitals.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `shift` with no extra fields. In the layout editor a label on a shift key is drawn in place of the arrow and tinted while shift is on; a blank label keeps the arrow.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The concept guide and the glossary entries for One-shot Shift, Caps Lock and Auto-capitalisation, with the manual's key settings section for the label.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/bengali",
+    "anchor": "choosing-a-layout"
+   },
+   {
+    "page": "reference/settings/keymaps",
+    "anchor": "a-keys-settings"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c9f5ab92b6b9",
+  "reasons": []
+ },
+ "action:shift_off": {
+  "id": "action:shift_off",
+  "title": "Shift off",
+  "kind": "action",
+  "summary": "Turns Shift off, so the letters that follow type in lower case.",
+  "tryIt": "Lock capitals with a double tap on Shift, then press the key with this action and type a letter.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `shift_off` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests on the action's name and the concept guide's description of Shift states.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "868e951ea78a",
+  "reasons": []
+ },
+ "action:space": {
+  "id": "action:space",
+  "title": "Space",
+  "kind": "action",
+  "summary": "Types a space. Straight after a glided word, a press confirms the space already there instead of leaving a double gap, and a second press gives the double-space full stop.",
+  "tryIt": "Glide a word, press space once and check the gap stays single, then press it again for a full stop.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `space` with no extra fields. On the spacebar, a hold repeats it on its own timing, and spacebar swipes can switch language, move the cursor or run an action.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section on the space after a glided word, with the concept guide on space repeat and spacebar swipes.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/glide-typing",
+    "anchor": "the-space-after-a-glided-word"
+   },
+   {
+    "page": "smart/suggestions",
+    "anchor": "options"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ac6c82d52d02",
+  "reasons": []
+ },
+ "action:switch_input_method": {
+  "id": "action:switch_input_method",
+  "title": "Switch keyboard app",
+  "kind": "action",
+  "summary": "Pressing the key switches to the input method named by its id, such as another keyboard app on the phone.",
+  "tryIt": "Give a key this action with the id of another keyboard installed on your phone, then press it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `switch_input_method` with one string field, `id`. It is a separate action type from `input_method_picker`.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; the entry rests only on the action's name and its one string id field.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c4aee6a85504",
+  "reasons": []
+ },
+ "action:symbols": {
+  "id": "action:symbols",
+  "title": "Symbols",
+  "kind": "action",
+  "summary": "Opens the symbol pages, the job of the ?123 key, and a further press steps to the second page. Which page opens first is set by Symbols page under Layout & size / Symbols layer.",
+  "tryIt": "Press the key to open the symbols, press it again for the second page, then press ABC to return.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `symbols` with no extra fields. A layout with its own symbols page keeps it; the Symbols page choice, Standard or Number pad, only changes the page other layouts borrow.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's name with the concept guide on ?123 and the manual's Symbols layer section, which describe the ?123 key rather than this action by name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/basics",
+    "anchor": "tapping-and-long-pressing-a-key"
+   },
+   {
+    "page": "reference/settings/layout",
+    "anchor": "symbols-layer"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "39c7aed504d0",
+  "reasons": []
+ },
+ "action:text": {
+  "id": "action:text",
+  "title": "Type text",
+  "kind": "action",
+  "summary": "Types the key's output, or its label when the output is blank. An output that is one combining accent makes a dead key, which types nothing yet and puts the accent on the next letter.",
+  "tryIt": "Set a key's output to U+0301, the combining acute, then press it and a letter to see the accent land on that letter.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `text` with no fields of its own; what it types comes from the key's label and output. Converted Keyman keys use a separate `keyman_key` action with `vkey`, `modifiers`, `nextLayer`, `id`, `text`, `longPress`, `flick` and `multitap`.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the manual's Editing a key section, which describes a key's label and output but does not name this action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "tools/translate",
+    "anchor": "using-it"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "866bdc2f0dbc",
+  "reasons": []
+ },
+ "action:tool": {
+  "id": "action:tool",
+  "title": "Open a tool",
+  "kind": "action",
+  "summary": "Pressing the key opens the tool named in its tool field. Opening a tool swaps the key area for that tool's panel.",
+  "tryIt": "Give a key this action with a tool such as the calculator, then press it to open that tool's panel over the keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `tool` with a `tool` field holding a tool name and an optional `custom` field; the facts do not say what `custom` holds.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the action's fields and the concept guide on tool panels; the manual sections given cover floating boxes and tools outside the keyboard, not this key action.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "tools/overview",
+    "anchor": "tools-in-a-floating-box"
+   },
+   {
+    "page": "tools/overview",
+    "anchor": "tools-outside-the-keyboard"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ba5289ccd43f",
+  "reasons": []
+ },
+ "action:toolbox": {
+  "id": "action:toolbox",
+  "title": "Toolbox",
+  "kind": "action",
+  "summary": "Opens the toolbox, the four-column grid of every enabled tool that is not pinned to the toolbar.",
+  "tryIt": "Press the key, then hold and drag a tool from the grid up onto the toolbar to pin it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored on a key as action type `toolbox` with no extra fields.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entry for the Toolbox and the manual's Pinning and reordering section.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/tools",
+    "anchor": "details--edge-cases"
+   },
+   {
+    "page": "tools/overview",
+    "anchor": "pinning-and-reordering"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3c2555e1dde5",
+  "reasons": []
+ }
+}
