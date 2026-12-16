@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+// @ts-expect-error a plain script with no types
+import { chunksOf, searchIndex } from '../scripts/manual-search.mjs';
 
 const pages = join(__dirname, '../public/manual/pages');
 const shots = join(__dirname, '../public/manual/shots');
@@ -35,5 +37,30 @@ describe('manual snapshot', () => {
   it('is not imported by the parser packages in src', () => {
     const bad = /mdast-util|micromark|remark|unified/;
     for (const f of walk(join(__dirname, '../src')).filter(f => /\.(tsx?|jsx?)$/.test(f))) expect(readFileSync(f, 'utf8'), f).not.toMatch(bad);
+  });
+  it('cuts a page into one chunk per ## and ### section, keeping alt text and dropping markup', () => {
+    const h = (d: number, id: string, t: string) => ({ t: 'h', d, id, c: [t] });
+    const page = { path: 'a/b', title: 'Page', body: [
+      { t: 'p', c: ['Intro with ', { t: 'strong', c: ['bold'] }, ' text.'] },
+      h(2, 'one', 'One'), { t: 'p', c: ['First.'] }, { t: 'shot', id: 's', alt: 'A picture of the bar.' },
+      h(3, 'sub', 'Sub'), { t: 'list', c: [{ t: 'li', c: ['Item A'] }, { t: 'li', c: ['Item B'] }] },
+      h(4, 'deep', 'Deep'), { t: 'p', c: ['Stays in Sub.'] },
+      h(2, 'two', 'Two'), { t: 'p', c: ['Last.'] },
+    ] };
+    const c: { anchor: string; text: string; heading: string }[] = chunksOf(page);
+    expect(c.map(x => x.anchor)).toEqual(['', 'one', 'sub', 'two']);
+    expect(c[0]).toEqual({ path: 'a/b', anchor: '', title: 'Page', heading: '', text: 'Intro with bold text.' });
+    expect(c[1].text).toBe('First. A picture of the bar.');
+    expect(c[2].text).toBe('Item A Item B Deep Stays in Sub.');
+    expect(c[3]).toMatchObject({ heading: 'Two', text: 'Last.' });
+  });
+  it('makes one chunk with an empty anchor for a page with no ## heading, and sorts by path', () => {
+    const idx = searchIndex([{ path: 'z', title: 'Z', body: ['Plain.'] }, { path: 'a', title: 'A', body: [{ t: 'p', c: ['Only text.'] }] }]);
+    expect(idx).toEqual({ version: 1, chunks: [{ path: 'a', anchor: '', title: 'A', heading: '', text: 'Only text.' }, { path: 'z', anchor: '', title: 'Z', heading: '', text: 'Plain.' }] });
+  });
+  it('has a search.json with a chunk for every page', () => {
+    const s = JSON.parse(readFileSync(join(__dirname, '../public/manual/search.json'), 'utf8'));
+    expect(s.version).toBe(1);
+    expect(new Set(s.chunks.map((x: { path: string }) => x.path)).size).toBe(all.length);
   });
 });

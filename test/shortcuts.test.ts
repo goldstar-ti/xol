@@ -40,6 +40,12 @@ describe('shortcut table', () => {
     expect(find(e)?.id).toBe('wizards'); find(e)!.run(); hooks.wizards = was;
     expect(n).toBe(1);
   });
+  it('runs the manual hook on g', () => {
+    const was = hooks.manual; let n = 0; hooks.manual = () => { n++; };
+    const e = { code: 'KeyG', ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, target: { tagName: 'DIV' } };
+    expect(find(e)?.id).toBe('manual'); find(e)!.run(); hooks.manual = was;
+    expect(n).toBe(1);
+  });
   it('toggles hover help on h, and opens help on F1 even inside a text box', () => {
     useHelp.setState({ hover: true });
     const e = { code: 'KeyH', ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, target: { tagName: 'DIV' } };

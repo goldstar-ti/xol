@@ -10,7 +10,7 @@ type Press = { code: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean
 
 const d = () => useDisplay.getState();
 const st = () => useStore.getState();
-export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {}, help: () => {}, helpFor: (() => {}) as (el: Element, avoid?: Rect, focus?: boolean) => void };
+export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {}, manual: () => {}, help: () => {}, helpFor: (() => {}) as (el: Element, avoid?: Rect, focus?: boolean) => void };
 
 export const SHORTCUTS: Shortcut[] = [
   { id: 'undo', keys: 'Ctrl Z', title: 'Undo', code: 'KeyZ', ctrl: true, shift: false, run: () => st().undo() },
@@ -27,6 +27,7 @@ export const SHORTCUTS: Shortcut[] = [
   { id: 'tidy', keys: 'r', title: 'Reset arrangement: fit every card', code: 'KeyR', shift: false, bare: true, run: () => hooks.tidy() },
   { id: 'theme', keys: 't', title: 'Next colour mode', code: 'KeyT', shift: false, bare: true, run: () => hooks.theme() },
   { id: 'wizards', keys: 'w', title: 'Open the wizards', code: 'KeyW', shift: false, bare: true, run: () => hooks.wizards() },
+  { id: 'manual', keys: 'g', title: 'Open the manual', code: 'KeyG', shift: false, bare: true, run: () => hooks.manual() },
   { id: 'hover-help', keys: 'h', title: 'Turn hover help on or off', code: 'KeyH', shift: false, bare: true, run: () => useHelp.getState().setHover(!useHelp.getState().hover) },
   { id: 'help', keys: 'F1', title: 'Open help for the control under the pointer, or the focused one', code: 'F1', shift: false, always: true, run: () => hooks.help() },
   { id: 'sheet', keys: '?', title: 'Keyboard shortcuts', code: 'Slash', shift: true, bare: true, run: () => hooks.sheet() },

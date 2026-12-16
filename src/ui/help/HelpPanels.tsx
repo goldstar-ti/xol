@@ -4,10 +4,12 @@ import { toApp } from '../../lib/display';
 import { place, type Rect } from '../../lib/helpplace';
 import type { Box } from '../../lib/box';
 import { appView, current, type Panel } from '../../lib/helppanels';
+import { ref } from '../../lib/manualnav';
 import { useHelp } from '../../lib/helpstate';
 import { edgeNear, fitBox, MIN_BOX, REACH, type Edge } from '../../lib/helpwin';
-import { IconBtn } from '../wb';
+import { IconBtn, Seg } from '../wb';
 import { HelpWindow, useFound } from './HelpWindow';
+import { ManualReader } from './ManualReader';
 
 const GAP = 8;
 // Moves a panel beside `a` (app px) when it covers it, keeping its size.
@@ -18,9 +20,11 @@ function clearOf(b: Box, a: Rect, to: (b: Box) => void) {
 }
 
 export function PanelWindow({ p, docked, z, onRaise, onPointer }: { p: Panel; docked?: boolean; z?: number; onRaise?(): void; onPointer?(pt: { x: number; y: number } | null): void }) {
-  const { follow, nav, lock, setFollow, close, move, dock, go } = useHelp(), found = useFound(current(p));
+  const { follow, nav, lock, setFollow, close, move, dock, go, setTab, setPage } = useHelp(), found = useFound(current(p)), manual = p.tab === 'manual', first = typeof found === 'object' ? found.entry.manual[0] : undefined;
   return <HelpWindow found={found} className={docked ? 'xo-help-panel xo-help-docked' : 'xo-help-panel'} box={docked ? undefined : p.box} z={z} docked={docked}
-    onRaise={onRaise} onPointer={onPointer} onClear={docked ? undefined : r => clearOf(p.box, { x: toApp(r.x), y: toApp(r.y), w: toApp(r.w), h: toApp(r.h) }, b => move(p.key, b))} onOpen={id => go(p.key, id)}
+    onRaise={onRaise} onPointer={onPointer}
+    tabs={<Seg label="Panel view" options={['Help', 'Manual']} value={manual ? 'Manual' : 'Help'} onChange={v => setTab(p.key, v === 'Manual' ? 'manual' : 'help')} />}
+    manual={manual && found ? <ManualReader key={current(p)} start={p.page ?? (first && ref(first.page, first.anchor))} onNav={page => setPage(p.key, page)} /> : undefined} onClear={docked ? undefined : r => clearOf(p.box, { x: toApp(r.x), y: toApp(r.y), w: toApp(r.w), h: toApp(r.h) }, b => move(p.key, b))} onOpen={id => go(p.key, id)}
     onDrop={(b, { mode, p: pt, travel }) => {
       const edge = mode === 'move' && pt ? edgeNear(pt, appView(), REACH) : undefined, box = fitBox(b, appView(), MIN_BOX);
       if (edge) dock(p.key, edge);
@@ -28,8 +32,8 @@ export function PanelWindow({ p, docked, z, onRaise, onPointer }: { p: Panel; do
       else if (travel > REACH) dock(p.key, undefined, box);
     }}
     bar={<>
-      <IconBtn bare icon="back" label="Go back" disabled={p.hist.at === 0} onClick={() => nav(p.key, 'back')} />
-      <IconBtn bare icon="forward" label="Go forward" disabled={p.hist.at === p.hist.ids.length - 1} onClick={() => nav(p.key, 'forward')} />
+      {!manual && <IconBtn bare icon="back" label="Go back" disabled={p.hist.at === 0} onClick={() => nav(p.key, 'back')} />}
+      {!manual && <IconBtn bare icon="forward" label="Go forward" disabled={p.hist.at === p.hist.ids.length - 1} onClick={() => nav(p.key, 'forward')} />}
       {follow && <IconBtn bare icon="lock" label="Lock this panel to its topic" pressed={p.locked} onClick={() => lock(p.key)} />}
       <IconBtn bare icon="follow" label={follow ? 'Switch to Stay mode. Follow mode is on.' : 'Switch to Follow mode. Stay mode is on.'} pressed={follow} onClick={() => setFollow(!follow)} />
       <IconBtn bare icon="close" label="Close help window" onClick={() => close(p.key)} />

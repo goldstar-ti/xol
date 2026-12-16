@@ -33,3 +33,5 @@ The release checklist for the hosted page is `docs/UAT.md`.
 The look of the app comes from `docs/design/workbench/`. Read `SPEC.md` there for the rules, `tokens.css` for the `--wb-*` tokens, and `regions/` and `widgets/` for each card as drawn. Every colour, size and space in the app is one of those tokens, and controls use the `wb-*` classes in `src/styles/`.
 
 The help text and screenshots under `manual/` and `public/manual/` are the WM Keyboard manual, MIT licensed, © 2026 Wasi Master (see `manual/LICENSE.md`). Refresh them with `npm run manual -- <path to a wmkeyboard checkout>`.
+
+The Manual card (Help group, or press `g`) reads that manual inside the editor, with contents, search, a concept guide and glossary, and the same reading controls as help. A pinned help panel has a Manual tab too.

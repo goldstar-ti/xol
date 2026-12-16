@@ -4,6 +4,7 @@ import { useCanvas } from './canvas';
 import { current } from './helppanels';
 import { useHelp } from './helpstate';
 import { range, write } from './preview';
+import { useStore } from './store';
 import type { Doc, Theme } from './types';
 
 type Which = 'lowest' | 'default' | 'highest';
@@ -30,6 +31,18 @@ export const useShow = create<{ shown: Shown | null; start(id: string, f: string
     set({ shown: null });
   },
 }));
+
+const MANUAL_ID = 'card:manual';
+// The Manual card, unhidden as Show me unhides a card, when a file is open; with none open, a pinned help panel on its Manual tab.
+export function openManual() {
+  if (useStore.getState().doc) {
+    useCanvas.getState().show('manual');
+    setTimeout(() => [...document.querySelectorAll<HTMLElement>('.xo-widget')].find(w => w.querySelector(':scope > header h2')?.textContent === 'Manual')?.scrollIntoView({ block: 'center', inline: 'center' }), 60);
+    return;
+  }
+  const h = useHelp.getState();
+  h.pin(MANUAL_ID, { x: 80, y: 80, w: 720, h: 600 }, 'manual'); h.refit();
+}
 
 // The settings and theme with the shown value laid over a copy; the inputs and their nested objects are not changed.
 export function overlay(settings: Doc['settings'], theme: Theme | undefined, shown: Shown | null) {

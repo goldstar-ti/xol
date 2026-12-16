@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { hooks } from '../../lib/shortcuts';
+import { openManual } from '../../lib/showme';
 import { useStore } from '../../lib/store';
 import { WIZARDS } from '../../lib/wizard';
 import { useRun } from '../../lib/wizardrun';
@@ -12,7 +13,7 @@ export const wizards = () => [...WIZARDS, SETUP_KEY, SETUP_MANY, ...(typeof loca
 
 export function Wizards() {
   const [open, setOpen] = useState(false), [pick, setPick] = useState(false), dlg = useRef<HTMLDialogElement>(null), has = useStore(s => !!s.doc), several = useStore(s => s.sel.length >= 2), list = wizards();
-  useEffect(() => { hooks.wizards = () => { if (!useRun.getState().wizard) setOpen(true); }; }, []);
+  useEffect(() => { hooks.wizards = () => { if (!useRun.getState().wizard) setOpen(true); }; hooks.manual = openManual; }, []);
   useEffect(() => { const d = dlg.current; if (d && open !== d.open) open ? d.showModal() : d.close(); }, [open]);
   return <dialog ref={dlg} className="wb-dialog" onClose={() => { setOpen(false); setPick(false); }}>
     {open && pick && <div><KeyPicker onStart={() => { setPick(false); setOpen(false); }} /><div className="wb-dialog-actions"><button className="wb-btn" onClick={() => setPick(false)}>Back to the list</button></div></div>}

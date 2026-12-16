@@ -30,7 +30,7 @@ function ShotFig({ n, c }: { n: N; c: Ctx }) {
 
 function Link({ n, c, kids }: { n: N; c: Ctx; kids: ReactNode }) {
   const m = /^page:([^#]*)#?(.*)$/.exec(n.href ?? '');
-  if (m) return <button className="wb-name xo-mt-link" onClick={() => c.go?.(m[1], m[2])}>{kids}</button>;
+  if (m) return <button className="xo-mt-link" onClick={() => c.go?.(m[1], m[2])}>{kids}</button>;
   return <a className="xo-mt-link" href={n.href} target="_blank" rel="noreferrer">{kids}</a>;
 }
 

@@ -8,6 +8,7 @@ import { listPages, walk, readJson, writeIfChanged, remove, stats } from './manu
 import { buildPage } from './manual/tree.mjs';
 import { copyShots, writeShotsJson } from './manual/shots.mjs';
 import { snapshot, compare } from './manual/changes.mjs';
+import { searchIndex } from './manual-search.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const src = process.argv[2];
@@ -38,7 +39,9 @@ const keepShots = new Set(shots.flatMap(s => Object.values(s.files).map(f => joi
 for (const f of walk(join(out, 'shots')).filter(f => !keepShots.has(f))) remove(f);
 writeShotsJson(join(man, 'shots.json'), shots, missing);
 
-json(join(out, 'index.json'), pages.map(({ path, title, description, sections }) => ({ path, title, description, sections })));
+json(join(out, 'index.json'), pages.map(({ path, title, description, order, sections }) => ({ path, title, description, order: order ?? 9999, sections })));
+const search = `${JSON.stringify(searchIndex(pages))}\n`;
+writeIfChanged(join(out, 'search.json'), search);
 for (const f of ['settings-links.json', 'settings-since.json']) writeIfChanged(join(man, f), readFileSync(join(src, 'docs/src/data', f)));
 const to = git('rev-parse', 'HEAD');
 json(join(man, 'SOURCE.json'), { upstream: 'https://github.com/wasi-master/wmkeyboard', commit: to, date: git('log', '-1', '--format=%cI', to), pages: pages.length, shots: shots.length }, 2);
@@ -50,7 +53,7 @@ if (!same || from !== to) json(join(man, 'changes.json'), changes, 2);
 
 const ids = new Set(pages.map(p => p.path));
 const dead = [...shared.links].filter(l => !ids.has(l.split('#')[0]));
-console.log(`pages ${pages.length}, shots referenced ${refs.size}, copied ${copied} files for ${shots.length} shots, missing ${missing.length}, ${bytes} bytes`);
+console.log(`pages ${pages.length}, shots referenced ${refs.size}, copied ${copied} files for ${shots.length} shots, missing ${missing.length}, ${bytes} bytes, search.json ${Buffer.byteLength(search)} bytes`);
 if (missing.length) console.log(`missing shots: ${missing.join(', ')}`);
 console.log(`unsupported components: ${[...shared.unsupported].sort().map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}`);
 console.log(`internal links to pages that are not in the manual: ${dead.length}${dead.length ? ` (${dead.slice(0, 8).join(', ')}...)` : ''}`);

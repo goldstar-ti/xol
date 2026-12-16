@@ -21,7 +21,7 @@ type Drag = { mode: Mode; x: number; y: number; from: Box; on: boolean; last?: B
 type Props = {
   found?: Found | 'failed'; bar: ReactNode; className?: string; box?: Box; z?: number; docked?: boolean;
   onDrop(b: Box, how: Drop): void; onPointer?(p: Pt | null): void; onRaise?(): void; onOpen?(id: string): void;
-  onPin?(b: Box): void; onClear?(r: Rect): void;
+  onPin?(b: Box): void; onClear?(r: Rect): void; tabs?: ReactNode; manual?: ReactNode;
 };
 
 export function useFound(id: string) {
@@ -34,7 +34,7 @@ const styled = (b?: Box, z?: number): CSSProperties | undefined => b || z !== un
 export const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { x: toApp(r.x), y: toApp(r.y), w: toApp(r.width), h: toApp(r.height) }; };
 const pt = (e: PointerEvent): Pt => ({ x: toApp(e.clientX), y: toApp(e.clientY) });
 
-export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen, onPin, onClear }: Props) {
+export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen, onPin, onClear, tabs, manual }: Props) {
   const reading = useReading(s => s.open), value = useValue(typeof found === 'object' ? found.entry.id : ''), ref = useRef<HTMLElement>(null), drag = useRef<Drag | null>(null), [live, setLive] = useState<Box>();
   const down = (mode: Mode) => (e: PointerEvent<HTMLElement>) => {
     if (e.button !== 0) return;
@@ -70,17 +70,20 @@ export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop,
       <button className="xo-help-grab" aria-label={`Move ${title}. Drag, or press an arrow key. Hold Shift to resize.`} onPointerDown={down('move')} {...handlers} onKeyDown={key('move')}>
         <Icon id="grip-icon" /><span className="xo-help-title">{title}</span>
       </button>
-      <ReadingToggle />
+      {!manual && <ReadingToggle />}
       {bar}
     </header>
-    <div className="xo-help-body">
-      {reading && <ReadingBar />}
-      {typeof found === 'object' && <ShowMe id={found.entry.id} onPin={onPin && (() => onPin(boxOf(ref.current!)))} onClear={onClear} />}
-      {!found && <p>Loading help.</p>}
-      {found === 'failed' && <p>Help could not load. Check your connection, then hover the control again.</p>}
-      {typeof found === 'object' && <>
-        {found.fallback && <p className="xo-help-note">No help has been written for this yet, so this is built from the app's own text.</p>}
-        <ReadWrap><HelpEntry entry={found.entry} value={value} area={found.area} onOpen={onOpen} /></ReadWrap>
+    <div className="xo-help-body" data-manual={manual ? '' : undefined}>
+      {tabs}
+      {manual ?? <>
+        {reading && <ReadingBar />}
+        {typeof found === 'object' && <ShowMe id={found.entry.id} onPin={onPin && (() => onPin(boxOf(ref.current!)))} onClear={onClear} />}
+        {!found && <p>Loading help.</p>}
+        {found === 'failed' && <p>Help could not load. Check your connection, then hover the control again.</p>}
+        {typeof found === 'object' && <>
+          {found.fallback && <p className="xo-help-note">No help has been written for this yet, so this is built from the app's own text.</p>}
+          <ReadWrap><HelpEntry entry={found.entry} value={value} area={found.area} onOpen={onOpen} /></ReadWrap>
+        </>}
       </>}
     </div>
     {!docked && <button className="xo-grip" aria-label="Resize help window. Drag, or press an arrow key." onPointerDown={down('size')} {...handlers} onKeyDown={key('size')} />}

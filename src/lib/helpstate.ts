@@ -1,7 +1,7 @@
 // Help settings (hover, the two delays, Follow or Stay, dock sizes) and the pinned panels, saved under wmks.help; and the help that is open right now (not saved).
 import { create } from 'zustand';
 import type { Box } from './box';
-import { docked, locked, moved, navigated, panelOf, pinned, refit, routed, target, type Panel } from './helppanels';
+import { docked, locked, moved, navigated, paged, panelOf, pinned, refit, routed, tabbed, target, type Panel, type Tab } from './helppanels';
 import type { Rect } from './helpplace';
 import { EDGES, MIN_DOCK, type Edge } from './helpwin';
 
@@ -34,7 +34,7 @@ export function load(): Saved {
 
 type State = Saved & {
   open: Open | null; setHover(on: boolean): void; setDelay(which: 'label' | 'rich', v: number): void; show(o: Open | null): void;
-  pin(id: string, box: Box): void; close(key: string): void; move(key: string, box: Box): void; dock(key: string, edge: Edge | undefined, box?: Box): void;
+  pin(id: string, box: Box, tab?: Tab): void; setTab(key: string, tab: Tab): void; setPage(key: string, page: string): void; close(key: string): void; move(key: string, box: Box): void; dock(key: string, edge: Edge | undefined, box?: Box): void;
   lock(key: string): void; nav(key: string, to: 'back' | 'forward'): void; setFollow(on: boolean): void; setInternal(on: boolean): void; setAdvice(on: boolean): void; hideAdvice(id: string): void; showAllAdvice(): void; go(key: string, id: string): void; setDock(edge: Edge, size: number): void;
   route(id: string): boolean; refit(): void;
 };
@@ -43,7 +43,9 @@ export const useHelp = create<State>((set, get) => ({
   setHover: hover => set({ hover, ...(hover ? {} : { open: null }) }),
   setDelay: (which, v) => { const s = get(), n = snapMs(v); set(which === 'label' ? ordered(n, s.richDelay) : ordered(s.labelDelay, n)); },
   show: open => set({ open }),
-  pin: (id, box) => set(s => ({ panels: pinned(s.panels, id, box), open: null })),
+  pin: (id, box, tab) => set(s => ({ panels: pinned(s.panels, id, box, tab), open: null })),
+  setTab: (key, tab) => set(s => ({ panels: tabbed(s.panels, key, tab) })),
+  setPage: (key, page) => set(s => ({ panels: paged(s.panels, key, page) })),
   close: key => set(s => ({ panels: s.panels.filter(p => p.key !== key) })),
   move: (key, box) => set(s => ({ panels: moved(s.panels, key, box) })),
   dock: (key, edge, box) => set(s => ({ panels: docked(s.panels, key, edge, box) })),

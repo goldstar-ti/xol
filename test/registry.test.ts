@@ -40,4 +40,9 @@ describe('card registry', () => {
     expect(shown.length).toBeGreaterThan(5);
     for (const el of shown) expect(!!el.props.actions, el.key).toBe(!!REGISTRY.find(e => e.id === el.key)!.fields);
   });
+  it('has a Manual card in Panels, hidden until g or the Help group asks for it', () => {
+    const m = REGISTRY.find(e => e.id === 'manual')!;
+    expect(m).toMatchObject({ title: 'Manual', group: 'Panels', shown: false, w: 900, h: 700 });
+    expect(m.when(config) && m.when(theme)).toBe(true);
+  });
 });
