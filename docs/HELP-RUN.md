@@ -129,3 +129,36 @@ Flagged (first reason):
 - `setting:volume_cursor`: summary says the volume keys select text whenever Shift is on; the dependency note ties this to the Shift selects as you swipe setting, which the entry leaves out.
 - `setting:web_backspace_key_events`: The summary says that with it on the keyboard sends backspace as a key press 'rather than deleting the text itself'. Nothing in the facts says how backspace deletes text when the switch is off, so this contrast is an invented behaviour.
 
+## layout
+
+116 entries: 89 checked, 27 flagged. Not confirmed by the writer: 68. Left unwritten: none.
+
+Flagged (first reason):
+- `setting:arrow_row_height`: tryIt says the arrow row grows taller than the number row, but this item's facts give no number row height, so that comparison is unsupported.
+- `setting:arrow_row_on_top`: The claim that the row otherwise sits at the bottom, under the spacebar (summary and onOff.off) is not in this item's facts. Only the title 'Arrow keys on top' and the visibility on arrow_row are given.
+- `setting:arrow_row_order`: 'Four' arrow keys is not stated in this item's facts.
+- `setting:bottom_row_height`: tryIt says raising the slider a little makes the bottom row grow. The range starts at 0 dp and no lower fixed height or follow-keys height is given, so a small value could make the row shorter. The claim is unsupported.
+- `setting:custom_arrow_row`: affects lists setting:arrow_row_order, but this item's facts never name arrow_row_order or Arrow order.
+- `setting:extend_edge_keys`: onOff.off says a tap in the gap does nothing. No fact supports this; the basis says it is inferred.
+- `setting:full_bleed_extra_height_dp`: The summary applies the setting to all tool panels, but the source keeps a separate panel_over_keys_extra_height_dp and per-tool heights. The facts do not show which panels this full-bleed value covers.
+- `setting:full_height_ime_window`: The summary and onOff say the window runs the full screen height when on and matches the keyboard's height when off. This is guessed from the title alone; no fact describes the behaviour.
+- `setting:hw_auto_show_ui`: The summary says that with it off nothing is shown for any shortcut. The dependency note only says the Ctrl+Space language list is not shown, so the general claim is unsupported.
+- `setting:hw_follow_on_screen_layout`: The summary's contrast 'rather than what is printed on the physical keys' is not in the facts; only the title and a boolean key are given, so what the letter keys do when the switch is off is not stated.
+- `setting:hw_pick_mode_key`: The summary says that in pick mode the strip comes up without the on-screen keys, but this item's facts do not say so (its manual text only covers which keys can be the pick mode key and that none is set at first).
+- `setting:hw_suggestion_hotkeys`: The tryIt has the reader press Alt with 1 without first choosing the Alt + number mode, and the facts do not say that Alt + number is the default, so the step may do nothing.
+- `setting:key_gap_row_scale`: The claim that turning it down with a low Key height makes the keyboard very compact is not in this item's facts: there is no manual section here, and the source excerpt does not say it.
+- `setting:keyboard_alignment`: The summary says it picks which edge the keyboard sits against, and tryIt says the keys move to the other side. The item's facts give no choices for this setting, so 'edge' and 'other side' assume options that are not listed. A KeyboardAlignment value need not be an edge.
+- `setting:language_detection`: The row names 'Detection strength' and 'Remember each app's language' do not appear in this item's facts.
+- `setting:one_handed_layout`: basis cites the One-handed mode manual section, but this item's facts list no manual sections; with confirmed true, the summary's 'goes back to the layout you normally type with when it is off' rests on a source not given here.
+- `setting:one_handed_portrait_only`: 'It is off by default' is not in this item's facts (no manual section, and the source does not give the default).
+- `setting:panel_height_per_tool`: tryIt says to drag a tool's panel taller to set its own height, but the facts do not say how a tool's height is set; the basis itself says this is not stated.
+- `setting:split_left_width`: The summary says a narrower half stays at its own edge with narrower keys and the gap takes the room it gives up, so the right half does not move. This item has no manual section, and its source excerpt and the system text do not support any of that.
+- `setting:split_right_width`: The summary says a narrower half stays at its own edge with narrower keys and the gap takes the room it gives up, so the left half does not move. This item has no manual section, and its source excerpt and the system text do not support any of that.
+- `setting:split_spacebar`: onOff.on says on is the default. The facts give no default value for split_spacebar.
+- `setting:symbol_row_height`: Summary says shortening gives the keys below more room and raising it can match the number row; this item has no manual section and the source does not say this.
+- `setting:symbol_row_lines`: Summary and values give a limit of four lines (values 1 and 2 to 4), but no range, maximum or default is given in this item's facts.
+- `setting:symbol_row_scroll`: Option label 'Each line alone' is not in this item's facts; the source only gives SEPARATE with an unshown string resource.
+- `setting:symbols_return_chars`: Summary says digits are left off the starting list on purpose so typing a number keeps you on the symbols; not in this item's facts.
+- `setting:symbols_return_on_send`: Says it also applies when Enter runs a search; the facts only mention a message sent from ?123.
+- `setting:symbols_return_on_space`: The example of typing 5 then space to type pm is not in this item's facts.
+

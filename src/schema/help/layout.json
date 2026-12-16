@@ -1,0 +1,3982 @@
+{
+ "setting:arrow_row": {
+  "id": "setting:arrow_row",
+  "title": "Arrow keys row",
+  "kind": "setting",
+  "summary": "Adds a row of four arrow keys under the spacebar, so you can move the cursor without a tool or a spacebar drag. Each key sends a real arrow key press, and holding one keeps the cursor moving.",
+  "tryIt": "Turn it on, open a text field with a few lines of text and hold the left arrow key to watch the cursor keep moving.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `arrow_row`. When the key is missing the built-in default is read. A custom button can also switch it on and off.",
+  "depends": [],
+  "affects": [
+   "setting:arrow_row_on_top",
+   "setting:arrow_row_order",
+   "setting:arrow_row_height",
+   "setting:custom_arrow_row"
+  ],
+  "confirmed": true,
+  "basis": "The manual section Layout & size / Arrow keys row.",
+  "onOff": {
+   "on": "A row of four arrow keys shows under the spacebar on every layer except a secondary layout, and the keyboard grows by the row's height.",
+   "off": "No arrow row is drawn and the keyboard keeps its usual height."
+  },
+  "path": [
+   "Layout & size",
+   "Arrow keys row"
+  ],
+  "route": "layout/arrowrow",
+  "since": "0.5.13",
+  "manual": [
+   {
+    "page": "reference/settings/layout",
+    "anchor": "arrow-keys-row"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "407c8b986cb0",
+  "reasons": []
+ },
+ "setting:arrow_row_height": {
+  "id": "setting:arrow_row_height",
+  "title": "Arrow row height",
+  "kind": "setting",
+  "summary": "Gives the arrow keys row a fixed height of its own. At the bottom stop the row follows the number row's height instead.",
+  "tryIt": "With the arrow keys row on, drag this slider up and watch the arrow row grow taller than the number row, then slide it back to the bottom stop.",
+  "values": [
+   {
+    "value": "0 (bottom stop)",
+    "meaning": "The arrow row takes the same height as the number row. This is the default."
+   },
+   {
+    "value": "Up to 80 dp",
+    "meaning": "The arrow row is drawn at that fixed height."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer `arrow_row_height` in dp, range 0 to 80, default 0. A value below the slider's lowest fixed height is saved as 0, and anything above 80 is capped at 80. 0 means follow the number row.",
+  "depends": [
+   "setting:arrow_row"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source excerpt and the stated range, which show 0 as the same-as-number-row stop; there is no manual section.",
+  "path": [
+   "Layout & size",
+   "Arrow keys row",
+   "Arrow row height"
+  ],
+  "route": "layout/arrowrow",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "59d895646b35",
+  "reasons": [
+   "tryIt says the arrow row grows taller than the number row, but this item's facts give no number row height, so that comparison is unsupported."
+  ]
+ },
+ "setting:arrow_row_on_top": {
+  "id": "setting:arrow_row_on_top",
+  "title": "Arrow keys on top",
+  "kind": "setting",
+  "summary": "Moves the arrow keys row from the bottom of the keyboard to the top. It only shows while the arrow keys row is on.",
+  "tryIt": "Turn on the arrow keys row, then turn this on and see the four arrows jump to the top of the keyboard.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `arrow_row_on_top`. When the key is missing the built-in default is read. The row is hidden in settings while `arrow_row` is off.",
+  "depends": [
+   "setting:arrow_row"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows the row only while the arrow row is on; there is no manual section.",
+  "onOff": {
+   "on": "The arrow row sits at the top of the keyboard.",
+   "off": "The arrow row stays at the bottom, under the spacebar."
+  },
+  "path": [
+   "Layout & size",
+   "Arrow keys row",
+   "Arrow keys on top"
+  ],
+  "route": "layout/arrowrow",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "be85d60e69cd",
+  "reasons": [
+   "The claim that the row otherwise sits at the bottom, under the spacebar (summary and onOff.off) is not in this item's facts. Only the title 'Arrow keys on top' and the visibility on arrow_row are given."
+  ]
+ },
+ "setting:arrow_row_order": {
+  "id": "setting:arrow_row_order",
+  "title": "Arrow order",
+  "kind": "setting",
+  "summary": "Lets you drag the four arrow keys into the order you want across the arrow row. It is hidden while you use your own arrow row keys.",
+  "tryIt": "With the arrow keys row on, drag the up arrow to the first place in the list and check that it now sits at the left of the arrow row.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string `arrow_row_order`, an encoded list of the arrow keys in order. If it is missing or cannot be read, the built-in order is used. Shown only while `arrow_row` is on and `custom_arrow_row` is not in use.",
+  "depends": [
+   "setting:arrow_row",
+   "setting:custom_arrow_row"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source excerpt, which shows a reorderable list of arrow keys and when it is visible; there is no manual section.",
+  "path": [
+   "Layout & size",
+   "Arrow keys row",
+   "Arrow order"
+  ],
+  "route": "layout/arrowrow",
+  "since": "0.5.13",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "2cab75732659",
+  "reasons": [
+   "'Four' arrow keys is not stated in this item's facts.",
+   "tryIt says the first place in the list sits at the left of the row, but the facts do not give the left-to-right direction of the order."
+  ]
+ },
+ "setting:bottom_padding": {
+  "id": "setting:bottom_padding",
+  "title": "Bottom padding",
+  "kind": "setting",
+  "summary": "Adds empty space under the keys, lifting the keyboard off the bottom of the screen. Left unset it is automatic.",
+  "tryIt": "Drag the slider up and watch the gap under the bottom row of keys grow.",
+  "values": [
+   {
+    "value": "Not set",
+    "meaning": "The padding is worked out automatically. This is the default."
+   },
+   {
+    "value": "0 to 160 dp",
+    "meaning": "That much space is kept under the keys."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer `bottom_padding` in dp, clamped to 0 to 160, with no stored value by default. Portrait uses this key, while each other screen shape can store its own override. Resetting what the resize tool set removes it.",
+  "depends": [
+   "setting:hide_system_keyboard_bar"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the source excerpt, the stated range and the dependency notes; there is no manual section.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Bottom padding"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "87db77d0c67e",
+  "reasons": []
+ },
+ "setting:bottom_row_height": {
+  "id": "setting:bottom_row_height",
+  "title": "Bottom row height",
+  "kind": "setting",
+  "summary": "Gives the bottom row of keys a height of its own. At 0 it follows the other key rows.",
+  "tryIt": "Raise the slider a little and see the bottom row grow while the letter rows stay the same.",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "The bottom row follows the height of the other keys. This is the default."
+   },
+   {
+    "value": "Up to 96 dp",
+    "meaning": "The bottom row is drawn at that height."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer `bottom_row_height` in dp, clamped to 0 to 96, default 0. It is removed along with the other size settings when sizes are reset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source excerpt and stated range, which label the low end as following the keys; there is no manual section.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Bottom row height"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "24332653da52",
+  "reasons": [
+   "tryIt says raising the slider a little makes the bottom row grow. The range starts at 0 dp and no lower fixed height or follow-keys height is given, so a small value could make the row shorter. The claim is unsupported."
+  ]
+ },
+ "setting:bottom_row_preset": {
+  "id": "setting:bottom_row_preset",
+  "title": "Bottom row keys",
+  "kind": "setting",
+  "summary": "Picks the bottom row that every letters layout draws. A preset swaps the whole bottom row, unless the layout has its own bottom row or the layer keeps its row.",
+  "tryIt": "Open this page, pick a different bottom row, then open a text field and look at the keys around the spacebar.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string `bottom_row_preset`, the name of the chosen preset. If it is missing or not recognised, the built-in preset is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the source comment and the bottom row dependency note; the preset names are not listed in the facts.",
+  "path": [
+   "Layout & size",
+   "Bottom row keys"
+  ],
+  "route": "layout/bottomrow",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "languages/switching",
+    "anchor": "using-the-globe-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "303ad88dfd20",
+  "reasons": []
+ },
+ "setting:custom_arrow_row": {
+  "id": "setting:custom_arrow_row",
+  "title": "Arrow keys row keys",
+  "kind": "setting",
+  "summary": "Lets you set your own keys for the arrow row once, for the whole keyboard. Clearing it puts the four arrows back.",
+  "tryIt": "With the arrow keys row on, open this page, change one key, then open a text field and look at the arrow row.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string `custom_arrow_row`, an encoded list of layout keys. An empty or missing value means the built-in four arrows. A layout's own row wins over it.",
+  "depends": [
+   "setting:arrow_row"
+  ],
+  "affects": [
+   "setting:arrow_row_order"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the source comment that empty puts the four arrows back and the note that a layout's own row wins; there is no manual section.",
+  "path": [
+   "Layout & size",
+   "Arrow keys row",
+   "Arrow keys row keys"
+  ],
+  "route": "layout/arrowrow",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "788f6eb7f8d4",
+  "reasons": [
+   "affects lists setting:arrow_row_order, but this item's facts never name arrow_row_order or Arrow order."
+  ]
+ },
+ "setting:custom_layout_tool": {
+  "id": "setting:custom_layout_tool",
+  "title": "Layout to show",
+  "kind": "setting",
+  "summary": "Picks the layout the Secondary layout tool opens, either a secondary grid or one of your enabled layouts. Pinning a layout makes the tool skip its picker.",
+  "tryIt": "Pick one layout here, then open the Secondary layout tool and see it open straight on that layout.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string `custom_layout_tool`, the id of the chosen layout. An empty value means no layout is pinned.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the source excerpt and the Layout to show dependency note; the excerpt is unclear on whether empty asks each time or uses the first layout.",
+  "path": [
+   "Tools",
+   "Secondary layout",
+   "Layout to show"
+  ],
+  "route": "tool/CUSTOM_LAYOUT",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a04b07461f13",
+  "reasons": []
+ },
+ "setting:custom_number_row": {
+  "id": "setting:custom_number_row",
+  "title": "Number row keys",
+  "kind": "setting",
+  "summary": "Lets you set your own keys for the number row once, for the whole keyboard. Clearing it puts the built-in digits back.",
+  "tryIt": "With the number row on, open this page, change one key, then open a text field and check the number row.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string `custom_number_row`, an encoded list of layout keys. An empty or missing value means the built-in digits. A layout's own row wins over it.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the source comment that empty puts the built-in digits back and the note that a layout's own row wins; there is no manual section.",
+  "path": [
+   "Layout & size",
+   "Number row",
+   "Number row keys"
+  ],
+  "route": "layout/numberrow",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c69dc63e01e8",
+  "reasons": []
+ },
+ "setting:extend_edge_keys": {
+  "id": "setting:extend_edge_keys",
+  "title": "Extend edge keys into the gaps",
+  "kind": "setting",
+  "summary": "A tap in the empty side gap of a short row types the key at that end of the row.",
+  "tryIt": "Turn it on and tap in the blank space beside the end of a shorter row of keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `extend_edge_keys`. When the key is missing the built-in default is read.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on one source comment; the off behaviour is inferred.",
+  "onOff": {
+   "on": "A tap in a short row's side gap types the key at that end.",
+   "off": "A tap in that gap does nothing."
+  },
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Extend edge keys into the gaps"
+  ],
+  "route": "layout/size",
+  "since": "0.5.14",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "sizing-the-keys"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "fc7764f7ded7",
+  "reasons": [
+   "onOff.off says a tap in the gap does nothing. No fact supports this; the basis says it is inferred."
+  ]
+ },
+ "setting:field_button_size": {
+  "id": "setting:field_button_size",
+  "title": "Field button size",
+  "kind": "setting",
+  "summary": "Sets how big the field button is drawn. It is sized with the toolbar settings and still shows when the toolbar is off.",
+  "tryIt": "Move the slider and look at the field button on the keyboard to see it change size.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the integer `field_button_size`, kept inside the app's allowed range. It is removed when the toolbar sizes are reset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and a source comment; the range, unit and default are not given.",
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Field button size"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c20b9ce9847b",
+  "reasons": []
+ },
+ "setting:full_bleed_extra_height_dp": {
+  "id": "setting:full_bleed_extra_height_dp",
+  "title": "Tool height",
+  "kind": "setting",
+  "summary": "Makes tool panels taller or shorter than their usual size. At 0 they keep their usual height.",
+  "tryIt": "Drag the slider to a positive value, then open a tool such as Clipboard and see the panel grow.",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Tool panels keep their usual height. This is the default."
+   },
+   {
+    "value": "1 to 400 dp",
+    "meaning": "Tool panels are taller by that much."
+   },
+   {
+    "value": "-1 to -400 dp",
+    "meaning": "Tool panels are shorter by that much."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer `full_bleed_extra_height_dp` in dp, clamped to -400 to 400, default 0.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stated range and the source, which labels positive values taller and negative values shorter.",
+  "path": [
+   "Tools",
+   "Tool height"
+  ],
+  "route": "tools",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "40671975a8bf",
+  "reasons": [
+   "The summary applies the setting to all tool panels, but the source keeps a separate panel_over_keys_extra_height_dp and per-tool heights. The facts do not show which panels this full-bleed value covers.",
+   "tryIt names Clipboard as a panel this changes, which the facts do not support."
+  ]
+ },
+ "setting:full_height_ime_window": {
+  "id": "setting:full_height_ime_window",
+  "title": "Full-height keyboard window",
+  "kind": "setting",
+  "summary": "Changes how tall the window holding the keyboard is: on, it runs the full height of the screen instead of only the keyboard's own height.",
+  "tryIt": "Turn it on, open the keyboard in an app and see whether the app's content behind the keyboard moves or resizes differently.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `full_height_ime_window`. When the key is missing the built-in default is read.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title alone; the source shows only a switch and no manual section describes it.",
+  "onOff": {
+   "on": "The keyboard's window takes the full screen height.",
+   "off": "The window is only as tall as the keyboard."
+  },
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Full-height keyboard window"
+  ],
+  "route": "layout/size",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f295265e7c67",
+  "reasons": [
+   "The summary and onOff say the window runs the full screen height when on and matches the keyboard's height when off. This is guessed from the title alone; no fact describes the behaviour.",
+   "tryIt's claim that the app content behind the keyboard moves or resizes differently is unsupported."
+  ]
+ },
+ "setting:full_width_space_languages": {
+  "id": "setting:full_width_space_languages",
+  "title": "Full-width space",
+  "kind": "setting",
+  "summary": "For this language, the space key types a full-width space instead of an ordinary one. It is off until you turn it on, and it is set for each language on its own.",
+  "tryIt": "Turn it on in a Chinese or Japanese language's settings, type a few words with spaces and compare the gap width.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string set `full_width_space_languages`, holding the id of each language that has it on. The switch is shown only for conversion languages.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source, which shows a per-language switch that stays off until asked for.",
+  "onOff": {
+   "on": "Space types a full-width space in this language.",
+   "off": "Space types an ordinary space. This is the default."
+  },
+  "path": [
+   "Languages & layouts",
+   "Full-width space"
+  ],
+  "route": "languages",
+  "since": "0.5.12",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c7ad7d35e488",
+  "reasons": []
+ },
+ "setting:hardware_keyboard_input": {
+  "id": "setting:hardware_keyboard_input",
+  "title": "Process the physical keys",
+  "kind": "setting",
+  "summary": "Runs each key you press on a physical keyboard through the same path as a tap on the screen, so transliteration, suggestions and autocorrect work. Off, physical keys type their raw characters.",
+  "tryIt": "With a physical keyboard connected, type a word with a small mistake and press space to see autocorrect fix it, then turn this off and try again.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `hardware_keyboard_input`, on by default. Shortcuts, navigation and function keys always go to the app, and password and structured fields always take raw typing, whatever it is set to.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Typing / Physical keyboard / Process the physical keys.",
+  "onOff": {
+   "on": "Physical keys compose words, phonetic layouts transliterate and autocorrect works. This is the default.",
+   "off": "Physical keys type raw characters straight into the field, while tool shortcuts and Esc still work."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Process the physical keys"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/hardware-keyboard",
+    "anchor": "typing-on-a-physical-keyboard"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5cd8bf54bf0a",
+  "reasons": []
+ },
+ "setting:hide_system_keyboard_bar": {
+  "id": "setting:hide_system_keyboard_bar",
+  "title": "Hide the system keyboard bar",
+  "kind": "setting",
+  "summary": "Hides the bar Android draws under the keyboard, on phones that allow it. With it on, automatic bottom padding drops to 8 dp.",
+  "tryIt": "Turn it on, open the keyboard and look at the strip under the bottom row of keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `hide_system_keyboard_bar`. The settings row explains when the phone does not support hiding the bar or draws it itself.",
+  "depends": [],
+  "affects": [
+   "setting:bottom_padding"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source's supported and unsupported subtitles, and the Bottom padding dependency note.",
+  "onOff": {
+   "on": "The system keyboard bar is hidden where the phone supports it, and automatic bottom padding drops to 8 dp.",
+   "off": "The system keyboard bar shows as usual."
+  },
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Hide the system keyboard bar"
+  ],
+  "route": "layout/size",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a4ea552aefb2",
+  "reasons": []
+ },
+ "setting:hw_auto_show_ui": {
+  "id": "setting:hw_auto_show_ui",
+  "title": "Show the keyboard for shortcuts",
+  "kind": "setting",
+  "summary": "When you use a physical keyboard shortcut, the on-screen keyboard comes up to show it, such as the language list on Ctrl+Space. Off, the shortcut still works but nothing is shown.",
+  "tryIt": "With a physical keyboard connected, press Ctrl+Space with this on and then off, and compare what shows on screen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `hw_auto_show_ui`. When the key is missing the built-in default is read.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the Ctrl+Space dependency note and the app title; there is no manual section.",
+  "onOff": {
+   "on": "The keyboard shows itself for shortcuts, such as the language list on Ctrl+Space.",
+   "off": "Shortcuts still run, but the list is not shown."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Show the keyboard for shortcuts"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "576e1e5ea15a",
+  "reasons": [
+   "The summary says that with it off nothing is shown for any shortcut. The dependency note only says the Ctrl+Space language list is not shown, so the general claim is unsupported."
+  ]
+ },
+ "setting:hw_dpad_key_navigation": {
+  "id": "setting:hw_dpad_key_navigation",
+  "title": "Arrow keys move over the keys",
+  "kind": "setting",
+  "summary": "Lets a physical keyboard's arrow keys move a ring over the on-screen keys. It is on by default on a television and off elsewhere, because on a phone the arrows belong to the text field.",
+  "tryIt": "With a physical keyboard connected, turn it on and press the arrow keys to move the ring across the on-screen keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `hw_dpad_key_navigation`. While the key is missing, the default for the device applies: on for a television and off elsewhere.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Typing / Physical keyboard / Arrow keys move over the keys.",
+  "onOff": {
+   "on": "The arrow keys move the ring over the on-screen keys.",
+   "off": "The arrow keys move the cursor in the text field."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Arrow keys move over the keys"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.9",
+  "manual": [
+   {
+    "page": "typing/television",
+    "anchor": "options"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0b08aa8a4e1a",
+  "reasons": []
+ },
+ "setting:hw_esc_closes_panel": {
+  "id": "setting:hw_esc_closes_panel",
+  "title": "Esc closes the tool",
+  "kind": "setting",
+  "summary": "Pressing Esc on a physical keyboard closes the open tool and brings the keys back.",
+  "tryIt": "Open a tool such as Emoji, then press Esc on a physical keyboard and see the keys return.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `hw_esc_closes_panel`. When the key is missing the built-in default is read.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title; the manual section given covers driving a tool with the keyboard but not Esc.",
+  "onOff": {
+   "on": "Esc closes the open tool.",
+   "off": "Esc does not close the tool."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Esc closes the tool"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/hardware-keyboard",
+    "anchor": "driving-a-tool-with-the-keyboard"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9718ff0d4e4d",
+  "reasons": []
+ },
+ "setting:hw_follow_on_screen_layout": {
+  "id": "setting:hw_follow_on_screen_layout",
+  "title": "Letter keys follow the on-screen layout",
+  "kind": "setting",
+  "summary": "Decides whether the letter keys on a physical keyboard type what the on-screen layout would type, rather than what is printed on the physical keys.",
+  "tryIt": "Attach a physical keyboard, switch to a layout with a different letter arrangement, type a few letters, then flip this switch and type them again.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_follow_on_screen_layout in the hardware keyboard settings. When the key is absent the app uses its built-in default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored boolean key only, as no manual section describes it.",
+  "onOff": {
+   "on": "Physical letter keys follow the on-screen layout.",
+   "off": "Physical letter keys do not follow the on-screen layout."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Letter keys follow the on-screen layout"
+  ],
+  "route": "typing/hardware",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "95364b376b16",
+  "reasons": [
+   "The summary's contrast 'rather than what is printed on the physical keys' is not in the facts; only the title and a boolean key are given, so what the letter keys do when the switch is off is not stated."
+  ]
+ },
+ "setting:hw_function_key_toolbar": {
+  "id": "setting:hw_function_key_toolbar",
+  "title": "F-keys press the toolbar",
+  "kind": "setting",
+  "summary": "Lets the function row on a physical keyboard do the job of the Ctrl + number chord: one F-key opens all tools and the others press the toolbar buttons from the left. The choice decides when the F-keys belong to the keyboard instead of the app.",
+  "tryIt": "Set a Pick mode key, turn pick mode on, then press the F-keys and watch them press the toolbar buttons from the left.",
+  "values": [],
+  "options": [
+   {
+    "name": "In pick mode",
+    "meaning": "The default. The F-keys stay with the app until pick mode is on."
+   }
+  ],
+  "technical": "Stored as the string hw_function_key_toolbar holding the name of the chosen mode. An unknown name falls back to the default.",
+  "depends": [
+   "setting:hw_pick_mode_key"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the manual's pick mode section, which is cut off before it lists the other choices.",
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "F-keys press the toolbar"
+  ],
+  "route": "typing/hardware",
+  "since": "0.6.1",
+  "manual": [
+   {
+    "page": "typing/hardware-keyboard",
+    "anchor": "pick-mode"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f2de580753ad",
+  "reasons": []
+ },
+ "setting:hw_hint_modifier_words": {
+  "id": "setting:hw_hint_modifier_words",
+  "title": "Write the modifier names",
+  "kind": "setting",
+  "summary": "Decides how the tool shortcut badges show their modifier key. On, they spell the name out as printed on a PC keyboard; off, they use the shorter symbols and take less room.",
+  "tryIt": "With a physical keyboard attached, double-tap the shortcut key to show the badges, then turn this off and do it again to compare.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_hint_modifier_words in the hardware keyboard settings, read with the built-in default when absent. The row shows only while Tool shortcuts is on.",
+  "depends": [
+   "setting:hw_shortcuts_enabled"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Opening tools with the leader key.",
+  "onOff": {
+   "on": "Badges spell the modifier names out, as printed on a PC keyboard.",
+   "off": "Badges use the shorter modifier symbols instead."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Write the modifier names"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/hardware-keyboard",
+    "anchor": "opening-tools-with-the-leader-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "07182da6f3fa",
+  "reasons": []
+ },
+ "setting:hw_keys_auto_hide": {
+  "id": "setting:hw_keys_auto_hide",
+  "title": "Hide the keys when I type on the hardware keyboard",
+  "kind": "setting",
+  "summary": "When you have brought the on-screen keys back with the toolbar's keyboard button, the next key you type on the physical keyboard hides them again. Shortcuts, arrow keys and modifiers do not count, only keys that type.",
+  "tryIt": "With a physical keyboard attached, tap the keyboard button at the end of the toolbar to show the keys, then type a letter on the physical keyboard and watch them go away.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_keys_auto_hide in the toolbar settings, read with the built-in default when absent. The row shows only while the toolbar is on and only the toolbar shows with a hardware keyboard. It is cleared with the other toolbar settings on reset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Show the keys again.",
+  "onOff": {
+   "on": "The next typed key on the physical keyboard hides the on-screen keys.",
+   "off": "The on-screen keys stay up until you tap the toolbar button again."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Hide the keys when I type on the hardware keyboard"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.0",
+  "manual": [
+   {
+    "page": "typing/hardware-keyboard",
+    "anchor": "show-the-keys-again"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "fd74392a336a",
+  "reasons": []
+ },
+ "setting:hw_language_switch_alt_space": {
+  "id": "setting:hw_language_switch_alt_space",
+  "title": "Alt+Space changes the language",
+  "kind": "setting",
+  "summary": "Lets Alt+Space on a physical keyboard switch the typing language.",
+  "tryIt": "Enable two layouts, attach a physical keyboard, turn this on and press Alt+Space in a text field.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_language_switch_alt_space in the hardware keyboard settings, read with the built-in default when absent.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored boolean key only, as no manual section describes it.",
+  "onOff": {
+   "on": "Alt+Space switches the language.",
+   "off": "Alt+Space does not switch the language."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Alt+Space changes the language"
+  ],
+  "route": "typing/hardware",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e74b8fcf403f",
+  "reasons": []
+ },
+ "setting:hw_language_switch_chord": {
+  "id": "setting:hw_language_switch_chord",
+  "title": "Ctrl+Space changes the language",
+  "kind": "setting",
+  "summary": "Lets Ctrl+Space on a physical keyboard switch layouts. Keep Ctrl held and each press of Space walks a list on screen; release Ctrl to switch to the highlighted one, and a quick tap and release is a one-step switch.",
+  "tryIt": "Enable two layouts, attach a physical keyboard, hold Ctrl and press Space twice, then let go of Ctrl.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_language_switch_chord in the hardware keyboard settings, read with the built-in default when absent. With only one layout enabled the chord falls through to the app, and the dedicated language key is claimed whatever this says.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Switching language.",
+  "onOff": {
+   "on": "Ctrl+Space switches layouts. This is the default.",
+   "off": "Ctrl+Space goes to the app."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Ctrl+Space changes the language"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "switching-language"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "35d19156345d",
+  "reasons": []
+ },
+ "setting:hw_language_switch_ctrl_shift": {
+  "id": "setting:hw_language_switch_ctrl_shift",
+  "title": "Ctrl+Shift changes the language",
+  "kind": "setting",
+  "summary": "Lets Ctrl+Shift on a physical keyboard switch the typing language.",
+  "tryIt": "Enable two layouts, attach a physical keyboard, turn this on and press Ctrl+Shift in a text field.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_language_switch_ctrl_shift in the hardware keyboard settings, read with the built-in default when absent.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored boolean key only, as no manual section describes it.",
+  "onOff": {
+   "on": "Ctrl+Shift switches the language.",
+   "off": "Ctrl+Shift does not switch the language."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Ctrl+Shift changes the language"
+  ],
+  "route": "typing/hardware",
+  "since": "0.6.6",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2a0cd67d8ed6",
+  "reasons": []
+ },
+ "setting:hw_language_switch_shift_space": {
+  "id": "setting:hw_language_switch_shift_space",
+  "title": "Shift+Space changes the language",
+  "kind": "setting",
+  "summary": "Lets Shift+Space on a physical keyboard switch the typing language.",
+  "tryIt": "Enable two layouts, attach a physical keyboard, turn this on and press Shift+Space in a text field.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_language_switch_shift_space in the hardware keyboard settings, read with the built-in default when absent.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored boolean key only, as no manual section describes it.",
+  "onOff": {
+   "on": "Shift+Space switches the language.",
+   "off": "Shift+Space does not switch the language."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Shift+Space changes the language"
+  ],
+  "route": "typing/hardware",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9d780e8516f6",
+  "reasons": []
+ },
+ "setting:hw_mac_shortcuts": {
+  "id": "setting:hw_mac_shortcuts",
+  "title": "macOS shortcuts",
+  "kind": "setting",
+  "summary": "Makes a physical keyboard take macOS-style Command shortcuts for editing and selecting text. Any Command chord the keyboard does not handle goes straight to the app.",
+  "tryIt": "Attach a physical keyboard, turn this on and try a Command shortcut in a text field.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_mac_shortcuts in the hardware keyboard settings, read with the built-in default when absent.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the manual's macOS shortcuts section, whose table of shortcuts is missing from the facts.",
+  "onOff": {
+   "on": "The keyboard handles its macOS-style Command shortcuts.",
+   "off": "No macOS-style shortcuts. This is the default."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "macOS shortcuts"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "macos-shortcuts"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0405b33ab815",
+  "reasons": []
+ },
+ "setting:hw_panel_navigation": {
+  "id": "setting:hw_panel_navigation",
+  "title": "Arrow keys move a highlight",
+  "kind": "setting",
+  "summary": "Once a tool is open, the physical arrow keys move a highlighted ring over its search box, category chips, results or command buttons, so you can work the panel without touching the screen.",
+  "tryIt": "Attach a physical keyboard, open the emoji or GIF panel and press an arrow key to bring up the ring.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_panel_navigation in the hardware keyboard settings, read with the built-in default when absent. Text editing, Numpad, the handwriting canvas and the trackpad take no ring, and in Grammar check the arrows keep moving the caret.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Driving an open panel.",
+  "onOff": {
+   "on": "Arrow keys move a ring over an open panel.",
+   "off": "Arrow keys do not move a ring over panels."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Arrow keys move a highlight"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "driving-an-open-panel"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c1da8d26c7c9",
+  "reasons": []
+ },
+ "setting:hw_pick_mode_key": {
+  "id": "setting:hw_pick_mode_key",
+  "title": "Pick mode key",
+  "kind": "setting",
+  "summary": "Sets the physical key that turns pick mode on and off. In pick mode the bare number row picks suggestions, and the strip comes up without the on-screen keys.",
+  "tryIt": "Set a pick mode key, press it once in a text field, type part of a word and press a number key to pick a suggestion.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string hw_pick_mode_key in a canonical text form of the key. A blank value is stored as an empty string, meaning no key, and input that cannot be read is refused rather than saved. There is no key until you set one, and it cannot be the shortcut key that opens the tools.",
+  "depends": [],
+  "affects": [
+   "setting:hw_function_key_toolbar"
+  ],
+  "confirmed": true,
+  "basis": "Manual section Pick mode.",
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Pick mode key"
+  ],
+  "route": "typing/hardware",
+  "since": "0.6.1",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "pick-mode"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "79b793d80d51",
+  "reasons": [
+   "The summary says that in pick mode the strip comes up without the on-screen keys, but this item's facts do not say so (its manual text only covers which keys can be the pick mode key and that none is set at first).",
+   "The tryIt says to press the key once in a text field to turn pick mode on, but this item's facts do not describe how the key turns the mode on."
+  ]
+ },
+ "setting:hw_picker_timeout_ms": {
+  "id": "setting:hw_picker_timeout_ms",
+  "title": "Time to press a key",
+  "kind": "setting",
+  "summary": "Sets how long the tool shortcut badges stay up after you double-tap the shortcut key. The keyboard waits for a key until the time runs out.",
+  "tryIt": "Double-tap the shortcut key on a physical keyboard, press nothing, and count how long the badges stay before they disappear.",
+  "values": [
+   {
+    "value": "1 second",
+    "meaning": "The shortest time."
+   },
+   {
+    "value": "8 seconds",
+    "meaning": "The default."
+   },
+   {
+    "value": "30 seconds",
+    "meaning": "The longest time."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int hw_picker_timeout_ms in milliseconds and shown in seconds. Values are clamped to the allowed range when saved, so a bad value cannot leave the badges on screen.",
+  "depends": [
+   "setting:hw_shortcuts_enabled"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Opening tools with the leader key.",
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Time to press a key"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/hardware-keyboard",
+    "anchor": "opening-tools-with-the-leader-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "172c6f8994ce",
+  "reasons": []
+ },
+ "setting:hw_shortcuts_enabled": {
+  "id": "setting:hw_shortcuts_enabled",
+  "title": "Tool shortcuts",
+  "kind": "setting",
+  "summary": "Lets you open tools from a physical keyboard: a double-tapped leader key shows a badge on every button, and one key press fires it.",
+  "tryIt": "Attach a physical keyboard, turn this on and double-tap the leader key to see the badges.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_shortcuts_enabled in the hardware keyboard settings, read with the built-in default when absent. Other shortcut rows show only while it is on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the glossary entry for the leader key and the dependency on the Tool shortcuts list, with no manual section for the switch.",
+  "onOff": {
+   "on": "The leader key shows badges and opens tools.",
+   "off": "No tool shortcuts, and the Tool shortcuts list cannot be opened."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Tool shortcuts"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "10ac92527bf5",
+  "reasons": []
+ },
+ "setting:hw_suggestion_hints_always": {
+  "id": "setting:hw_suggestion_hints_always",
+  "title": "Show the suggestion numbers",
+  "kind": "setting",
+  "summary": "In Alt + number mode, shows the number for each word under the suggestion strip whenever a physical keyboard is attached. Turn it off to hide them.",
+  "tryIt": "Set Number keys select suggestions to Alt + number, attach a physical keyboard and type part of a word to see the numbers under the words.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_suggestion_hints_always in the hardware keyboard settings, read with the built-in default when absent. The row shows only in Alt + number mode.",
+  "depends": [
+   "setting:hw_suggestion_hotkeys"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Picking a suggestion from the keyboard.",
+  "onOff": {
+   "on": "Numbers show under the suggestions while a physical keyboard is attached.",
+   "off": "The numbers are not shown all the time."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Show the suggestion numbers"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "picking-a-suggestion-from-the-keyboard"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "42548ba5d216",
+  "reasons": []
+ },
+ "setting:hw_suggestion_hotkeys": {
+  "id": "setting:hw_suggestion_hotkeys",
+  "title": "Number keys select suggestions",
+  "kind": "setting",
+  "summary": "Picks how number keys on a physical keyboard commit a suggestion. The numbers count slots from the left, not by ranking.",
+  "tryIt": "Attach a physical keyboard, type part of a word and press Alt with 1 to commit the leftmost suggestion.",
+  "values": [],
+  "options": [
+   {
+    "name": "Alt + number",
+    "meaning": "Alt with a number picks that slot, up to nine, and the strip shows the numbers under the words."
+   },
+   {
+    "name": "After the shortcut key",
+    "meaning": "Press the shortcut key, then a number, counting the way the toolbar does and reaching a tenth slot. The toolbar's tools then rely on the Ctrl + number chord."
+   }
+  ],
+  "technical": "Stored as the string hw_suggestion_hotkeys holding the name of the chosen mode. An unknown name falls back to the default.",
+  "depends": [],
+  "affects": [
+   "setting:hw_suggestion_hints_always",
+   "setting:hw_toolbar_digit_chord"
+  ],
+  "confirmed": true,
+  "basis": "Manual section Picking a suggestion from the keyboard.",
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Number keys select suggestions"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "picking-a-suggestion-from-the-keyboard"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f899c2726393",
+  "reasons": [
+   "The tryIt has the reader press Alt with 1 without first choosing the Alt + number mode, and the facts do not say that Alt + number is the default, so the step may do nothing."
+  ]
+ },
+ "setting:hw_toolbar_digit_chord": {
+  "id": "setting:hw_toolbar_digit_chord",
+  "title": "Ctrl + number opens a toolbar tool",
+  "kind": "setting",
+  "summary": "Lets Ctrl with a number press a toolbar button, counting from the toolbox button at the start. Turn it off if you use Ctrl + number to change tabs in a browser or editor, because the keyboard takes it first while a text field has focus.",
+  "tryIt": "Attach a physical keyboard and press Ctrl with a number to open the toolbar button in that place.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean hw_toolbar_digit_chord in the hardware keyboard settings, read with the built-in default when absent. Buttons past the tenth get no number and stay reachable through the toolbox.",
+  "depends": [
+   "setting:hw_shortcuts_enabled",
+   "setting:hw_suggestion_hotkeys"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Toolbar buttons.",
+  "onOff": {
+   "on": "Ctrl + number presses a toolbar button. This is the default.",
+   "off": "Ctrl + number goes to the app."
+  },
+  "path": [
+   "Typing",
+   "Physical keyboard",
+   "Ctrl + number opens a toolbar tool"
+  ],
+  "route": "typing/hardware",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/shortcuts",
+    "anchor": "toolbar-buttons"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a0a97cace1a4",
+  "reasons": []
+ },
+ "setting:key_gap_column_scale": {
+  "id": "setting:key_gap_column_scale",
+  "title": "Space between columns",
+  "kind": "setting",
+  "summary": "Scales the space between keys side by side, separately from the space between rows.",
+  "tryIt": "Drag the slider towards 0 and then towards 2, and watch the gaps between neighbouring keys in a row shrink and grow.",
+  "values": [
+   {
+    "value": "0x",
+    "meaning": "The lowest setting."
+   },
+   {
+    "value": "1x",
+    "meaning": "The default."
+   },
+   {
+    "value": "2x",
+    "meaning": "The highest setting."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the float key_gap_column_scale, a multiplier from 0 to 2 in steps of 0.05, clamped to that range when saved. It is removed with the other size settings on reset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the stated range and the source excerpt, with no manual section.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Space between columns"
+  ],
+  "route": "layout/size",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "085ea7e52736",
+  "reasons": []
+ },
+ "setting:key_gap_row_scale": {
+  "id": "setting:key_gap_row_scale",
+  "title": "Space between rows",
+  "kind": "setting",
+  "summary": "Scales the space between key rows, separately from the space between columns. Turning it down with a low Key height makes the keyboard very compact.",
+  "tryIt": "Drag the slider towards 0 and then towards 2, and watch the gaps between rows shrink and grow.",
+  "values": [
+   {
+    "value": "0x",
+    "meaning": "The lowest setting."
+   },
+   {
+    "value": "1x",
+    "meaning": "The default."
+   },
+   {
+    "value": "2x",
+    "meaning": "The highest setting."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the float key_gap_row_scale, a multiplier from 0 to 2 in steps of 0.05, clamped to that range when saved. It is removed with the other size settings on reset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the stated range and the source excerpt, with no manual section of its own.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Space between rows"
+  ],
+  "route": "layout/size",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "dc6f14e29a88",
+  "reasons": [
+   "The claim that turning it down with a low Key height makes the keyboard very compact is not in this item's facts: there is no manual section here, and the source excerpt does not say it."
+  ]
+ },
+ "setting:key_gap_scale": {
+  "id": "setting:key_gap_scale",
+  "title": "Key spacing",
+  "kind": "setting",
+  "summary": "Scales the space between keys. Lower values pack the keys closer together and higher values spread them apart.",
+  "tryIt": "Drag the slider towards 0 and then towards 2, and watch the gaps between keys change.",
+  "values": [
+   {
+    "value": "0x",
+    "meaning": "The lowest setting."
+   },
+   {
+    "value": "1x",
+    "meaning": "The default."
+   },
+   {
+    "value": "2x",
+    "meaning": "The highest setting."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the float key_gap_scale, a multiplier from 0 to 2 in steps of 0.05, clamped to that range when saved. It is removed with the other size settings on reset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the stated range and the source excerpt, with no manual section.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Key spacing"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5767d02c0c7a",
+  "reasons": []
+ },
+ "setting:key_height": {
+  "id": "setting:key_height",
+  "title": "Key height",
+  "kind": "setting",
+  "summary": "Sets the height of every key row and so the overall height of the keyboard. The emoji, clipboard and snippet panels grow and shrink with it.",
+  "tryIt": "Drag the slider up and open the emoji panel to see it get taller along with the keys.",
+  "values": [
+   {
+    "value": "24 dp",
+    "meaning": "The lowest setting."
+   },
+   {
+    "value": "48 dp",
+    "meaning": "The default."
+   },
+   {
+    "value": "100 dp",
+    "meaning": "The highest setting."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int key_height in dp, clamped to 24 to 100 when saved. When the number row height is stored as 0 it means Same as keys and follows this value.",
+  "depends": [],
+  "affects": [
+   "setting:number_row_height"
+  ],
+  "confirmed": true,
+  "basis": "Manual section Sizing the keys.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Key height"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "sizing-the-keys"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a2b53f42efb4",
+  "reasons": []
+ },
+ "setting:keyboard_alignment": {
+  "id": "setting:keyboard_alignment",
+  "title": "Keyboard position",
+  "kind": "setting",
+  "summary": "Picks which edge a narrowed keyboard sits against. It appears only once Keyboard width is below 100%.",
+  "tryIt": "Lower Keyboard width below 100%, then change Keyboard position and watch the keys move to the other side.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string under keyboard_alignment holding the name of a keyboard alignment value. An unrecognised value is ignored and the default is used. Each override screen shape can carry its own value under a key derived from the base name plus the shape's suffix. Some resets remove the key, which returns it to the default.",
+  "depends": [
+   "setting:keyboard_width_percent"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The source excerpt and the dependency note that Keyboard position appears below 100% width; the choices and default are not listed for this item.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Keyboard position"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "bdb13b403856",
+  "reasons": [
+   "The summary says it picks which edge the keyboard sits against, and tryIt says the keys move to the other side. The item's facts give no choices for this setting, so 'edge' and 'other side' assume options that are not listed. A KeyboardAlignment value need not be an edge."
+  ]
+ },
+ "setting:keyboard_width_percent": {
+  "id": "setting:keyboard_width_percent",
+  "title": "Keyboard width",
+  "kind": "setting",
+  "summary": "Shrinks the keyboard sideways so it no longer spans the whole screen. Below 100%, a Keyboard position choice appears to pick which edge the narrower keyboard hugs.",
+  "tryIt": "Drag Keyboard width down to about 80% and open a text field to see the narrower keyboard, then set it back to 100%.",
+  "values": [
+   {
+    "value": "50% to 100%",
+    "meaning": "How much of the screen width the keyboard takes, in steps of 1%."
+   },
+   {
+    "value": "100%",
+    "meaning": "The default: the keyboard spans the full screen and Keyboard position is hidden."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int under keyboard_width_percent and clamped to 50 to 100 when written. Each override screen shape can carry its own width under a key derived from the base name plus the shape's suffix. The app also notes whether the key has ever been set. Left padding and Right padding stack on top: the keyboard ends up at width x (1 - left - right) of the screen. One-handed mode replaces this value while it is on and leaves the stored width alone.",
+  "depends": [],
+  "affects": [
+   "setting:keyboard_alignment"
+  ],
+  "confirmed": true,
+  "basis": "Manual section Narrowing and repositioning it, with the stated range and default.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Keyboard width"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "narrowing-and-repositioning-it"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b5a83bd7d434",
+  "reasons": []
+ },
+ "setting:landscape_fullscreen": {
+  "id": "setting:landscape_fullscreen",
+  "title": "Full-screen typing in landscape",
+  "kind": "setting",
+  "summary": "With the phone held sideways, uses Android's own full-screen text box over the app while you type. A separate setting does the same with the phone upright.",
+  "tryIt": "Turn it on, rotate the phone sideways and tap a text field to see whether the text box covers the app.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under landscape_fullscreen; the upright version is portrait_fullscreen. The row sits at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "A source comment calling it the platform's sideways text box over the app; no manual text or default was given.",
+  "onOff": {
+   "on": "Typing with the phone sideways shows Android's text box over the app.",
+   "off": "The sideways text box is not used."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Full-screen typing in landscape"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f46d124cf03c",
+  "reasons": []
+ },
+ "setting:language_detection": {
+  "id": "setting:language_detection",
+  "title": "Detect the language you type",
+  "kind": "setting",
+  "summary": "Lets the keyboard notice which of your languages you are typing and adjust to it. While it is on, Detection strength and Remember each app's language appear below it.",
+  "tryIt": "Turn it on and check that Detection strength and Remember each app's language now show under it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under language_detection, read with the suggestion strip settings. Detection strength is stored as language_detection_strength and Remember each app's language as language_detection_by_app; both rows are visible only while this is on.",
+  "depends": [],
+  "affects": [
+   "setting:language_detection_strength",
+   "setting:language_detection_by_app"
+  ],
+  "confirmed": false,
+  "basis": "The source excerpt showing the switch and the rows it reveals; what detection does is inferred from the title.",
+  "onOff": {
+   "on": "Detection runs and its two follow-up rows are shown.",
+   "off": "Detection is off and its follow-up rows are hidden."
+  },
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Detect the language you type"
+  ],
+  "route": "typing/corrections",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "1eddd8393f94",
+  "reasons": [
+   "The row names 'Detection strength' and 'Remember each app's language' do not appear in this item's facts.",
+   "The excerpt shows only one row made visible by detectionOn (a ChoiceSetting). Nothing here shows that a second row, language_detection_by_app, is also hidden while this is off.",
+   "The revealed row is at the Advanced depth, so the tryIt and onOff claims that both rows simply show under the switch are not supported at every depth."
+  ]
+ },
+ "setting:language_detection_by_app": {
+  "id": "setting:language_detection_by_app",
+  "title": "Remember each app's language",
+  "kind": "setting",
+  "summary": "Keeps the language detected in each app, so that app can start with it next time. It is shown only while Detect the language you type is on.",
+  "tryIt": "With language detection on, turn this on, type in one language in an app, then come back to that app later.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under language_detection_by_app, read with the suggestion strip settings. The row is at the Advanced depth and visible only while language_detection is on.",
+  "depends": [
+   "setting:language_detection"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The source excerpt and title only; the per-app behaviour is inferred and no default was given.",
+  "onOff": {
+   "on": "The detected language is remembered for each app.",
+   "off": "No per-app language is remembered."
+  },
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Remember each app's language"
+  ],
+  "route": "typing/corrections",
+  "since": "0.5.4",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9b9fab9e8695",
+  "reasons": []
+ },
+ "setting:language_detection_strength": {
+  "id": "setting:language_detection_strength",
+  "title": "Detection strength",
+  "kind": "setting",
+  "summary": "Once a field has clearly gone one way, the detected language gets a ranking boost and its rival an equal handicap. This sets how big that swing can get.",
+  "tryIt": "If autocorrect keeps reaching into your other language, switch to Gentle and type a mixed message again.",
+  "values": [],
+  "options": [
+   {
+    "name": "Gentle",
+    "meaning": "A smaller swing, for when you want better suggestions without autocorrect reaching into the other language."
+   },
+   {
+    "name": "Balanced",
+    "meaning": "The default, best left alone unless something specific annoys you."
+   },
+   {
+    "name": "Aggressive",
+    "meaning": "A bigger swing, for whole messages in the language that is not your keyboard's, treated as the real one."
+   }
+  ],
+  "technical": "Stored as a string under language_detection_strength holding GENTLE, BALANCED or AGGRESSIVE; an unrecognised value falls back to the default. Whatever the strength, the swing scales with the evidence: one classified word moves the mix about halfway, three make it certain, and an even split moves nothing. Shown at the Advanced depth only while language_detection is on.",
+  "depends": [
+   "setting:language_detection"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section The three strengths, with the options from the source excerpt.",
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Detection strength"
+  ],
+  "route": "typing/corrections",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "smart/mixed-language",
+    "anchor": "the-three-strengths"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "1f35aa3d7566",
+  "reasons": []
+ },
+ "setting:language_echo_ms": {
+  "id": "setting:language_echo_ms",
+  "title": "Keep the new language on screen",
+  "kind": "setting",
+  "summary": "Sets how long the newly picked language stays shown after you switch language. At 0 it is off.",
+  "tryIt": "Raise the slider, switch language with the spacebar, and watch how long the new language stays shown.",
+  "values": [
+   {
+    "value": "0 ms",
+    "meaning": "Off."
+   },
+   {
+    "value": "Milliseconds",
+    "meaning": "The time shown, rounded to steps of 50 ms."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in milliseconds under language_echo_ms and clamped to the app's allowed range when read and written. The slider label rounds to 50 ms and shows Off at 0.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The title and slider code; what is shown on screen is inferred and the range and default were not given.",
+  "path": [
+   "Typing",
+   "Gestures",
+   "Spacebar",
+   "Keep the new language on screen"
+  ],
+  "route": "typing/gestures/spacebar",
+  "since": "0.5.13",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "417d3daa5fef",
+  "reasons": []
+ },
+ "setting:language_picker_style": {
+  "id": "setting:language_picker_style",
+  "title": "Language picker shape",
+  "kind": "setting",
+  "summary": "Chooses whether the language picker opens as a list or as a carousel.",
+  "tryIt": "Pick Carousel, then open the language picker from the keyboard to see the new shape.",
+  "values": [],
+  "options": [
+   {
+    "name": "List",
+    "meaning": "The picker shows your languages as a list."
+   },
+   {
+    "name": "Carousel",
+    "meaning": "The picker shows your languages as a carousel."
+   }
+  ],
+  "technical": "Stored as a string under language_picker_style holding LIST or CAROUSEL; an unrecognised value falls back to the default. The row sits at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The source excerpt naming the two choices; the default and exactly when the picker opens were not given.",
+  "path": [
+   "Typing",
+   "Gestures",
+   "Spacebar",
+   "Language picker shape"
+  ],
+  "route": "typing/gestures/spacebar",
+  "since": "0.5.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "980812a8ce12",
+  "reasons": []
+ },
+ "setting:language_punctuation_spacing": {
+  "id": "setting:language_punctuation_spacing",
+  "title": "Space before French punctuation",
+  "kind": "setting",
+  "summary": "Adds the space that French puts before some punctuation marks as you type them.",
+  "tryIt": "Turn it on, type in French and add a punctuation mark after a word to see the space appear.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under language_punctuation_spacing, read with the automatic text settings. The row sits at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The title and source excerpt only; which marks are covered and the default were not given.",
+  "onOff": {
+   "on": "French punctuation gets a space before it.",
+   "off": "No space is added before French punctuation."
+  },
+  "path": [
+   "Typing",
+   "Capitals, punctuation and spacing",
+   "Space before French punctuation"
+  ],
+  "route": "typing/writing",
+  "since": "0.5.9",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b451e68988dc",
+  "reasons": []
+ },
+ "setting:language_swipe_loops": {
+  "id": "setting:language_swipe_loops",
+  "title": "Swipes loop round the languages",
+  "kind": "setting",
+  "summary": "Swiping past either end of your languages carries on round to the other end instead of stopping.",
+  "tryIt": "Turn it on, then keep swiping the spacebar in one direction past your last language.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under language_swipe_loops. The row sits at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "A source comment saying past either end of the ring, on round it; the default and off behaviour are inferred.",
+  "onOff": {
+   "on": "A swipe past the last language goes round to the first, and the same the other way.",
+   "off": "Swiping stops at either end."
+  },
+  "path": [
+   "Typing",
+   "Gestures",
+   "Spacebar",
+   "Swipes loop round the languages"
+  ],
+  "route": "typing/gestures/spacebar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "de884e8231fb",
+  "reasons": []
+ },
+ "setting:language_switch_motion": {
+  "id": "setting:language_switch_motion",
+  "title": "Animate language switch",
+  "kind": "setting",
+  "summary": "Animates the change when you switch to another language. Reduce motion overrides it.",
+  "tryIt": "Turn it off, then switch language and compare how the change looks.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under language_switch_motion, read with the accessibility settings. The row is on the Accessibility screen at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The dependency note that Reduce motion overrides it and the title; what is animated and the default are inferred.",
+  "onOff": {
+   "on": "Switching language is animated unless Reduce motion is on.",
+   "off": "Switching language is not animated."
+  },
+  "path": [
+   "Accessibility",
+   "Animate language switch"
+  ],
+  "route": "accessibility",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "babd912530fa",
+  "reasons": []
+ },
+ "setting:languages_off": {
+  "id": "setting:languages_off",
+  "title": "Use this language",
+  "kind": "setting",
+  "summary": "Switches a language off while keeping its downloads, so it can come back later without downloading again. Adding the language back by hand turns it on.",
+  "tryIt": "Turn Use this language off for one language, check it has left your language switching, then turn it back on.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string set under languages_off, one entry per switched-off language: the language id, a tab, then its layout ids separated by commas. Turning a language back on drops its entry, and the key is removed when no entry is left. A language added back by hand is on whatever an old entry says. Also suggest from picks of a switched-off language are kept so they work again once it is back on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Source comments and code for the stored entries; how the switch looks in the app is inferred.",
+  "onOff": {
+   "on": "The language is in use.",
+   "off": "The language is switched off and its downloads are kept."
+  },
+  "path": [
+   "Use this language"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "076ddd480422",
+  "reasons": []
+ },
+ "setting:layout_display_names": {
+  "id": "setting:layout_display_names",
+  "title": "Name for a layout",
+  "kind": "setting",
+  "summary": "Gives a layout a name of your own in place of its usual one. Clearing the name goes back to the usual one.",
+  "tryIt": "Type a new name for one of your layouts, then clear the box to see its usual name come back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as one encoded string under layout_display_names that maps layout ids to names. A name is trimmed when saved; an empty name removes that layout's entry, and the key is removed when no names are left.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The source code for saving names; where the name is shown is not stated.",
+  "path": [
+   "Name for %1$s"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "97a240be8a53",
+  "reasons": []
+ },
+ "setting:level_show_angles": {
+  "id": "setting:level_show_angles",
+  "title": "Angle readout",
+  "kind": "setting",
+  "summary": "Shows the tilt angles as numbers on the Level tool.",
+  "tryIt": "Turn it on, open the Level tool and tilt the phone to watch the numbers change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under level_show_angles, read with the sensor tool settings. The row sits in the Level tool's Options group at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The title and the Level tool's options code; what the readout shows and the default are inferred.",
+  "onOff": {
+   "on": "The Level tool shows its angles.",
+   "off": "The Level tool shows no angle readout."
+  },
+  "path": [
+   "Tools",
+   "Bubble level",
+   "Angle readout"
+  ],
+  "route": "tool/LEVEL",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d0037a47d56a",
+  "reasons": []
+ },
+ "setting:manual_mode_duration": {
+  "id": "setting:manual_mode_duration",
+  "title": "A mode you pick by hand",
+  "kind": "setting",
+  "summary": "Sets how long a mode you pick yourself from the Modes tool stays on. It covers every mode and never applies to a mode that switches on for an app by itself.",
+  "tryIt": "Pick Until you change it, choose a mode in the Modes tool, then switch apps and see that the mode stays on.",
+  "values": [],
+  "options": [
+   {
+    "name": "Until you change app",
+    "meaning": "The default and the older behaviour: the mode ends when you move to another app. Suits a mode you reach for once."
+   },
+   {
+    "name": "Until you change it",
+    "meaning": "The mode stays on until you pick another one or turn it off. Suits a mode you meant to stay in."
+   }
+  ],
+  "technical": "Stored as a string under manual_mode_duration holding a mode duration name; the source lists UNTIL_APP_CHANGES, UNTIL_CHANGED and FOR_EACH_APP. An unrecognised value falls back to the default. The pick is saved on the phone, so it survives a restart. The row sits at the top of the modes list and is absent while Use modes is off.",
+  "depends": [
+   "setting:modes_enabled"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section How long a hand-picked mode lasts.",
+  "path": [
+   "A mode you pick by hand"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/modes",
+    "anchor": "how-long-a-hand-picked-mode-lasts"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0d59150b249e",
+  "reasons": []
+ },
+ "setting:mode_tool_order_edits": {
+  "id": "setting:mode_tool_order_edits",
+  "title": "Drags edit the active mode",
+  "kind": "setting",
+  "summary": "Decides where a toolbar drag is saved while a keyboard mode is active: in that mode, or in the global toolbar order.",
+  "tryIt": "With a mode active and this on, drag a tool along the toolbar, then leave the mode and see the global order unchanged.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under mode_tool_order_edits. A drag saved into a mode rewrites that mode's pinned toolbar, and a mode that was adding its tools to the bar switches to replacing them. The row is shown only while Use modes is on.",
+  "depends": [
+   "setting:modes_enabled"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note for Drags edit the active mode, backed by the source excerpt.",
+  "onOff": {
+   "on": "A drag is saved in the active mode.",
+   "off": "Drags edit the global toolbar order."
+  },
+  "path": [
+   "Keyboard modes",
+   "Drags edit the active mode"
+  ],
+  "route": "modes",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b57cb17606a1",
+  "reasons": []
+ },
+ "setting:modes_enabled": {
+  "id": "setting:modes_enabled",
+  "title": "Use modes",
+  "kind": "setting",
+  "summary": "Turns keyboard modes on or off. While it is off the keyboard keeps one setup everywhere and the Modes tool stays hidden.",
+  "tryIt": "Turn Use modes off and check that the Modes tool is gone, then turn it back on.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under modes_enabled and used as the master switch of the modes bundle. Modes used to be on by default, so when the key is missing it counts as on if a mode list is already stored under keyboard_modes.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The dependency note for Use modes and the source excerpt; the current default for a fresh install is not stated.",
+  "onOff": {
+   "on": "Keyboard modes can switch on by app, field or condition, or by hand.",
+   "off": "One setup everywhere, and the Modes tool is hidden."
+  },
+  "path": [
+   "Keyboard modes",
+   "Use modes"
+  ],
+  "route": "modes",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "776d5bc32e3e",
+  "reasons": []
+ },
+ "setting:native_letters_first": {
+  "id": "setting:native_letters_first",
+  "title": "Your language's letters first",
+  "kind": "setting",
+  "summary": "In a key's press-and-hold popup, puts your language's letters ahead of the digit, such as ü ahead of 7 on German's u.",
+  "tryIt": "With a German layout, hold the u key with this on and then off to see whether ü or 7 comes first.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under native_letters_first, read with the layout behaviour settings. The row is on the Key press screen at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "A source comment giving ü ahead of 7 on German's u; the default and wider behaviour are inferred.",
+  "onOff": {
+   "on": "Your language's letters come before the digit in the popup.",
+   "off": "The digit keeps its place ahead of those letters."
+  },
+  "path": [
+   "Key press",
+   "Press and hold shortcuts",
+   "Your language's letters first"
+  ],
+  "route": "keypress/shortcuts",
+  "since": "0.5.13",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c2bb13a7fd6a",
+  "reasons": []
+ },
+ "setting:number_row": {
+  "id": "setting:number_row",
+  "title": "Number row",
+  "kind": "setting",
+  "summary": "Adds a dedicated row of digits above the letters. With it off, and Top row press and hold on Auto, the digits stay on the top row's press and hold.",
+  "tryIt": "Turn Number row on and off with a text field open and watch the digit row come and go.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under number_row. The app also notes whether the key has ever been set. It can be flipped by a custom Setting switch button. In the layout editor preview the row is drawn around the grid, and a layout's own number row wins over the Number row keys.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entry for Number row and the dependency notes on top row holds and Number row height.",
+  "onOff": {
+   "on": "A row of digits sits above the letters, with its own Number row height slider.",
+   "off": "No digit row; on Auto the top row keeps its digit holds."
+  },
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Number row"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "96d1fc1b3854",
+  "reasons": []
+ },
+ "setting:number_row_corrections": {
+  "id": "setting:number_row_corrections",
+  "title": "Fix number row slips",
+  "kind": "setting",
+  "summary": "Reads a digit that slips into the middle of what you are typing as the letter under it. In a Pinyin reading, a digit in the middle is read as that letter.",
+  "tryIt": "Turn it on and, on a Pinyin layout, tap a number row digit in the middle of a reading to see it read as the letter below.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under number_row_corrections, read with the suggestion strip settings. The row is shown whatever the Number row setting says, because the digits may be in a row of your own. It sits at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The dependency note for Pinyin readings; behaviour outside Pinyin and the default are inferred.",
+  "onOff": {
+   "on": "A digit in the middle of a reading is read as the letter under it.",
+   "off": "Digits are kept as typed."
+  },
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Fix number row slips"
+  ],
+  "route": "typing/corrections",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d22bce3ad363",
+  "reasons": []
+ },
+ "setting:number_row_height": {
+  "id": "setting:number_row_height",
+  "title": "Number row height",
+  "kind": "setting",
+  "summary": "Sets how tall the row of digits above the letters is, from 0 to 100 dp with a default of 42 dp. At its lowest stop, Same as keys, the row follows Key height instead.",
+  "tryIt": "With the number row on, drag Number row height and watch the digit row grow or shrink, then slide it to the bottom so the row matches the letter keys.",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Same as keys: the number row takes its height from Key height."
+   },
+   {
+    "value": "42",
+    "meaning": "The default height in dp."
+   },
+   {
+    "value": "100",
+    "meaning": "The tallest the slider allows, in dp."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under number_row_height. A stored 0 means same as the keys and is resolved from key_height once that is known. A value below the key height minimum is saved as 0, and a higher one is capped at the key height maximum. Each screen shape can carry its own value, which Keyboard scale multiplies on the override shapes.",
+  "depends": [
+   "setting:key_height"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, the source excerpt and the dependency notes on Key height and Number row height.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Number row height"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f5e48c7d1def",
+  "reasons": []
+ },
+ "setting:number_row_hints": {
+  "id": "setting:number_row_hints",
+  "title": "Hints on the number row",
+  "kind": "setting",
+  "summary": "Shows or hides the small corner hints on the keys of the number row. The switch appears only while the number row is on.",
+  "tryIt": "Turn the number row on, then flip this switch and look at the corners of the digit keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under number_row_hints and read into the layout behaviour settings. The row is offered only while the number row is on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source showing the switch appears only with the number row on; what the hints show is inferred from the title.",
+  "onOff": {
+   "on": "The number row keys show their corner hints.",
+   "off": "The number row keys show no corner hints."
+  },
+  "path": [
+   "Hints on the number row"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0ec14b964461",
+  "reasons": []
+ },
+ "setting:number_row_in_symbols": {
+  "id": "setting:number_row_in_symbols",
+  "title": "Number row in symbols",
+  "kind": "setting",
+  "summary": "Keeps the number row on the symbol pages as well as the letters. With it off, the characters the row would have added move onto the press and hold of the keys beneath.",
+  "tryIt": "With the number row on, switch this off, open ?123 and hold a key in the top row of the symbol page to find the digits there.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under number_row_in_symbols. The row is offered only while the number row is on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the dependency note about symbol page holds; that the row is added to the symbol pages when on is inferred from the title.",
+  "onOff": {
+   "on": "The symbol pages carry the number row.",
+   "off": "No number row on the symbol pages; its characters go onto the holds of the keys beneath."
+  },
+  "path": [
+   "Layout & size",
+   "Number row",
+   "Number row in symbols"
+  ],
+  "route": "layout/numberrow",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e5d6c306c1f1",
+  "reasons": []
+ },
+ "setting:number_row_on_keypad": {
+  "id": "setting:number_row_on_keypad",
+  "title": "Symbol row on number pads",
+  "kind": "setting",
+  "summary": "Decides whether an extra row is drawn above the number pads that show in number, phone, date and time fields. It is offered only while the number row is on.",
+  "tryIt": "With the number row on, flip this switch and then tap into a phone number field to compare the pad.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under number_row_on_keypad. The row is offered only while the number row is on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the app title and the source showing it appears with the number row on; what the row holds is not stated.",
+  "onOff": {
+   "on": "The number pads get the extra row above them.",
+   "off": "The number pads show without the extra row."
+  },
+  "path": [
+   "Layout & size",
+   "Number row",
+   "Symbol row on number pads"
+  ],
+  "route": "layout/numberrow",
+  "since": "0.5.14",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "00802f2b1652",
+  "reasons": []
+ },
+ "setting:number_row_shift_symbols": {
+  "id": "setting:number_row_shift_symbols",
+  "title": "Symbols on shift",
+  "kind": "setting",
+  "summary": "Makes the number row's keys type symbols while Shift is on. It is offered only while the number row is on.",
+  "tryIt": "Turn it on, tap Shift and look at the number row to see the keys change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under number_row_shift_symbols. The row is offered only while the number row is on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the app title and the source showing it appears with the number row on; the behaviour is inferred from the title.",
+  "onOff": {
+   "on": "With Shift on, the number row types symbols.",
+   "off": "The number row keeps its digits when Shift is on."
+  },
+  "path": [
+   "Layout & size",
+   "Number row",
+   "Symbols on shift"
+  ],
+  "route": "layout/numberrow",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5a44345ab1df",
+  "reasons": []
+ },
+ "setting:numpad_calculator_layout": {
+  "id": "setting:numpad_calculator_layout",
+  "title": "Calculator layout",
+  "kind": "setting",
+  "summary": "Sets the order of the digits on the Numpad tool. On gives calculator order; off, the default, gives phone order.",
+  "tryIt": "Open the Numpad tool, note where the digits sit, then turn this on in the tool's options and open it again.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under numpad_calculator_layout. When it is missing, the older numpad_phone_layout key is read the other way up. Writing this setting removes the older key.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source excerpt and its comment on the flipped default and the older phone layout key.",
+  "onOff": {
+   "on": "The Numpad tool uses calculator order.",
+   "off": "The Numpad tool uses phone order."
+  },
+  "path": [
+   "Tools",
+   "Numpad",
+   "Calculator layout"
+  ],
+  "route": "tool/NUMPAD",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d56c3c3077d5",
+  "reasons": []
+ },
+ "setting:numpad_phone_layout": {
+  "id": "setting:numpad_phone_layout",
+  "title": "Calculator layout (older form)",
+  "kind": "setting",
+  "summary": "An older stored form of Calculator layout for the Numpad tool, kept so settings from earlier versions still give the same grid. Here true means phone order, the same as Calculator layout off.",
+  "tryIt": "Change Calculator layout in the Numpad tool's options once; the older value is cleared and the new one takes over.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under numpad_phone_layout. It is read, inverted, only when numpad_calculator_layout is missing, and it is removed whenever Calculator layout is changed. It is never written by itself.",
+  "depends": [],
+  "affects": [
+   "setting:numpad_calculator_layout"
+  ],
+  "confirmed": true,
+  "basis": "The source comment explaining that an old true means the same grid as a new false.",
+  "onOff": {
+   "on": "Phone order, the same grid as Calculator layout off.",
+   "off": "Calculator order, the same grid as Calculator layout on."
+  },
+  "path": [
+   "Tools",
+   "Numpad",
+   "Calculator layout"
+  ],
+  "route": "tool/NUMPAD",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3ab9fd8e96e8",
+  "reasons": []
+ },
+ "setting:one_handed_layout": {
+  "id": "setting:one_handed_layout",
+  "title": "Layout in one-handed mode",
+  "kind": "setting",
+  "summary": "Draws a different layout while one-handed mode is on, and goes back to the layout you normally type with when it is off. A layout set by a keyboard mode comes first.",
+  "tryIt": "Pick a layout here, turn on one-handed mode and see the other layout appear, then turn it off to get your usual one back.",
+  "values": [],
+  "options": [
+   {
+    "name": "Same as normal",
+    "meaning": "One-handed mode keeps the layout you are typing with."
+   }
+  ],
+  "technical": "Stored as a layout id string under one_handed_layout. A missing or empty value means Same as normal. It stays on this device with the rest of one-handed mode.",
+  "depends": [
+   "setting:one_handed_mode"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The One-handed mode manual section, the source excerpt and the dependency note on keyboard modes.",
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Layout in one-handed mode"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "ffdaaae57b75",
+  "reasons": [
+   "basis cites the One-handed mode manual section, but this item's facts list no manual sections; with confirmed true, the summary's 'goes back to the layout you normally type with when it is off' rests on a source not given here."
+  ]
+ },
+ "setting:one_handed_mode": {
+  "id": "setting:one_handed_mode",
+  "title": "One-handed mode",
+  "kind": "setting",
+  "summary": "Shrinks the keyboard toward one edge so a single thumb can reach every key. Width, height and side are set separately for portrait and landscape.",
+  "tryIt": "Set it to Left, open a text field and reach across the keys with your left thumb, then set it back to Off.",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "The default: the keyboard keeps its normal size."
+   },
+   {
+    "name": "Left",
+    "meaning": "The keyboard is made one-handed for a thumb at the left edge."
+   },
+   {
+    "name": "Right",
+    "meaning": "The keyboard is made one-handed for a thumb at the right edge."
+   }
+  ],
+  "technical": "Stored as a string naming the mode under one_handed_mode. Each orientation keeps its own width (40% to 85%, default 78% portrait and 55% landscape), height (60% to 100%, default 100%) and side (default Right). When no side is stored for an orientation, a Left or Right here is used as that side. While on it replaces Keyboard width and Keyboard position and leaves the stored values alone.",
+  "depends": [],
+  "affects": [
+   "setting:one_handed_portrait_only",
+   "setting:one_handed_layout"
+  ],
+  "confirmed": true,
+  "basis": "The One-handed mode manual section.",
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "One-handed mode"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "one-handed-mode"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7db23ccb493a",
+  "reasons": []
+ },
+ "setting:one_handed_portrait_only": {
+  "id": "setting:one_handed_portrait_only",
+  "title": "Portrait only",
+  "kind": "setting",
+  "summary": "Holds one-handed mode back while the phone is sideways, so the keyboard is one-handed upright and whole in landscape. It is off by default and shown only while one-handed mode is on.",
+  "tryIt": "With one-handed mode on, turn this on and rotate the phone: the keyboard goes full width sideways and shrinks again when you turn it back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under one_handed_portrait_only. A screen shape's own one-handed toggle wins over it. The One-handed toolbar tool says so if pressed while the phone is sideways.",
+  "depends": [
+   "setting:one_handed_mode"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The One-handed mode manual section.",
+  "onOff": {
+   "on": "One-handed upright only; the keyboard is whole in landscape.",
+   "off": "One-handed mode applies in both orientations."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Portrait only"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.5.14",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "abe01f706ebd",
+  "reasons": [
+   "'It is off by default' is not in this item's facts (no manual section, and the source does not give the default).",
+   "technical: 'The One-handed toolbar tool says so if pressed while the phone is sideways' is not in this item's facts.",
+   "basis cites the One-handed mode manual section, but this item's facts list no manual sections, yet confirmed is true."
+  ]
+ },
+ "setting:os_language_switcher": {
+  "id": "setting:os_language_switcher",
+  "title": "List languages in the Android switcher",
+  "kind": "setting",
+  "summary": "Lists your keyboard's languages in Android's own keyboard switcher. On Android 13 and older you also have to turn them on in the system settings.",
+  "tryIt": "Turn it on, then use Select languages in the system settings below it and check Android's keyboard switcher.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under os_language_switcher. Show app name first, stored under subtype_app_name_first, is offered only while this is on.",
+  "depends": [],
+  "affects": [
+   "setting:subtype_app_name_first"
+  ],
+  "confirmed": true,
+  "basis": "The dependency notes on Show app name first and Select languages in the system settings.",
+  "onOff": {
+   "on": "Your languages appear in Android's switcher, and Show app name first and Select languages in the system settings appear.",
+   "off": "Android's switcher does not list your languages."
+  },
+  "path": [
+   "Languages & layouts",
+   "List languages in the Android switcher"
+  ],
+  "route": "languages",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7462df7b0293",
+  "reasons": []
+ },
+ "setting:other_languages_letters": {
+  "id": "setting:other_languages_letters",
+  "title": "Letters from your other languages",
+  "kind": "setting",
+  "summary": "Offers letters from your other enabled languages on a layout's keys, so for example the c of an English QWERTY offers ç once French is enabled.",
+  "tryIt": "Enable French as well as English, turn this on, then hold c on the English QWERTY.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under other_languages_letters, on the Key press screen.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on a source comment giving the French ç example; that the letter appears on hold is inferred from where the setting sits.",
+  "onOff": {
+   "on": "Keys offer letters from your other enabled languages.",
+   "off": "Keys offer only their own layout's letters."
+  },
+  "path": [
+   "Key press",
+   "Press and hold shortcuts",
+   "Letters from your other languages"
+  ],
+  "route": "keypress/shortcuts",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ad76315b5f90",
+  "reasons": []
+ },
+ "setting:panel_height_per_tool": {
+  "id": "setting:panel_height_per_tool",
+  "title": "Each tool keeps its own height",
+  "kind": "setting",
+  "summary": "Lets each tool's panel keep a height of its own instead of sharing one. Off by default.",
+  "tryIt": "Turn it on, open one tool and drag its panel taller, then open another tool and see it keep its own height.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under panel_height_per_tool. The per-tool heights are kept separately under panel_tool_heights, one value per panel and height kind, each clamped to that kind's range.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source; how each tool's height is set is not stated.",
+  "onOff": {
+   "on": "Each tool panel keeps its own height.",
+   "off": "Tool panels share their height."
+  },
+  "path": [
+   "Tools",
+   "Each tool keeps its own height"
+  ],
+  "route": "tools",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "dea1f6b85a33",
+  "reasons": [
+   "tryIt says to drag a tool's panel taller to set its own height, but the facts do not say how a tool's height is set; the basis itself says this is not stated."
+  ]
+ },
+ "setting:panel_layouts": {
+  "id": "setting:panel_layouts",
+  "title": "Panel layouts",
+  "kind": "setting",
+  "summary": "Holds your edited grids for the emoji, GIF, sticker, clipboard, text editing, trackpad, Numpad and handwriting panels. Every layout uses these unless it has a panel grid of its own.",
+  "tryIt": "Open Layout & size / Panel layouts, pick Clipboard, move a key, then open the clipboard panel; Use the standard layout puts the shipped grid back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a JSON list of panel layout specs under panel_layouts, removed when the list is empty. The first edit of a shipped panel starts from what the keyboard draws now. An older text editing layout and clipboard bottom row are folded in when read and cleared when those panels are written. A layout's own panel tabs fork a copy that belongs to that layout only. The F-Droid build has no handwriting panel.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The Panel layouts manual section.",
+  "path": [
+   "Layout & size",
+   "Panel layouts"
+  ],
+  "route": "layout/panels",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "panel-layouts"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "64ee82a6ad63",
+  "reasons": []
+ },
+ "setting:panel_over_keys_extra_height_dp": {
+  "id": "setting:panel_over_keys_extra_height_dp",
+  "title": "Height over the keys",
+  "kind": "setting",
+  "summary": "Makes a panel that sits over the keys, such as the clipboard stacked over them, taller by up to 400 dp. At 0, the default, nothing is added.",
+  "tryIt": "Stack the clipboard over the keys, raise Height over the keys and open the clipboard panel to see it grow.",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "The default: no extra height."
+   },
+   {
+    "value": "400",
+    "meaning": "The most extra height, in dp."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under panel_over_keys_extra_height_dp, clamped to 0 to 400 when read and written. The slider sits on the Clipboard screen.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the range, the app title and the slider's place on the Clipboard screen; which panels it reaches is inferred.",
+  "path": [
+   "Clipboard",
+   "Height over the keys"
+  ],
+  "route": "clipboard",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "fe91953d5096",
+  "reasons": []
+ },
+ "setting:per_app_language_enabled": {
+  "id": "setting:per_app_language_enabled",
+  "title": "Remember language per app",
+  "kind": "setting",
+  "summary": "Remembers the layout you last picked in each app and brings it back when you type there again. A field that requires Latin input or names its own language still overrides the memory.",
+  "tryIt": "Turn it on, switch to another language in one app, move to a different app and back, and see the language return.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under per_app_language_enabled. The last layout you picked in each app is kept under per_app_layout_map, keyed by the app's package name.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note on the layout restored in each app and the source excerpt.",
+  "onOff": {
+   "on": "Each app gets back the layout you last picked in it.",
+   "off": "The keyboard does not restore a layout per app."
+  },
+  "path": [
+   "Languages & layouts",
+   "Remember language per app"
+  ],
+  "route": "languages",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f2f657f485da",
+  "reasons": []
+ },
+ "setting:per_app_layout_rules": {
+  "id": "setting:per_app_layout_rules",
+  "title": "Set the language for an app",
+  "kind": "setting",
+  "summary": "Sets a rule for one app: a fixed layout from your enabled ones, or to remember the last one you picked there.",
+  "tryIt": "Choose an app here, pick one of your enabled layouts for it, then open that app's text field and see that layout come up.",
+  "values": [],
+  "options": [
+   {
+    "name": "One of your enabled layouts",
+    "meaning": "The app uses that layout."
+   },
+   {
+    "name": "Remember",
+    "meaning": "The app keeps the layout you last picked in it."
+   }
+  ],
+  "technical": "Stored as a string under per_app_layout_rules that maps app package names to a rule, in the same encoding as per_app_layout_map. Clearing an app's rule removes its entry.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the source excerpt alone; the choice labels and how a fixed layout is applied are inferred.",
+  "path": [
+   "Languages & layouts",
+   "Set the language for an app"
+  ],
+  "route": "languages",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "eba99fba9653",
+  "reasons": []
+ },
+ "setting:persistent_keyboard": {
+  "id": "setting:persistent_keyboard",
+  "title": "Keep the keyboard on screen",
+  "kind": "setting",
+  "summary": "Stops the keyboard closing when the text field goes away, so it stays up over screens with no field and across app switches until you close it. Every key, modifier chords included, then reaches the app as a key event.",
+  "tryIt": "Turn it on, tap into a field and then tap outside it; the keyboard stays. Put it away with the Hide keyboard tool, a swipe down on the toolbar or Back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under persistent_keyboard. It works the same docked or floating. The keyboard never follows you onto the lock screen, and an app that keeps forcing it closed wins after a few tries.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The Keeping the keyboard on screen manual section.",
+  "onOff": {
+   "on": "The keyboard stays up until you close it yourself.",
+   "off": "The default: the keyboard closes when the field loses focus."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Keep the keyboard on screen"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.5.4",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "keeping-the-keyboard-on-screen"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "db46a3743283",
+  "reasons": []
+ },
+ "setting:picker_hidden_languages": {
+  "id": "setting:picker_hidden_languages",
+  "title": "Do not show in the language switcher",
+  "kind": "setting",
+  "summary": "Leaves this language out of the language switcher. The switch is set separately for each language.",
+  "tryIt": "Turn it on for one language, then open the language switcher and see that language gone from the list.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a set of language ids under picker_hidden_languages. Turning the switch on adds the language's id and turning it off removes it.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source; what else happens to a hidden language is not stated.",
+  "onOff": {
+   "on": "This language is left out of the language switcher.",
+   "off": "This language shows in the language switcher."
+  },
+  "path": [
+   "Do not show in the language switcher"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4b8b27349e89",
+  "reasons": []
+ },
+ "setting:portrait_fullscreen": {
+  "id": "setting:portrait_fullscreen",
+  "title": "Full-screen typing upright",
+  "kind": "setting",
+  "summary": "Uses the full-screen text box while you type with the phone upright, the same box as full-screen typing in landscape.",
+  "tryIt": "Turn it on, hold the phone upright and tap into a text field to see the full-screen text box.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under portrait_fullscreen, beside landscape_fullscreen for the sideways case.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and a source comment calling it the same text box with the phone upright.",
+  "onOff": {
+   "on": "Typing upright uses the full-screen text box.",
+   "off": "Typing upright uses the normal keyboard over the app."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Full-screen typing upright"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "bcaf0a5b6976",
+  "reasons": []
+ },
+ "setting:reverse_toolbar_rtl": {
+  "id": "setting:reverse_toolbar_rtl",
+  "title": "Reverse the order for right-to-left languages",
+  "kind": "setting",
+  "summary": "Flips the order of the toolbar while you type in a right-to-left language, so it reads the same way as the text. The row only shows while the toolbar is on.",
+  "tryIt": "Turn it on, switch to a right-to-left language such as Arabic, and compare the order of your pinned tools with an English layout.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean reverse_toolbar_rtl and read into the toolbar behaviour settings as reverseForRtl. When the key is missing the shipped default applies, and resetting the toolbar settings removes it.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source excerpt, which show a toolbar switch for right-to-left languages but not its exact effect.",
+  "onOff": {
+   "on": "The toolbar's order is reversed while a right-to-left language is in use.",
+   "off": "The toolbar keeps its usual order whatever the language."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Reverse the order for right-to-left languages"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "37299aae7b52",
+  "reasons": []
+ },
+ "setting:rows_app_room_percent": {
+  "id": "setting:rows_app_room_percent",
+  "title": "Room for the app",
+  "kind": "setting",
+  "summary": "Sets how much of the screen the app keeps above the keyboard. While the app has less, the keyboard leaves out the emoji row first, then the symbol row, then the arrow keys row, until the app has that much again.",
+  "tryIt": "In Google Messages with the emoji row, symbol row and arrow keys row all on, set this to 40% and type a long message. If the Send button still hides behind the keys, move the slider up.",
+  "values": [
+   {
+    "value": "Off",
+    "meaning": "Anything below the slider's first step is stored as 0, and no rows are left out for the app."
+   },
+   {
+    "value": "40%",
+    "meaning": "A good place to start on a tall phone held upright."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int rows_app_room_percent. A value under the allowed range is stored as 0 (Off) and a higher one is capped at the range's top. The share is measured against the whole screen below the status bar. Hidden rows keep their own settings: the keyboard only skips drawing them, and nothing changes while a tool or panel is open or on a secondary layout. A row comes back only when the app would still have a little more than the setting asks for, so the keyboard does not flicker at the line.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section Rows & bars / Room for the app (reference/settings/rows#room-for-the-app).",
+  "path": [
+   "Rows & bars",
+   "Room for the app"
+  ],
+  "route": "rows",
+  "since": "0.6.8",
+  "manual": [
+   {
+    "page": "reference/settings/rows",
+    "anchor": "room-for-the-app"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f089c45115cd",
+  "reasons": []
+ },
+ "setting:rtl_words_from_right": {
+  "id": "setting:rtl_words_from_right",
+  "title": "Right-to-left words start on the right",
+  "kind": "setting",
+  "summary": "When you type in a right-to-left language, the suggestion strip lays its words out starting from the right-hand side.",
+  "tryIt": "Turn it on, type a few letters in a right-to-left language such as Hebrew or Arabic, and see which end of the suggestion strip the first word sits at.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean rtl_words_from_right and read into the suggestion strip settings as rtlWordsFromRight, falling back to the shipped default when missing. The row sits at the Advanced depth of the Typing settings.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source excerpt, which place it among the suggestion strip settings without describing the layout further.",
+  "onOff": {
+   "on": "Suggestions for right-to-left words start at the right of the strip.",
+   "off": "Suggestions for right-to-left words are laid out the usual way."
+  },
+  "path": [
+   "Typing",
+   "Suggestions",
+   "Right-to-left words start on the right"
+  ],
+  "route": "typing/suggestions",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5e2d1a74399c",
+  "reasons": []
+ },
+ "setting:script_font_ids": {
+  "id": "setting:script_font_ids",
+  "title": "Script font",
+  "kind": "setting",
+  "summary": "Picks the font the keyboard uses for one writing system, on key labels, the suggestion strip and the panels. Each script has its own row, shown while a language that uses that script is enabled.",
+  "tryIt": "Enable a language in another script, open Keyboard font, pick a different face in that script's row and look at the key labels.",
+  "values": [],
+  "options": [
+   {
+    "name": "Automatic (Noto)",
+    "meaning": "The default for a non-Latin script, which draws it in its Noto face."
+   }
+  ],
+  "technical": "Stored as the string script_font_ids, an encoded map from script name to font id. Picking the automatic face removes that script's entry. The old Bengali-only keys (bengali_font_id and custom_bengali_font_name) are still read as a fallback when the map has no Bengali entry, and are never written again. Your font for a script wins over a layout's font, which wins over a theme's.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entries for Keyboard font and Automatic (Noto), the font dependencies, and the source excerpt.",
+  "path": [
+   "%1$s font"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9fb04875ddec",
+  "reasons": []
+ },
+ "setting:semantic_mode": {
+  "id": "setting:semantic_mode",
+  "title": "Search by meaning",
+  "kind": "setting",
+  "summary": "Lets search find your things by what they mean, not only by their letters. Picking Text or Text and pictures downloads a model that runs on the phone.",
+  "tryIt": "Pick Text, wait for the banner to say the model is ready, then search your clipboard history for an idea rather than the exact words of a clip.",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "The default. Search works by letters only and nothing is downloaded."
+   },
+   {
+    "name": "Text",
+    "meaning": "About 155 MB. Clips, notes, snippets and emoji are found by meaning."
+   },
+   {
+    "name": "Text and pictures",
+    "meaning": "About 375 MB in all. Your own stickers, saved GIFs, pictures in the clipboard history and gallery photos are also found by what they show."
+   }
+  ],
+  "technical": "Stored as the string semantic_mode holding OFF, TEXT or TEXT_AND_PICTURES; a missing or unknown name reads as the default. On mobile data the download asks first, like other model downloads. Delete the model, or deleting the text model or indexes under About / Storage, turns it off; deleting only the pictures model leaves it on Text. The GitHub edition also fetches the LiteRT interpreter on first download. The F-Droid edition, and any edition with Privacy / Google libraries set to Off, does not show the choice.",
+  "depends": [],
+  "affects": [
+   "setting:semantic_tag_stickers"
+  ],
+  "confirmed": true,
+  "basis": "Manual section AI / Search by meaning (smart/search-by-meaning#turning-it-on).",
+  "path": [
+   "AI",
+   "Search by meaning"
+  ],
+  "route": "ai",
+  "since": "0.6.3",
+  "manual": [
+   {
+    "page": "smart/search-by-meaning",
+    "anchor": "turning-it-on"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2c22eec31ce6",
+  "reasons": []
+ },
+ "setting:show_globe_key": {
+  "id": "setting:show_globe_key",
+  "title": "Show the 🌐 language key",
+  "kind": "setting",
+  "summary": "Puts the 🌐 language key on the bottom row or leaves it off. The key switches language, and holding it opens the language picker.",
+  "tryIt": "Turn it off and look at the bottom row, then switch language with a spacebar swipe instead.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean show_globe_key and read as showGlobeKey, falling back to the shipped default. A fresh install draws an emoji key in the globe key's slot (globe_as_emoji). If you change a key this setting moved in the layout editor, that layer's Keep this bottom row as it is here switch turns on and this setting leaves it alone.",
+  "depends": [
+   "setting:globe_as_emoji"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source excerpt and the bottom row and globe key dependencies; no manual section describes it.",
+  "onOff": {
+   "on": "The 🌐 key is shown on the bottom row.",
+   "off": "The 🌐 key is left off the bottom row."
+  },
+  "path": [
+   "Layout & size",
+   "Bottom row keys",
+   "Show the 🌐 language key"
+  ],
+  "route": "layout/bottomrow",
+  "since": "0.5.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4e34af6bc693",
+  "reasons": []
+ },
+ "setting:side_pad_left_scale": {
+  "id": "setting:side_pad_left_scale",
+  "title": "Left padding",
+  "kind": "setting",
+  "summary": "Sets how much space sits between the left edge of the screen and the keys, so the keys can sit further in from that side.",
+  "tryIt": "Move the slider up and watch the left edge of the keys move in from the side of the screen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the float side_pad_left_scale and clamped to the slider's range. Portrait writes this key and every other screen shape writes its own override key. When it is missing, the old shared side_pad_scale is read, then the shipped default. A theme can pin its own value. Once the keys are narrower than the screen, the Full-width toolbar choice appears.",
+  "depends": [],
+  "affects": [
+   "setting:full_width_bars"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source excerpt and the Full-width toolbar dependency; no manual section or range is given.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Left padding"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d29083d5cb2a",
+  "reasons": []
+ },
+ "setting:side_pad_right_scale": {
+  "id": "setting:side_pad_right_scale",
+  "title": "Right padding",
+  "kind": "setting",
+  "summary": "Sets how much space sits between the right edge of the screen and the keys, so the keys can sit further in from that side.",
+  "tryIt": "Move the slider up and watch the right edge of the keys move in from the side of the screen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the float side_pad_right_scale and clamped to the slider's range. Portrait writes this key and every other screen shape writes its own override key. When it is missing, the old shared side_pad_scale is read, then the shipped default. Once the keys are narrower than the screen, the Full-width toolbar choice appears.",
+  "depends": [],
+  "affects": [
+   "setting:full_width_bars"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source excerpt and the Full-width toolbar dependency; no manual section or range is given.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Right padding"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5946992349d0",
+  "reasons": []
+ },
+ "setting:side_pad_scale": {
+  "id": "setting:side_pad_scale",
+  "title": "Left padding",
+  "kind": "setting",
+  "summary": "The old single padding value from before left and right padding were set apart. The keyboard still reads it so an upgrade keeps the padding it had, but never writes it again.",
+  "tryIt": "There is nothing to change here: move Left padding or Right padding instead, which take over from this value once set.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the float side_pad_scale, a legacy read-only key. It is used for side_pad_left_scale and side_pad_right_scale only while those keys are missing. Resetting the layout sizes removes it along with them.",
+  "depends": [],
+  "affects": [
+   "setting:side_pad_left_scale",
+   "setting:side_pad_right_scale"
+  ],
+  "confirmed": true,
+  "basis": "The source comment marking side_pad_scale as legacy and read-only, and the code that reads it as the fallback for both pads.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Left padding"
+  ],
+  "route": "layout/size",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b9f9f72e4995",
+  "reasons": []
+ },
+ "setting:split_float_apart": {
+  "id": "setting:split_float_apart",
+  "title": "Move the halves separately",
+  "kind": "setting",
+  "summary": "When the floating keyboard is split, lets you place the left and right halves on the screen one at a time instead of as one panel.",
+  "tryIt": "Turn on Floating keyboard and Split keyboard, turn this on, then drag each half to a different spot.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean split_float_apart. Each half's place is kept as fractions of the screen in split_left_x, split_left_y, split_right_x and split_right_y, each from 0 to 1, written together after a drag. The row shows at the Advanced depth only while both floating and split are on.",
+  "depends": [
+   "setting:split_keyboard",
+   "setting:floating_keyboard"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source excerpt that stores a place for each half, and the dependency that shows it once split and floating are both on.",
+  "onOff": {
+   "on": "Each half of the floating split keyboard has its own place on the screen.",
+   "off": "The halves move together as one floating panel."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Move the halves separately"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a498d9927470",
+  "reasons": []
+ },
+ "setting:split_gap_percent": {
+  "id": "setting:split_gap_percent",
+  "title": "Split gap",
+  "kind": "setting",
+  "summary": "Sets how wide the gap between the two halves of the split keyboard is. A bigger gap pushes the halves out toward the edges, under your thumbs.",
+  "tryIt": "With Split keyboard on, move the slider toward 60% in landscape and watch the halves move out to the sides.",
+  "values": [
+   {
+    "value": "5%",
+    "meaning": "The narrowest gap."
+   },
+   {
+    "value": "12%",
+    "meaning": "The default."
+   },
+   {
+    "value": "60%",
+    "meaning": "The widest gap, for a big tablet in landscape where the halves belong at the edges."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int split_gap_percent, clamped to 5 to 60 when written. The slider shows at the Advanced depth only while Split keyboard is on.",
+  "depends": [
+   "setting:split_keyboard"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, and the source excerpt with its comment on the 60% limit.",
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Split gap"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a9d8dafb0277",
+  "reasons": []
+ },
+ "setting:split_gap_see_through": {
+  "id": "setting:split_gap_see_through",
+  "title": "See-through gap",
+  "kind": "setting",
+  "summary": "Makes the gap between the two halves of the split keyboard see-through, so the app behind shows between them.",
+  "tryIt": "With Split keyboard on, turn this on and look at the space between the halves over a busy app screen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean split_gap_see_through and read as splitGapSeeThrough, falling back to the shipped default. The row shows at the Advanced depth only while Split keyboard is on.",
+  "depends": [
+   "setting:split_keyboard"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source excerpt that shows it only with split on; the exact look is inferred.",
+  "onOff": {
+   "on": "The gap between the halves is see-through.",
+   "off": "The gap is drawn like the rest of the keyboard."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "See-through gap"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "54db80da8a75",
+  "reasons": []
+ },
+ "setting:split_keyboard": {
+  "id": "setting:split_keyboard",
+  "title": "Split keyboard",
+  "kind": "setting",
+  "summary": "Divides every row down the middle with a gap between the halves, so your thumbs travel less on a wide screen. It is most useful on tablets, foldables and phones turned to landscape.",
+  "tryIt": "Turn your phone to landscape, turn this on, and type with a thumb on each half. You can also stretch two fingers apart on the keys to split it and pinch them together to merge it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean split_keyboard, off by default. Split is global rather than tied to a screen shape. A Setting switch custom button can also turn it on and off. On a honeycomb layout each row is cut on one of its own cell edges so each half stays a honeycomb.",
+  "depends": [],
+  "affects": [
+   "setting:split_gap_percent",
+   "setting:split_spacebar",
+   "setting:split_left_width",
+   "setting:split_right_width"
+  ],
+  "confirmed": true,
+  "basis": "Manual section Layout & size / One-handed, split and floating / Split keyboard (typing/size-position#splitting-the-keyboard-in-half).",
+  "onOff": {
+   "on": "Every row is split into two halves with a gap between them, and Split gap and Split the spacebar appear.",
+   "off": "The default. The keyboard is one block."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Split keyboard"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "splitting-the-keyboard-in-half"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e917e6399e75",
+  "reasons": []
+ },
+ "setting:split_left_width": {
+  "id": "setting:split_left_width",
+  "title": "Left half width",
+  "kind": "setting",
+  "summary": "Narrows the left half of the split keyboard on its own. A narrower half stays at its own edge with narrower keys, and the gap takes the room it gives up, so the right half does not move.",
+  "tryIt": "With Split keyboard on, lower this to 70% if your left thumb reaches less far, and type a few words with that thumb.",
+  "values": [
+   {
+    "value": "40%",
+    "meaning": "The narrowest left half."
+   },
+   {
+    "value": "100%",
+    "meaning": "The default: the left half matches the right."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int split_left_width, clamped to 40 to 100 when read and written. The slider shows at the Advanced depth only while Split keyboard is on.",
+  "depends": [
+   "setting:split_keyboard"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, and the Split keyboard manual section describing Left half width and Right half width.",
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Left half width"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "8daf59938dd3",
+  "reasons": [
+   "The summary says a narrower half stays at its own edge with narrower keys and the gap takes the room it gives up, so the right half does not move. This item has no manual section, and its source excerpt and the system text do not support any of that.",
+   "The 100% value says the left half then matches the right. The facts give only the default of 100, not what it means.",
+   "confirmed is true and the basis cites the Split keyboard manual section, but this item lists no manual section (none found)."
+  ]
+ },
+ "setting:split_only_large_screens": {
+  "id": "setting:split_only_large_screens",
+  "title": "Split only on wide screens",
+  "kind": "setting",
+  "summary": "Keeps the split for wide screens, so the keyboard stays whole elsewhere. With it on, the floating keyboard never splits.",
+  "tryIt": "With Split keyboard on, turn this on and compare the keyboard upright on a phone with the keyboard in landscape or on an unfolded screen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean split_only_large_screens and read as splitOnlyOnLargeScreens, falling back to the shipped default. The row shows at the Advanced depth only while Split keyboard is on. A screen shape's own split toggle wins over it.",
+  "depends": [
+   "setting:split_keyboard"
+  ],
+  "affects": [
+   "setting:floating_keyboard"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source excerpt and the floating and per-screen dependencies; what counts as a wide screen is not stated.",
+  "onOff": {
+   "on": "The keyboard splits only on wide screens, and the floating panel never splits.",
+   "off": "The keyboard splits wherever Split keyboard is on."
+  },
+  "path": [
+   "Split only on wide screens"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "31549aa7eb8e",
+  "reasons": []
+ },
+ "setting:split_right_width": {
+  "id": "setting:split_right_width",
+  "title": "Right half width",
+  "kind": "setting",
+  "summary": "Narrows the right half of the split keyboard on its own. A narrower half stays at its own edge with narrower keys, and the gap takes the room it gives up, so the left half does not move.",
+  "tryIt": "With Split keyboard on, lower this to 70% if your right thumb reaches less far, and type a few words with that thumb.",
+  "values": [
+   {
+    "value": "40%",
+    "meaning": "The narrowest right half."
+   },
+   {
+    "value": "100%",
+    "meaning": "The default: the right half matches the left."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int split_right_width, clamped to 40 to 100 when read and written. The slider shows at the Advanced depth only while Split keyboard is on.",
+  "depends": [
+   "setting:split_keyboard"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, and the Split keyboard manual section describing Left half width and Right half width.",
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Right half width"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "6b495305d70f",
+  "reasons": [
+   "The summary says a narrower half stays at its own edge with narrower keys and the gap takes the room it gives up, so the left half does not move. This item has no manual section, and its source excerpt and the system text do not support any of that.",
+   "The 100% value says the right half then matches the left. The facts give only the default of 100, not what it means.",
+   "confirmed is true and the basis cites the Split keyboard manual section, but this item lists no manual section (none found)."
+  ]
+ },
+ "setting:split_spacebar": {
+  "id": "setting:split_spacebar",
+  "title": "Split the spacebar",
+  "kind": "setting",
+  "summary": "Decides whether the spacebar splits with the rest of the keyboard. Turn it off to keep one spacebar across the gap, so both thumbs land on it where they meet.",
+  "tryIt": "With Split keyboard on, turn this off and tap space with either thumb in the middle of the board.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean split_spacebar and read as splitSpacebar, falling back to the shipped default. The row shows at the Advanced depth only while Split keyboard is on.",
+  "depends": [
+   "setting:split_keyboard"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The Split keyboard manual section (typing/size-position#splitting-the-keyboard-in-half) and the source excerpt.",
+  "onOff": {
+   "on": "The default. The spacebar splits between the two halves like everything else.",
+   "off": "The spacebar stays one key running across the gap, while the rest of the bottom row stays in its halves."
+  },
+  "path": [
+   "Layout & size",
+   "One-handed, split and floating",
+   "Split the spacebar"
+  ],
+  "route": "layout/onehanded",
+  "since": "0.5.13",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "26faa0dbf0d5",
+  "reasons": [
+   "onOff.on says on is the default. The facts give no default value for split_spacebar.",
+   "The claims that the spacebar stays one key across the gap so both thumbs land on it where they meet, and that the rest of the bottom row stays in its halves, are not in this item's facts, which list no manual section.",
+   "confirmed is true and the basis cites the Split keyboard manual section, but this item lists no manual section (none found)."
+  ]
+ },
+ "setting:strip_chips_at_end": {
+  "id": "setting:strip_chips_at_end",
+  "title": "Chips on the far side",
+  "kind": "setting",
+  "summary": "Moves the chips on the suggestion strip to its far end, away from the word suggestions.",
+  "tryIt": "Copy some text so a paste chip appears, then turn this on and see which end of the strip the chip sits at.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean strip_chips_at_end and read into the suggestion strip settings as chipsAtEnd, falling back to the shipped default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source excerpt, which place it with the suggestion strip settings without describing which chips move.",
+  "onOff": {
+   "on": "Chips sit at the far end of the suggestion strip.",
+   "off": "Chips sit in their usual place on the strip."
+  },
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Chips on the far side"
+  ],
+  "route": "typing/corrections",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "13355d9b689e",
+  "reasons": []
+ },
+ "setting:strip_splits": {
+  "id": "setting:strip_splits",
+  "title": "Offer two-word splits",
+  "kind": "setting",
+  "summary": "When what you typed looks like two words run together, the suggestion strip offers them split by a space.",
+  "tryIt": "Turn it on and type two common words without the space between them, then look at the suggestion strip.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean strip_splits. When it has never been set, the value of autocorrect_splits is read in its place, then the shipped default. The row sits at the Advanced depth of the Typing settings.",
+  "depends": [
+   "setting:autocorrect_splits"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source excerpt, including its note on adding missing spaces; the exact matching is not described.",
+  "onOff": {
+   "on": "The strip can offer a two-word split of what you typed.",
+   "off": "The strip does not offer two-word splits."
+  },
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Offer two-word splits"
+  ],
+  "route": "typing/corrections",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d1fca2244384",
+  "reasons": []
+ },
+ "setting:subtype_app_name_first": {
+  "id": "setting:subtype_app_name_first",
+  "title": "Show app name first",
+  "kind": "setting",
+  "summary": "Changes how WM Keyboard's languages are named in Android's own keyboard switcher, putting the app's name before the language.",
+  "tryIt": "Turn on List languages in the Android switcher, turn this on, then open Android's keyboard switcher and read the entries.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean subtype_app_name_first and read as subtypeAppNameFirst, falling back to the shipped default. The row shows only while List languages in the Android switcher (os_language_switcher) is on.",
+  "depends": [
+   "setting:os_language_switcher"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source excerpt and the dependency on List languages in the Android switcher; the naming format is inferred.",
+  "onOff": {
+   "on": "Each entry in Android's switcher starts with the app's name.",
+   "off": "Each entry starts with the language."
+  },
+  "path": [
+   "Languages & layouts",
+   "Show app name first"
+  ],
+  "route": "languages",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "819f27bdac6b",
+  "reasons": []
+ },
+ "setting:swap_comma_globe": {
+  "id": "setting:swap_comma_globe",
+  "title": "Swap the comma and 🌐 keys",
+  "kind": "setting",
+  "summary": "Trades the places of the comma key and the 🌐 language key in the bottom row of the letters. It is offered only while the 🌐 key is shown.",
+  "tryIt": "Turn it on, open a text field and compare where the comma and 🌐 keys sit in the bottom row with where they were before.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean swap_comma_globe; a missing value falls back to the app default. The row sits at the Advanced depth and shows only while the 🌐 key is shown. If you change a key this setting moved, that layer is switched to keep its bottom row as it is, and this setting leaves it alone after that.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the source that shows the row only while the 🌐 key is shown, and the bottom row dependency note; no manual section describes it.",
+  "onOff": {
+   "on": "The comma and 🌐 keys swap places in the bottom row.",
+   "off": "The comma and 🌐 keys stay where the layout puts them."
+  },
+  "path": [
+   "Layout & size",
+   "Bottom row keys",
+   "Swap the comma and 🌐 keys"
+  ],
+  "route": "layout/bottomrow",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2bcb95536f24",
+  "reasons": []
+ },
+ "setting:switcher_extra_stop": {
+  "id": "setting:switcher_extra_stop",
+  "title": "Extra stop in the switcher",
+  "kind": "setting",
+  "summary": "Adds one more stop to the spacebar's language switcher: a way out to where the switcher's stops are changed, or to the other keyboards on the phone.",
+  "tryIt": "Pick the keyboards choice, then step through the spacebar's switcher until you reach the extra stop.",
+  "values": [],
+  "options": [
+   {
+    "name": "None",
+    "meaning": "No extra stop in the switcher."
+   },
+   {
+    "name": "Language settings",
+    "meaning": "An extra stop that takes you to where the switcher's stops are changed."
+   },
+   {
+    "name": "Keyboards",
+    "meaning": "An extra stop that takes you to the other keyboards on the phone."
+   }
+  ],
+  "technical": "Stored as the string switcher_extra_stop holding the choice name (NONE, LANGUAGE_SETTINGS or KEYBOARDS); an unknown or missing value falls back to the app default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the option names and a source comment about a way out of the spacebar's switcher; the option labels and the default are not given, and the option list in the excerpt is cut short.",
+  "path": [
+   "Languages & layouts",
+   "Extra stop in the switcher"
+  ],
+  "route": "languages",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3aed3aed3f96",
+  "reasons": []
+ },
+ "setting:symbol_row_enabled": {
+  "id": "setting:symbol_row_enabled",
+  "title": "Symbol row",
+  "kind": "setting",
+  "summary": "Shows the symbol row, a strip of one-tap characters above the keys. It shows one symbol set at a time, and a chip at its left edge switches between the sets you have enabled.",
+  "tryIt": "Turn it on under Rows & bars, open a text field and tap a character in the new strip above the keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbol_row_enabled, off by default. The sets the chip offers are stored in symbol_row_sets as tab-separated ids, and the set in view in symbol_row_active_set. A keyboard mode can turn the row on or off and pick its sets, but cannot change Row order.",
+  "depends": [],
+  "affects": [
+   "setting:symbol_row_height",
+   "setting:symbol_row_lines"
+  ],
+  "confirmed": true,
+  "basis": "The Symbol row section of the Rows reference in the manual.",
+  "onOff": {
+   "on": "The symbol row sits above the keys, one set at a time. It takes itself off screen while the Symbols panel is open or a full-bleed panel has claimed the strip above the keys.",
+   "off": "No symbol row. This is the default."
+  },
+  "path": [
+   "Rows & bars",
+   "Symbol row"
+  ],
+  "route": "rows",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/settings/rows",
+    "anchor": "symbol-row"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3ee2d0623f14",
+  "reasons": []
+ },
+ "setting:symbol_row_height": {
+  "id": "setting:symbol_row_height",
+  "title": "Symbol row height",
+  "kind": "setting",
+  "summary": "Sets how tall the symbol row is. Shorten it to give the keys below more room, or raise it to match the number row.",
+  "tryIt": "With the symbol row on, drag the slider down to 28 dp and watch the strip above the keys shrink.",
+  "values": [
+   {
+    "value": "28 dp",
+    "meaning": "The shortest row."
+   },
+   {
+    "value": "40 dp",
+    "meaning": "The default."
+   },
+   {
+    "value": "64 dp",
+    "meaning": "The tallest row."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int symbol_row_height in dp, in steps of 1, clamped to 28 to 64 when saved; a missing value falls back to 40.",
+  "depends": [
+   "setting:symbol_row_enabled"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, with the Symbol row manual section.",
+  "path": [
+   "Rows & bars",
+   "Symbol row",
+   "Symbol row height"
+  ],
+  "route": "rows/symbol",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f0279c89fc26",
+  "reasons": [
+   "Summary says shortening gives the keys below more room and raising it can match the number row; this item has no manual section and the source does not say this.",
+   "depends lists setting:symbol_row_enabled, but nothing in this item's facts names that setting or shows the slider depends on it.",
+   "basis cites the Symbol row manual section, but this item's facts list no manual section, so confirmed true is not supported."
+  ]
+ },
+ "setting:symbol_row_lines": {
+  "id": "setting:symbol_row_lines",
+  "title": "Lines of symbols",
+  "kind": "setting",
+  "summary": "Stacks the symbol row up to four lines tall. Each line is a full symbol row high and shows the next entries of the set, so more of it is on screen without scrolling.",
+  "tryIt": "With the symbol row on, step this up to 2 and see a second line of the same set appear.",
+  "values": [
+   {
+    "value": "1",
+    "meaning": "A single line that scrolls one way."
+   },
+   {
+    "value": "2 to 4",
+    "meaning": "Lines stacked one above the other; Scrolling appears once there is more than one."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int symbol_row_lines and clamped to the allowed range both when saved and when read, because a value outside it is a row the screen cannot draw.",
+  "depends": [
+   "setting:symbol_row_enabled"
+  ],
+  "affects": [
+   "setting:symbol_row_scroll"
+  ],
+  "confirmed": true,
+  "basis": "The Symbol row manual section, which describes stacking the row up to four lines.",
+  "path": [
+   "Rows & bars",
+   "Symbol row",
+   "Lines of symbols"
+  ],
+  "route": "rows/symbol",
+  "since": "0.5.4",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "9f13c62e5774",
+  "reasons": [
+   "Summary and values give a limit of four lines (values 1 and 2 to 4), but no range, maximum or default is given in this item's facts.",
+   "Summary says each line is a full symbol row high and shows the next entries of the set; this is not in this item's facts.",
+   "Value 1 meaning 'a single line that scrolls one way' is not supported by this item's facts.",
+   "depends lists setting:symbol_row_enabled, which is not named in this item's facts.",
+   "basis cites the Symbol row manual section, but this item has no manual section, so confirmed true is not supported."
+  ]
+ },
+ "setting:symbol_row_scroll": {
+  "id": "setting:symbol_row_scroll",
+  "title": "Scrolling",
+  "kind": "setting",
+  "summary": "Decides how a stacked symbol row scrolls: all lines together as one grid, or each line on its own.",
+  "tryIt": "Set Lines of symbols to 2, pick Each line alone, then scroll the top line and see the other line stay put.",
+  "values": [],
+  "options": [
+   {
+    "name": "Together",
+    "meaning": "Every line moves as one grid."
+   },
+   {
+    "name": "Each line alone",
+    "meaning": "Each line scrolls on its own, so one line can sit at its start while another sits at its end."
+   }
+  ],
+  "technical": "Stored as the string symbol_row_scroll, TOGETHER or SEPARATE; an unknown or missing value falls back to the app default. Shown at the Advanced depth and only while the row has more than one line.",
+  "depends": [
+   "setting:symbol_row_lines"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The Symbol row manual section, with the source that shows the choice only for a stacked row.",
+  "path": [
+   "Rows & bars",
+   "Symbol row",
+   "Scrolling"
+  ],
+  "route": "rows/symbol",
+  "since": "0.5.4",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f21f2349b632",
+  "reasons": [
+   "Option label 'Each line alone' is not in this item's facts; the source only gives SEPARATE with an unshown string resource.",
+   "The meaning 'one line can sit at its start while another sits at its end' is not in this item's facts.",
+   "basis cites the Symbol row manual section, but this item has no manual section, so confirmed true is not supported."
+  ]
+ },
+ "setting:symbols_longpress_numpad": {
+  "id": "setting:symbols_longpress_numpad",
+  "title": "Press and hold ?123 for the number pad",
+  "kind": "setting",
+  "summary": "Lets a press and hold on ?123 open the number pad. Only the hold changes; a tap on ?123 still steps through the symbol pages.",
+  "tryIt": "Turn it on, then hold ?123 on the letters and see the number pad open. Tap it instead and you get the symbol page as usual.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbols_longpress_numpad; a missing value falls back to the app default. Found under Key press / Press and hold shortcuts.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note for this setting, which says only the long press changes and a tap always cycles the layers, with its manual path under Key press.",
+  "onOff": {
+   "on": "Holding ?123 opens the number pad.",
+   "off": "Holding ?123 does not open the number pad."
+  },
+  "path": [
+   "Key press",
+   "Press and hold shortcuts",
+   "Press and hold ?123 for the number pad"
+  ],
+  "route": "keypress/shortcuts",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/modes",
+    "anchor": "switching-between-letters-and-symbols"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5b1cc28fa523",
+  "reasons": []
+ },
+ "setting:symbols_numpad_key": {
+  "id": "setting:symbols_numpad_key",
+  "title": "1234 key on the symbol pages",
+  "kind": "setting",
+  "summary": "Adds a 1234 key, like the one Gboard has, to the symbol pages.",
+  "tryIt": "Turn it on, tap ?123 and look for the 1234 key on the symbol page.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbols_numpad_key; a missing value falls back to the app default. Shown at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and a source comment naming Gboard's 1234 key on the symbol pages; what the key opens and the default are not stated.",
+  "onOff": {
+   "on": "The symbol pages carry a 1234 key.",
+   "off": "No 1234 key on the symbol pages."
+  },
+  "path": [
+   "Layout & size",
+   "Bottom row keys",
+   "1234 key on the symbol pages"
+  ],
+  "route": "layout/bottomrow",
+  "since": "0.5.14",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "fe9ff782b9e8",
+  "reasons": []
+ },
+ "setting:symbols_page": {
+  "id": "setting:symbols_page",
+  "title": "Symbols page",
+  "kind": "setting",
+  "summary": "Picks what the shipped symbols page shows: the standard symbols or a number pad. A layout with its own symbols page keeps it whatever you pick here.",
+  "tryIt": "Pick Number pad, then tap ?123 on a layout that uses the shipped page and compare it with Standard.",
+  "values": [],
+  "options": [
+   {
+    "name": "Standard",
+    "meaning": "The usual symbols page."
+   },
+   {
+    "name": "Number pad",
+    "meaning": "A number pad in place of the standard symbols page."
+   }
+  ],
+  "technical": "Stored as the string symbols_page, STANDARD or NUMBER_PAD; an unknown or missing value falls back to the app default. Applies only to layouts that borrow the shipped symbols page.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the option names and a source comment saying a layout's own symbols page wins; the labels and the default are not given.",
+  "path": [
+   "Layout & size",
+   "Symbols layer",
+   "Symbols page"
+  ],
+  "route": "layout/symbols",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "71189d4d477a",
+  "reasons": []
+ },
+ "setting:symbols_return_chars": {
+  "id": "setting:symbols_return_chars",
+  "title": "Characters that go back",
+  "kind": "setting",
+  "summary": "Lists the characters that send you back to the letters when you type one on ?123. Digits are left off the starting list on purpose, so typing a number keeps you on the symbols.",
+  "tryIt": "With Go back to the letters on, add a character you often type on its own, then type it from ?123 and see the letter keys come back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string symbols_return_chars. Spaces and repeats are dropped when it is saved, so \"! ? .\" and \"!?.\" store the same thing, and an empty field removes the value so the built-in list applies. Only single-character keys count, and both symbol pages behave the same. Shown only while Go back to the letters is on.",
+  "depends": [
+   "setting:symbols_return_to_letters"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Coming back automatically, with the source that cleans the saved value.",
+  "path": [
+   "Layout & size",
+   "Symbols layer",
+   "Characters that go back"
+  ],
+  "route": "layout/symbols",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "763f856e30ee",
+  "reasons": [
+   "Summary says digits are left off the starting list on purpose so typing a number keeps you on the symbols; not in this item's facts.",
+   "Technical says only single-character keys count and both symbol pages behave the same; not in this item's facts.",
+   "Technical says the row is shown only while Go back to the letters is on; this item's facts do not show that visibility rule.",
+   "basis cites the manual section Coming back automatically, but this item has no manual section, so confirmed true is not supported."
+  ]
+ },
+ "setting:symbols_return_on_send": {
+  "id": "setting:symbols_return_on_send",
+  "title": "Go back after sending",
+  "kind": "setting",
+  "summary": "Brings you back to the letters when Enter sends a message or runs a search from ?123, so the next message starts on the letters.",
+  "tryIt": "In a chat app, tap ?123, type a symbol and send; the keyboard should be on the letters for the next message.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbols_return_on_send, on by default since 0.6.8. Shown at the Advanced depth in the Symbols layer group of Layout & size.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Coming back automatically.",
+  "onOff": {
+   "on": "After Enter sends or searches from ?123, the keyboard returns to the letters. On by default since 0.6.8.",
+   "off": "The keyboard stays on ?123 after sending."
+  },
+  "path": [
+   "Layout & size",
+   "Symbols layer",
+   "Go back after sending"
+  ],
+  "route": "layout/symbols",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "8fed31c6185a",
+  "reasons": [
+   "Says it also applies when Enter runs a search; the facts only mention a message sent from ?123.",
+   "Says it is on by default since 0.6.8; neither the default nor a version is given in this item's facts.",
+   "Places it in the Symbols layer group of Layout & size; that path is not in this item's facts.",
+   "basis cites the manual section Coming back automatically, but this item has no manual section, so confirmed true is not supported."
+  ]
+ },
+ "setting:symbols_return_on_space": {
+  "id": "setting:symbols_return_on_space",
+  "title": "Go back after a space",
+  "kind": "setting",
+  "summary": "Returns you to the letters when you press space on ?123, so typing \"5\" then space leaves you ready to type \"pm\".",
+  "tryIt": "Turn it on, tap ?123, type 5 and press space, and see the letter keys come back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbols_return_on_space, off by default. It works with or without the character list in Characters that go back.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Coming back automatically.",
+  "onOff": {
+   "on": "A space typed on ?123 sends you back to the letters.",
+   "off": "You stay on ?123 after a space, so a phone number typed with spaces stays on the symbols. This is the default."
+  },
+  "path": [
+   "Layout & size",
+   "Symbols layer",
+   "Go back after a space"
+  ],
+  "route": "layout/symbols",
+  "since": "0.5.13",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "a36c7c590b7f",
+  "reasons": [
+   "The example of typing 5 then space to type pm is not in this item's facts.",
+   "Says it is off by default and gives a phone-number reason; the default is not given in this item's facts.",
+   "Technical says it works with or without the character list; not in this item's facts.",
+   "basis cites the manual section Coming back automatically, but this item has no manual section, so confirmed true is not supported."
+  ]
+ },
+ "setting:symbols_return_to_letters": {
+  "id": "setting:symbols_return_to_letters",
+  "title": "Go back to the letters",
+  "kind": "setting",
+  "summary": "Returns you to the letter keys as soon as you type one of a set of characters on ?123, such as a full stop or a question mark, so you don't switch back yourself each time.",
+  "tryIt": "Turn it on, tap ?123, type one of the characters listed in Characters that go back and see the letters come back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbols_return_to_letters, off by default, under Layout & size / Symbols layer. Only single-character keys count. Characters that go back, just below, shows while it is on. The emoji panel has a matching setting, Return to the keyboard after you insert.",
+  "depends": [],
+  "affects": [
+   "setting:symbols_return_chars"
+  ],
+  "confirmed": true,
+  "basis": "The manual section Coming back automatically.",
+  "onOff": {
+   "on": "Typing a listed character on either symbol page takes you back to the letters.",
+   "off": "You stay on ?123 until you switch back yourself. This is the default."
+  },
+  "path": [
+   "Layout & size",
+   "Symbols layer",
+   "Go back to the letters"
+  ],
+  "route": "layout/symbols",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/modes",
+    "anchor": "coming-back-automatically"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0cdb32561caa",
+  "reasons": []
+ },
+ "setting:symbols_text_edit_key": {
+  "id": "setting:symbols_text_edit_key",
+  "title": "Text editing key on the symbol pages",
+  "kind": "setting",
+  "summary": "Adds a key to the symbol pages that opens the Text editing panel, a d-pad for moving the cursor and selecting text.",
+  "tryIt": "Turn it on, tap ?123 and press the new key to open Text editing, then use the arrows to move the cursor.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean symbols_text_edit_key, under Layout & size / Bottom row keys at the Advanced depth. Text editing can also be opened from the toolbar, the toolbox, a spacebar swipe set to it, or the hardware leader key.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Moving and selecting text.",
+  "onOff": {
+   "on": "The symbol pages carry a key that opens Text editing.",
+   "off": "No such key. This shortcut stays off until you set it."
+  },
+  "path": [
+   "Layout & size",
+   "Bottom row keys",
+   "Text editing key on the symbol pages"
+  ],
+  "route": "layout/bottomrow",
+  "since": "0.6.7",
+  "manual": [
+   {
+    "page": "tools/text-editing",
+    "anchor": "moving-and-selecting-text"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6793a0e82ca9",
+  "reasons": []
+ },
+ "setting:toolbar_height": {
+  "id": "setting:toolbar_height",
+  "title": "Toolbar height",
+  "kind": "setting",
+  "summary": "Sets the height of the row above the keys, which the toolbar and the suggestion strip share.",
+  "tryIt": "Drag the slider up to 80 dp and see the toolbar grow, or use Resize by dragging and drag the Toolbar chip.",
+  "values": [
+   {
+    "value": "24 dp",
+    "meaning": "The shortest row."
+   },
+   {
+    "value": "44 dp",
+    "meaning": "The default."
+   },
+   {
+    "value": "80 dp",
+    "meaning": "The tallest row."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int toolbar_height in dp, in steps of 1, clamped to 24 to 80 when saved; a missing value falls back to 44. A screen shape with its own sizing stores its own value under a separate key, and clearing that shape's overrides removes it. A phone turned sideways uses 70% of the value unless landscape has its own.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Sizing the keys, with the stated range and default.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Toolbar height"
+  ],
+  "route": "layout/size",
+  "since": "0.6.5",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "sizing-the-keys"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "80cd3c006e03",
+  "reasons": []
+ },
+ "setting:top_row_holds": {
+  "id": "setting:top_row_holds",
+  "title": "Top row press and hold",
+  "kind": "setting",
+  "summary": "Decides what the top letter row (Q to P) offers on press and hold, separately from whether the number row is shown.",
+  "tryIt": "Turn the number row off, set this to Auto, and hold Q to see whether a digit is offered.",
+  "values": [],
+  "options": [
+   {
+    "name": "Auto",
+    "meaning": "The top row's digit holds are kept while the number row is off and dropped while it is on."
+   },
+   {
+    "name": "Digits",
+    "meaning": "The top row keeps digits on its holds."
+   },
+   {
+    "name": "Symbols",
+    "meaning": "The top row offers symbols on its holds."
+   },
+   {
+    "name": "None",
+    "meaning": "The top row offers neither digits nor symbols on its holds."
+   }
+  ],
+  "technical": "Stored as the string top_row_holds, AUTO, DIGITS, SYMBOLS or NONE; an unknown or missing value falls back to the app default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Auto rests on the Number row dependency note; the other options are read from their names and a source comment about the digits on Q to P, and the default is not given.",
+  "path": [
+   "Key press",
+   "Press and hold shortcuts",
+   "Top row press and hold"
+  ],
+  "route": "keypress/shortcuts",
+  "since": "0.6.1",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "47989a0616c6",
+  "reasons": []
+ }
+}
