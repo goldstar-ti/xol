@@ -1,0 +1,4749 @@
+{
+ "guide": [
+  "A language in the catalogue is a full input mode. Each one you add under Languages & layouts brings its own layouts, dictionary and settings screen. A layout is the key grid, and it belongs to one language, because the language picks the dictionary, autocorrect and script rules. A fresh install turns on one layout per language in the phone's language list, up to four and always including English. Not every entry is a spoken language: Fancy Text, music notation, braille, Morse and IPA sit in the same list, and romanised entries such as Banglish and Hinglish are separate languages that stay in Latin letters.\n\nLayouts type in several ways. Direct layouts type the letter on the key. Phonetic layouts (Avro, Hindi phonetic) take Latin letters and write native script in layers: a known-spellings list, then a dictionary match by sound, then the rules alone. These run whether or not Autocorrect is on and have their own switches. Compositional layouts (Khipro) give every key sequence one meaning and never guess. Ambiguous layouts (T9, Compact QWERTY, One-row QWERTY, 14-key Pinyin) put several letters on a key and let the word list decide, so they need that list on the device; hold a key to spell one letter exactly. Conversion methods (Chinese, Cantonese, Japanese) hold a reading and replace the suggestion strip with a candidate bar, which stays up even where suggestions are off. Korean composes syllables directly instead. Chinese, Japanese and Zhuyin can swap the built-in engine for RIME, Mozc or Chewing, which take over only once their library and data have arrived; until then typing stays on the built-in engine.\n\nMost language data is downloaded. Only English and Bangla bundle a dictionary and emoji keywords. Each language's Dictionaries section holds a word list (picked by source and size), emoji keywords and word pairs. Emoji keywords, word pairs and small word lists arrive by themselves while Download data automatically is on. Conversion dictionaries, engines and models wait until you ask. Data saver's Downloads row stands only in front of Download all and the large models. Everything can also be imported from a language pack file.\n\nMany rows appear only when something else is on. Autocorrect this language, Space after a suggestion and Smart punctuation key are hidden while their main switch in Typing is off. Also suggest from needs a second language, Clusters needs a conjunct script, and Numerals needs a language with digits of its own.\n\nEvery layout, shipped or your own, opens in the layout editor: up to nine layers plus a tab per panel, with untouched layers inheriting the built-in grid. Editing a shipped layout stores an override, which Reset drops. Secondary layouts are grids that are not languages and open from a key or the Secondary layout tool. A reporting check refuses to turn on a layout with blocking problems, and a separate repair pass fixes imports and keeps delete, space and enter on Letters. Keyman layouts are converted grids: mnemonic ones type their key caps until you download their typing rules.",
+  "This area is the reference end of the manual. It has four parts: addons, plugins, developer notes and a media kit. The manual text calls the app WM Keyboard throughout.\n\nAddons are how the keyboard grows past what ships with it. An addon repository is an https address that points at a small JSON index (the manifest) of files in the same formats the app itself exports. You add a repository on the Add-ons screen (Advanced / Add-ons), browse its catalogue and install one addon at a time. Three repositories are pre-added: a sample, one of typing sounds and the community one. There are fourteen addon types. Installing and applying are separate steps. Installing only puts the file on the device; types with one obvious slot (theme, layout, icon pack, emoji font, key sound, sound pack, plugin) then ask once whether to switch to it, and the rest are live as soon as they land. Updating is installing again, and an addon that was in use is re-applied without asking. Update status is only worked out when you look: there is no background check. Removing a repository never uninstalls anything. A link or deep link can open a dialog and fill in an address, but nothing is fetched, added or installed without a press. Share with everyone sends your own theme, layout or pack to the community repository as a GitHub issue filed under your own account.\n\nEvery addon type is plain data except plugins. A plugin is a small Python program that draws a tool panel. It must carry a checksum, lands switched off, and cannot be installed at all unless Allow plugins (Tools / Plugins) is on. Plugins run in a sandbox with step and time budgets, and two strikes switch a plugin off. A plugin never sees keystrokes. Ordinary permissions work once the plugin is installed. Risky ones (internet, AI, reading the field, reading the clipboard, location, files, calendar, to-do) stay off until the user turns them on for that plugin, and Allow risky permissions must be on as well. Data saver holds plugin requests. A plugin can also add selection actions, provider rows, file previews and converters. Its code runs only while its panel or floating box is open; a reminder is shown by the app instead. Authors write plugins in the editor on the phone, the web editor, or on a computer with wmpy, its editor extensions, language server and MCP server.\n\nThe developer pages explain how the app is built and why it behaves as it does: the module layout, direct boot (before the first unlock only the bundled dictionaries and a mirror of settings are available), power saving, the dictionary pipeline (.wmdict files, size tiers, custom dictionaries that stack on top), the clipboard history and its handling of sensitive clips, glide decoding, help pictures, performance tools, testing and releasing. The three channels (GitHub, Google Play and F-Droid) are different builds. The F-Droid build leaves out Google's libraries, so some features are missing there.\n\nThe media kit holds logos, colours, screenshots and naming rules for people writing about the app.",
+  "WM Keyboard is one app built from one source tree. This area covers getting it onto a phone, turning it on, finding your way around, and the Accessibility screen.\n\nBuilds. Every build has the same features; what differs is where the larger parts come from. The standard build (GitHub and Google Play) leaves feature libraries out of the APK and downloads each one the first time its feature is used. The offline build has no internet permission, so you import libraries and interface languages from files. The F-Droid build leaves out Google's SDKs and uses open-source engines in their place, so handwriting and text scan read fewer languages, and its feature libraries download only after you agree under Privacy. About / App / Version names the build. GitHub and F-Droid builds share a signing key, so one installs over another and your data stays. The Google Play copy is signed with Play's own key, so moving to or from it means export a backup, uninstall, install, then import.\n\nTurning it on. Installing does not make it your keyboard. Android needs two steps: enable it, then select it. The setup card on the Home screen walks through both and disappears when done. Android's warning about collecting typed text is stock wording for any third-party keyboard. A setup wizard runs on first launch, driven by an onboarding flag and not by whether the keyboard is enabled. Its quiz (how many languages, how much keyboard) writes settings on the spot and decides which later pages appear and how many tools are on. Restoring a backup on the Welcome page skips the rest. About / Run setup again replays it and writes nothing by itself.\n\nLayout. The top bar is either the suggestion strip or the toolbar, never both. The toolbar holds the Toolbox button and your pinned tools; the Toolbox grid holds every enabled tool. Opening a tool swaps the key area for that tool's panel. Long-press means 'there is more here': alternates on a key, the language picker on the globe key, a tool's own settings on a toolbar tool. The settings app is a flat list of screens in six clusters.\n\nPrivacy and learning. Typing, prediction and dictionaries run on the device. Only optional tools reach the network, and only when you open them, apart from opt-in link previews. Learned words live in the app's private storage: Personal dictionary edits single words, and Privacy / Your data / Learned words wipes every learning file. Learn from typing, Incognito mode and Follow private browsing control learning. Nothing carries to a new phone unless you export a backup or turn on Back up with Android.\n\nAccessibility. The screen has four groups (vision, motion, screen reader, touch) plus options for the settings app itself. TalkBack support has four modes: Off, Labels, Explore and Gestures. Gestures needs the pass-through service and behaves like Explore without it. The vision options work over whatever theme is active. Reduce motion stills animation but keeps feedback that tells you something, and Power saving or the device's Remove animations can reduce motion from outside without changing the switch. Touch offers Ignore repeated presses and Press and hold delay.",
+  "This area covers how WM Keyboard looks, and the expressive content it sends: themes, fonts and icons on one side, and emoji, kaomoji, GIFs, stickers and emoji mixes on the other.\n\nThemes. A theme is a full set of colours, gradients, key shapes and corner radii. The gallery (Appearance / Keyboard themes) shows the Default (system) card, then your themes, then 48 built-ins, and tapping a card applies it. Default is generated live from the phone, so it has no pencil and no export, and Mode and Material You colors change only it and the settings app. A built-in is edited as a copy. A theme can carry up to thirteen looks, drawn as one family card with dots when Theme gallery style is Grouped. Each look keeps its own id, so Auto theme, pins and per-mode themes can name a single look. Auto theme swaps a light and a dark half by system setting, clock or sunrise, and either half can be a random set. Match the app colors and Rotating background are laid over a theme as it is drawn and are never written into it.\n\nThe theme editor saves each change at once, with undo. Most rows have an Auto value worked out from a few base colours. Two opt-in groups, Corner radii for this theme and Layout for this theme, seed overrides from the global sliders. The layers have a fixed order: a single-key style beats the theme, the rule sheet beats the rows above it, your own pick in Keyboard fonts beats a theme's font, and an icon you picked beats a pack, which beats a theme's glyphs unless the theme sets an Icon set. A background image clears the board and makes solid keys see-through, and Picture on the keys cuts the same picture across the keys instead. Glass blurs the app, the image or the wallpaper behind the surfaces you choose, with fallbacks where the phone cannot blur. Moving effects stop under reduce motion and power saving, and High contrast keys strips images, glass and decoration. A theme exports as one self-contained file. Importing a single theme file switches to it, while batches, repository installs and conversions from other keyboards do not.\n\nEmoji. The Emoji settings pick the emoji font, keyword packs, suggestions, the emoji row and the panel's tabs and history. The font only changes what you see, because sent text is plain Unicode. Default skin tone and Default gender apply until Override with last used keeps your own pick for an emoji. The emoji, GIF and sticker panels share one Panel height and one switch. Kaomoji are a separate plain-text library with their own tags, favourites and recents.\n\nGIFs, stickers, dynamic stickers and emoji mixes are one bundle on Extensions. The GIF and sticker tools share provider keys, Open on, Remember the last search, Recent searches, Full-screen picker and Results for each search, but each has its own Send as setting. Online results need a provider, while My stickers and offline GIF packs need no key. What goes out depends on what the field accepts, with the clipboard as the last fallback. Your own stickers, dynamic stickers and emoji mixes can be offered as you type and share one wait time. Data saver, incognito, password fields and the first unlock after a restart limit what is fetched, kept or shown.",
+  "Tools are the panels that open from the toolbar or the toolbox in place of the keys. Most share one frame: an Enabled (or Turn on) switch, an Icon colour override that shows only while colourful tool icons are on, and a Keyword shortcut group (Trigger words, Match capitals, Reset to defaults) that offers the tool on the suggestion strip. On a phone only Emoji, Clipboard and Settings start pinned, so most tools are first reached through the toolbox, a trigger word or the hardware leader key. Some tools belong to a bundle on Extensions (App launcher, Calendar and clock, Camera and gallery, Find and replace), and turning the bundle off removes them. Tools that keep files or start apps wait for the first unlock after a restart, and AI and Find & replace refuse password fields.\n\nThe AI group is the largest. AI tools runs one-tap actions on the field's text. AI chat is a conversation with the same models, on the keyboard's panel or full screen in the app. AI reply drafts answers to someone else's message. AI memory keeps short facts for all three. They share one AI providers list (cloud services with your own key, self-hosted servers, or On your device models), and the row picked under In use answers unless the chat, the Settings assistant or Provider for suggestions picks another. A model can call lookups (web search, page reading), the keyboard's own tools and MCP server tools, each set to Run, Ask or Off, with Lookups per answer as the ceiling. An on-device model keeps text on the phone. Any other provider is sent text only when you tap an action, pick a tone or send a message, except AI suggestions and Tidy dictation with AI, which send without a tap once you turn them on. Data saver, incognito, the lock screen and password fields each hold AI back.\n\nThe clipboard is the other big part. Its settings live on the Clipboard screen (Clipboard history, Paste chip and codes, Rules and privacy, and the Panel fold), not on the tool page. Each copy becomes a clip, and pinning a clip exempts it from Clipboard expiry and Maximum entries. Sensitive clips decides what happens to passwords and codes, copy rules tidy a copy before it is kept, and entity detection lifts codes, numbers and links out of clips as chips. Tags, names, extra clipboards, pinned folders, the shared board and search (plain, pattern, by meaning, and into notes) organise the history.\n\nThe rest are self-contained panels: App launcher (grid, folders, floating windows and split screen pairs, with Shizuku, root or the split screen helper where a phone needs them), Calendar (Month, Day and Agenda, with optional holidays, On this day, weather and online invitations), Camera (photo, the scanner rail, Search and Translate), Clock (alarms, timers, planner, dates), Custom buttons, the file manager, Find & replace, Gallery and the Asr4All voice engine. Many features differ by build: the Play Store build lacks All files access, the split screen helper and the alarm ring service, and the F-Droid build lacks LiteRT-LM, Gemini Nano and the NPU.",
+  "Typing covers everything a finger, a remote or a physical keyboard does to the keys. It builds up in layers.\n\nOne key. A tap types the key's character. A hold past the long-press delay opens the key's popup of alternates (digits, symbols, accents, editing shortcuts), and the first alternate shows as a corner hint on the key. Shift steps through off, one-shot and Caps Lock, and automatic capitals arm it for you. Backspace and space repeat on a hold, on their own timing. A vibration and a key sound can confirm each press, and each is tuned on its own.\n\nThe field. The keyboard reads the type of every field on focus and adapts with no setting. Email and URL fields change two bottom-row keys. Number, phone, date and time fields get a keypad. A separate secure flag (passwords and PINs) turns off suggestions, learning, voice typing and clipboard recording. Autocorrect and learning run only in plain, non-secure text fields. The Enter key shows the field's own action.\n\nGestures. A drag means something different on each key. Spacebar swipes (two sideways slots and a swipe up) switch language, move the cursor or run an action. Backspace swipes delete words, characters or lines. Drags from Shift, Ctrl or ?123 type one capital, key combination or symbol. Flick keys type a character for each direction. Multi-finger swipes, pinch, shake, one-finger swipes and ?123 chords all run actions from one shared list. Where two gestures could claim the same stroke, fixed rules decide, mostly by hold time, direction and distance.\n\nGlide typing. A swipe across the letters is read as a word from the active word lists, by shape, start and end, and word frequency, then by context. It needs the letters layer, a layout that types letters, a word list that covers the layout and a field that allows it. Many gestures behave differently with glide typing on, and two-thumb typing switches several glide features off. Swipe style learning, marks on a letter, the unclear-glide picker and the check-up refine it.\n\nLayers and modes. ?123 steps through two symbol pages and ABC returns to the letters. The symbol row is a separate strip of one-tap characters. Keyboard modes are profiles (theme, tools, symbol row, layout, typing switches) that turn on by app, field type, hint or other conditions, or by hand. A mode replaces settings only and never changes field detection.\n\nShape and surroundings. Size and position are sliders: portrait is the base and three other screen shapes override it. One-handed, split and floating are separate ways to rearrange the board. A physical keyboard runs through the same typing engine, with a leader key for tools. On a television a remote moves a ring over a ten-column grid and touch-only features are off. Power saving and Adapt to the phone's load are views over your settings: they drop costly features and change nothing stored. Words on the keys writes predicted words above the next key.\n\nMost behaviour is a default plus a named setting, and many settings appear only once a parent setting is on."
+ ],
+ "glossary": [
+  {
+   "term": "Language catalogue",
+   "meaning": "The searchable list of 1,555 entries under Add language, each of which becomes its own input mode with layouts, dictionary and settings once added."
+  },
+  {
+   "term": "Layout",
+   "meaning": "The key grid itself: which key sits where, what it types and what its press and hold alternates are."
+  },
+  {
+   "term": "Layer",
+   "meaning": "One page of a layout, such as Letters, Symbols, Symbols 2, Number, Phone, Date, Time, Date & time or Fn."
+  },
+  {
+   "term": "Authored layer",
+   "meaning": "A layer a layout holds its own copy of, marked with a pencil, as opposed to one inherited from the built-in grid."
+  },
+  {
+   "term": "Secondary layout",
+   "meaning": "A grid of your own that is not a language, opened from a key or the Secondary layout tool and shown over the letters of the layout you are typing with."
+  },
+  {
+   "term": "Panel layout",
+   "meaning": "The grid that draws a panel such as Emoji, Clipboard, Text editing, Trackpad or Numpad, either shared by every layout or owned by one."
+  },
+  {
+   "term": "Panel component",
+   "meaning": "A cell in a panel layout that holds a live part of the panel, such as the emoji grid or a search box, rather than a key."
+  },
+  {
+   "term": "Repair pass",
+   "meaning": "The rewrite that drops unrecognised keys, caps oversized keys or rows and adds missing delete, space and enter keys to Letters on import, on activation and when the grid is drawn."
+  },
+  {
+   "term": "Problems list",
+   "meaning": "The live list of validation findings in the editor, split into blocking findings that stop a layout being turned on and warnings that stop nothing."
+  },
+  {
+   "term": "Honeycomb layout",
+   "meaning": "A layout whose keys are drawn as hexagons in interlocking rows."
+  },
+  {
+   "term": "Typing rules (layout editor)",
+   "meaning": "Rules on a layout that rewrite the end of what you just typed when it matches a pattern, tried in order with the first match winning."
+  },
+  {
+   "term": "Typing rules (Keyman)",
+   "meaning": "The per-keyboard rules downloaded from keyman.com that decide what each keypress types on a converted Keyman layout."
+  },
+  {
+   "term": "Mnemonic keyboard",
+   "meaning": "A Keyman keyboard whose printed key caps differ from what is typed, so it needs its typing rules to produce the right characters."
+  },
+  {
+   "term": "Positional keyboard",
+   "meaning": "A Keyman keyboard where each key types the character printed on it, so it works with nothing extra."
+  },
+  {
+   "term": "Ambiguous layout",
+   "meaning": "A layout such as T9 or Compact QWERTY where a key stands for several letters and the dictionary works out which word you meant."
+  },
+  {
+   "term": "Letters this key stands for",
+   "meaning": "The key setting in the layout editor that puts a set of letters on one key so the decoder treats a press as any of them."
+  },
+  {
+   "term": "One-row QWERTY",
+   "meaning": "A board with the whole alphabet on one row, where each key stands for its own letter and the two beside it."
+  },
+  {
+   "term": "Phonetic layout",
+   "meaning": "A layout such as Avro or Hindi phonetic that takes romanised typing on a QWERTY grid and writes native script as you go."
+  },
+  {
+   "term": "Compositional layout",
+   "meaning": "A layout such as Khipro where every key sequence has exactly one meaning, so nothing is guessed and autocorrect never touches it."
+  },
+  {
+   "term": "Known spellings",
+   "meaning": "A fixed list of romanised spellings checked before the phonetic rules, which always wins over the transliteration and the dictionary."
+  },
+  {
+   "term": "Phonetic fold",
+   "meaning": "The step that reduces what you typed and every dictionary word to a lenient sound key so an unlisted spelling finds the word it sounds like."
+  },
+  {
+   "term": "Phonetic siblings",
+   "meaning": "Dictionary words that share the same lenient sound key, of which the most frequent leads."
+  },
+  {
+   "term": "Near-tie protection",
+   "meaning": "The rule that a dictionary word only takes the commit from the literal reading when it is at least twice as frequent."
+  },
+  {
+   "term": "Romanized entry",
+   "meaning": "A separate language such as Banglish or Hinglish that types on a plain Latin QWERTY and stays in Latin script with its own word list."
+  },
+  {
+   "term": "Conversion input method",
+   "meaning": "A typing method for Chinese, Cantonese or Japanese that holds a reading in a composing buffer and offers ranked candidates to pick."
+  },
+  {
+   "term": "Reading",
+   "meaning": "The pinyin, zhuyin, Jyutping, code or kana you type before it is converted to characters."
+  },
+  {
+   "term": "Candidate bar",
+   "meaning": "The scrolling row of ranked candidates that replaces the suggestion strip while a conversion reading is being typed."
+  },
+  {
+   "term": "Prefix-commit",
+   "meaning": "Behaviour where picking a candidate uses up only the part of the reading it covers and the rest converts again."
+  },
+  {
+   "term": "Jianpin",
+   "meaning": "A Pinyin matching rule that lets a syllable be typed as its first letter alone."
+  },
+  {
+   "term": "Double Pinyin",
+   "meaning": "A scheme that types every Pinyin syllable as exactly two keys, one for the initial and one for the final."
+  },
+  {
+   "term": "Fuzzy Pinyin",
+   "meaning": "A set of eleven switches that treat commonly confused initials and nasal endings as the same sound when matching."
+  },
+  {
+   "term": "Lazy pronunciation",
+   "meaning": "A Cantonese-only setting that matches the sound mergers common in Hong Kong speech."
+  },
+  {
+   "term": "Conversion dictionary",
+   "meaning": "A downloaded pack such as the Pinyin, Jyutping, Stroke, Cangjie or Japanese table that a conversion layout needs to offer characters."
+  },
+  {
+   "term": "Word pairs",
+   "meaning": "Bigram and trigram data that next-word predictions read to know which word tends to follow which."
+  },
+  {
+   "term": "RIME",
+   "meaning": "An open-source engine that can convert Chinese and Cantonese from RIME schemas instead of the built-in engine."
+  },
+  {
+   "term": "Schema",
+   "meaning": "A RIME file that says which keys spell which readings and which dictionary they look up."
+  },
+  {
+   "term": "Mozc",
+   "meaning": "Google's open-source Japanese engine, which converts whole sentences and can replace the built-in Japanese conversion."
+  },
+  {
+   "term": "Chewing",
+   "meaning": "An open-source Zhuyin engine that converts a whole sentence of bopomofo phrase by phrase with its own Taiwanese dictionary."
+  },
+  {
+   "term": "Word list",
+   "meaning": "A language's built-in or downloaded dictionary, which adds completions and protects its words from autocorrect."
+  },
+  {
+   "term": "AOSP list",
+   "meaning": "One of the two word-list sources offered for 23 languages, a curated list with its own 0 to 255 word ratings."
+  },
+  {
+   "term": "Frequency list",
+   "meaning": "The other word-list source, counted from text in lower case and cut by how often each word occurs."
+  },
+  {
+   "term": "Size tier",
+   "meaning": "The choice of Small, Medium, Large or Everything that decides how many of the most frequent words a word-list download keeps."
+  },
+  {
+   "term": "Emoji keyword pack",
+   "meaning": "A small download that lets emoji search and suggestions answer in a language other than English or Bangla."
+  },
+  {
+   "term": "Custom dictionary",
+   "meaning": "A word list you import yourself, read alongside the built-in or downloaded list."
+  },
+  {
+   "term": "Personal dictionary",
+   "meaning": "The store of words the keyboard has learned from your own typing, separate from downloaded and custom lists."
+  },
+  {
+   "term": "Language pack",
+   "meaning": "One zip holding a language's word list, word pairs, emoji names and any conversion tables, for importing without a connection."
+  },
+  {
+   "term": "ANSI (Bijoy)",
+   "meaning": "A pre-Unicode Bangla encoding that stores each glyph as a Latin character and relies on an ANSI font to draw it."
+  },
+  {
+   "term": "Zawgyi",
+   "meaning": "A Burmese font encoding that uses the same characters as Unicode but stores them in the order they are drawn."
+  },
+  {
+   "term": "Kruti Dev",
+   "meaning": "A pre-Unicode Hindi font encoding that stores each Devanagari glyph as a Latin character."
+  },
+  {
+   "term": "Conjunct-aware backspace",
+   "meaning": "A per-language toggle that makes one backspace remove a whole conjunct cluster from committed text."
+  },
+  {
+   "term": "Also suggest from",
+   "meaning": "A per-language picker that blends words from other enabled languages into the suggestions."
+  },
+  {
+   "term": "Switch order",
+   "meaning": "The setting on the Languages screen that orders every enabled layout in the switching cycle."
+  },
+  {
+   "term": "Fancy Text",
+   "meaning": "A catalogue entry that is not a language but one keyboard of Unicode styles, zalgo levels and fonts you make, applied to plain letters as you type."
+  },
+  {
+   "term": "Zalgo",
+   "meaning": "A Fancy Text style that piles random combining marks on every letter and digit at a level from 1 to 10."
+  },
+  {
+   "term": "Chorded braille",
+   "meaning": "A six-key layout where you press a combination of dot keys together and the cell commits when the last finger lifts."
+  },
+  {
+   "term": "Contracted braille",
+   "meaning": "Braille typed through downloaded liblouis tables, where cells wait until the word is whole before typing."
+  },
+  {
+   "term": "Field adaptation",
+   "meaning": "A key setting that decides whether the key changes in email and web address fields or stays exactly as laid out."
+  },
+  {
+   "term": "Keep this layer open",
+   "meaning": "A per-layer or per-panel switch that stops the keyboard returning to the letters until you press a key or tool that leaves."
+  },
+  {
+   "term": "Multi-tap",
+   "meaning": "A key behaviour where tapping the same key again within the pause swaps what it just typed for the next character in its cycle."
+  },
+  {
+   "term": "Dead key",
+   "meaning": "A key whose output is one combining accent, which types nothing yet and puts its accent on the next letter."
+  },
+  {
+   "term": "Addon",
+   "meaning": "Something installed from a repository that extends the keyboard, in one of fourteen types such as themes, layouts, dictionaries, fonts, sounds and plugins."
+  },
+  {
+   "term": "Addon repository",
+   "meaning": "An https address (a GitHub repo or other host) that points at a small JSON index of addons and where to download them."
+  },
+  {
+   "term": "Manifest",
+   "meaning": "The JSON index at a repository's root that lists every addon with its type, version, file location and optional checksum and licence."
+  },
+  {
+   "term": "Community repository",
+   "meaning": "The pre-added repository on GitHub that holds themes, layouts and packs people made and sent in."
+  },
+  {
+   "term": "Share with everyone",
+   "meaning": "The action that sends your own theme, layout or pack to the community repository by opening a filled-in GitHub issue under your account."
+  },
+  {
+   "term": "Remix",
+   "meaning": "A copy of an installed theme or layout that you changed and sent in, credited to the original's name and author."
+  },
+  {
+   "term": "Checksum",
+   "meaning": "A published hash the app verifies a downloaded file against, optional for every addon type except plugins."
+  },
+  {
+   "term": "Unverified",
+   "meaning": "The state of an addon installed from a manifest that publishes no checksum, which is never allowed for a plugin."
+  },
+  {
+   "term": "Slot",
+   "meaning": "The single place an addon type fills, such as the active theme or icon pack, which is why installing it asks whether to switch to it."
+  },
+  {
+   "term": "Variants",
+   "meaning": "Several builds of one addon, such as Fluent Emoji in 3D, flat and high-contrast, each installed, updated and uninstalled on its own."
+  },
+  {
+   "term": "Deep link",
+   "meaning": "A link from a web page or message that can open a dialog or an addon's page in the app but can never add a repository or install anything on its own."
+  },
+  {
+   "term": "Import from a link",
+   "meaning": "The way to import a theme or other file straight from a web address, which names the host and waits for Download before fetching."
+  },
+  {
+   "term": "GitHub token",
+   "meaning": "An optional personal access token on the Add-ons screen, used only for build artifacts and files in a private repository."
+  },
+  {
+   "term": "Sound pack",
+   "meaning": "A key-press sound with more than one recording in it, which can carry key-down and key-up sounds, roles and per-key sounds."
+  },
+  {
+   "term": "Role",
+   "meaning": "In a sound pack, which kind of key was pressed, so that for example the spacebar can sound different from a letter."
+  },
+  {
+   "term": "Plugin",
+   "meaning": "A small sandboxed Python program that adds a tool panel to the keyboard and is the one addon type that is code rather than data."
+  },
+  {
+   "term": "Sandbox",
+   "meaning": "The restricted interpreter plugins run in, which has no way to read what the user types and limits steps, time and size."
+  },
+  {
+   "term": "Risky permission",
+   "meaning": "A plugin permission, such as the internet, AI or reading the field, that is shown before install and stays off until the user turns it on for that plugin."
+  },
+  {
+   "term": "Strike",
+   "meaning": "A mark a plugin earns when it runs out of steps or time or goes unresponsive, with two strikes switching it off until the user turns it back on."
+  },
+  {
+   "term": "Selection action",
+   "meaning": "A button a plugin adds to the bar over selected text, whose returned text replaces the selection."
+  },
+  {
+   "term": "Provider",
+   "meaning": "A row a plugin adds to one of the keyboard's provider lists, such as web search or translate, which the tool then asks like any other provider."
+  },
+  {
+   "term": "Converter",
+   "meaning": "A plugin provider that appears under Convert in the file manager and saves a new file beside the original."
+  },
+  {
+   "term": "Reminder",
+   "meaning": "A notification a plugin schedules that the app itself shows at the set time without running the plugin's code."
+  },
+  {
+   "term": "Plugin developer mode",
+   "meaning": "A switch under For plugin developers that lets a computer connected over adb install plugins and read what they print."
+  },
+  {
+   "term": "wmpy",
+   "meaning": "The command-line tool for plugin authors that checks, runs, previews, tests, packs and pushes a plugin, and provides the language server and MCP server."
+  },
+  {
+   "term": "Vendoring",
+   "meaning": "Copying a pure-Python package from PyPI into a plugin's folder so the plugin can import it."
+  },
+  {
+   "term": ".wmdict",
+   "meaning": "The app's dictionary file, a memory-mapped, frequency-ranked trie compiled from a plain-text word list."
+  },
+  {
+   "term": "Size tier",
+   "meaning": "The choice of Small, Medium, Large or Everything that sets how many words of a downloadable dictionary are kept."
+  },
+  {
+   "term": "Custom dictionary",
+   "meaning": "A word list the user imports for a language, which stacks on top of bundled and downloaded lists rather than replacing them."
+  },
+  {
+   "term": "Direct boot",
+   "meaning": "The time before the phone's first unlock, when the keyboard runs with only bundled dictionaries and a mirror of settings and learns nothing."
+  },
+  {
+   "term": "Sensitive clip",
+   "meaning": "A copied item flagged as a secret by the copying app, a password field or the keyboard's own check, handled according to the user's setting."
+  },
+  {
+   "term": "Channel",
+   "meaning": "One of the three ways the app is distributed (GitHub, Google Play or F-Droid), each a different build with its own updater."
+  },
+  {
+   "term": "Native gate",
+   "meaning": "A named switch behind which an optional native library is delivered on demand rather than shipped in the base APK."
+  },
+  {
+   "term": "Pre-release",
+   "meaning": "A test version marked as such on GitHub, offered by the in-app updater only to people who turned on Include pre-releases."
+  },
+  {
+   "term": "Standard build",
+   "meaning": "The build from GitHub and Google Play that leaves feature libraries out of the APK and downloads each one the first time its feature is used."
+  },
+  {
+   "term": "Offline build",
+   "meaning": "The GitHub build with no internet permission, where feature libraries and interface languages are imported from files and online-only tools are left out."
+  },
+  {
+   "term": "F-Droid build",
+   "meaning": "The standard build compiled without Google's SDKs (ML Kit, LiteRT and LiteRT-LM), using open-source engines in their place."
+  },
+  {
+   "term": "All languages build",
+   "meaning": "The standard build with all 48 interface languages built in, intended for Android 7 to 10."
+  },
+  {
+   "term": "Lite edition",
+   "meaning": "A smaller edition that existed up to 0.6.2 and was dropped from 0.6.3, when every build gained the same features."
+  },
+  {
+   "term": "Feature library",
+   "meaning": "The code a heavier feature needs, such as the handwriting recogniser or an offline voice engine, which is fetched or imported instead of shipped in the APK."
+  },
+  {
+   "term": "Interface languages",
+   "meaning": "The 48 languages besides English that the app's own text can be shown in, separate from the languages you type."
+  },
+  {
+   "term": "Signing key",
+   "meaning": "The key a build is signed with, which must match for Android to install one build over another."
+  },
+  {
+   "term": "Setup card",
+   "meaning": "The Home screen card with the Turn on keyboard and Switch keyboard buttons that stays until WM Keyboard is both enabled and selected."
+  },
+  {
+   "term": "Setup wizard",
+   "meaning": "The short series of pages shown on first launch that writes each choice straight to settings and can be replayed from About / Run setup again."
+  },
+  {
+   "term": "Quiz",
+   "meaning": "The two optional questions on the wizard's Make it yours page, about how many languages you type and how much keyboard you want, which set defaults and trim the later pages."
+  },
+  {
+   "term": "Top bar",
+   "meaning": "The bar above the keys that shows either the suggestion strip or the toolbar, never both at once."
+  },
+  {
+   "term": "Suggestion strip",
+   "meaning": "The top bar's state when there are word candidates to show."
+  },
+  {
+   "term": "Toolbar",
+   "meaning": "The top bar's state when there is nothing to suggest, holding a back arrow while a panel is open, the Toolbox button and your pinned tools."
+  },
+  {
+   "term": "Toolbox",
+   "meaning": "The four-column grid of every enabled tool, opened from the grid icon on the toolbar."
+  },
+  {
+   "term": "Pinned tools",
+   "meaning": "The small set of tools that sit directly on the toolbar, which on a phone start as Emoji, Clipboard and Settings."
+  },
+  {
+   "term": "Panel",
+   "meaning": "A tool's own view that replaces the key area, and often the toolbar row, without making the keyboard taller."
+  },
+  {
+   "term": "Symbol row",
+   "meaning": "An optional strip of quick symbols with a set picker, off by default and separate from the symbols layer and the Symbols tool."
+  },
+  {
+   "term": "Emoji row",
+   "meaning": "An optional row of emoji above the keys, off by default, set to Button or Own row."
+  },
+  {
+   "term": "Long-press hint",
+   "meaning": "The small mark in a key's corner showing that the key has alternates on press and hold."
+  },
+  {
+   "term": "Personal dictionary",
+   "meaning": "The screen listing every word the keyboard has learned or you have added, with per-word delete and an Add word button."
+  },
+  {
+   "term": "Custom dictionaries",
+   "meaning": "Bulk word lists imported per language from a file or a URL, layered on a language's bundled dictionary or standing in for it."
+  },
+  {
+   "term": "Learn from typing",
+   "meaning": "The master switch, on by default, that lets the keyboard add new words and history from what you type."
+  },
+  {
+   "term": "Incognito mode",
+   "meaning": "A mode, off by default, that pauses learning and clipboard capture until you turn it off."
+  },
+  {
+   "term": "Follow private browsing",
+   "meaning": "A switch, on by default, that turns incognito on by itself in apps and fields that mark themselves private."
+  },
+  {
+   "term": "Power saving",
+   "meaning": "A mode that trims the costliest per-keystroke work, such as vibration, key sounds, animations and background network look-ups, each with its own switch."
+  },
+  {
+   "term": "Link previews",
+   "meaning": "An opt-in feature that fetches a page title in the background when you copy a URL or scan a QR code."
+  },
+  {
+   "term": "Backup & restore",
+   "meaning": "The screen where you export your configuration to a file and import it again after reinstalling or on another phone."
+  },
+  {
+   "term": "Back up with Android",
+   "meaning": "A toggle, off by default, that opts the keyboard into Android's own backup and phone-to-phone transfer."
+  },
+  {
+   "term": "TalkBack support",
+   "meaning": "The setting with four modes (Off, Labels, Explore and Gestures) that controls what a screen reader speaks and how keys respond to touch."
+  },
+  {
+   "term": "Labels",
+   "meaning": "The TalkBack support mode where every key has a spoken name but typing still happens by direct touch."
+  },
+  {
+   "term": "Explore",
+   "meaning": "The TalkBack support mode, on in a fresh install, where you slide across keys to hear them and double-tap or lift to type."
+  },
+  {
+   "term": "Gestures",
+   "meaning": "The TalkBack support mode that keeps the keyboard's own touch handling active under a screen reader, so cursor slide, word-swipe, glide typing and handwriting keep working."
+  },
+  {
+   "term": "Gesture pass-through service",
+   "meaning": "The 'WM Keyboard gestures' accessibility service that reads nothing and only tells Android to route touches on the key grid straight to the keyboard."
+  },
+  {
+   "term": "Colour vision",
+   "meaning": "A real-time correction filter with Deutan, Protan, Tritan and Grey options that adjusts the keyboard's palette after the theme resolves."
+  },
+  {
+   "term": "High contrast keys",
+   "meaning": "An option that replaces the theme's key and board colours with a flat black-or-white pair and forces labels to the opposite extreme."
+  },
+  {
+   "term": "Key outlines",
+   "meaning": "An option that draws a border around every key and around the background behind every toolbar tool."
+  },
+  {
+   "term": "Readable font",
+   "meaning": "A one-tap shortcut to the Atkinson Hyperlegible typeface, which keeps easily confused characters distinct."
+  },
+  {
+   "term": "Text size",
+   "meaning": "A scale from 70% to 200% for the labels on the keys only, defaulting to 100%."
+  },
+  {
+   "term": "Reduce motion",
+   "meaning": "A switch that turns off transitions and animations on the keyboard and in the settings app while keeping feedback that tells you something."
+  },
+  {
+   "term": "Classic press-and-hold popup",
+   "meaning": "An option, off by default, that brings back the older alternates popup that opens where the key is and lists alternates in reading order."
+  },
+  {
+   "term": "Ignore repeated presses",
+   "meaning": "A window from 0 ms (off) to 500 ms in which a second press of the same key is discarded."
+  },
+  {
+   "term": "Press and hold delay",
+   "meaning": "How long you hold a key before its alternates popup opens, from 100 ms to 3000 ms with a default of 300 ms."
+  },
+  {
+   "term": "One-handed mode",
+   "meaning": "A layout that shrinks the whole keyboard toward the left or right edge, off by default."
+  },
+  {
+   "term": "Floating keyboard",
+   "meaning": "A keyboard detached into a resizable, draggable panel."
+  },
+  {
+   "term": "Split keyboard",
+   "meaning": "A layout that pushes the two halves of the keyboard apart with a gap between them."
+  },
+  {
+   "term": "Diagnostics",
+   "meaning": "The About screen that shows what the keyboard has recorded since it last started plus any crash, for sharing in a bug report."
+  },
+  {
+   "term": "Theme",
+   "meaning": "A full set of colours, gradients, key shapes and corner radii bundled together that drives the keyboard's look."
+  },
+  {
+   "term": "Default (system) theme",
+   "meaning": "The first gallery card, generated live from the device's colour scheme instead of being stored, so it cannot be edited, deleted or exported."
+  },
+  {
+   "term": "Built-in theme",
+   "meaning": "One of the 48 themes that ship with the app, which cannot be edited in place and are copied into Your themes when you tap the pencil."
+  },
+  {
+   "term": "Your themes",
+   "meaning": "The gallery section holding the custom, copied and imported themes that you can edit, export and delete."
+  },
+  {
+   "term": "Look",
+   "meaning": "One complete colour set inside a theme, with its own id, switched with a chip in the editor or a dot on the gallery card."
+  },
+  {
+   "term": "Family",
+   "meaning": "A theme with more than one look, shown as a single gallery card with one dot per look when the gallery is grouped."
+  },
+  {
+   "term": "Looks row",
+   "meaning": "The row of chips under the editor preview that switches, adds and deletes the looks of a theme."
+  },
+  {
+   "term": "Group name",
+   "meaning": "The label a family card shows over its dots, typed in the editor once a theme has two looks."
+  },
+  {
+   "term": "Theme gallery style",
+   "meaning": "The Auto, Grouped or Separate control that decides whether a multi-look theme draws as one family card or one card per look."
+  },
+  {
+   "term": "Seed",
+   "meaning": "The single colour swatch from which the editor regenerates the board, key, accent and popup colours."
+  },
+  {
+   "term": "Auto (row value)",
+   "meaning": "The state of an editor row that has no colour of its own and is derived from other theme colours, shown with an Automatic label."
+  },
+  {
+   "term": "Mode",
+   "meaning": "The System, Light, Dark or AMOLED switch that applies to the settings app and the Default theme only."
+  },
+  {
+   "term": "AMOLED",
+   "meaning": "A Mode value that always renders dark and forces the Default theme's board and the settings app to pure black."
+  },
+  {
+   "term": "Material You colors",
+   "meaning": "A switch that makes the Default theme and the settings app take their palette from the phone's wallpaper on Android 12 and later."
+  },
+  {
+   "term": "Follow wallpaper colors",
+   "meaning": "A per-theme editor switch that moves the theme's stored colours onto the wallpaper's palette as they are drawn."
+  },
+  {
+   "term": "Match the app colors",
+   "meaning": "A setting that recolours the keyboard to the colours of the app you are typing in without writing anything into your theme."
+  },
+  {
+   "term": "Palette style",
+   "meaning": "The choice of how an app's colour is grown into a full palette when Match the app colors is on."
+  },
+  {
+   "term": "Auto theme",
+   "meaning": "A setting that picks a light theme and a dark theme and swaps between them by system setting, time of day, or sunrise and sunset."
+  },
+  {
+   "term": "Random (Auto theme half)",
+   "meaning": "A picker choice that gives a light or dark half a ticked set of themes to select from instead of one theme."
+  },
+  {
+   "term": "Appearance tool",
+   "meaning": "The keyboard's own toolbox tool that shows a shortlist of theme cards plus Icons, Emoji and Fonts tabs over the keys."
+  },
+  {
+   "term": "Pin",
+   "meaning": "The control on a built-in gallery card that adds that look to the Appearance tool's shortlist or takes it out."
+  },
+  {
+   "term": "Board",
+   "meaning": "The keyboard's background behind the keys, coloured by the Background row and able to carry a gradient, image or animation."
+  },
+  {
+   "term": "Key shape",
+   "meaning": "The per-theme outline of the keys, picked from None, twelve original shapes and thirty Material 3 Expressive shapes."
+  },
+  {
+   "term": "None (key shape)",
+   "meaning": "The key shape that draws no fill, border or texture at rest, so labels sit straight on the board."
+  },
+  {
+   "term": "Honeycomb grid",
+   "meaning": "A theme switch that draws every layout as fitted hexagon keys while the theme is on."
+  },
+  {
+   "term": "Single-key style",
+   "meaning": "A style of its own for one key, covering colours, gradient face, glow, image, press effect, shape, radius, label and glass."
+  },
+  {
+   "term": "Rule sheet",
+   "meaning": "A text sheet of FlorisBoard-style rules that styles many keys at once and is applied each time the theme is drawn."
+  },
+  {
+   "term": "Key texture",
+   "meaning": "An image worn by a class of keys instead of a flat colour, fitted by Crop, Stretch or Tile and blended with Texture opacity."
+  },
+  {
+   "term": "Key material",
+   "meaning": "A preset of cap, gloss, surface texture, edge and label effects that sets what the keys look like they are made of."
+  },
+  {
+   "term": "Key caps art",
+   "meaning": "The editor section for showing a picture on the keys themselves instead of behind them."
+  },
+  {
+   "term": "Picture on the keys",
+   "meaning": "A switch that cuts the theme's image into pieces, one on each key, with the board colour between them."
+  },
+  {
+   "term": "Theme picture",
+   "meaning": "The theme's one image as named under Key caps art, the same image as Background image under Board."
+  },
+  {
+   "term": "Picture for the keys",
+   "meaning": "An optional second still picture shown only on the keys, so the board can show Theme picture again."
+  },
+  {
+   "term": "Keys with the picture",
+   "meaning": "The choice of which keys show the picture: All keys, Letter keys only, No keys, or keys tapped on a preview."
+  },
+  {
+   "term": "Background image",
+   "meaning": "A photo or animation from the device or a photo service that a theme carries behind its keys."
+  },
+  {
+   "term": "Landscape background image",
+   "meaning": "An optional second photo used only in landscape, with the portrait image used there when none is set."
+  },
+  {
+   "term": "How solid the keys stay",
+   "meaning": "The opacity, 62% by default, that applying a photo gives to fully opaque key and modifier colours."
+  },
+  {
+   "term": "Frosted glass",
+   "meaning": "A per-theme setting that makes chosen surfaces see-through over a blurred backdrop with a rim of light and a little grain."
+  },
+  {
+   "term": "Glass surfaces",
+   "meaning": "The row of chips that picks which parts of the keyboard are glass, such as Letter keys, Bars, Cards, Popups and Menus."
+  },
+  {
+   "term": "Behind the glass",
+   "meaning": "The choice of backdrop for glass: Auto, Image, Wallpaper or Nothing."
+  },
+  {
+   "term": "Blur behind the keyboard",
+   "meaning": "A glass switch that asks Android 12 or later to blur the app under the keyboard's window."
+  },
+  {
+   "term": "Board opacity without blur",
+   "meaning": "The slider that sets how opaque a glass board is drawn when the blur cannot run and nothing is behind the glass."
+  },
+  {
+   "term": "Wallpaper band",
+   "meaning": "The strip of your wallpaper, or colour fields in its colours, that a glass theme stands on when it has no image and the app is not blurred."
+  },
+  {
+   "term": "Rim",
+   "meaning": "The hairline of light and shadow drawn along the edges of every glass surface, with a slider for its strength."
+  },
+  {
+   "term": "Grain",
+   "meaning": "A faint fixed noise laid over each glass surface so a large pane does not look like flat plastic."
+  },
+  {
+   "term": "Liquid glass",
+   "meaning": "The Kind of glass setting that bends the backdrop at each pane's edge like a lens, with Refraction and Color split sliders."
+  },
+  {
+   "term": "Frost family",
+   "meaning": "The built-in glass looks on one card that show the ways glass can be used."
+  },
+  {
+   "term": "Gradient",
+   "meaning": "An optional Linear, Radial or Sweep blend of two to four colour stops painted over the board's or the keys' solid colour."
+  },
+  {
+   "term": "Animation (Flow, Hue cycle)",
+   "meaning": "Continuous motion of the board gradient or board colour while the keyboard is on screen."
+  },
+  {
+   "term": "Moving background",
+   "meaning": "An effect such as Snow, Aurora or Colour orbs that moves on the board behind the keys."
+  },
+  {
+   "term": "Splash",
+   "meaning": "One of the last ten moving background effects, which lands on the keys when you press one and is gone a moment later."
+  },
+  {
+   "term": "Key lighting",
+   "meaning": "Light on the key faces, edges or gaps that runs on its own or starts from the key you press."
+  },
+  {
+   "term": "Touch bloom",
+   "meaning": "A soft light that spreads from where you touch while nearby keys move with the chosen Key motion."
+  },
+  {
+   "term": "Glide trail",
+   "meaning": "The editor group that sets the glide-typing trail's colours, glow, sparkles and rings, and whether a glide lights keys."
+  },
+  {
+   "term": "Key press effect",
+   "meaning": "A particle burst thrown under each key press, such as Stars, Hearts, Confetti, Emoji or your own Images."
+  },
+  {
+   "term": "Key art",
+   "meaning": "Hand-drawn vector keys loaded from a skin file that replace the key colours, material and border on the keys they draw."
+  },
+  {
+   "term": "Stickers (theme)",
+   "meaning": "Up to six decorative images laid over the keys of a theme that typing passes straight through."
+  },
+  {
+   "term": "Corner radii for this theme",
+   "meaning": "An opt-in switch that gives a theme its own key, popup, tool circle, function key and Enter and space radius sliders."
+  },
+  {
+   "term": "Layout for this theme",
+   "meaning": "An opt-in switch that gives a theme its own size overrides, seeded from the current global settings."
+  },
+  {
+   "term": "Image sizes and templates",
+   "meaning": "A screen that lists how big each theme picture should be and saves templates to draw on."
+  },
+  {
+   "term": "Photo collection",
+   "meaning": "The store of photos copied from your device or a photo service that any theme and the rotation can draw on."
+  },
+  {
+   "term": "Rotating background",
+   "meaning": "A shared setting that changes the background photo on a schedule by laying it over a theme as it is drawn."
+  },
+  {
+   "term": "Scrim",
+   "meaning": "The extra board opacity that Dim a photo that hides the keys applies while a rotating photo shows, up to 65%."
+  },
+  {
+   "term": "Photo services",
+   "meaning": "The provider list of Unsplash, Pexels and Wikimedia Commons that the online photo picker searches."
+  },
+  {
+   "term": "Icon slot",
+   "meaning": "One of the 113 named glyphs around the keys that can be replaced one at a time or by a pack."
+  },
+  {
+   "term": "Icon pack",
+   "meaning": "An installable set of icons that redraws every slot you have not overridden individually."
+  },
+  {
+   "term": "Your icons",
+   "meaning": "The library of pictures you added, offered as a tab in every icon picker and kept apart from the slots that wear them."
+  },
+  {
+   "term": "Other looks",
+   "meaning": "Alternative drawings of the same icon offered in a slot's picker, from the app or from the active pack."
+  },
+  {
+   "term": "Icon set (theme)",
+   "meaning": "The first row of a theme's Key icons section, which decides whether the theme or the Icons screen has the last word on its keys."
+  },
+  {
+   "term": "Keyboard font",
+   "meaning": "The screen where you pick the face for key labels, the suggestion strip and the keyboard's panels, separately for each script."
+  },
+  {
+   "term": "Automatic (Noto)",
+   "meaning": "The default font row for a non-Latin script, which draws that script in its Noto face."
+  },
+  {
+   "term": "Font library",
+   "meaning": "The shared store of imported and addon fonts, limited to 50 fonts and 64 MB per file across text and emoji fonts."
+  },
+  {
+   "term": "Variable font",
+   "meaning": "A font that carries a range of styles in one file along named axes such as weight, width and slant."
+  },
+  {
+   "term": "Font axes",
+   "meaning": "The sliders that set a variable font's axes, with separate values for keys, hints, suggestions and popups."
+  },
+  {
+   "term": "Font motion",
+   "meaning": "A theme feature that moves a variable font's axes, and optionally the label size, on key labels while you type."
+  },
+  {
+   "term": "Readable font",
+   "meaning": "An Accessibility shortcut that sets the English font to Atkinson Hyperlegible."
+  },
+  {
+   "term": "Emoji font",
+   "meaning": "The font the keyboard draws emoji with while you compose, chosen from System, Google, Installed or Custom."
+  },
+  {
+   "term": "Tofu",
+   "meaning": "The empty box shown for an emoji that the phone's emoji font cannot draw."
+  },
+  {
+   "term": "Keyword pack",
+   "meaning": "A downloadable or imported file of emoji search terms for one language that stacks on the built-in English and Bangla keywords."
+  },
+  {
+   "term": "Emoji suggestions",
+   "meaning": "Matching emoji appended to the suggestion strip as you finish typing a whole word."
+  },
+  {
+   "term": "Inline emoji search",
+   "meaning": "A Typing setting that turns the suggestion strip into an emoji search when you type a colon at a word boundary."
+  },
+  {
+   "term": "Shortcode",
+   "meaning": "An emoji name typed between two colons that is replaced with the emoji when it is an exact match."
+  },
+  {
+   "term": "Emoji row",
+   "meaning": "A dedicated row of your own emoji between the toolbar and the keys, set to Off, Button or Own row."
+  },
+  {
+   "term": "History tab",
+   "meaning": "The first tab of the emoji panel, filled by Recent, Most used or Both, with favourites pinned first."
+  },
+  {
+   "term": "Suggested tab",
+   "meaning": "An optional emoji panel tab that opens with emoji for the words written before the cursor."
+  },
+  {
+   "term": "Arrange like",
+   "meaning": "A preset that copies the emoji panel's tabs, order and grid from Gboard, SwiftKey or HeliBoard."
+  },
+  {
+   "term": "Added emoji",
+   "meaning": "Emoji you add by hand or by importing emoji-test.txt so they join the panel before an app update carries them."
+  },
+  {
+   "term": "Override with last used",
+   "meaning": "A skin tone setting that keeps your last pick for each emoji ahead of the default tone and gender."
+  },
+  {
+   "term": "Animated emoji",
+   "meaning": "A setting that loops an emoji's Noto animation in its long-press popup and offers to send it as a GIF."
+  },
+  {
+   "term": "Send emoji as image",
+   "meaning": "A popup action that sends the emoji drawn at 512 by 512 in your chosen emoji font as a transparent WebP."
+  },
+  {
+   "term": "Kaomoji",
+   "meaning": "Japanese-style faces built from CJK and box-drawing characters, kept in a plain-text library behind the Kaomoji tab."
+  },
+  {
+   "term": "Emoticon",
+   "meaning": "A Western ASCII face that shares the kaomoji library and can have a separate tab."
+  },
+  {
+   "term": "Tag tabs",
+   "meaning": "The row of tags across the top of the Kaomoji tab that filters the grid to the faces under one tag."
+  },
+  {
+   "term": "Emotipics",
+   "meaning": "Emotic's reaction images, which an Emotic import puts into a new sticker pack named Emotic."
+  },
+  {
+   "term": "Emoji mix",
+   "meaning": "Two emoji drawn as one picture and sent as a sticker, shown only from a source you add yourself."
+  },
+  {
+   "term": "Source (emoji mixes)",
+   "meaning": "A list of mixes, an image address, a mixer or imported images that tells the keyboard where mix pictures come from."
+  },
+  {
+   "term": "Mixes panel",
+   "meaning": "A tab beside emoji, GIFs and stickers with two emoji slots, their mix and a grid of every mix of the first emoji."
+  },
+  {
+   "term": "Provider list",
+   "meaning": "The list of services a tool asks, where you add, reorder, switch off and set up each one."
+  },
+  {
+   "term": "KLIPY",
+   "meaning": "A GIF, sticker and meme service that needs an API key unless the build carries one, and that replaced Tenor."
+  },
+  {
+   "term": "GIPHY",
+   "meaning": "A GIF and sticker service that needs an API key unless the build carries one, and whose results are never mixed with another service's."
+  },
+  {
+   "term": "GifCities",
+   "meaning": "The Internet Archive's keyless search over GIFs saved from GeoCities pages, offered as a GIF provider."
+  },
+  {
+   "term": "Offline GIF packs",
+   "meaning": "GIFs kept on the phone, from imported packs, your own files, converted videos or GIFs saved from the panel."
+  },
+  {
+   "term": "My GIFs",
+   "meaning": "The offline pack that single GIF or WebP files and GIFs made from your videos are added to."
+  },
+  {
+   "term": "Saved GIFs",
+   "meaning": "The offline pack made the first time you add a Wikimedia Commons GIF to your offline GIFs."
+  },
+  {
+   "term": "Open on",
+   "meaning": "The shared GIF and sticker setting that decides what the panels show before you search: Trending, Recent GIFs or Nothing."
+  },
+  {
+   "term": "Memes chip",
+   "meaning": "A KLIPY-only chip in the GIF category row that shows and searches still captioned pictures sent as PNG."
+  },
+  {
+   "term": "How to use them",
+   "meaning": "The provider list choice of Tabs, Mixed or One at a time that decides the chip row and how results are combined."
+  },
+  {
+   "term": "Content filter",
+   "meaning": "The Off, Low, Medium or High setting that maps to KLIPY's and GIPHY's own content rating."
+  },
+  {
+   "term": "My stickers",
+   "meaning": "The sticker panel's own tab or chip for packs you built or imported, never mixed into online results."
+  },
+  {
+   "term": "Sticker pack",
+   "meaning": "A named set of up to 200 of your stickers, with at most 50 packs in total."
+  },
+  {
+   "term": "Sticker editor",
+   "meaning": "The editor with Crop, Erase, Restore, Color and Border tabs, plus Remove the background and Upscale, for a still sticker."
+  },
+  {
+   "term": "Stickers as you type",
+   "meaning": "The feature that offers your own stickers when you type a sticker's whole title, a keyword or one of its emoji."
+  },
+  {
+   "term": "Tray",
+   "meaning": "A row of large stickers at the top of the keyboard that slides in when something matches."
+  },
+  {
+   "term": "Dynamic sticker",
+   "meaning": "A template drawn on the phone with the words you type and sent as a sticker."
+  },
+  {
+   "term": "Template",
+   "meaning": "A layered sticker or meme design, kept in a pack, that dynamic stickers fill with your words."
+  },
+  {
+   "term": "Feed",
+   "meaning": "A link to a list of dynamic sticker packs that the keyboard downloads, checks against checksums and installs."
+  },
+  {
+   "term": "Builder",
+   "meaning": "The screen that makes a dynamic sticker template from layers on a square canvas."
+  },
+  {
+   "term": "Sticker generator",
+   "meaning": "A tool that draws stickers from a sentence you type, on the phone by default or through an image service."
+  },
+  {
+   "term": "Engine",
+   "meaning": "One row in the sticker generator's provider list, either the phone's own model or an online image service."
+  },
+  {
+   "term": "Safety filter",
+   "meaning": "The sticker generator setting that runs each picture through an on-device classifier or turns on an online service's own filter."
+  },
+  {
+   "term": "Stickers, GIFs and emoji mixes bundle",
+   "meaning": "The one switch on Extensions that turns the GIF, sticker, dynamic sticker and emoji mix features on or off together."
+  },
+  {
+   "term": "Panel layout",
+   "meaning": "An editable layout of cells and keys that the emoji, GIF and sticker panels are each built from."
+  },
+  {
+   "term": "Panel height",
+   "meaning": "The one height shared by the emoji, GIF and sticker panels, also set by dragging the bar on top of a panel."
+  },
+  {
+   "term": "Full-screen picker",
+   "meaning": "A shared GIF and sticker setting where the toolbar, emoji row and symbol row step aside so the grid gets the full keyboard height."
+  },
+  {
+   "term": "Toolbox",
+   "meaning": "The place a tool is opened from when it is not pinned to the toolbar."
+  },
+  {
+   "term": "Trigger words",
+   "meaning": "The words that, typed alone, make the suggestion strip offer to open a tool."
+  },
+  {
+   "term": "Extensions bundle",
+   "meaning": "A group of tools on Extensions that leave the keyboard and the app together while the bundle is switched off."
+  },
+  {
+   "term": "Action chip",
+   "meaning": "A one-tap AI writing action on the AI panel, such as Rewrite, Summarize or Fix grammar, that runs on the text in the field."
+  },
+  {
+   "term": "Custom",
+   "meaning": "The one AI action that stays live on an empty field and asks you to type its prompt for each run."
+  },
+  {
+   "term": "AI providers",
+   "meaning": "The list of services and models the AI can use, each row holding its own key, address and model."
+  },
+  {
+   "term": "In use",
+   "meaning": "The setting that picks which row of the AI providers list answers, shown once the list has two rows."
+  },
+  {
+   "term": "On your device",
+   "meaning": "The provider that runs a downloaded model entirely on the phone with no network involved."
+  },
+  {
+   "term": "OpenAI-compatible service",
+   "meaning": "A provider row for any service that speaks OpenAI's chat-completions shape, set up with a server address and a model."
+  },
+  {
+   "term": "LiteRT-LM",
+   "meaning": "The default on-device engine, Google's, that runs the first list of catalog models and is missing from the F-Droid build."
+  },
+  {
+   "term": "GGUF model",
+   "meaning": "A model in the format most open models are published in, run on the phone by the llama.cpp engine."
+  },
+  {
+   "term": "llama.cpp",
+   "meaning": "The second on-device engine, an extra downloaded part of a few megabytes that loads any GGUF file."
+  },
+  {
+   "term": "Projector",
+   "meaning": "The second file a GGUF vision model needs to read pictures, downloaded or imported alongside the model."
+  },
+  {
+   "term": "Version",
+   "meaning": "One quantised form of a GGUF model, such as Q4_K_M, Q4_0 or Q8_0, that becomes a model of its own once downloaded."
+  },
+  {
+   "term": "Compute",
+   "meaning": "The row that picks CPU, GPU or (on some chips) NPU for running an on-device model, with CPU as the default."
+  },
+  {
+   "term": "NPU",
+   "meaning": "The phone's AI accelerator, which needs a model build compiled for that exact chip or a Q4_0 or Q8_0 GGUF version."
+  },
+  {
+   "term": "Context size",
+   "meaning": "How much text an on-device model is loaded with, prompt and answer together, in tokens."
+  },
+  {
+   "term": "Max response length",
+   "meaning": "The token ceiling on an answer from a cloud or self-hosted model, default 8,192."
+  },
+  {
+   "term": "Provider maximum",
+   "meaning": "The Max response length choice that leaves the ceiling out of the request so the service applies its own."
+  },
+  {
+   "term": "Reasoning model",
+   "meaning": "A model that thinks before it answers, guessed by a substring match on the model ID."
+  },
+  {
+   "term": "Gemini Nano",
+   "meaning": "Google's small model kept by Android's AICore service, offered only in the app's chat and the Settings assistant."
+  },
+  {
+   "term": "Lookup",
+   "meaning": "One time the model asks the keyboard to search the web, read a page or use another tool before it answers."
+  },
+  {
+   "term": "Lookups per answer",
+   "meaning": "How many times the model may look something up before it has to answer, from 1 to 5 with a default of 3."
+  },
+  {
+   "term": "Keyboard tools",
+   "meaning": "The keyboard's own tools, such as the calculator, weather and calendar, that a model can be allowed to use."
+  },
+  {
+   "term": "Run, Ask or Off",
+   "meaning": "The three choices for each tool a model can use: run without asking, wait for your approval, or stay hidden from the model."
+  },
+  {
+   "term": "Approval card",
+   "meaning": "The card that names a tool set to Ask and shows the model's input, with Deny, Allow once and Always allow."
+  },
+  {
+   "term": "MCP server",
+   "meaning": "A server that offers tools to a model through the Model Context Protocol, with the tools running on that server."
+  },
+  {
+   "term": "Sampling",
+   "meaning": "MCP's name for a server asking your AI to write something, which goes to your provider only after you press Allow."
+  },
+  {
+   "term": "Changes view",
+   "meaning": "The view of a finished AI result that marks what the model added and removed against the original text."
+  },
+  {
+   "term": "Delete markdown",
+   "meaning": "The checkbox on an AI result that strips markdown syntax from what Replace or Insert commits."
+  },
+  {
+   "term": "AI suggestions",
+   "meaning": "An off-by-default feature where the provider offers one short continuation as a chip in front of the word suggestions."
+  },
+  {
+   "term": "History",
+   "meaning": "The off-by-default record of each AI panel run, kept in the app's private storage and left out of backups."
+  },
+  {
+   "term": "AI memory",
+   "meaning": "Short facts about you that a chat saves and that later chats, AI actions and AI reply are handed."
+  },
+  {
+   "term": "Use with cloud models",
+   "meaning": "The switch, off to start with, that lets a cloud or self-hosted service see and save AI memory."
+  },
+  {
+   "term": "Settings assistant",
+   "meaning": "A chat about the keyboard itself that searches the settings index, links to rows and can propose changes to a short list of settings."
+  },
+  {
+   "term": "Deep research",
+   "meaning": "A chat mode that plans sub-questions, searches and reads pages, then writes a report with numbered sources."
+  },
+  {
+   "term": "Mode and format",
+   "meaning": "What a chat message asks for and the shape its answer comes back in, both kept from one message to the next."
+  },
+  {
+   "term": "Reasoning switch",
+   "meaning": "The control in the chat's message box that turns a model's reasoning on or off for your next messages."
+  },
+  {
+   "term": "Describe pictures with",
+   "meaning": "The setting that picks a model that sees to look at pictures for a model that cannot."
+  },
+  {
+   "term": "Tone",
+   "meaning": "An editable AI reply choice that sets how the drafts are written and starts a run with one tap."
+  },
+  {
+   "term": "Reply chip",
+   "meaning": "An off-by-default chip on the suggestion strip that opens AI reply with the message you just copied."
+  },
+  {
+   "term": "Clip",
+   "meaning": "One entry in the clipboard history, stored as text, rich text, a link, an image, a file, a video or a folder."
+  },
+  {
+   "term": "Pinned clip",
+   "meaning": "A clip kept out of reach of the expiry and the entry cap."
+  },
+  {
+   "term": "Hidden clip",
+   "meaning": "A sensitive clip shown as dots, kept in memory only and deleted on its own short timer."
+  },
+  {
+   "term": "Sensitive clips",
+   "meaning": "The setting that keeps, hides and quickly forgets, or never saves a copy that Android marks as a password."
+  },
+  {
+   "term": "Paste chip",
+   "meaning": "The chip on the suggestion strip that offers your latest copy."
+  },
+  {
+   "term": "Entity detection",
+   "meaning": "The on-device scan of clips for one-time codes, phone numbers, email addresses, links and places, set by Detect codes, numbers and links."
+  },
+  {
+   "term": "Entity chip",
+   "meaning": "A dashed-outline chip that pastes one found part of a clip and leaves the full clip in place."
+  },
+  {
+   "term": "Detect",
+   "meaning": "A name and a regular expression of your own whose matches become parts of a clip like a link."
+  },
+  {
+   "term": "Copy rules",
+   "meaning": "Patterns and replacements, run in order, that change a copy before the history keeps it."
+  },
+  {
+   "term": "Plain letters",
+   "meaning": "The setting that keeps a copy written in decorated letters as the plain letters they stand for."
+  },
+  {
+   "term": "Paste next",
+   "meaning": "The held-clip button that makes a clip what pastes next without changing the history."
+  },
+  {
+   "term": "Collect copies here",
+   "meaning": "The held-clip button that makes every new text copy go onto the end of that clip on a line of its own."
+  },
+  {
+   "term": "Combine",
+   "meaning": "The action that joins two or more picked text clips into one new clip, with an optional joiner, prefix and pattern."
+  },
+  {
+   "term": "Tag",
+   "meaning": "A label of your own on a clip that the search and the filter row can find it by."
+  },
+  {
+   "term": "Pinned folders",
+   "meaning": "The option that files each tagged pinned clip into a folder named after its tag."
+  },
+  {
+   "term": "Main clipboard",
+   "meaning": "The clipboard, called Clipboard in the list, that every new copy goes into whichever clipboard is open."
+  },
+  {
+   "term": "Shared board",
+   "meaning": "A second clipboard that lives in a folder on your own WebDAV server and is shared by every device that picks that folder."
+  },
+  {
+   "term": "Keep the keyboard's copies private",
+   "meaning": "The setting that sends text copied with the keyboard's own keys to the history and never to the system clipboard."
+  },
+  {
+   "term": "Split screen pair",
+   "meaning": "Two apps saved together that open side by side from one chip."
+  },
+  {
+   "term": "Split screen helper",
+   "meaning": "An accessibility service that presses the Split screen switch in the Recents menu on phones that need it."
+  },
+  {
+   "term": "Shizuku",
+   "meaning": "A free app that lets other apps run a few system commands with adb's rights without rooting the phone."
+  },
+  {
+   "term": "Emulated window",
+   "meaning": "An experimental stand-in that runs an app on a second, invisible screen and shows it in a draggable window of the keyboard's own."
+  },
+  {
+   "term": "Android freeform windows",
+   "meaning": "Android's built-in floating windows, switched on through a developer option and a restart."
+  },
+  {
+   "term": "Work apps",
+   "meaning": "Apps of the phone's work profile, shown in the launcher grid with a briefcase on their icon."
+  },
+  {
+   "term": "Icon pack",
+   "meaning": "A pack made for a home screen launcher that can also dress the keyboard's app icons."
+  },
+  {
+   "term": "First calendar and Second calendar",
+   "meaning": "The up to two non-Gregorian calendars shown alongside the Gregorian dates in the Calendar tool."
+  },
+  {
+   "term": "Hijri day adjustment",
+   "meaning": "A slider from minus 2 to plus 2 days that matches the tabular Hijri dates to a local sighting-based calendar."
+  },
+  {
+   "term": "On this day",
+   "meaning": "A Calendar button that shows what happened on the selected day in other years, from Wikipedia's feed."
+  },
+  {
+   "term": "Invite online",
+   "meaning": "The Calendar action that publishes an event as a sign-up page on your Mobilizon or Pretix account."
+  },
+  {
+   "term": "Trampoline activity",
+   "meaning": "An invisible screen that shows an explanation and then Android's permission dialog, because a keyboard service cannot ask for a permission itself."
+  },
+  {
+   "term": "Scanner modes",
+   "meaning": "The rail on the camera that switches between Photo, QR and barcode scanner, Text scan and Document scanner."
+  },
+  {
+   "term": "Rens",
+   "meaning": "A free front end to Google Lens, your own server or a public one, that the camera uses to translate photos."
+  },
+  {
+   "term": "Ring screen",
+   "meaning": "The screen shown when an alarm or timer rings, with Snooze and a slide to dismiss."
+  },
+  {
+   "term": "Pomodoro",
+   "meaning": "The timer side that runs focus sessions and breaks one after another in sets of four."
+  },
+  {
+   "term": "Planner",
+   "meaning": "The Clock tab that lays one day out for every city so you can find a meeting time that suits several time zones."
+  },
+  {
+   "term": "Timestamp",
+   "meaning": "A separate tool that types the time now in the Clock's default format with one tap."
+  },
+  {
+   "term": "Custom button",
+   "meaning": "A button you make that sits on the toolbar or in the toolbox like a tool, in one of five kinds."
+  },
+  {
+   "term": "Setting switch",
+   "meaning": "A custom button that turns one of the keyboard's settings on and off and is lit while the setting is on."
+  },
+  {
+   "term": "App screen",
+   "meaning": "A custom button that opens any screen of an installed app, the way an activity launcher does."
+  },
+  {
+   "term": "Places",
+   "meaning": "The file manager's opening view of storage volumes, kind tiles, pinned folders, recent files, added folders and servers."
+  },
+  {
+   "term": "All files access",
+   "meaning": "The Android grant that lets the file manager browse shared storage, which the Google Play build cannot ask for."
+  },
+  {
+   "term": "Added folder",
+   "meaning": "A folder picked through Android's folder picker that the keyboard keeps a grant for, in every build."
+  },
+  {
+   "term": "Servers and clouds",
+   "meaning": "Your own servers and cloud accounts in the file manager, sharing one list with the backup locations."
+  },
+  {
+   "term": "Preserve case",
+   "meaning": "The Find & replace toggle that makes each replacement take the case of the text it replaces."
+  },
+  {
+   "term": "Asr4All",
+   "meaning": "An English-only offline dictation engine that decodes audio as you speak."
+  },
+  {
+   "term": "Streaming tier",
+   "meaning": "The Asr4All setting for how far the model reads ahead before it writes a word."
+  },
+  {
+   "term": "Key popup",
+   "meaning": "The bubble that floats above a held key showing its character so you can confirm what you hit before letting go."
+  },
+  {
+   "term": "Alternates",
+   "meaning": "The extra characters or actions a key offers in its popup when you hold it past the long-press delay."
+  },
+  {
+   "term": "Corner hint",
+   "meaning": "The small character printed in a key's corner showing the first alternate a hold will offer."
+  },
+  {
+   "term": "Long-press delay",
+   "meaning": "The time a key must be held (300 ms by default) before its alternates open."
+  },
+  {
+   "term": "One-shot Shift",
+   "meaning": "The Shift state that capitalises only the next letter and then turns itself off."
+  },
+  {
+   "term": "Caps Lock",
+   "meaning": "The locked Shift state, entered by a double tap or a long hold of Shift, that keeps every letter a capital until one plain tap."
+  },
+  {
+   "term": "Auto-capitalisation",
+   "meaning": "The keyboard arming Shift for you at the start of a sentence when Automatic capital letters is on, the field is plain text and the script has letter case."
+  },
+  {
+   "term": "Hold shortcut",
+   "meaning": "An editing command (select all, copy, cut, paste, undo, redo) placed at the end of a letter's press-and-hold popup."
+  },
+  {
+   "term": "Number row",
+   "meaning": "The dedicated row of digits above the letters."
+  },
+  {
+   "term": "Numeral system",
+   "meaning": "The per-language choice of which digit glyphs the number row and keypad show."
+  },
+  {
+   "term": "Autopilot",
+   "meaning": "A feature that widens a key's touch target toward the letter that continues the words the suggestion strip is offering."
+  },
+  {
+   "term": "Key repeat",
+   "meaning": "A held backspace or space firing again and again after Time before a key repeats has passed."
+  },
+  {
+   "term": "Haptic style",
+   "meaning": "The choice of how the key press vibration is produced, such as Tap, Key, Click, Heavy, Sharp or Custom."
+  },
+  {
+   "term": "Sound pack",
+   "meaning": "A key sound with more than one recording in it, so repeated presses do not sound like a loop."
+  },
+  {
+   "term": "Key release sound",
+   "meaning": "The second sound a pack can play when your finger leaves a key."
+  },
+  {
+   "term": "Voice pack",
+   "meaning": "A sound pack that names individual keys so each letter plays its own recording."
+  },
+  {
+   "term": "Field kind",
+   "meaning": "One of eight types the keyboard assigns to a field from the app's own description, which decides whether letters or a keypad show."
+  },
+  {
+   "term": "Secure field",
+   "meaning": "A field flagged as a password or PIN, which gets the privacy rules whatever its field kind."
+  },
+  {
+   "term": "Structured field",
+   "meaning": "A non-prose field such as email, URL, number, phone, date or time, where autocorrect and learning are off."
+  },
+  {
+   "term": "Numeric keypad",
+   "meaning": "One of five phone-ordered 4-column pads shown automatically in number, phone, date and time fields."
+  },
+  {
+   "term": "Numpad tool",
+   "meaning": "A separate number pad panel you open on purpose from any field, distinct from the field-adapted keypads."
+  },
+  {
+   "term": "Composing",
+   "meaning": "Holding the word being typed as an unfinished draft so autocorrect and suggestions can read it before it is finished."
+  },
+  {
+   "term": "Swipe slot",
+   "meaning": "One of the spacebar's two sideways swipe settings, Quick swipe on the spacebar or Press and hold, then swipe, each set to an action."
+  },
+  {
+   "term": "2-D cursor touchpad",
+   "meaning": "A spacebar drag that moves the cursor up and down through lines as well as left and right."
+  },
+  {
+   "term": "Cursor magnifier",
+   "meaning": "A bubble showing the enlarged line of text around the cursor while a drag moves it."
+  },
+  {
+   "term": "Selection mode",
+   "meaning": "A mode, turned on from its toolbar tool, in which cursor drags and volume keys select text instead of moving through it."
+  },
+  {
+   "term": "Flick key",
+   "meaning": "A key that types its centre character on a tap and a different character or action on a short swipe in one of up to eight directions."
+  },
+  {
+   "term": "Arm",
+   "meaning": "The character or action a flick key carries at one edge or corner."
+  },
+  {
+   "term": "Flick distance",
+   "meaning": "How far a finger must travel from where it landed (22 dp by default) before a press reads as a flick."
+  },
+  {
+   "term": "Flick reach",
+   "meaning": "The distance past which a swipe from a flick key stops being a flick and becomes a glide."
+  },
+  {
+   "term": "Out and back",
+   "meaning": "Swiping out to an arm and back more than halfway, which types the arm's capital or runs its own action."
+  },
+  {
+   "term": "Chord",
+   "meaning": "Holding ?123 still with one finger and tapping another key to run the action bound to that key."
+  },
+  {
+   "term": "Swipes on keys",
+   "meaning": "Short swipes set up once in settings and laid over whichever layout is on screen."
+  },
+  {
+   "term": "Hold actions",
+   "meaning": "A list of actions you build once that appears in the long-press popup of one bottom-row key on every layout."
+  },
+  {
+   "term": "Swipe to delete",
+   "meaning": "A leftward drag on backspace that removes text a word or a character per step."
+  },
+  {
+   "term": "Modifier drag",
+   "meaning": "Dragging from Shift, Ctrl, Alt or Meta onto a key and lifting to type a capital or send the key combination."
+  },
+  {
+   "term": "Layer drag",
+   "meaning": "Dragging off ?123 or ABC to show the other layer while you hold and type one key from it on the lift."
+  },
+  {
+   "term": "Glide typing",
+   "meaning": "Writing a word by sliding one finger from letter to letter without lifting."
+  },
+  {
+   "term": "Trail",
+   "meaning": "The fading line that follows your finger during a glide."
+  },
+  {
+   "term": "Decoder",
+   "meaning": "The part of the keyboard that reads a swipe and scores dictionary words by shape, start and end anchoring, and frequency."
+  },
+  {
+   "term": "Glide engine",
+   "meaning": "The choice of swipe reader: Built-in, FUTO Swipe, or Google's gesture library (imported)."
+  },
+  {
+   "term": "Ambiguity picker",
+   "meaning": "The set of closest words shown above your finger when you hold still on an unclear glide."
+  },
+  {
+   "term": "Two-thumb typing",
+   "meaning": "A mode where both thumbs tap and swipe at once and every tap and swipe adds to one word."
+  },
+  {
+   "term": "Resting thumb",
+   "meaning": "A thumb that stays on a key while the other types, which opens no popup and types nothing when lifted."
+  },
+  {
+   "term": "Mark",
+   "meaning": "A pause, wiggle or small circle on a key during a glide that says the letter is in the word or is doubled."
+  },
+  {
+   "term": "No space",
+   "meaning": "An action that takes back the space the keyboard added after a word so the next word joins straight on."
+  },
+  {
+   "term": "Swipe style",
+   "meaning": "What kept swipes teach under Learn my swipe style: where your finger lands, your shape for each word and your corrections."
+  },
+  {
+   "term": "Glide check-up",
+   "meaning": "A screen that measures your own swipes and proposes a vocabulary limit or frequency weight that would read more of them right."
+  },
+  {
+   "term": "Error radius",
+   "meaning": "A tolerance in key widths for how far a stroke's start, end or path may sit from a word's letters."
+  },
+  {
+   "term": "Slide to a key",
+   "meaning": "A swipe mode that types only the key your finger lifts on."
+  },
+  {
+   "term": "Leader key",
+   "meaning": "A double-tapped modifier on a physical keyboard that shows a badge on every button so one key press fires it."
+  },
+  {
+   "term": "Pick mode",
+   "meaning": "A physical-keyboard mode in which the bare number row picks suggestions."
+  },
+  {
+   "term": "Symbol pages",
+   "meaning": "The two layers of digits and symbols that ?123 steps through."
+  },
+  {
+   "term": "Symbol row",
+   "meaning": "A strip of one-tap characters and snippets above the key grid, independent of the ?123 pages."
+  },
+  {
+   "term": "Symbol set",
+   "meaning": "A named list of entries the symbol row can show, such as Email, Web, Coding, Math or Punctuation."
+  },
+  {
+   "term": "Row order",
+   "meaning": "The global top-to-bottom order of the six rows that can stack above the key grid."
+  },
+  {
+   "term": "Keyboard mode",
+   "meaning": "A profile of theme, tools, symbol row, layout and typing switches that turns on for given apps, fields or conditions, or by hand."
+  },
+  {
+   "term": "Automatic spaces",
+   "meaning": "A mode switch over every space the keyboard types without you pressing for it."
+  },
+  {
+   "term": "Peck mode",
+   "meaning": "A mode you make with glide typing, autocorrect, suggestions and automatic spaces all off, so every tap types exactly its key."
+  },
+  {
+   "term": "Field hints",
+   "meaning": "Words a field's placeholder text must contain for a mode to turn on."
+  },
+  {
+   "term": "Power saving",
+   "meaning": "A view laid over your settings that drops the costliest features without changing any stored value."
+  },
+  {
+   "term": "What to drop",
+   "meaning": "The power saving row that sets fifteen switches as a bundle: Light, Balanced or Aggressive."
+  },
+  {
+   "term": "Adapt to the phone's load",
+   "meaning": "A switch that lets the keyboard settle into calm, busy or struggling states and save work when the phone is strained."
+  },
+  {
+   "term": "Screen shape",
+   "meaning": "One of Portrait, Landscape, Portrait unfolded or Landscape unfolded, each of which can carry its own sizing."
+  },
+  {
+   "term": "Unfolded",
+   "meaning": "Any screen whose smallest dimension is at least 600 dp, whether an opened foldable or a tablet."
+  },
+  {
+   "term": "Keyboard scale",
+   "meaning": "A whole-keyboard multiplier that exists only on the three override screen shapes."
+  },
+  {
+   "term": "One-handed mode",
+   "meaning": "A quick preset that shrinks the keyboard toward the left or right edge for one thumb."
+  },
+  {
+   "term": "Split keyboard",
+   "meaning": "A layout that divides every row down the middle with a gap between the halves."
+  },
+  {
+   "term": "Floating keyboard",
+   "meaning": "The keyboard detached into a small movable panel that hovers over the app."
+  },
+  {
+   "term": "Handle bar",
+   "meaning": "The bar on the floating panel carrying the dock button, drag pill and resize grip."
+  },
+  {
+   "term": "Floating button",
+   "meaning": "A small round button over every app that can open the keyboard without a text field."
+  },
+  {
+   "term": "Ring",
+   "meaning": "The outline a television remote's arrow keys move from key to key, with the centre button typing the key it is on."
+  },
+  {
+   "term": "Words on the keys",
+   "meaning": "Small predicted words written above the key you would press next, taken with a flick up or a tap."
+  }
+ ],
+ "dependencies": [
+  {
+   "from": "Autocorrect (Typing)",
+   "to": "Autocorrect this language",
+   "note": "The per-language row is hidden while the main switch is off, and keeps its answer for when it comes back on."
+  },
+  {
+   "from": "Space after a suggestion (Typing)",
+   "to": "Space after a suggestion (per language)",
+   "note": "The per-language row is hidden while the main switch is off."
+  },
+  {
+   "from": "Smart punctuation key (Typing)",
+   "to": "Smart punctuation key (per language)",
+   "note": "The per-language row is on by default while the main switch is on and hidden while it is off."
+  },
+  {
+   "from": "Glide typing",
+   "to": "Start error radius, End error radius, Path error radius (per language)",
+   "note": "Shown at the Advanced depth while glide typing is on, and each follows the Advanced tuning value until you move it."
+  },
+  {
+   "from": "More than one language enabled",
+   "to": "Also suggest from",
+   "note": "The group appears only once a second language is enabled, as does the Remove button."
+  },
+  {
+   "from": "Also suggest from (English)",
+   "to": "Type English words as English, Switch on the suggestion strip",
+   "note": "The English words group appears on Bangla and Hindi once English is picked."
+  },
+  {
+   "from": "Also suggest from (English)",
+   "to": "Type English words as English on Khipro",
+   "note": "Shown only while Khipro Classic or Khipro Dark is on and English is picked."
+  },
+  {
+   "from": "Avro layout on",
+   "to": "Key map, Keep the first two words in place, Avro candidate list, Neural suggestions",
+   "note": "These Bangla rows show only while Avro is on."
+  },
+  {
+   "from": "Hindi phonetic layout on",
+   "to": "Key map, Keep the first two words in place, Neural suggestions",
+   "note": "These Hindi rows show only while Hindi phonetic is on."
+  },
+  {
+   "from": "Khipro Classic or Khipro Dark on",
+   "to": "Show the keys you pressed, Layout rules",
+   "note": "Both rows show only while a Khipro layout is on."
+  },
+  {
+   "from": "Downloaded Khipro rules in use",
+   "to": "Use the bundled rules",
+   "note": "Shown only while a downloaded set is in use, and goes back to the rules the app came with."
+  },
+  {
+   "from": "Keep the first two words in place",
+   "to": "Suggestions after them",
+   "note": "The second row picks what fills the rest of the strip: Smart, the native script only, or English only."
+  },
+  {
+   "from": "Neural suggestions",
+   "to": "Let it choose the word",
+   "note": "Shown only while Neural suggestions is on, and needs the IndicXlit download plus ONNX Runtime."
+  },
+  {
+   "from": "Show the letter each key types",
+   "to": "Every language with a transliterating layout",
+   "note": "One shared setting, shown only while a transliterating layout is active."
+  },
+  {
+   "from": "Use known spellings",
+   "to": "What space commits on a phonetic layout",
+   "note": "Off gives the letter-for-letter reading, and the setting is per language."
+  },
+  {
+   "from": "Correct to dictionary words",
+   "to": "What space commits on a phonetic layout",
+   "note": "Runs whether or not Autocorrect is on; off, space commits exactly what the rules spell."
+  },
+  {
+   "from": "Allow ANSI output",
+   "to": "ANSI version",
+   "note": "ANSI version appears once output is allowed, and the ANSI button is added to every Bangla layout."
+  },
+  {
+   "from": "Allow Zawgyi output",
+   "to": "Unicode key font",
+   "note": "Unicode key font appears once Zawgyi output is allowed, and the Zawgyi button is added to every Burmese layout."
+  },
+  {
+   "from": "Write for a legacy font",
+   "to": "KD button",
+   "note": "Picking Kruti Dev 010 / DevLys 010 puts a KD button beside the suggestions on every Hindi layout."
+  },
+  {
+   "from": "Download data automatically",
+   "to": "Emoji keyword packs, word pairs, word lists",
+   "note": "Master switch over what the keyboard fetches by itself; on by default except on F-Droid builds."
+  },
+  {
+   "from": "Download automatically (Emoji keywords)",
+   "to": "Emoji keyword packs",
+   "note": "Both this and Download data automatically have to be on for a pack to arrive by itself."
+  },
+  {
+   "from": "Data saver / Downloads",
+   "to": "Download all",
+   "note": "While data saver is on, Ask each time puts a size-naming confirmation in front of the button; individual Download buttons do not consult it."
+  },
+  {
+   "from": "Data saver / Downloads",
+   "to": "Khipro daily check",
+   "note": "When data saving is on and Downloads is not on Allow, the check waits for a connection data saving leaves alone."
+  },
+  {
+   "from": "Data saver / Downloads",
+   "to": "Whisper and on-device AI model downloads",
+   "note": "The same row covers these, raising the dialog for every model while data saver is on."
+  },
+  {
+   "from": "Word list",
+   "to": "Glide typing, T9 and Compact QWERTY",
+   "note": "A swipe and an ambiguous keypad are decoded against the language's word list, so they need it on the device."
+  },
+  {
+   "from": "Word list checkbox",
+   "to": "Use only my word lists",
+   "note": "The same setting shown the other way up, and it only applies once a list of yours with words in it loads."
+  },
+  {
+   "from": "Frequency list download",
+   "to": "AOSP list",
+   "note": "Downloading a Frequency list also downloads the AOSP list to take its capitals."
+  },
+  {
+   "from": "Mistype tolerance",
+   "to": "One-row QWERTY",
+   "note": "Sets how far from a key a tap can land and still count; raise it if words come out wrong."
+  },
+  {
+   "from": "Traditional characters",
+   "to": "Region picker (Standard, Taiwan, Taiwan wording, Hong Kong)",
+   "note": "The region picker appears only with Traditional on."
+  },
+  {
+   "from": "Traditional characters phrase table",
+   "to": "Traditional characters",
+   "note": "Without the pack, Traditional output converts one character at a time."
+  },
+  {
+   "from": "繁 button",
+   "to": "Traditional characters",
+   "note": "The button and holding the word separator key change the same setting, which Chinese and Cantonese share."
+  },
+  {
+   "from": "Double Pinyin scheme",
+   "to": "Backspace deletes a whole syllable",
+   "note": "The switch appears under the scheme list while a scheme is on."
+  },
+  {
+   "from": "Double Pinyin scheme",
+   "to": "Jianpin",
+   "note": "Jianpin has no effect under a Double Pinyin scheme."
+  },
+  {
+   "from": "Double Pinyin scheme",
+   "to": "Swiping on Pinyin layouts",
+   "note": "A swipe is read with the scheme that is on, and 14-key Pinyin swipes only with a scheme on."
+  },
+  {
+   "from": "Fuzzy Pinyin",
+   "to": "The eleven pair rows",
+   "note": "All eleven are on once the master switch is on, and each can be switched off on its own."
+  },
+  {
+   "from": "Pinyin dictionary",
+   "to": "Zhuyin, 12-key Zhuyin, T9 Pinyin, 14-key Pinyin",
+   "note": "These reuse the Pinyin pack rather than a dictionary of their own."
+  },
+  {
+   "from": "Pinyin dictionary",
+   "to": "Swiping on Pinyin, personal dictionary words typed by pinyin",
+   "note": "Both take their readings from the Pinyin dictionary."
+  },
+  {
+   "from": "Chinese word pairs",
+   "to": "Next-word suggestions (联想)",
+   "note": "Next-word suggestions need the word pairs pack."
+  },
+  {
+   "from": "Stroke dictionary",
+   "to": "Narrowing the list by strokes",
+   "note": "Without the download the filter narrows nothing."
+  },
+  {
+   "from": "Fix number row slips",
+   "to": "Digits typed inside a Pinyin reading",
+   "note": "With it on, a digit in the middle of a reading is read as the letter under it."
+  },
+  {
+   "from": "Engine (RIME)",
+   "to": "RIME library, schema pack, Compile",
+   "note": "RIME takes over only when all three are in place; until then the built-in engine types."
+  },
+  {
+   "from": "Download feature libraries (Privacy)",
+   "to": "RIME, Mozc and Chewing libraries",
+   "note": "On the F-Droid edition the libraries are fetched only once this is on."
+  },
+  {
+   "from": "Japanese engine (Mozc)",
+   "to": "Numbers in the reading",
+   "note": "Applies only while Mozc is converting."
+  },
+  {
+   "from": "Japanese engine (Mozc)",
+   "to": "Mozc dictionary",
+   "note": "Mozc needs its library and the dictionary in the size Mozc dictionary picks before it takes over."
+  },
+  {
+   "from": "Neural conversion",
+   "to": "zenz model and llama.cpp library",
+   "note": "Turning it on downloads both if they are not already on the phone."
+  },
+  {
+   "from": "Zhuyin engine (Chewing)",
+   "to": "Traditional characters",
+   "note": "Chewing writes Traditional characters as Taiwan writes them whatever the setting says."
+  },
+  {
+   "from": "Zhuyin engine (Chewing)",
+   "to": "Engine (RIME)",
+   "note": "With both picked, the Zhuyin layout uses Chewing and the other layouts use RIME."
+  },
+  {
+   "from": "Learn from typing",
+   "to": "CJK pick learning",
+   "note": "Turning it off, incognito mode or a field that opts out stops new picks being recorded."
+  },
+  {
+   "from": "Offer Hanja",
+   "to": "Hanja (漢字) dictionary",
+   "note": "Hanja choices need the dictionary downloaded from Korean options."
+  },
+  {
+   "from": "Fix spacing",
+   "to": "Spacing correction library, Spacing correction model",
+   "note": "The action stays out of the selection row until both are downloaded."
+  },
+  {
+   "from": "Multi-tap pause (Key press)",
+   "to": "Cheonjiin, Japanese Flick toggle input, multi-tap keys",
+   "note": "Sets how long a pause ends a tap cycle."
+  },
+  {
+   "from": "Flick only",
+   "to": "Tap stepping on Japanese Flick",
+   "note": "Turns off stepping along a key's row by repeated taps."
+  },
+  {
+   "from": "Match kana without marks",
+   "to": "Swiping on Kana JIS and 50 keys",
+   "note": "With it off, drawing the mark is the only way a swipe gets one."
+  },
+  {
+   "from": "Show the reading in the text field",
+   "to": "Chinese and Cantonese",
+   "note": "One setting shared by both languages; off shows the reading at the start of the candidate strip."
+  },
+  {
+   "from": "Turkish spelling rules, Arabic spelling dictionary",
+   "to": "Spelling library",
+   "note": "Each needs the spelling library downloaded if it is not on the phone yet."
+  },
+  {
+   "from": "Arabic spelling dictionary",
+   "to": "Pronoun endings on the suggestion strip",
+   "note": "Without the dictionary the endings are not offered."
+  },
+  {
+   "from": "Add furigana",
+   "to": "Furigana readings",
+   "note": "The selection action needs the readings downloaded under Japanese options."
+  },
+  {
+   "from": "Add niqqud, Add tashkeel",
+   "to": "Phonikud model, CATT model, ONNX Runtime",
+   "note": "Each selection action needs its model and ONNX Runtime downloaded."
+  },
+  {
+   "from": "Contracted braille tables",
+   "to": "Contractions",
+   "note": "Until the tables are downloaded the keyboard stays on uncontracted decoding."
+  },
+  {
+   "from": "Typing rules (Keyman)",
+   "to": "Keyman layout output",
+   "note": "Until the rules are downloaded a mnemonic layout types its key caps."
+  },
+  {
+   "from": "List languages in the Android switcher",
+   "to": "Show app name first",
+   "note": "The second toggle appears only once the first is on."
+  },
+  {
+   "from": "Numerals (per language)",
+   "to": "Numerals (Layout & size)",
+   "note": "Which digits show is per language, while where they are typed is a separate global setting."
+  },
+  {
+   "from": "Keep this layer open",
+   "to": "Problems list",
+   "note": "A reminder stays for as long as the switch is on, because the layer needs a key or tool that leaves it."
+  },
+  {
+   "from": "Emoji key instead of 🌐, Swap the comma and 🌐 keys, Keep the 🌐 key in one place, Show the 🌐 language key, Comma key opens emoji",
+   "to": "Keep this bottom row as it is here",
+   "note": "Changing a key those settings moved turns the switch on for that layer, after which the settings that move keys leave it alone."
+  },
+  {
+   "from": "Bottom row",
+   "to": "Every layout's letters page",
+   "note": "A preset swaps the whole bottom row unless the layout's bottom row is its own or the layer keeps its row."
+  },
+  {
+   "from": "Number row, Arrow keys row (Layout & size)",
+   "to": "Layout editor preview",
+   "note": "With them on the rows are drawn around the grid, and a layout's own row wins over Number row keys and Arrow keys row keys."
+  },
+  {
+   "from": "Press and hold hints (Key press)",
+   "to": "Corner hint",
+   "note": "From settings follows the keyboard-wide switch, while Never and Always override it for one key."
+  },
+  {
+   "from": "Alternate key columns (Key press)",
+   "to": "Columns in the popup",
+   "note": "From settings follows the keyboard-wide row, and a number set on the key wins."
+  },
+  {
+   "from": "Repeat while held",
+   "to": "Alternates for press and hold",
+   "note": "It takes the key's press and hold, so the alternates fields vanish while it is on."
+  },
+  {
+   "from": "Action on press and hold",
+   "to": "Alternates for press and hold",
+   "note": "It takes the key's press and hold, so the alternates fields go away while it is set."
+  },
+  {
+   "from": "Hold a flick to repeat it",
+   "to": "Flick directions",
+   "note": "With it on, a flick that types repeats at the Repeating key interval while held."
+  },
+  {
+   "from": "Show flick arms on keys",
+   "to": "Flick directions",
+   "note": "The keyboard draws each flick on the key face unless this is off."
+  },
+  {
+   "from": "Only this key's own entries",
+   "to": "Press and hold popup",
+   "note": "On, the key keeps exactly its own entries and the keyboard stops adding its own."
+  },
+  {
+   "from": "Field adaptation",
+   "to": "Comma and full stop keys in email and web address fields",
+   "note": "Exactly as laid out stops the key changing or filling a slot."
+  },
+  {
+   "from": "Fonts (per-script font)",
+   "to": "Label font",
+   "note": "Your own font for the script wins over the layout's font, which wins over the theme's."
+  },
+  {
+   "from": "Per-screen sizing",
+   "to": "Key height on this layout, Key spacing on this layout, Left padding on this layout, Right padding on this layout",
+   "note": "A layout's sizes win over a theme's and Layout & size, and lose only to a size set for one screen shape."
+  },
+  {
+   "from": "Label size on this layer",
+   "to": "Label size",
+   "note": "The layer's size replaces the layout's rather than stacking on it."
+  },
+  {
+   "from": "Theme for the layer",
+   "to": "Theme (layout)",
+   "note": "A layer's theme beats the layout's, and Inherit takes whatever is set above it."
+  },
+  {
+   "from": "Add tablet keys automatically",
+   "to": "Tablet widening",
+   "note": "Off keeps a layout exactly as authored; the widening already declines flick pads, braille, morse and grids with no shift key or a tall key."
+  },
+  {
+   "from": "Layout to show",
+   "to": "Secondary layout tool",
+   "note": "Pinning a layout makes the tool skip the picker, and a pinned language layout leaves the language switcher."
+  },
+  {
+   "from": "Spacebar gesture set to Secondary layout",
+   "to": "Secondary layout tool",
+   "note": "A spacebar swipe or hold does what a press on the tool does."
+  },
+  {
+   "from": "Typing method",
+   "to": "Layout language",
+   "note": "Defaults to follow the language, and the language picks the dictionary, autocorrect, script rules, dictation and shift behaviour."
+  },
+  {
+   "from": "Tap twice for আ or এ",
+   "to": "Kar keys on the fixed Bangla layouts",
+   "note": "On, pressing the key again straight away turns the য়-glide into the full vowel."
+  },
+  {
+   "from": "Remember language per app",
+   "to": "Layout restored in each app",
+   "note": "A field that requires Latin input or advertises its own language still overrides the memory."
+  },
+  {
+   "from": "Keep the language after you turn it off",
+   "to": "Fancy text tool",
+   "note": "Off, Fancy Text is taken back out of the language list when the tool turns off."
+  },
+  {
+   "from": "Styles on the strip",
+   "to": "Style strip, Fancy conversions, fancy row of the suggestion pages",
+   "note": "The same order and choice apply to all of them."
+  },
+  {
+   "from": "Allow plugins",
+   "to": "Installing a plugin addon",
+   "note": "Off by default; while it is off, installing a plugin from a repository is refused outright and no plugin can run."
+  },
+  {
+   "from": "Allow plugins",
+   "to": "Plugin reminders",
+   "note": "A reminder that comes due while plugins, or that plugin, are switched off is dropped."
+  },
+  {
+   "from": "Allow plugins",
+   "to": "Plugins toolbar tool",
+   "note": "Separate settings: turning the subsystem off does not remove the toolbar tool, and adding the tool does not turn plugins on."
+  },
+  {
+   "from": "Allow plugins",
+   "to": "Plugin developer mode",
+   "note": "Pushing a plugin from a computer needs both switches on, on the Manage plugins screen."
+  },
+  {
+   "from": "Allow risky permissions",
+   "to": "A plugin's risky permissions",
+   "note": "Each risky permission must be turned on for the plugin on its page, and risky permissions must also be allowed for plugins as a whole."
+  },
+  {
+   "from": "Switch off a plugin that hangs",
+   "to": "Automatic switch-off after two strikes",
+   "note": "On by default; with it off, strikes are still counted and shown but the plugin is not switched off."
+  },
+  {
+   "from": "Data saver",
+   "to": "Plugin internet and AI requests",
+   "note": "Nothing is sent while Data saver is on; AI calls raise an error and grammar provider rows are held."
+  },
+  {
+   "from": "Data saver",
+   "to": "Import from a link",
+   "note": "On a metered connection the transfer asks first, or is refused if you told it to be."
+  },
+  {
+   "from": "Check when you open this screen",
+   "to": "Repository refresh",
+   "note": "On by default; refreshes every added repository's manifest once per visit to the Addons screen."
+  },
+  {
+   "from": "Only on Wi-Fi",
+   "to": "Check when you open this screen",
+   "note": "Off by default; when on, the check on opening is skipped on a metered connection."
+  },
+  {
+   "from": "Pulling the list down / Refresh",
+   "to": "Check when you open this screen, Only on Wi-Fi",
+   "note": "A manual refresh ignores both switches."
+  },
+  {
+   "from": "Add-on repositories (Backup)",
+   "to": "Settings export",
+   "note": "On by default; decides whether the list of repository addresses is included, never the installed addons, which travel in the section that owns them."
+  },
+  {
+   "from": "Removing a repository",
+   "to": "Installed addons",
+   "note": "Installs keep working; only the update check goes away, and removing a pre-added repository is permanent."
+  },
+  {
+   "from": "GitHub token",
+   "to": "Build artifacts and private repository files",
+   "note": "Used only for those; without a token an artifact is fetched through nightly.link."
+  },
+  {
+   "from": "Minimum app version (addon)",
+   "to": "Install",
+   "note": "If the build is older than the addon needs, its page still shows but the install is refused until the app is updated."
+  },
+  {
+   "from": "Key release sound",
+   "to": "Selected sound pack",
+   "note": "The switch appears only once a pack that has key-up sounds is selected."
+  },
+  {
+   "from": "Key-sound volume",
+   "to": "Sound pack gain",
+   "note": "The user's volume multiplies with a pack's gain, which can only cut, never boost."
+  },
+  {
+   "from": "Selection actions",
+   "to": "Plugin selection actions",
+   "note": "The user can switch each plugin action off there, where they follow the built-in ones."
+  },
+  {
+   "from": "Colorful tool icons",
+   "to": "Plugin icon colour",
+   "note": "A plugin's own icon colour shows in the toolbox only while this is on."
+  },
+  {
+   "from": "Tap a file to preview it",
+   "to": "Plugin file previews",
+   "note": "Plugin previews open when a file is previewed, with this on or through Preview in the selection menu."
+  },
+  {
+   "from": "Use API 5 (the wm package)",
+   "to": "Extra plugin files",
+   "note": "Modules, assets and translations beside the script need plugin API 5."
+  },
+  {
+   "from": "Plugin developer mode",
+   "to": "System log",
+   "note": "While on, what plugins print goes to the system log where anything connected over adb can read it."
+  },
+  {
+   "from": "Language (vocabulary pack menu)",
+   "to": "Share with everyone",
+   "note": "The pack's language goes in the form, so fix a wrong language before sharing."
+  },
+  {
+   "from": "Type the description and tags on GitHub",
+   "to": "Share dialog",
+   "note": "Ticking it hides the Description and Tags boxes and leaves them empty on the GitHub form."
+  },
+  {
+   "from": "Sensitive clip handling (Keep / Hide it and delete it quickly / Never save it)",
+   "to": "Clipboard history",
+   "note": "Keep saves secrets like any clip, Hide keeps unpinned secrets in memory only until a short timer, and Never save drops them."
+  },
+  {
+   "from": "Let the keyboard find them",
+   "to": "Sensitive clip detection",
+   "note": "When on, and the handling is not Keep, the keyboard's own check can mark a copy as a secret."
+  },
+  {
+   "from": "Trim copied text",
+   "to": "Clipboard write-back",
+   "note": "Off by default; when on, spaces and line breaks around a plain text copy are dropped, never for a secret."
+  },
+  {
+   "from": "Longest clip kept",
+   "to": "New copies",
+   "note": "Off by default; applies with the entry cap to new copies only, never cutting clips already in the history."
+  },
+  {
+   "from": "Back up with Android",
+   "to": "Clipboard history",
+   "note": "The clipboard folder is excluded from Android's backup; clips move through the settings backup and Sync instead."
+  },
+  {
+   "from": "Pinning a clip",
+   "to": "Hide it and delete it quickly",
+   "note": "A pinned secret is still saved, because pinning is the user's explicit choice to keep it."
+  },
+  {
+   "from": "Privacy / Google libraries",
+   "to": "Google's own libraries",
+   "note": "Switches Google's libraries off at its second level; it sits at No analytics unless changed."
+  },
+  {
+   "from": "Feature library downloads (Privacy)",
+   "to": "On-demand libraries on F-Droid",
+   "note": "An F-Droid install fetches each feature library only once the user has allowed these downloads."
+  },
+  {
+   "from": "Include pre-releases",
+   "to": "In-app updater",
+   "note": "Pre-releases are offered only to people who turned this on."
+  },
+  {
+   "from": "Include the system log",
+   "to": "Diagnostics report",
+   "note": "Off by default; adds the app's own logcat output to the report."
+  },
+  {
+   "from": "Also suggest from",
+   "to": "Glide typing",
+   "note": "With another language's list mixed in, glide decodes without the language's own glide blend."
+  },
+  {
+   "from": "Power saving",
+   "to": "Settings in effect",
+   "note": "Settings are reduced while it is on and restored exactly when it ends; nothing is rewritten."
+  },
+  {
+   "from": "Screen reader (explore by touch)",
+   "to": "Keyboard gestures",
+   "note": "While one runs, the spacebar cursor slide, backspace word swipe, glide typing and handwriting do not work."
+  },
+  {
+   "from": "Size tier",
+   "to": "Downloadable dictionary",
+   "note": "Small, Medium, Large (the default) or Everything sets how many words a download keeps."
+  },
+  {
+   "from": "Custom dictionaries",
+   "to": "Bundled and downloaded dictionaries",
+   "note": "Imported lists are additive, and a word found in several sources keeps its highest frequency."
+  },
+  {
+   "from": "TalkBack support",
+   "to": "WM Keyboard gestures accessibility service",
+   "note": "Setting it to Gestures reveals a row asking you to turn the service on; until it is on, the mode behaves like Explore."
+  },
+  {
+   "from": "Play Store build",
+   "to": "TalkBack support",
+   "note": "The Play Store build carries no accessibility service, so it does not offer Gestures mode."
+  },
+  {
+   "from": "Screen reader running",
+   "to": "TalkBack support",
+   "note": "Explore and Gestures only change behaviour while a screen reader is exploring by touch; otherwise all four modes type by direct touch."
+  },
+  {
+   "from": "High contrast keys",
+   "to": "Theme",
+   "note": "Overrides the active theme's key and board colours and drops gradients, background images and animation; the accent colour is kept, and turning it off restores the theme."
+  },
+  {
+   "from": "High contrast keys",
+   "to": "Key shape",
+   "note": "If the theme's key shape is None, keys come back as plain rounded ones while it is on."
+  },
+  {
+   "from": "High contrast keys",
+   "to": "Theme gallery and theme editor",
+   "note": "Both show a note with a button that turns it off while it is on."
+  },
+  {
+   "from": "Key outlines",
+   "to": "Key shape",
+   "note": "If the key shape is None, keys come back as rounded ones while it is on."
+  },
+  {
+   "from": "Tool circle radius",
+   "to": "Key outlines",
+   "note": "At 0 the tool background is off, so tools are not outlined."
+  },
+  {
+   "from": "Theme",
+   "to": "Key outlines",
+   "note": "A theme that already defines its own key border or tool outline keeps what it has."
+  },
+  {
+   "from": "Colour vision",
+   "to": "Theme",
+   "note": "The filter runs after the theme resolves, so it works over a built-in theme, a custom theme or dynamic colour."
+  },
+  {
+   "from": "Bold key labels",
+   "to": "Key hint font size",
+   "note": "Bold thickens the hints; to make them bigger as well, raise Key hint font size in Appearance."
+  },
+  {
+   "from": "Readable font",
+   "to": "Keyboard font",
+   "note": "Readable font switches to Atkinson Hyperlegible; the Keyboard font row below it picks a different face or imports one."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Animate panels",
+   "note": "Reduce motion overrides it."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Animate text selection",
+   "note": "Reduce motion overrides it."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Animate language switch",
+   "note": "Reduce motion overrides it."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Animate grammar and translate results",
+   "note": "Reduce motion overrides it."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Screen transitions",
+   "note": "Reduce motion already turns these transitions off, so the switch changes nothing while it is on."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Icons in settings",
+   "note": "With Reduce motion on, the icons change at once instead of shrinking or growing."
+  },
+  {
+   "from": "Theme effects with Reduce motion",
+   "to": "Reduce motion",
+   "note": "Lets a theme's moving background, key lighting, touch bloom and press splashes keep playing while everything else stays still; Power saving can still stop them."
+  },
+  {
+   "from": "Power saving",
+   "to": "Reduce motion",
+   "note": "Its Animations toggle in Effects to drop turns on the same behaviour without writing to the Reduce motion switch."
+  },
+  {
+   "from": "Remove animations (Android)",
+   "to": "Reduce motion",
+   "note": "While the device setting is on, the keyboard behaves as if Reduce motion were on and writes nothing to the switch."
+  },
+  {
+   "from": "Use Android's hold delay",
+   "to": "Press and hold delay",
+   "note": "When on, the keys follow Android's own touch and hold delay instead of this value."
+  },
+  {
+   "from": "Screen reader hold",
+   "to": "Press and hold delay",
+   "note": "A screen-reader hold is slower, so the press and hold delay and the key repeat delay both go up to 3 seconds."
+  },
+  {
+   "from": "Privacy / Google libraries",
+   "to": "ML Kit and Google's other libraries",
+   "note": "Set to Off, Google's libraries are left unused and the F-Droid build's free software runs in their place."
+  },
+  {
+   "from": "F-Droid build",
+   "to": "Feature library downloads",
+   "note": "Feature libraries download only after you agree to it under Privacy."
+  },
+  {
+   "from": "F-Droid build",
+   "to": "Text recognition",
+   "note": "Text scan's Text recognition setting offers only Automatic and Online model."
+  },
+  {
+   "from": "Learn from typing",
+   "to": "Personal dictionary",
+   "note": "Turning it off stops new words being added and erases nothing already learned."
+  },
+  {
+   "from": "Incognito mode",
+   "to": "Learn from typing",
+   "note": "Pauses learning and clipboard capture until turned off; existing learned words are left alone."
+  },
+  {
+   "from": "Follow private browsing",
+   "to": "Incognito mode",
+   "note": "Turns incognito on by itself while a field that marks itself private has focus."
+  },
+  {
+   "from": "Delete the learned words",
+   "to": "Personal dictionary",
+   "note": "The bulk wipe removes all 13 learning files, including words you added by hand, because both write to the same file; snippets and imported word lists stay."
+  },
+  {
+   "from": "Add words to the system dictionary",
+   "to": "Learn from typing",
+   "note": "Mirrors words learned from typing into Android's system dictionary; words added by hand stay local."
+  },
+  {
+   "from": "Power saving",
+   "to": "Link previews",
+   "note": "Power saving can drop link previews along with the other background network fetches."
+  },
+  {
+   "from": "Turn on by itself",
+   "to": "Power saving",
+   "note": "Can follow Android's battery saver, a low battery, or either; these triggers are ignored while the charger is plugged in."
+  },
+  {
+   "from": "List languages in the Android switcher",
+   "to": "Show app name first",
+   "note": "Show app name first is only shown while this option is on."
+  },
+  {
+   "from": "List languages in the Android switcher",
+   "to": "Select languages in the system settings",
+   "note": "Only shown while this option is on; on Android 13 and older you must turn the subtypes on there yourself."
+  },
+  {
+   "from": "Emoji key instead of 🌐",
+   "to": "Globe key",
+   "note": "A fresh install draws an emoji key in the globe key's slot; turn it off under Layout & size / Bottom row keys to get the globe back, and until then spacebar swipes are the language switch."
+  },
+  {
+   "from": "Word list",
+   "to": "Glide typing",
+   "note": "A swipe is decoded against the active language's dictionary, so a language with no word list installed or with Word list switched off cannot glide type."
+  },
+  {
+   "from": "Two-thumb typing",
+   "to": "Finish a two-thumb word",
+   "note": "With Last thumb lifts the word is typed when the last finger lifts; with the default, Space, a word stays open until you tap space."
+  },
+  {
+   "from": "Quiz answer (how much do you want)",
+   "to": "Tools",
+   "note": "Picks the enabled tool set: Keep it simple lands 8 tools, A good middle 22, Show me everything 37."
+  },
+  {
+   "from": "Quiz answer (how many languages)",
+   "to": "Spacebar swipe directions",
+   "note": "Writes the pairing: several languages marks Language on both slots, one language marks Cursor on both."
+  },
+  {
+   "from": "Restore a backup",
+   "to": "Setup wizard",
+   "note": "Once a backup is restored from the Welcome page, the quiz, languages and every later page are skipped and nothing the quiz would preset is written."
+  },
+  {
+   "from": "Emoji row",
+   "to": "Top bar",
+   "note": "Button adds a toolbar toggle that flips the top bar to show emoji in place of suggestions; Own row keeps the emoji row permanently visible."
+  },
+  {
+   "from": "Android Spell checker setting",
+   "to": "Keyboard process",
+   "note": "While it names WM Keyboard, the system keeps the app running to check other apps' text even after you switch keyboards."
+  },
+  {
+   "from": "Include the system log",
+   "to": "Share diagnostics",
+   "note": "Off by default; when on it adds the process's full Android log to the report."
+  },
+  {
+   "from": "Include API keys",
+   "to": "Backup & restore",
+   "note": "A separate switch, off by default, that adds the translate, GIF, search and AI tool keys to an export."
+  },
+  {
+   "from": "Back up with Android",
+   "to": "Backup & restore",
+   "note": "Independent of the manual export; left off, Android carries no WM Keyboard data across a device switch."
+  },
+  {
+   "from": "Material You colors",
+   "to": "Default (system) theme",
+   "note": "Pulls the Default theme's palette, and the settings app's, from the wallpaper; needs Android 12 or later and does nothing to built-in or custom themes."
+  },
+  {
+   "from": "Mode",
+   "to": "Default (system) theme",
+   "note": "System, Light, Dark or AMOLED applies to the settings app and the Default theme; built-in and custom themes ignore it."
+  },
+  {
+   "from": "Auto theme",
+   "to": "Light theme and Dark theme",
+   "note": "Once on, you pick a light theme, a dark theme and a trigger, and a tapped gallery card goes into whichever half is due now."
+  },
+  {
+   "from": "Auto theme",
+   "to": "Theme gallery card tap",
+   "note": "While Auto is on, a half set to Random takes no single card, so the tap changes nothing there or goes to the ordinary theme setting."
+  },
+  {
+   "from": "Light theme and Dark theme",
+   "to": "Change the theme",
+   "note": "The Change the theme row only shows while a half is set to Random."
+  },
+  {
+   "from": "Weather tool saved location",
+   "to": "Auto theme (Sunrise and sunset)",
+   "note": "Sunrise and sunset is computed from the saved location and falls back to the system setting without one."
+  },
+  {
+   "from": "Match the app colors",
+   "to": "Themes that change, Find colors in, Palette style",
+   "note": "These three settings apply once Match the app colors is on."
+  },
+  {
+   "from": "Match the app colors",
+   "to": "This app row (Appearance tool)",
+   "note": "While the setting is on, the Appearance tool shows a This app row to pick another colour or none for the current app."
+  },
+  {
+   "from": "Follow wallpaper colors",
+   "to": "Themes that change",
+   "note": "The default value, Default and wallpaper themes, covers the Default theme and any theme with Follow wallpaper colors on."
+  },
+  {
+   "from": "Reduce motion",
+   "to": "Theme crossfade",
+   "note": "Switching themes crossfades unless Reduce motion is on, when it snaps instead."
+  },
+  {
+   "from": "Theme gallery style",
+   "to": "Export",
+   "note": "A grouped family card exports the whole family; a separate card exports the single look it shows."
+  },
+  {
+   "from": "Theme gallery style",
+   "to": "Appearance tool",
+   "note": "Grouped gives a family one card with dots in the tool; Separate lists each pinned look and each of your looks as its own card."
+  },
+  {
+   "from": "Setup wizard question (What kind of keyboard do you want?)",
+   "to": "Theme gallery style",
+   "note": "On Auto, Keep it simple gets the separate list and every other answer gets grouped cards."
+  },
+  {
+   "from": "Keyboard mode theme",
+   "to": "Appearance tool",
+   "note": "The tool's theme grid goes read-only when the active keyboard mode carries a theme of its own."
+  },
+  {
+   "from": "Layout, page or panel theme",
+   "to": "Theme gallery",
+   "note": "A layout, page or panel with its own theme ignores the card you tap until Clear takes those themes off."
+  },
+  {
+   "from": "Start from a color (seed swatch, Dark theme)",
+   "to": "Board, key, accent and popup colors",
+   "note": "Recomputes every seed-derived colour, overwriting hand-picked ones, while keeping the image, gradients, shape, border, trail colour, radii and animation."
+  },
+  {
+   "from": "Background image",
+   "to": "Background (board color)",
+   "note": "Picking an image drops the board colour's opacity to zero; raising it again tints the photo."
+  },
+  {
+   "from": "Background image",
+   "to": "Letter keys, Modifier keys",
+   "note": "Fully opaque key and modifier colours drop to the How solid the keys stay value; from 0.6.8 removing the image puts them back."
+  },
+  {
+   "from": "How solid the keys stay",
+   "to": "Letter keys, Modifier keys",
+   "note": "Sets the opacity that applying a photo gives fully opaque keys, 20% to 100%, read when the photo is applied."
+  },
+  {
+   "from": "Background image",
+   "to": "Crop image",
+   "note": "The Crop image row appears once an image is set."
+  },
+  {
+   "from": "Background image",
+   "to": "Photo collection",
+   "note": "Any picture that becomes a background joins the collection."
+  },
+  {
+   "from": "Background image",
+   "to": "Popup background",
+   "note": "From 0.6.8, popups on Auto use the board colour at full opacity while the theme has an image."
+  },
+  {
+   "from": "Play animated image",
+   "to": "Image blur",
+   "note": "Image blur is hidden while an animation plays; turning Play animated image off brings it back and turning it on zeroes the blur."
+  },
+  {
+   "from": "Image opacity",
+   "to": "Background (board color)",
+   "note": "Below 100% the photo fades into the board colour laid solid under it."
+  },
+  {
+   "from": "Image blur, Image brightness",
+   "to": "Picture on the keys",
+   "note": "Both reach the pieces of the picture on the keys, and the keys' own picture too."
+  },
+  {
+   "from": "High contrast keys",
+   "to": "Background image, gradients, animation",
+   "note": "Strips them from every theme while active, and drops glass, single-key styles, key art, materials, moving background, lighting, touch bloom and trail effects."
+  },
+  {
+   "from": "Pick pictures with other apps",
+   "to": "Background image",
+   "note": "When on under Accessibility / Settings app, the picture is picked with an app you choose instead of the system photo picker."
+  },
+  {
+   "from": "Picture on the keys",
+   "to": "Glass",
+   "note": "Turning it on switches glass on for the letter keys, modifier keys, Enter key and space bar with no colour change, rim or grain."
+  },
+  {
+   "from": "Picture on the keys",
+   "to": "Key gradient",
+   "note": "From 0.6.8 the key gradient comes off when the switch goes on and is put back when it goes off."
+  },
+  {
+   "from": "Picture on the keys",
+   "to": "Letter keys, Modifier keys",
+   "note": "Their colours become fully see-through; raise the opacity to tint the picture."
+  },
+  {
+   "from": "Picture on the keys",
+   "to": "Background (board color)",
+   "note": "The board colour becomes opaque because it is now the colour of the gaps between keys."
+  },
+  {
+   "from": "Picture on the keys",
+   "to": "Keys with the picture, Picture for the keys",
+   "note": "Both rows work only while Picture on the keys is on."
+  },
+  {
+   "from": "Theme picture",
+   "to": "Background image",
+   "note": "They are the same picture, so changing or removing it in one place changes it in both."
+  },
+  {
+   "from": "Background image",
+   "to": "Picture on the keys",
+   "note": "Removing the image, or picking a glass preset, turns the switch off."
+  },
+  {
+   "from": "Landscape background image",
+   "to": "Picture on the keys",
+   "note": "If a landscape image is set, it is the picture on the keys in landscape."
+  },
+  {
+   "from": "Crop image",
+   "to": "Picture on the keys",
+   "note": "The crop frame decides which part of the photo lands on the keys."
+  },
+  {
+   "from": "Picture on the keys",
+   "to": "Dim a photo that hides the keys",
+   "note": "From 0.6.8 the scrim is skipped while Picture on the keys is on."
+  },
+  {
+   "from": "Blur behind the keyboard",
+   "to": "Board opacity without blur",
+   "note": "When the blur cannot run and nothing is behind the glass, the board is drawn at least as opaque as this slider says."
+  },
+  {
+   "from": "Phone window blur state (battery saver, Allow window-level blurs, Reduce transparency and blur)",
+   "to": "Blur behind the keyboard",
+   "note": "The blur needs Android 12 or later and only runs while the phone allows window blur."
+  },
+  {
+   "from": "Glass blur (power saving)",
+   "to": "Blur behind the keyboard",
+   "note": "WM Keyboard's own power saving switches the blur off only while its Glass blur switch is on."
+  },
+  {
+   "from": "Behind the glass",
+   "to": "Part of the wallpaper",
+   "note": "When glass stands on the wallpaper, Part of the wallpaper picks the bottom, middle or top band."
+  },
+  {
+   "from": "Use your real wallpaper",
+   "to": "Behind the glass",
+   "note": "On Android 12 and below the real wallpaper picture is read only once this row has been allowed storage access."
+  },
+  {
+   "from": "Blur the background too",
+   "to": "Background image",
+   "note": "On by default, it draws the board's own picture through the same blurred bake as the glass panes."
+  },
+  {
+   "from": "Backdrop blur, Backdrop saturation, Backdrop brightness",
+   "to": "Glass surfaces",
+   "note": "The three sliders shape the baked copy of the image or wallpaper band that glass surfaces show."
+  },
+  {
+   "from": "Kind of glass",
+   "to": "Refraction, Color split",
+   "note": "The two sliders belong to Liquid, which needs Android 13 or later and a background image or wallpaper band to bend."
+  },
+  {
+   "from": "Glass presets",
+   "to": "Letter keys, Modifier keys, chip, tool and popup colors",
+   "note": "A preset sets the glass sliders and lowers the opacity of fills that are still more opaque than it needs."
+  },
+  {
+   "from": "Frosted glass (single-key style)",
+   "to": "Glass",
+   "note": "Offered on a glass theme only; Automatic follows the key's class, On and Off answer for the one key."
+  },
+  {
+   "from": "Key gradient",
+   "to": "Key gradient on every key",
+   "note": "The switch is greyed out until the theme has a key gradient, and the other keys follow the letter keys' gradient."
+  },
+  {
+   "from": "Key border",
+   "to": "Border width",
+   "note": "The width slider appears once a border colour is picked, and nothing shows until the width is raised above 0."
+  },
+  {
+   "from": "Key shadow",
+   "to": "Key shadow colour",
+   "note": "The colour row shows up once there is a shadow."
+  },
+  {
+   "from": "Letter keys (opacity)",
+   "to": "Key shadow",
+   "note": "A key you can see through at all casts no shadow, and concave shapes stay flat too."
+  },
+  {
+   "from": "Key shape",
+   "to": "Key corner radius",
+   "note": "Only the Rounded and Cut shapes follow the radius slider; the others size themselves off the key."
+  },
+  {
+   "from": "Key shape",
+   "to": "Enter key icon",
+   "note": "With None, the Enter icon switches to the Modifier key text colour while it has no fill."
+  },
+  {
+   "from": "High contrast keys, Key outlines",
+   "to": "Key shape",
+   "note": "Both Accessibility settings bring rounded keys back while on when the shape is None."
+  },
+  {
+   "from": "Honeycomb grid",
+   "to": "Key shape",
+   "note": "Keys are always hexagons whichever shape is picked, and Pointed honeycomb corners keeps them pointed."
+  },
+  {
+   "from": "Pressed key",
+   "to": "Letter keys",
+   "note": "On Auto the pressed colour is derived from Letter keys."
+  },
+  {
+   "from": "Modifier key text",
+   "to": "Key text",
+   "note": "Falls back to Key text when left on Auto."
+  },
+  {
+   "from": "Corner radii for this theme",
+   "to": "Key corner radius, Popup corner radius, Tool circle radius",
+   "note": "Turning it on seeds the theme's sliders from the global ones; turning it off clears all five."
+  },
+  {
+   "from": "Layout for this theme",
+   "to": "Global size settings",
+   "note": "One switch seeds size overrides from the global settings; screen-specific sizes from Layout settings still win."
+  },
+  {
+   "from": "Key press / Key popup (Popup color, Popup text color)",
+   "to": "Popup background, Popup text",
+   "note": "A bubble coloured by hand under Key press wins over the theme's popup rows."
+  },
+  {
+   "from": "Single-key styles",
+   "to": "Theme colors and Key popup",
+   "note": "A single-key style wins over both the theme and the Key popup colours for its one key, and over the theme's corner radius."
+  },
+  {
+   "from": "Rule sheet",
+   "to": "Theme editor rows",
+   "note": "The sheet is applied each time the theme is drawn, so it wins over the rows; a key's own style keeps what the sheet does not set."
+  },
+  {
+   "from": "Key press / Key popup / Popup shape",
+   "to": "Popup shape",
+   "note": "The theme follows the global popup shape until you pick one in the theme."
+  },
+  {
+   "from": "Popup shape",
+   "to": "Highlight shape, Menu shape",
+   "note": "The highlight takes the popup's shape unless Highlight shape differs, and menus on Automatic take a safe derivative of it."
+  },
+  {
+   "from": "Key press / Key popup / Alternates as separate keys",
+   "to": "Popup shape",
+   "note": "When on, each alternate is drawn as its own small key in the popup shape."
+  },
+  {
+   "from": "Key press (key popups)",
+   "to": "Popups section preview",
+   "note": "The bubble is left out of the editor's popup drawing while key popups are off, and Popup placement on Default follows Key press."
+  },
+  {
+   "from": "Key material",
+   "to": "Popups",
+   "note": "A theme with a key material draws its popups in the same material unless key art draws them."
+  },
+  {
+   "from": "Suggestion strip",
+   "to": "Toolbar background",
+   "note": "On Auto the toolbar background matches Suggestion strip, which in turn matches the board."
+  },
+  {
+   "from": "Appearance / Toolbar / Tool background shape",
+   "to": "Tool background shape",
+   "note": "The theme follows the global setting until you pick a shape in the theme."
+  },
+  {
+   "from": "Key text",
+   "to": "Suggestion text",
+   "note": "On Auto, Suggestion text falls back to Key text, contrast-guarded against the board."
+  },
+  {
+   "from": "Typing / Suggestions / Coloured suggestions",
+   "to": "Suggestion pills",
+   "note": "The pills are drawn only while Coloured suggestions is on."
+  },
+  {
+   "from": "Suggestion text",
+   "to": "Other suggestions, Secondary text, Dividers",
+   "note": "On Auto these are drawn from Suggestion text, at 65% alpha for Secondary text and 25% for Dividers."
+  },
+  {
+   "from": "Modifier keys",
+   "to": "Cards & search bar",
+   "note": "On Auto the card colour falls back to Modifier keys."
+  },
+  {
+   "from": "Chip shape",
+   "to": "Card shape",
+   "note": "Cards follow the chip shape through the same safety rule as the menu shape unless you pick one."
+  },
+  {
+   "from": "Accent",
+   "to": "Gesture trail, Selected highlight",
+   "note": "On Auto the trail colour and the selected highlight use the accent."
+  },
+  {
+   "from": "Trail color (glide typing settings)",
+   "to": "Trail colours",
+   "note": "While Trail color is Rainbow, the trail is a rainbow whatever colours the theme gives it."
+  },
+  {
+   "from": "Glide lights keys",
+   "to": "Key lighting, Moving background splashes, Reacts to typing",
+   "note": "With it on, each key you glide over reacts as if pressed; with it off only the starting key reacts."
+  },
+  {
+   "from": "Reduce motion, power saving",
+   "to": "Moving background, Key lighting, Touch bloom, Glide trail, Key press effect, Font motion",
+   "note": "These effects stop or hold still under reduce motion and power saving."
+  },
+  {
+   "from": "Theme effects with Reduce motion",
+   "to": "Moving background, Key lighting, Touch bloom, Glide trail, Font motion",
+   "note": "This Accessibility setting brings the theme's effects back under reduce motion."
+  },
+  {
+   "from": "Moving background",
+   "to": "Reacts to typing",
+   "note": "Reacts to typing is hidden for splashes, because they already answer every press."
+  },
+  {
+   "from": "Colour orbs",
+   "to": "Place the pools by hand",
+   "note": "With Colour orbs, this gives each colour one pool with across, down and size sliders."
+  },
+  {
+   "from": "Gradient background",
+   "to": "Animation",
+   "note": "Flow drifts the board gradient and Hue cycle rotates its hue, or the solid board colour's if there is no gradient; Speed appears once animation is on."
+  },
+  {
+   "from": "Bottom padding",
+   "to": "Navigation bar",
+   "note": "Only the system's own band is painted; space added by Bottom padding stays on the board."
+  },
+  {
+   "from": "Keyboard fonts",
+   "to": "Key font",
+   "note": "A theme's font applies only while that script's row is on its default; picking a font in the editor sets the row back to System default."
+  },
+  {
+   "from": "Key press / Sound style",
+   "to": "Theme key sound",
+   "note": "A theme whose sound is missing on the device falls back to the global Sound style pick."
+  },
+  {
+   "from": "Key font",
+   "to": "Font axes and motion",
+   "note": "The row is greyed out until there is a variable font: the theme's key font, a script font, or one in your library."
+  },
+  {
+   "from": "Font axes (Fonts screen)",
+   "to": "Font axes (theme)",
+   "note": "Values you set for the same font on the Fonts screen win over the theme's."
+  },
+  {
+   "from": "Key lighting",
+   "to": "Font motion (Lighting pattern)",
+   "note": "A Lighting pattern motion uses one of the key lighting patterns."
+  },
+  {
+   "from": "Icon set",
+   "to": "Icon pack, per-slot overrides",
+   "note": "On Follow settings the Icons screen wins over the theme's icons; with a set picked, the theme decides its own keys while it is on."
+  },
+  {
+   "from": "Per-slot overrides",
+   "to": "Icon pack",
+   "note": "A single icon picked by hand wins over the active pack, which wins over the theme's glyphs, which win over the app's default."
+  },
+  {
+   "from": "Reset all icons",
+   "to": "Icon pack, per-slot overrides",
+   "note": "Turns off the active pack and clears every per-slot choice; installed packs stay."
+  },
+  {
+   "from": "Colorful tool icons",
+   "to": "Icon pack",
+   "note": "When on under Tools, a tool icon that sets no colour of its own picks up that tool's accent colour."
+  },
+  {
+   "from": "English font",
+   "to": "Cyrillic and Greek keys",
+   "note": "The English picker also draws Cyrillic and Greek keys."
+  },
+  {
+   "from": "Readable font",
+   "to": "English font",
+   "note": "It is the same setting, set to Atkinson Hyperlegible from Accessibility."
+  },
+  {
+   "from": "Enabled languages",
+   "to": "Keyboard font script sections",
+   "note": "A script's section appears only while a language using that script is enabled."
+  },
+  {
+   "from": "Google Play Services",
+   "to": "Keyboard font (Google Font rows)",
+   "note": "Without Play Services the Google Font rows are removed from every picker, the theme editor's included."
+  },
+  {
+   "from": "Burmese's Unicode key font",
+   "to": "Myanmar Automatic (Noto) face",
+   "note": "When on, the automatic face is the keyboard's own downloaded copy of Noto Sans Myanmar."
+  },
+  {
+   "from": "Font axes (weight)",
+   "to": "Bold labels",
+   "note": "A variable font with a weight axis draws bold at 300 above the weight you set."
+  },
+  {
+   "from": "Photo collection",
+   "to": "Rotating background",
+   "note": "The Rotating background row appears once the collection has at least one photo or rotation is already on."
+  },
+  {
+   "from": "Sources (Online photos)",
+   "to": "Online photos settings",
+   "note": "Subjects, search words, Wide photos only, Safe photos only and Use mobile data show only when the Online photos source is on."
+  },
+  {
+   "from": "Change the background of",
+   "to": "Rotating background",
+   "note": "Rotation settings are shared, and this decides whether the theme in use, every theme or selected themes rotate."
+  },
+  {
+   "from": "Take colours from each photo",
+   "to": "Theme colours",
+   "note": "When on, every new rotating picture rebuilds the theme's colours as it is drawn, without writing them back."
+  },
+  {
+   "from": "Use mobile data, power saving, High contrast keys",
+   "to": "Rotating background (refill)",
+   "note": "Refilling is skipped while locked, under power saving, on mobile data unless allowed, and with High contrast keys on."
+  },
+  {
+   "from": "Emoji font",
+   "to": "Send emoji as image",
+   "note": "The picture is drawn in whichever emoji font you have picked."
+  },
+  {
+   "from": "Emoji font",
+   "to": "Kaomoji",
+   "note": "The emoji font setting does not apply to kaomoji, which render as plain text."
+  },
+  {
+   "from": "Hide emoji that your device cannot show",
+   "to": "Emoji panel, search and suggestions",
+   "note": "Hides an emoji only when neither the chosen font nor the system font can draw it; when off, a warning says how many show as boxes."
+  },
+  {
+   "from": "Download data automatically",
+   "to": "Download automatically (Emoji keywords)",
+   "note": "With the wider switch under Languages & layouts / Language data off, packs stay put and the keyword toggle is hidden."
+  },
+  {
+   "from": "Emoji suggestions",
+   "to": "Press an emoji suggestion",
+   "note": "The row under the switch decides whether a tap replaces the word or keeps it; a long-press does the other."
+  },
+  {
+   "from": "Learn from typing, Pause learning",
+   "to": "Emoji suggestions",
+   "note": "Both cover the learning of emoji as part of the phrase around them."
+  },
+  {
+   "from": "Power saving",
+   "to": "Emoji suggestions",
+   "note": "Power Saving mode has its own setting that can suppress emoji predictions."
+  },
+  {
+   "from": "Emoji row",
+   "to": "Emoji row content, Emoji in the row, Scroll the emoji row",
+   "note": "The three settings appear once the row is anything other than Off."
+  },
+  {
+   "from": "Emoji suggestions",
+   "to": "Emoji row content",
+   "note": "The For what you type choice needs emoji suggestions on."
+  },
+  {
+   "from": "Keyboard mode",
+   "to": "Emoji row",
+   "note": "A mode can set the emoji row its own way, listed under the setting as a chip."
+  },
+  {
+   "from": "Animated emoji",
+   "to": "Emoji row",
+   "note": "A long-press in the row offers the animated version when Animated emoji is on and the emoji has one."
+  },
+  {
+   "from": "Default skin tone",
+   "to": "Emoji row",
+   "note": "The row's starter set of 24 common emoji is the only part of the row the default tone applies to."
+  },
+  {
+   "from": "Override with last used",
+   "to": "Default skin tone, Default gender",
+   "note": "On by default, it keeps your per-emoji pick ahead of the defaults; off, the defaults win everywhere."
+  },
+  {
+   "from": "Arrange like",
+   "to": "Emoji categories",
+   "note": "A preset fills in the tab order, hidden tabs, per-tab emoji order and grid, and shows Your own once you change something."
+  },
+  {
+   "from": "Emoji key instead of 🌐",
+   "to": "Language switching",
+   "note": "Language switching moves to a spacebar swipe, set to Language by default."
+  },
+  {
+   "from": "Comma key opens emoji",
+   "to": "Toolbar",
+   "note": "Turning it on also removes the emoji tool from the toolbar."
+  },
+  {
+   "from": "Full-screen emoji panel",
+   "to": "Emoji search pill",
+   "note": "With it on the pill takes the header row; with it off the pill sits under the results above the keys."
+  },
+  {
+   "from": "History tab",
+   "to": "Clear recents button",
+   "note": "The button is there when History tab is Recent or Both, not Most used."
+  },
+  {
+   "from": "One long list",
+   "to": "Emoji panel tabs",
+   "note": "Makes the panel one list with category headings, and moves the Suggested tab, Clear recents button and Kaomoji tag row into it."
+  },
+  {
+   "from": "Panel height",
+   "to": "Emoji, GIF and sticker panels",
+   "note": "The three panels share the height, and the bar on top of any of them sets the same value."
+  },
+  {
+   "from": "GIF and Sticker tools",
+   "to": "Switch to GIFs and stickers",
+   "note": "A button shows only while its tool is on, and with both off the switch is not drawn."
+  },
+  {
+   "from": "Return to the keyboard after you insert",
+   "to": "Kaomoji tab, clipboard panel",
+   "note": "When on, tapping a face closes the panel, and the same setting governs the clipboard panel."
+  },
+  {
+   "from": "Send stickers as",
+   "to": "Send emoji as image",
+   "note": "How the emoji picture goes out follows the sticker tool's setting."
+  },
+  {
+   "from": "Kaomoji tab",
+   "to": "Kaomoji in emoji search",
+   "note": "With the tab on, the emoji panel's search lists matching faces under a Kaomoji heading unless this is turned off."
+  },
+  {
+   "from": "Edit buttons",
+   "to": "Kaomoji tag row",
+   "note": "With the column off, the search button sits at the start of the tag row and the other three at its end."
+  },
+  {
+   "from": "Press an emoji suggestion",
+   "to": "Kaomoji suggestions",
+   "note": "A face from the strip goes in after the word or in place of it as this setting decides."
+  },
+  {
+   "from": "Stickers, GIFs and emoji mixes (Extensions)",
+   "to": "GIFs, Stickers, Dynamic stickers, Emoji mixes, Sticker generator",
+   "note": "One switch takes the panels, pack screens and generator away together; packs and sources stay on the phone."
+  },
+  {
+   "from": "KLIPY and GIPHY API keys",
+   "to": "GIF tool, Sticker tool",
+   "note": "The keys are shared between the two tools, and the GIF panel needs a working provider to show anything online."
+  },
+  {
+   "from": "Open on",
+   "to": "Remember the last search",
+   "note": "Remember the last search comes first with Trending and Nothing, and is not used and is greyed out with Recent GIFs."
+  },
+  {
+   "from": "Recent GIFs",
+   "to": "Open on",
+   "note": "The Recent GIFs choice needs the Recent GIFs setting on; turning that setting off deletes the list."
+  },
+  {
+   "from": "Open on",
+   "to": "Trending chip",
+   "note": "With Recent GIFs or Nothing the Trending chip is gone and no provider is asked for trending."
+  },
+  {
+   "from": "Recent searches",
+   "to": "GIF and sticker panels",
+   "note": "One shared switch, each panel keeps its own 3, and turning it off deletes them all."
+  },
+  {
+   "from": "Incognito, password fields, Follow private browsing",
+   "to": "Recent searches",
+   "note": "Nothing is kept in incognito, password fields, or a field whose app asks keyboards not to learn."
+  },
+  {
+   "from": "Keep favourites on the phone",
+   "to": "Favourites",
+   "note": "Saves a copy of each favourite except KLIPY and GIPHY GIFs, on a connection data saving allows; off deletes the copies."
+  },
+  {
+   "from": "Add favourites to offline GIFs",
+   "to": "Offline GIF packs",
+   "note": "Adds each new Wikimedia Commons favourite to the Saved GIFs pack, subject to data saving."
+  },
+  {
+   "from": "Back up with Android",
+   "to": "Favourites and recent GIFs",
+   "note": "The app's own backups and sync leave them out, but Android's backup takes them when this is on."
+  },
+  {
+   "from": "KLIPY (provider list)",
+   "to": "Memes chip",
+   "note": "The chip is there only with KLIPY on the provider list, and it follows the Content filter and data saving rules."
+  },
+  {
+   "from": "Send GIFs as",
+   "to": "GIF sending",
+   "note": "Set to Sticker, a WebP result first offers WhatsApp's sticker type; a GIF-format result always sends as a plain image."
+  },
+  {
+   "from": "Add to My GIFs in other apps",
+   "to": "Share sheet",
+   "note": "Turning it off removes the choice when you share a video; importing videos still works."
+  },
+  {
+   "from": "How to use them",
+   "to": "Category and provider chip row",
+   "note": "Tabs gives a chip per provider, Mixed one Online grid, One at a time the first provider that answers; GIPHY and offline packs keep their own chips."
+  },
+  {
+   "from": "Full-screen picker",
+   "to": "GIF category chips",
+   "note": "With it off the chip row needs a certain amount of key height to be drawn."
+  },
+  {
+   "from": "Content filter",
+   "to": "KLIPY, GIPHY",
+   "note": "Maps to their own content rating; GifCities GIFs carry no rating so it has nothing to apply."
+  },
+  {
+   "from": "Results for each search",
+   "to": "GIF and sticker panels",
+   "note": "Shared slider from 6 to 48; in Mixed mode it is the total the grid holds, and your own packs ignore it."
+  },
+  {
+   "from": "Hide the search when you scroll",
+   "to": "GIF and sticker panels",
+   "note": "Shared setting that folds the search box and chip rows away while you scroll down."
+  },
+  {
+   "from": "Offer your stickers as you type",
+   "to": "Where they show, After you send one, Hold to see them bigger",
+   "note": "While it is on, these rows sit under it."
+  },
+  {
+   "from": "Wait before they appear",
+   "to": "Stickers as you type, Dynamic stickers, Emoji mixes",
+   "note": "All three wait the same time before appearing as you type."
+  },
+  {
+   "from": "Where they show",
+   "to": "Keep the tray's height",
+   "note": "The setting is there only while something you have turned on opens as a tray."
+  },
+  {
+   "from": "Rows & bars / Row order",
+   "to": "Tray",
+   "note": "Drag Sticker suggestions there to put the tray somewhere else."
+  },
+  {
+   "from": "Send stickers as",
+   "to": "Stickers as you type",
+   "note": "A sticker offered as you type goes out as a sticker or a plain image as this setting decides."
+  },
+  {
+   "from": "Search by meaning",
+   "to": "My stickers",
+   "note": "Set to Text and pictures, a search also finds stickers by what they show, and with Tag my stickers on untagged stickers get keywords."
+  },
+  {
+   "from": "AI tool provider",
+   "to": "Suggest keywords with AI",
+   "note": "Uses the provider picked in the AI tool, and stops at the first sticker when Data saver holds cloud AI back."
+  },
+  {
+   "from": "Privacy / Google libraries",
+   "to": "Remove the background",
+   "note": "The one-tap cutout is unavailable when Google libraries is Off, and in the F-Droid and lite builds."
+  },
+  {
+   "from": "Include API keys",
+   "to": "Bot token",
+   "note": "The Telegram bot token is left out of backups unless this is on."
+  },
+  {
+   "from": "Dynamic stickers",
+   "to": "Sticker row and stickers panel",
+   "note": "Off by default; turning it on adds templates to the sticker row and a Text chip to the stickers panel."
+  },
+  {
+   "from": "After you send one",
+   "to": "Dynamic stickers",
+   "note": "Set to Remove the typed text, the message leaves the text box once the sticker has gone out."
+  },
+  {
+   "from": "Memes in the row too",
+   "to": "Dynamic sticker row",
+   "note": "Memes stay out of the row unless this is on, and a meme with a photo never shows there."
+  },
+  {
+   "from": "Send them moving",
+   "to": "Dynamic sticker sending",
+   "note": "Off sends every template as its still."
+  },
+  {
+   "from": "Emoji mix sources",
+   "to": "Suggestion strip mixes",
+   "note": "A mixer alone works in the Mixes panel; a list of mixes is needed to get mixes on the strip."
+  },
+  {
+   "from": "Replace the emoji",
+   "to": "Emoji mixes",
+   "note": "When on, sending a mix takes the emoji it was made from back out of the text after the mix arrives."
+  },
+  {
+   "from": "Data saver",
+   "to": "Emoji mixes",
+   "note": "While data saver holds media, the strip and the panel show only mixes from imported images."
+  },
+  {
+   "from": "Full-screen picker",
+   "to": "Mixes panel",
+   "note": "With it off, the category tabs sit above the bottom rows instead of in the panel's header."
+  },
+  {
+   "from": "Engines",
+   "to": "Size, Steps, Guidance",
+   "note": "Size, steps and guidance are the phone model's settings and disappear while an online engine is picked."
+  },
+  {
+   "from": "Data saver (Cloud AI)",
+   "to": "Sticker generator engines",
+   "note": "On a metered connection, Ask each time needs a second press of Generate and Turn off leaves only the phone's model."
+  },
+  {
+   "from": "Safety filter",
+   "to": "Sticker generator pictures",
+   "note": "On, pictures go through the on-device classifier or the service's own filter; the prompt check applies either way."
+  },
+  {
+   "from": "AI provider",
+   "to": "Improve with AI",
+   "note": "Offered with an AI provider set up, and sends your prompt to that provider."
+  },
+  {
+   "from": "AI providers",
+   "to": "In use",
+   "note": "In use shows once the list has two rows; with no rows, or every row off, the panel says the AI isn't set up yet."
+  },
+  {
+   "from": "AI providers",
+   "to": "Try the next one when it fails",
+   "note": "Only acts with more than one row, and the phone's own model is never asked this way."
+  },
+  {
+   "from": "AI providers",
+   "to": "Model picker on the panel",
+   "note": "The picker is hidden whenever there are fewer than two to choose from."
+  },
+  {
+   "from": "Model picker on the panel",
+   "to": "AI reply",
+   "note": "Turning it off also hides the Model row at the top of the reply panel."
+  },
+  {
+   "from": "On your device",
+   "to": "Max response length",
+   "note": "The On-device provider swaps the Max response length row for Context size."
+  },
+  {
+   "from": "Max response length",
+   "to": "AI chat",
+   "note": "The ceiling bounds a chat reply from a cloud or self-hosted model too; a reasoning model gets 4 times it."
+  },
+  {
+   "from": "Context size",
+   "to": "Deep research",
+   "note": "A larger Context size lets an on-device report read more pages; changing it reloads the model."
+  },
+  {
+   "from": "Compute",
+   "to": "GGUF models (llama.cpp)",
+   "note": "GPU or NPU downloads its own llama.cpp build; on NPU only Q4_0 or Q8_0 versions run on the NPU."
+  },
+  {
+   "from": "Google libraries",
+   "to": "On your device",
+   "note": "Set to Off, the LiteRT-LM list and Gemini Nano are gone and the GGUF list is the whole catalog."
+  },
+  {
+   "from": "Access token",
+   "to": "On your device",
+   "note": "Only the two gated LiteRT-LM models need the Hugging Face token."
+  },
+  {
+   "from": "Translate action's target language",
+   "to": "Translate into",
+   "note": "The same value; a pick on the panel changes the field in Options."
+  },
+  {
+   "from": "How much the AI reads back",
+   "to": "Continue",
+   "note": "Sets how far back from the cursor a carry-on action reads; no effect when text is selected."
+  },
+  {
+   "from": "Show a changes view",
+   "to": "Open a result on the changes",
+   "note": "Open a result on the changes makes the panel start on the Changes chip."
+  },
+  {
+   "from": "Show model reasoning",
+   "to": "AI tools",
+   "note": "For the panel's actions only; the chat always keeps reasoning in a folded step."
+  },
+  {
+   "from": "Web search service",
+   "to": "Let the model search the web",
+   "note": "The row only appears once a search service is set up, and searches use that backend."
+  },
+  {
+   "from": "Lookups per answer",
+   "to": "Let the model search the web",
+   "note": "Caps how many lookups, of any tool, the model may make before it must answer."
+  },
+  {
+   "from": "Data saver",
+   "to": "Let the model search the web",
+   "note": "Searches and page fetches are off while Data saver is holding web search back."
+  },
+  {
+   "from": "Data saver",
+   "to": "AI suggestions",
+   "note": "No request is made while Data saver holds cloud AI back."
+  },
+  {
+   "from": "Data saver",
+   "to": "Deep research",
+   "note": "A run is held when Data saver would hold cloud AI or web search, and reads half as many pages when data saving allows it."
+  },
+  {
+   "from": "Data saver",
+   "to": "Auto-rename chats",
+   "note": "The naming request isn't made when Data Saver would stop or question a send."
+  },
+  {
+   "from": "Keyboard tools",
+   "to": "Always allow",
+   "note": "Always allow on the request card switches that tool from Ask to Run."
+  },
+  {
+   "from": "How events are added",
+   "to": "Add to your calendar",
+   "note": "Open the app needs no permission; Add directly asks for permission to add calendar events."
+  },
+  {
+   "from": "Describe pictures with",
+   "to": "Look at a picture",
+   "note": "With a model picked, a chat model that can't see gets the Look at a picture tool."
+  },
+  {
+   "from": "Describe pictures with",
+   "to": "How screenshots are read",
+   "note": "Automatic and Written out by another model use the picked model to write the chat out."
+  },
+  {
+   "from": "Type the prompt at every run",
+   "to": "Start from the saved prompt",
+   "note": "Start from the saved prompt is only shown under that switch."
+  },
+  {
+   "from": "Write the whole prompt",
+   "to": "Answer with the text only",
+   "note": "Answer with the text only is hidden once Write the whole prompt is on."
+  },
+  {
+   "from": "AI suggestions",
+   "to": "Text to send",
+   "note": "With AI suggestions on, Text to send and Send only the last word set what each request carries."
+  },
+  {
+   "from": "Ask while typing a word",
+   "to": "Ask after a word ends",
+   "note": "With mid-word asking on, Ask after a word ends can be turned off."
+  },
+  {
+   "from": "Provider for suggestions",
+   "to": "AI providers",
+   "note": "Picks a row for the strip alone; a row removed later falls back to the tool's own."
+  },
+  {
+   "from": "Creativity",
+   "to": "Temperature",
+   "note": "Service default uses the row's own temperature; a model on the phone keeps the On-device AI row's."
+  },
+  {
+   "from": "Enabled (AI tools)",
+   "to": "Ask AI in the selection menu",
+   "note": "Turning the AI tool off removes the Ask AI entry as well."
+  },
+  {
+   "from": "Enabled (AI tools)",
+   "to": "Use as the phone's assistant",
+   "note": "Turn the tool off and the keyboard leaves Android's list of assistants."
+  },
+  {
+   "from": "Enabled (AI tools)",
+   "to": "Ask AI chip",
+   "note": "The Ask AI chips in Wikipedia, Dictionary, Vocabulary and Grammar check show only while the AI tool is on."
+  },
+  {
+   "from": "Use as the phone's assistant",
+   "to": "Choose the phone's assistant",
+   "note": "The row appears under the switch, and the switch alone changes nothing until you pick the keyboard there."
+  },
+  {
+   "from": "Read answers aloud",
+   "to": "Ask by voice",
+   "note": "With it on, a spoken question is sent at once and its answer is read out; off, it waits in the message box."
+  },
+  {
+   "from": "Auto-rename chats",
+   "to": "Rename chat",
+   "note": "The model's Rename chat tool is offered only while Auto-rename chats is on."
+  },
+  {
+   "from": "Enter sends the message",
+   "to": "AI chat",
+   "note": "Off, Enter starts a new line in the keyboard's chat; on, Enter sends."
+  },
+  {
+   "from": "Keep your conversations",
+   "to": "AI chat",
+   "note": "Off, chats live only until you close the app and saved ones are deleted; pictures go in the cache."
+  },
+  {
+   "from": "Review the research plan first",
+   "to": "Deep research",
+   "note": "On, a card asks Research these questions? before anything is searched."
+  },
+  {
+   "from": "Reasoning",
+   "to": "Deep research",
+   "note": "The report follows the Reasoning switch; the plan and the look-again ask the model not to reason."
+  },
+  {
+   "from": "Offer the Settings assistant",
+   "to": "Settings assistant",
+   "note": "Off, its button on the search screen, both of its rows and its search result go."
+  },
+  {
+   "from": "Use on-device models offline",
+   "to": "AI tools",
+   "note": "With a local model downloaded, an action set to a cloud provider runs on the phone when there is no connection."
+  },
+  {
+   "from": "Remember things about me",
+   "to": "Use with cloud models",
+   "note": "Memory reaches a cloud or self-hosted service only when both are on."
+  },
+  {
+   "from": "Incognito",
+   "to": "AI memory",
+   "note": "A field or chat in incognito neither reads nor saves memory."
+  },
+  {
+   "from": "Incognito",
+   "to": "History",
+   "note": "Nothing is written to the AI history while incognito is in force."
+  },
+  {
+   "from": "Keep drafted replies in the AI history",
+   "to": "History",
+   "note": "Drafted replies are not kept in the AI history unless this is on."
+  },
+  {
+   "from": "How screenshots are read",
+   "to": "Screenshot goes as",
+   "note": "A Picture or Text choice in the panel is remembered as Automatic or Read on this device."
+  },
+  {
+   "from": "Add screenshots automatically",
+   "to": "Screenshots in the clipboard",
+   "note": "Works whatever Screenshots in the clipboard is set to, and needs the permission to read your images."
+  },
+  {
+   "from": "Clear what it used",
+   "to": "AI reply",
+   "note": "On by default; tapping a draft removes the copies and screenshots the reply was built from."
+  },
+  {
+   "from": "AI reply reads the chat",
+   "to": "AI reply",
+   "note": "With Shizuku or root, in the F-Droid and GitHub builds only, the messages on screen are added as the panel opens."
+  },
+  {
+   "from": "Capture the screen",
+   "to": "AI reply",
+   "note": "With Shizuku or root ready, a Capture screen chip sits beside Screenshot."
+  },
+  {
+   "from": "Capture the screen",
+   "to": "Translate photos",
+   "note": "With a Translate server set up, a screenshot button sits beside Pick a photo in the camera."
+  },
+  {
+   "from": "Open apps",
+   "to": "Apps on the toolbar",
+   "note": "A tap on a grid app or a toolbar app opens it normally, floating or in split screen as this says."
+  },
+  {
+   "from": "Open screens inside apps",
+   "to": "Show private screens",
+   "note": "Show private screens is only shown while Open screens inside apps is on."
+  },
+  {
+   "from": "Split screen helper",
+   "to": "Check what works on this phone",
+   "note": "Turning on the helper, Shizuku or root makes the keyboard run its check again."
+  },
+  {
+   "from": "Shizuku",
+   "to": "When a floating window isn't possible",
+   "note": "Emulated window needs Shizuku and Display over other apps."
+  },
+  {
+   "from": "Shizuku",
+   "to": "Android freeform windows",
+   "note": "With Shizuku or root the keyboard grants itself the permission; otherwise the row copies a command to run from a computer."
+  },
+  {
+   "from": "Use root",
+   "to": "App screen",
+   "note": "With root and Use root on, the App screen list adds the screens an app keeps to itself."
+  },
+  {
+   "from": "Recent apps",
+   "to": "How many recent apps",
+   "note": "Turning Recent apps off stops the tracking and deletes the stored list."
+  },
+  {
+   "from": "Apps per row",
+   "to": "Icon size",
+   "note": "On Auto, bigger icons mean fewer apps per row."
+  },
+  {
+   "from": "Rearrange by dragging",
+   "to": "Apps on the toolbar",
+   "note": "Switches off dragging of toolbar apps along with the tools' own drag."
+  },
+  {
+   "from": "Tool button width",
+   "to": "Apps on the toolbar",
+   "note": "Toolbar apps follow Tool button width and Tool button height."
+  },
+  {
+   "from": "Icon pack",
+   "to": "App launcher",
+   "note": "The grid, the pinned and recent row, toolbar apps and the floating button's apps draw the pack's icons."
+  },
+  {
+   "from": "App launcher bundle",
+   "to": "App launcher",
+   "note": "Off on Extensions, the tool and the split screen pairs screen leave the keyboard and the app."
+  },
+  {
+   "from": "First calendar",
+   "to": "Hijri day adjustment",
+   "note": "The slider only appears when First or Second calendar is set to Hijri."
+  },
+  {
+   "from": "First calendar",
+   "to": "Second calendar",
+   "note": "With Buddhist or Japanese as First calendar, the day cell falls back to Second calendar's day number."
+  },
+  {
+   "from": "Show holidays",
+   "to": "Country",
+   "note": "Country and Religious and optional days are shown while holidays are on."
+  },
+  {
+   "from": "On this day",
+   "to": "Language of the events",
+   "note": "Language of the events is shown while On this day is on."
+  },
+  {
+   "from": "Swipe to change the view",
+   "to": "Agenda in the middle",
+   "note": "Swipes between views follow the switch's order, which Agenda in the middle changes."
+  },
+  {
+   "from": "Weather on events",
+   "to": "Weather",
+   "note": "Needs the Weather tool on and the Weather and location bundle; uses its location, units and How often to check."
+  },
+  {
+   "from": "Save events",
+   "to": "Add to calendar",
+   "note": "In the calendar app also makes the Add to calendar selection action go to the calendar app."
+  },
+  {
+   "from": "Events from",
+   "to": "Calendar",
+   "note": "With WM Calendar the tool shows and adds that app's events without calendar access."
+  },
+  {
+   "from": "Mobilizon instance",
+   "to": "Invite online",
+   "note": "Email, Password and Sign in appear once the address is typed; changing the address signs you out."
+  },
+  {
+   "from": "Calendar and clock bundle",
+   "to": "Calendar",
+   "note": "Off on Extensions, the calendar, the clock and the clock's settings screen leave the keyboard and the app."
+  },
+  {
+   "from": "Search button",
+   "to": "Search with",
+   "note": "Adds Search to the confirm step; Search with decides where the photo goes."
+  },
+  {
+   "from": "Search with",
+   "to": "Search site",
+   "note": "Search site is shown only while Search with is Web; Upload address and Photo field name only for Custom."
+  },
+  {
+   "from": "Translate photos",
+   "to": "Camera",
+   "note": "Empty by default, which hides the Translate button; a held image clip gets Translate once a server is set up."
+  },
+  {
+   "from": "Location",
+   "to": "Stamp the place on photos",
+   "note": "The pin shows with the Location tool on, and the stamp follows that tool's precision and address lookup."
+  },
+  {
+   "from": "Mirror selfies",
+   "to": "Camera",
+   "note": "On, a front-camera photo is flipped to match what you saw while framing."
+  },
+  {
+   "from": "Switch modes in the camera",
+   "to": "Scanner modes",
+   "note": "Turns the rail off; a scanner turned off under Tools leaves the rail too."
+  },
+  {
+   "from": "Spot QR codes in photo mode",
+   "to": "QR and barcode scanner",
+   "note": "Needs the QR scanner's reader on the phone."
+  },
+  {
+   "from": "Haptics and sound",
+   "to": "Camera",
+   "note": "Vibration on the shutter, controls and timer follows the keyboard's own haptics setting."
+  },
+  {
+   "from": "Camera and gallery bundle",
+   "to": "Camera",
+   "note": "Off on Extensions, the camera and the gallery leave the toolbar, the toolbox and the Tools list."
+  },
+  {
+   "from": "Clipboard history",
+   "to": "Paste chip and codes",
+   "note": "While the history is off the page shows a notice and a Turn on button in place of its rows."
+  },
+  {
+   "from": "Suggest the last copy",
+   "to": "How long the paste chip stays",
+   "note": "Also gates Recent copies on the strip, Compact paste chip, Tuck the paste chip away, Suggest copied codes and Offer copied passwords in password fields."
+  },
+  {
+   "from": "Tuck the paste chip away",
+   "to": "Tuck it away after",
+   "note": "Tuck it away after is shown while Tuck the paste chip away is on."
+  },
+  {
+   "from": "Detect codes, numbers and links",
+   "to": "Show the found parts as icons on each clip",
+   "note": "Also gates Copy picked parts to the clipboard, Phone number formats, Your own detects and Extract."
+  },
+  {
+   "from": "Sensitive clips",
+   "to": "Let the keyboard find them",
+   "note": "Shown only when sensitive handling isn't set to keep; Forget sensitive clips after shows only under hide-and-forget."
+  },
+  {
+   "from": "Sensitive clips",
+   "to": "Offer copied passwords in password fields",
+   "note": "With never save there is nothing to offer."
+  },
+  {
+   "from": "Search bar",
+   "to": "Regular expressions",
+   "note": "Regular expressions, Match the whole clip and Search notes too are shown while the search bar is on."
+  },
+  {
+   "from": "Match the whole clip",
+   "to": "Combine",
+   "note": "It applies to Combine's pattern too."
+  },
+  {
+   "from": "Search notes too",
+   "to": "Notes",
+   "note": "While it is on and you have notes, the filter row has a Notes chip."
+  },
+  {
+   "from": "Pinned and unpinned tabs",
+   "to": "Pinned entries last",
+   "note": "With the tabs on, Pinned entries last is greyed out."
+  },
+  {
+   "from": "Keep pinned clips in place",
+   "to": "Pinned and unpinned tabs",
+   "note": "Turns the tabs off and leaves Pinned entries last with no effect."
+  },
+  {
+   "from": "History layout",
+   "to": "Grid columns",
+   "note": "Grid columns and Clips in rows are shown only while the history is a grid."
+  },
+  {
+   "from": "Clips in rows",
+   "to": "Keep a deleted clip's place",
+   "note": "Keep a deleted clip's place shows only while the history is a grid and Clips in rows is off."
+  },
+  {
+   "from": "Pin and delete buttons",
+   "to": "Clipboard",
+   "note": "Off, Pin and Delete move into the clip's press-and-hold popup."
+  },
+  {
+   "from": "Swipe to delete",
+   "to": "Swipe to pin",
+   "note": "Swipe to pin is shown while swipes are on."
+  },
+  {
+   "from": "Full-screen clipboard panel",
+   "to": "Clipboard",
+   "note": "Stacking the clipboard over the keys needs it on."
+  },
+  {
+   "from": "Panel layout",
+   "to": "ABC, space and enter keys",
+   "note": "The switch only changes the panel as it ships; with an edited layout, add the keys there instead."
+  },
+  {
+   "from": "Text only",
+   "to": "Your screenshots",
+   "note": "Your screenshots is greyed out while Text only is on."
+  },
+  {
+   "from": "Keep formatting",
+   "to": "Rich text tag",
+   "note": "Off, every new copy is stored as plain text and never wears the tag."
+  },
+  {
+   "from": "Longest clip kept",
+   "to": "Clipboard",
+   "note": "A longer copy is stored cut, and the clip editor's limit is 20,000 characters or this if lower."
+  },
+  {
+   "from": "Clipboard expiry",
+   "to": "Maximum entries",
+   "note": "Both apply only to unpinned clips of the main clipboard; Unlimited leaves the expiry as the only limit."
+  },
+  {
+   "from": "Plain letters",
+   "to": "Always change Old Italic letters",
+   "note": "Always change Old Italic letters is shown while Plain letters is on."
+  },
+  {
+   "from": "Copy rules",
+   "to": "Change the system clipboard too",
+   "note": "On, a copy a rule changed is put back on the system clipboard as changed."
+  },
+  {
+   "from": "Remove trackers from copied links",
+   "to": "Your own tracking parameters",
+   "note": "The added names and the Cleaning links further switches apply to the selection bar's Remove trackers too."
+  },
+  {
+   "from": "Keep the keyboard's copies private",
+   "to": "Paste next",
+   "note": "While the clipboard is kept private, Paste next is not offered on pictures."
+  },
+  {
+   "from": "Remove photo and video metadata",
+   "to": "Clipboard",
+   "note": "On, pictures and videos are cleaned before a paste, and what can't be cleaned isn't pasted."
+  },
+  {
+   "from": "Pinned folders",
+   "to": "Tags",
+   "note": "A pinned clip with a tag goes into a folder named after the tag."
+  },
+  {
+   "from": "Board folder",
+   "to": "Shared board",
+   "note": "The board stays off until a folder is picked; Send every copy to the board sits under the folder row."
+  },
+  {
+   "from": "Add to the clipboard from the share sheet",
+   "to": "Send to other profile",
+   "note": "Must be on in the other profile's keyboard for the share sheet route to reach it."
+  },
+  {
+   "from": "Web search",
+   "to": "Clipboard",
+   "note": "A text or link clip gets Search the web while the web search tool is on, and Search Wikipedia while Wikipedia is on."
+  },
+  {
+   "from": "Text scan (OCR)",
+   "to": "Clipboard",
+   "note": "An image clip gets Extract text while the text scanner is on in your tools."
+  },
+  {
+   "from": "Notes assistant",
+   "to": "Clipboard",
+   "note": "On, a deadline or birthday in a pinned clip puts a Remind me chip on the entity strip."
+  },
+  {
+   "from": "Sort cities by time",
+   "to": "World clocks",
+   "note": "On, the carousel stays in time order and a city can't be moved left or right."
+  },
+  {
+   "from": "Snooze length",
+   "to": "Ring screen",
+   "note": "The Snooze button starts at the alarm's own length, else the last one used, else Snooze length."
+  },
+  {
+   "from": "Alarms and reminders",
+   "to": "Alarms",
+   "note": "Without the permission alarms still ring, but Android may hold one back by some minutes."
+  },
+  {
+   "from": "Full-screen notifications",
+   "to": "Ring screen",
+   "note": "Without it a ringing alarm shows as a notification instead of taking over a locked phone."
+  },
+  {
+   "from": "Clock default format",
+   "to": "Timestamp",
+   "note": "Timestamp types the time in the default format you set by holding a chip."
+  },
+  {
+   "from": "Working hours",
+   "to": "Planner",
+   "note": "9:00 to 17:00 unless changed in the settings, and the same for every city."
+  },
+  {
+   "from": "Shizuku or root",
+   "to": "App screen",
+   "note": "With Shizuku the list adds screens that ask for a permission, and such a button works only while it is running and switched on."
+  },
+  {
+   "from": "Keyboard modes",
+   "to": "Setting switch",
+   "note": "If a mode sets one of these settings itself, the mode's value is used and the button shows that."
+  },
+  {
+   "from": "All files access",
+   "to": "Places",
+   "note": "The storage cards, the tiles and Recent need it; without it Places shows Add a folder."
+  },
+  {
+   "from": "Built-in file manager",
+   "to": "File manager",
+   "note": "Off, every tool's pick goes back to Android's picker."
+  },
+  {
+   "from": "Tap a file to preview it",
+   "to": "File manager",
+   "note": "Off, a tap opens the file in its app and Preview moves to the selection's menu."
+  },
+  {
+   "from": "Servers and clouds",
+   "to": "Backup & restore",
+   "note": "The page and the backup locations share one list; removing one from either removes it from both."
+  },
+  {
+   "from": "Remember searches",
+   "to": "Find & replace",
+   "note": "Stops the panel remembering your last searches, or clears them."
+  },
+  {
+   "from": "Find and replace bundle",
+   "to": "Find & replace",
+   "note": "Off on Extensions, the tool leaves the toolbar, the toolbox and the Tools list."
+  },
+  {
+   "from": "Recognition engine",
+   "to": "Offline voice (Asr4All)",
+   "note": "Add Asr4All to the list and move it to the top; the largest downloaded size dictates."
+  },
+  {
+   "from": "Stop after a pause",
+   "to": "Phrase end detector",
+   "note": "With it set, the Phrase end detector listens for the end of an Asr4All phrase."
+  },
+  {
+   "from": "Offline voice (Asr4All)",
+   "to": "Words to listen for",
+   "note": "Words to listen for does not show while Asr4All is the engine."
+  },
+  {
+   "from": "Key popup",
+   "to": "Popup on number pads",
+   "note": "Popup on number pads is shown only once Key popup is on."
+  },
+  {
+   "from": "Number row",
+   "to": "Top row press and hold",
+   "note": "On Auto, the top row's digit holds are kept without the number row and dropped with it."
+  },
+  {
+   "from": "Number row",
+   "to": "Number row height",
+   "note": "The number row has its own height slider while Number row is on."
+  },
+  {
+   "from": "Number row in symbols",
+   "to": "Symbol page holds",
+   "note": "With the row off, the characters it would have added move onto the holds of the keys beneath."
+  },
+  {
+   "from": "No accents on press and hold",
+   "to": "All accents on press and hold",
+   "note": "No accents wins when both are on."
+  },
+  {
+   "from": "Shift or Caps Lock",
+   "to": "Key popup and corner hint",
+   "note": "With Shift on, the popup and hint show capitals."
+  },
+  {
+   "from": "Repeated hint with Shift on",
+   "to": "Swipe down to type the hint",
+   "note": "If the corner moves to the next character, the swipe types that one."
+  },
+  {
+   "from": "Press and hold hints",
+   "to": "Spacebar long press keys",
+   "note": "The corner hint is the only sign the spacebar's long press changed, so leave hints on to see it."
+  },
+  {
+   "from": "Shifted letter on press and hold",
+   "to": "Drag from ?123 or ABC",
+   "note": "It is how you get a capital out of the layer drag, where letters arrive lowercase."
+  },
+  {
+   "from": "Choose without lifting",
+   "to": "Drag from ?123 or ABC",
+   "note": "The popup always follows your finger during the drag, whatever this is set to."
+  },
+  {
+   "from": "Automatic capital letters",
+   "to": "Capitalize every word",
+   "note": "Capitalize every word sits under Automatic capital letters and arms Shift after every space as well."
+  },
+  {
+   "from": "Shift changes the case of the word at the cursor",
+   "to": "Caps Lock",
+   "note": "While it is on, hold Shift past the long-press time to lock caps with the cursor on a word."
+  },
+  {
+   "from": "Shift and Enter type a new line",
+   "to": "Enter key",
+   "note": "While on, the key shows both its action and a newline, and arming Shift swaps them."
+  },
+  {
+   "from": "Time before a key repeats",
+   "to": "Holding delete clears words",
+   "note": "Word clearing starts once Time before a key repeats has elapsed."
+  },
+  {
+   "from": "Holding delete clears words",
+   "to": "Letters before words",
+   "note": "Letters before words appears only while Holding delete clears words is on."
+  },
+  {
+   "from": "Holding delete clears words",
+   "to": "Word delete interval",
+   "note": "Word delete interval appears only while Holding delete clears words is on."
+  },
+  {
+   "from": "Word delete interval",
+   "to": "Swipe up or down to delete lines",
+   "note": "With the preview off, a held swipe deletes the next line every four times the Word delete interval."
+  },
+  {
+   "from": "Ignore repeated presses",
+   "to": "Key repeat",
+   "note": "Auto-repeat deliberately bypasses the filter."
+  },
+  {
+   "from": "Suggestions",
+   "to": "Autopilot",
+   "note": "Autopilot needs Suggestions on to have anything to predict from."
+  },
+  {
+   "from": "Key press haptics",
+   "to": "Per-event vibration toggles",
+   "note": "The six toggles are visible only while Key press haptics is on."
+  },
+  {
+   "from": "Key sound",
+   "to": "Click on key repeat",
+   "note": "Click on key repeat does nothing unless the key sound is on."
+  },
+  {
+   "from": "Follow the system touch feedback setting",
+   "to": "Vibrate past the system touch feedback switch",
+   "note": "The row hides while Follow the system touch feedback setting is on."
+  },
+  {
+   "from": "Haptic style",
+   "to": "Haptic strength and Haptic intensity",
+   "note": "Custom shows both sliders and Sharp shows intensity only."
+  },
+  {
+   "from": "Mute haptics in Do Not Disturb",
+   "to": "Key press haptics",
+   "note": "With it on, every keyboard vibration is silent while Do Not Disturb is active."
+  },
+  {
+   "from": "Ringer switch",
+   "to": "Key sound",
+   "note": "Silent and vibrate mode mute the key sound, with no setting for it."
+  },
+  {
+   "from": "Sound pack",
+   "to": "Key release sound",
+   "note": "The switch appears only for packs that have key-up recordings."
+  },
+  {
+   "from": "Sound pack",
+   "to": "A pack per layout",
+   "note": "The list appears with two or more layouts enabled and at least one pack installed."
+  },
+  {
+   "from": "Power saving",
+   "to": "Key press haptics and Key sound",
+   "note": "While active, its Key vibration and Key sounds switches override what you set."
+  },
+  {
+   "from": "Suggestions in every field",
+   "to": "Password fields",
+   "note": "It cannot override the hidden strip in a password field."
+  },
+  {
+   "from": "Suggest contact emails",
+   "to": "Contact emails in email fields too",
+   "note": "The second shows only once Suggest contact emails is on."
+  },
+  {
+   "from": "Incognito mode",
+   "to": "Password manager suggestions",
+   "note": "Password manager suggestions turn off while incognito is on."
+  },
+  {
+   "from": "Press and hold, then swipe",
+   "to": "Hold-drag language picker",
+   "note": "Set to Cursor or Numpad, holding the spacebar no longer opens the picker."
+  },
+  {
+   "from": "Hold delay",
+   "to": "Quick swipe on the spacebar",
+   "note": "Which slot a drag resolves to depends on when it starts relative to the hold delay."
+  },
+  {
+   "from": "Swipe slot set to Cursor",
+   "to": "Cursor speed and Cursor magnifier",
+   "note": "They appear only while a swipe slot is set to Cursor."
+  },
+  {
+   "from": "Swipe slot set to Cursor, or Swipe up on the spacebar set to Touchpad",
+   "to": "2-D cursor touchpad",
+   "note": "The toggle appears only once one of these is set."
+  },
+  {
+   "from": "2-D cursor touchpad",
+   "to": "Swipe down to hide the keyboard",
+   "note": "The touchpad claims the vertical axis only once a drag has resolved to Cursor."
+  },
+  {
+   "from": "Move the cursor directly",
+   "to": "2-D cursor touchpad",
+   "note": "In one-line fields, up and down go to the start and end of the text."
+  },
+  {
+   "from": "Whole keyboard as touchpad",
+   "to": "Keep moving while held",
+   "note": "The edges that keep the cursor moving become the sides of the keyboard."
+  },
+  {
+   "from": "Space swipe distance",
+   "to": "Swipe up on the spacebar",
+   "note": "The press stops counting as a hold once the finger is 12 dp up, or Space swipe distance if shorter."
+  },
+  {
+   "from": "Shift selects as you swipe",
+   "to": "Spacebar cursor swipe and Volume keys move the cursor",
+   "note": "With Shift on, the swipe or volume key selects the text it passes."
+  },
+  {
+   "from": "Spacebar long press keys",
+   "to": "Hold-drag language picker and space repeat",
+   "note": "Keys put here take over the spacebar's long press completely."
+  },
+  {
+   "from": "Key with your hold actions",
+   "to": "Language picker on the globe key",
+   "note": "A popup on the globe key takes over its hold, so the picker no longer opens there."
+  },
+  {
+   "from": "Hold to select",
+   "to": "Hold actions",
+   "note": "A plain hold and release picks the first entry, so the order of the popup matters."
+  },
+  {
+   "from": "Flick distance",
+   "to": "Swipe down to type the hint and Swipe up for a capital",
+   "note": "The same slider sets how short those swipes can be."
+  },
+  {
+   "from": "Glide typing",
+   "to": "Swipe down to type the hint and Swipe up for a capital",
+   "note": "With glide typing on, a swipe ending in the middle of another letter is a word, and the rules are stricter."
+  },
+  {
+   "from": "Show flick arms on keys",
+   "to": "Flick keys and Swipes on keys",
+   "note": "Off, the arms are not drawn on the key face."
+  },
+  {
+   "from": "Swipes on keys",
+   "to": "Swipe down to type the hint",
+   "note": "A key with swipes or text arms gives up the hint swipe."
+  },
+  {
+   "from": "A flick onto a letter glides a word",
+   "to": "Flick keys",
+   "note": "It settles a short straight swipe onto a neighbour: off types the arm, on types the word."
+  },
+  {
+   "from": "Glide typing",
+   "to": "One-finger swipes",
+   "note": "One-finger swipes only work while glide typing is off."
+  },
+  {
+   "from": "One-finger swipes",
+   "to": "One-finger swipe distance",
+   "note": "The slider appears only while One-finger swipes is on."
+  },
+  {
+   "from": "Swipe up for a capital and Swipe down to type the hint",
+   "to": "One-finger swipes",
+   "note": "While either is on, that direction needs at least 64 dp to run the action."
+  },
+  {
+   "from": "Swipe to delete",
+   "to": "Swipe deletes, Show what you will delete and the step distances",
+   "note": "They appear only while Swipe to delete is on."
+  },
+  {
+   "from": "Swipe deletes",
+   "to": "Word delete distance and Character delete distance",
+   "note": "Words mode shows the first and Characters mode shows the second."
+  },
+  {
+   "from": "Show what you will delete",
+   "to": "Swipe up or down to delete lines",
+   "note": "With it on, lines are selected while the finger is out and deleted on the lift."
+  },
+  {
+   "from": "Swipe up to clear all",
+   "to": "Swipe up or down to delete lines",
+   "note": "With both on, the swipe up clears everything and only the swipe down deletes lines."
+  },
+  {
+   "from": "Word delete distance",
+   "to": "Swipe up to clear all",
+   "note": "The finger must travel up as far as the Word delete distance."
+  },
+  {
+   "from": "Addresses go in one step",
+   "to": "Word delete",
+   "note": "Off, the word stops apply inside a web or email address too."
+  },
+  {
+   "from": "Drag from Shift and Ctrl",
+   "to": "Modifier drag",
+   "note": "Off, a drag from a modifier does nothing."
+  },
+  {
+   "from": "Glide typing",
+   "to": "Modifier drag and layer drag",
+   "note": "The band from the key to your finger is drawn only while glide typing is on."
+  },
+  {
+   "from": "Two-thumb typing",
+   "to": "Two-finger swipes and Pinch and stretch",
+   "note": "Both stand aside while two-thumb typing is on."
+  },
+  {
+   "from": "Volume keys move the cursor",
+   "to": "Release the keys while audio plays",
+   "note": "While audio plays the volume keys go back to volume control."
+  },
+  {
+   "from": "Dictionaries",
+   "to": "Glide typing",
+   "note": "A language glides only once its word list is installed and covers the layout's keys."
+  },
+  {
+   "from": "Also suggest from",
+   "to": "Glide typing",
+   "note": "With another language mixed in, the shipped English weights apply."
+  },
+  {
+   "from": "Number of suggestions",
+   "to": "Glide alternates",
+   "note": "Every extra strip slot gets a candidate after a glide."
+  },
+  {
+   "from": "Next words after a glide",
+   "to": "Suggestion strip",
+   "note": "The strip shows words likely to follow instead of the glide's alternates."
+  },
+  {
+   "from": "Backspace removes a glided word",
+   "to": "Backspace after a glide",
+   "note": "Off, backspace deletes one character at a time."
+  },
+  {
+   "from": "Only my words",
+   "to": "Finish long words early",
+   "note": "Under Prefer my words and Only my words, a guess is always one of your own words."
+  },
+  {
+   "from": "Two-thumb typing",
+   "to": "Finish long words early",
+   "note": "It stands down while two-thumb typing is on."
+  },
+  {
+   "from": "Two-thumb typing",
+   "to": "Glide across spacebar, Glide over Shift to capitalize, Ask when a glide is unclear and Pause to pick a letter",
+   "note": "These are off while two-thumb typing is on."
+  },
+  {
+   "from": "Two-thumb typing",
+   "to": "Swipe finishes typed letters",
+   "note": "The setting is shown only while two-thumb typing is off."
+  },
+  {
+   "from": "Time to hold still",
+   "to": "Pause to pick a letter and Pick a word and keep gliding",
+   "note": "The letter pause uses the same time, and the next word starts after half of it."
+  },
+  {
+   "from": "Pause to pick a letter",
+   "to": "Hold to pick the first letter",
+   "note": "The second is shown while the first is on."
+  },
+  {
+   "from": "Finish a two-thumb word",
+   "to": "Pause sliders and Show the pause on the strip",
+   "note": "They are shown with All thumbs up."
+  },
+  {
+   "from": "Take the space back",
+   "to": "Undo Take the space back first",
+   "note": "It needs All thumbs up and Take the space back above Off."
+  },
+  {
+   "from": "Two-thumb Backspace",
+   "to": "Backspace removes a glided word",
+   "note": "Only Current behavior lets that switch decide for two-thumb words."
+  },
+  {
+   "from": "Undo autocorrect with backspace",
+   "to": "Two-thumb Backspace",
+   "note": "A word-end correction is undone before the action only while it is on."
+  },
+  {
+   "from": "Space after a glided word",
+   "to": "Space before a glided word",
+   "note": "With both off, two words glided one after the other join."
+  },
+  {
+   "from": "Automatic spaces",
+   "to": "Space after a glided word and Space before a glided word",
+   "note": "A mode's Automatic spaces switch sets both."
+  },
+  {
+   "from": "Glide across spacebar",
+   "to": "Gliding a whole phrase",
+   "note": "Off, a swipe that crosses the spacebar is read as a single word."
+  },
+  {
+   "from": "Fix missing apostrophes",
+   "to": "Glide typing",
+   "note": "Unambiguous contractions are swiped without an apostrophe only while it is on."
+  },
+  {
+   "from": "Context-aware suggestions",
+   "to": "Glide typing",
+   "note": "It is gated on autocorrect being on, and off leaves the decoder's own order."
+  },
+  {
+   "from": "Glide engine",
+   "to": "Marks, Finish long words early and swipe style",
+   "note": "FUTO Swipe ignores pause and wiggle marks, and Google's library uses none of the three."
+  },
+  {
+   "from": "Offer a full search while proofreading",
+   "to": "Swiped words a full search can reach",
+   "note": "The search is offered only for words whose path is still kept, 24 by default."
+  },
+  {
+   "from": "Learn from typing",
+   "to": "Glide typing",
+   "note": "Learning from a glide respects the toggle, incognito and fields without typing intelligence."
+  },
+  {
+   "from": "What a swipe does",
+   "to": "Advanced tuning",
+   "note": "The group is hidden while glide typing is off or the swipe mode is Handwrite."
+  },
+  {
+   "from": "Power saving",
+   "to": "Glide typing",
+   "note": "By default it drops only the trail, and turning glide typing off is a separate option."
+  },
+  {
+   "from": "Process the physical keys",
+   "to": "Autocorrect and suggestions on a physical keyboard",
+   "note": "Off, physical keys type raw characters, while tool shortcuts and Esc still work."
+  },
+  {
+   "from": "Tool shortcuts",
+   "to": "Tool shortcuts list",
+   "note": "The screen is reachable only while Tool shortcuts is on."
+  },
+  {
+   "from": "Number keys select suggestions",
+   "to": "Ctrl + number opens a toolbar tool",
+   "note": "In After the shortcut key mode, the toolbar tools rely on the Ctrl + number chord."
+  },
+  {
+   "from": "Number keys select suggestions",
+   "to": "Show the suggestion numbers",
+   "note": "The badges show all the time only in Alt + number mode."
+  },
+  {
+   "from": "Best suggestion in the middle",
+   "to": "Number keys select suggestions",
+   "note": "The numbers count slots left to right, not the engine's ranking."
+  },
+  {
+   "from": "Pick mode key",
+   "to": "F-keys press the toolbar",
+   "note": "On In pick mode, the F-keys stay with the app until pick mode is on."
+  },
+  {
+   "from": "Show the keyboard for shortcuts",
+   "to": "Ctrl+Space changes the language",
+   "note": "With it off the switch still happens but the list is not shown."
+  },
+  {
+   "from": "Only the toolbar with a hardware keyboard",
+   "to": "Hide the keys when I type on the hardware keyboard",
+   "note": "With only the toolbar showing, keys brought back hide again on the next typed key unless this is off."
+  },
+  {
+   "from": "Press and hold ?123 for the number pad",
+   "to": "?123",
+   "note": "Only the long press changes, and a tap always cycles the layers."
+  },
+  {
+   "from": "Go back to the letters",
+   "to": "Characters that go back",
+   "note": "The character list just below the toggle decides which keys trigger the return."
+  },
+  {
+   "from": "Symbol sets",
+   "to": "Symbol row",
+   "note": "The set picker chip shows only when more than one set is enabled."
+  },
+  {
+   "from": "Lines of symbols",
+   "to": "Scrolling",
+   "note": "The Scrolling choice appears with two or more lines."
+  },
+  {
+   "from": "Use modes",
+   "to": "Keyboard modes",
+   "note": "While it is off the keyboard keeps one setup everywhere and the Modes tool stays hidden."
+  },
+  {
+   "from": "Keyboard modes",
+   "to": "Symbol row",
+   "note": "A mode can turn the row on or off and pick its sets, but cannot change Row order."
+  },
+  {
+   "from": "Keyboard modes",
+   "to": "Field detection",
+   "note": "A mode replaces settings only and cannot give a mislabelled field password protections."
+  },
+  {
+   "from": "Priority",
+   "to": "Keyboard modes",
+   "note": "When more than one mode matches, the highest Priority wins, then hint over field type over apps."
+  },
+  {
+   "from": "A mode you pick by hand",
+   "to": "Modes tool",
+   "note": "It sets whether a manual pick lasts until you change app or until you change it."
+  },
+  {
+   "from": "Drags edit the active mode",
+   "to": "Toolbar order",
+   "note": "On, a drag is saved in the active mode, and off, drags edit the global order."
+  },
+  {
+   "from": "Turn on by itself",
+   "to": "Low battery is",
+   "note": "The slider appears only on the low battery triggers."
+  },
+  {
+   "from": "Off while charging",
+   "to": "Turn on by itself",
+   "note": "It suppresses the automatic triggers while charging and never the manual switch."
+  },
+  {
+   "from": "What to drop",
+   "to": "Power saving switches",
+   "note": "It sets fifteen switches as a bundle and reads Custom if you change one by hand."
+  },
+  {
+   "from": "Power saving",
+   "to": "Words on the keys",
+   "note": "Words on the keys is always off while power saving is in force."
+  },
+  {
+   "from": "Adapt to the phone's load",
+   "to": "Words on the keys, moving themes and animations",
+   "note": "In the struggling state these are dropped until the load eases."
+  },
+  {
+   "from": "Key height",
+   "to": "Number row height",
+   "note": "On Same as keys, the number row follows Key height."
+  },
+  {
+   "from": "Key height",
+   "to": "Emoji, clipboard and snippet panels",
+   "note": "The panels scale with Key height."
+  },
+  {
+   "from": "Keyboard test button",
+   "to": "Resize by dragging",
+   "note": "The row is hidden while the test button is switched off."
+  },
+  {
+   "from": "Keyboard width",
+   "to": "Keyboard position",
+   "note": "Keyboard position appears below 100% width."
+  },
+  {
+   "from": "Keyboard width, Left padding and Right padding",
+   "to": "Full-width toolbar",
+   "note": "It appears once the keys are narrower than the screen."
+  },
+  {
+   "from": "Toolbar height",
+   "to": "Landscape toolbar",
+   "note": "A phone turned sideways uses 70% of it unless landscape has its own."
+  },
+  {
+   "from": "Hide the system keyboard bar",
+   "to": "Bottom padding",
+   "note": "Automatic Bottom padding drops to 8 dp."
+  },
+  {
+   "from": "Inverse top corners",
+   "to": "Round top corners",
+   "note": "While the curves are on, the top corners stay square."
+  },
+  {
+   "from": "Round top corners and Round bottom corners",
+   "to": "Which corners",
+   "note": "Which corners is shown once either one is round."
+  },
+  {
+   "from": "Per screen",
+   "to": "Portrait sizing",
+   "note": "Anything left untouched on an override shape follows portrait, except landscape's own defaults."
+  },
+  {
+   "from": "Keyboard scale",
+   "to": "Key height and Number row height",
+   "note": "It multiplies both together on the override shapes."
+  },
+  {
+   "from": "One-handed mode",
+   "to": "Keyboard width and Keyboard position",
+   "note": "It replaces those values while on and leaves the stored ones alone."
+  },
+  {
+   "from": "One-handed mode",
+   "to": "Portrait only",
+   "note": "Portrait only is shown while the mode is on and holds it back in landscape."
+  },
+  {
+   "from": "Keyboard modes",
+   "to": "Layout in one-handed mode",
+   "note": "A layout set by a Keyboard Mode comes first."
+  },
+  {
+   "from": "Split keyboard",
+   "to": "Split gap and Split the spacebar",
+   "note": "Turning split on reveals these controls."
+  },
+  {
+   "from": "Split only on wide screens",
+   "to": "Floating keyboard",
+   "note": "With it on, the floating panel never splits."
+  },
+  {
+   "from": "Per screen",
+   "to": "One-handed mode and Split keyboard",
+   "note": "A shape's own toggles win over Portrait only and Split only on wide screens."
+  },
+  {
+   "from": "Floating keyboard",
+   "to": "Floating keyboard width and Floating keyboard height",
+   "note": "The two sliders appear once floating is on."
+  },
+  {
+   "from": "Floating keyboard",
+   "to": "Keyboard width, Keyboard position, Bottom padding and One-handed mode",
+   "note": "None of these apply while floating."
+  },
+  {
+   "from": "Split keyboard",
+   "to": "Move the halves separately",
+   "note": "It shows once Split keyboard is on as well as floating."
+  },
+  {
+   "from": "Two-thumb typing and Floating keyboard",
+   "to": "Pinch and stretch",
+   "note": "The pinch stands aside on the floating keyboard and while two-thumb typing is on."
+  },
+  {
+   "from": "Television",
+   "to": "Glide typing, split, floating, one-handed, key popup and haptics",
+   "note": "These are switched off on a television however they are set."
+  },
+  {
+   "from": "Arrow keys move over the keys",
+   "to": "Ring",
+   "note": "On by default on a television and off elsewhere."
+  },
+  {
+   "from": "Words on the keys",
+   "to": "Glide typing",
+   "note": "A glide that begins straight up off a key carrying a word is harder to start, and Flick sensitivity moves the line."
+  },
+  {
+   "from": "Words on the keys",
+   "to": "Swipe up for a capital",
+   "note": "When a word shows on the key, a swipe up takes that word."
+  },
+  {
+   "from": "What may appear",
+   "to": "While gliding",
+   "note": "A board that forbids completions or next words stays bare during a glide."
+  },
+  {
+   "from": "How many words",
+   "to": "Words per key",
+   "note": "How many words still caps the whole board, stacks included."
+  }
+ ]
+}
