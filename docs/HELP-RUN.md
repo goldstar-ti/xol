@@ -162,3 +162,71 @@ Flagged (first reason):
 - `setting:symbols_return_on_send`: Says it also applies when Enter runs a search; the facts only mention a message sent from ?123.
 - `setting:symbols_return_on_space`: The example of typing 5 then space to type pm is not in this item's facts.
 
+## text
+
+359 entries: 297 checked, 62 flagged. Not confirmed by the writer: 253. Left unwritten: none.
+
+Flagged (first reason):
+- `setting:auto_apostrophe`: The off state 'A contraction needs its apostrophe' is a general typing claim the facts do not support; the only fact is that unambiguous contractions can be swiped without an apostrophe only while it is on.
+- `setting:auto_backup_s3_endpoint`: The technical claim that with another preset the endpoint is filled in for you and shown as text is not in this item's facts; the excerpt only shows the field for the Custom preset.
+- `setting:auto_backup_s3_path_style`: The summary's 'rather than in the server name' is outside knowledge; the facts give only the title 'Put the bucket in the path'.
+- `setting:auto_backup_staggered`: The summary's 'rather than only the most recent run' is unsupported and misleading: the facts say only that older generations are spread out in time past the newest ones, not that the off state keeps only the most recent run.
+- `setting:auto_download_language_data`: basis cites the manual's Your languages and adding one section, but the only manual section in this item's facts is the Dictionaries Options section; the supported sources are the concept guide and the dependency list.
+- `setting:auto_pair_romanized`: summary says the setting saves you from pairing romanised languages by hand; nothing in the facts says a manual pairing exists or what the language is linked to ('its related language').
+- `setting:auto_space_after_punctuation`: technical says a custom setting switch button can also flip it; nothing in this item's facts names this setting as a custom button toggle.
+- `setting:autocorrect`: basis cites the manual's One language at a time section, but this item's facts list no manual sections; the supported sources are the concept guide, the dependency list and the source excerpt.
+- `setting:autocorrect_adaptive`: confirmed is true and basis cites the manual's autocorrect section, but this item's facts list no manual sections.
+- `setting:autocorrect_confidence`: confirmed is true and basis cites the manual's autocorrect section, but this item's facts list no manual sections.
+- `setting:autocorrect_learned_gate`: summary says the gate acts on corrections drawn from what the keyboard has learned from you; the facts give only the title, so what it gates is not supported.
+- `setting:automation_enabled`: technical says the per-permission automation_allow_ rows show only while this switch is on, but the source only shows that some item follows inside if (automation.enabled); what that item is is not shown, so the claim goes beyond the facts in an entry marked confirmed.
+- `setting:block_offensive_words`: summary and onOff present the manual's blacklist filtering (completions, next-word predictions, Avro suggestions, glide results, next-best word on a glide) as what this switch does, but nothing in the facts ties Block offensive words to the blacklist section.
+- `setting:cjk_kyujitai_output`: The summary says Japanese candidates never pass through the Chinese Traditional conversion. This item has no manual section ('none found'), and neither its source excerpt nor the SYSTEM text says this.
+- `setting:cjk_reading_in_field`: The summary and onOff 'on' say the reading is underlined in the text field. Nothing in this item's facts says so: the dependency note gives only 'off shows the reading at the start of the candidate strip', and this item's source excerpt has no comment about underlining.
+- `setting:cjk_traditional_output`: The summary says 'A reading you are still typing is redrawn in the new script when you switch.' This item has no manual section, and neither the dependency notes nor this item's source excerpt say this.
+- `setting:conjunct_backspace`: This item's source excerpt shows only the tail of the comment ('in. Never written again.'). The claim that the switch 'is read once so an install that had it on keeps whole-cluster deletion' is not given in this item's facts.
+- `setting:dynsticker_style`: Technical says the row shows only while dynamic stickers are on and 'offered as you type'; the source gates it on an unnamed inTray flag, and nothing in the facts says what that flag is.
+- `setting:emoji_bar_content`: Summary says favourites always sort first whatever the choice; nothing in this item's facts supports it. The glossary's 'favourites pinned first' is about the History tab, not the emoji row.
+- `setting:emoji_bar_count`: Summary says the row's width is split into this many slots and the emoji shrink to fit; this item's facts give no description of the behaviour (no manual section and no range).
+- `setting:emoji_bar_scrollable`: 'On by default' is not in this item's facts.
+- `setting:emoji_full_bleed`: Technical says media_full_bleed serves the GIF and sticker panels; the facts show only the key name and never say what it controls.
+- `setting:emoji_media_switcher`: The switch is said to hold an emoji button alongside GIF and sticker buttons; the facts only name GIF and Sticker buttons.
+- `setting:emoji_mix_cell_size`: "Bigger cells show fewer mixes at a time" is not supported by the facts.
+- `setting:emoji_mix_order`: The option labels "Yours first" and "Source order" are not given; the source only has the enum names YOURS_FIRST and SOURCE with unseen string resources.
+- `setting:emoji_mix_panel_strip`: "So you can send one without opening the Mixes panel" is an unsupported claim about purpose and behaviour.
+- `setting:emoji_mix_style`: The Chip meaning (a chip on the strip offers the mixes) is inferred; no fact describes the CHIP choice.
+- `setting:emoji_tab_min_width`: "Narrower tabs fit more on the strip at once" is not supported; the basis itself says no source describes the effect.
+- `setting:fancy_style`: The technical claim that an unset fancy_tool_style follows this style (and so the affects link to setting:fancy_tool_style) is not supported: the source says an empty fancy_tool_style follows the strip, and nothing in the facts says the strip's pick is the fancy_style value.
+- `setting:hug_punctuation_marks`: technical says the value holds one character per mark; the source only shows whitespace being stripped and the text cut to a maximum length, not how marks are separated or counted
+- `setting:lm_strength`: The summary says the value sets how much the model moves the word you are typing. This item's excerpt shows only the end of the source comment ('engine's shipped blend, so 100% is exactly what it always did'), so that part is unsupported here.
+- `setting:neural_context`: 'Uses the text around the word' is inferred from the title. The facts say only that the model moves a word being typed.
+- `setting:neural_leads_langs`: 'Choose the word rather than only offering it' is an invented contrast. The facts give only the title and the dependency on Neural suggestions, and do not say what the model does when this is off.
+- `setting:phonetic_english_langs`: technical: the item's facts never give the contents of LEGACY_PHONETIC_ENGLISH_LANGS, so the claim that the old switch treats Bangla and Hindi (bn, hi) as on is unsupported.
+- `setting:phonetic_english_switch`: summary and onOff: no manual text or source comment says what the row does. 'Puts a switch on the suggestion strip' and 'The suggestion strip carries the switch' are guesses from an ambiguous title, which could equally mean switching to English from the strip.
+- `setting:pinyin_double_pinyin`: options: 'Picking it with nothing written yet opens the editor' is not in this item's facts; the source excerpt stops before any editor behaviour.
+- `setting:recent_word_bar`: affects lists setting:recent_word_placement and setting:recent_word_steady, but neither id or key is named in this item's facts.
+- `setting:recent_word_placement`: depends lists setting:recent_word_bar, but that id or key is not named in this item's facts.
+- `setting:recent_word_steady`: depends lists setting:recent_word_bar, but that id or key is not named in this item's facts.
+- `setting:register_priors`: 'Off, the same suggestions are offered whatever the app' is an absolute claim the facts do not support; they show only an Advanced toggle titled 'Adapt to app tone', so they say nothing about other ways suggestions may differ by app.
+- `setting:smart_chip_contact_message_app`: confirmed is true and basis cites the manual section 'Calling or texting a contact', but this item's facts have no manual sections (none found).
+- `setting:smart_punctuation`: tryIt names a Punctuation group on the language screen; nothing in this item's facts names that group.
+- `setting:smart_suggestions`: The summary names the rows Convert units and Tool keywords, but neither title appears in this item's facts; the facts give only stored keys such as smart_units and smart_tool_keywords.
+- `setting:snippets_in_secure_fields`: The summary says password fields are 'otherwise treated as secure fields', which implies this switch changes how secure fields are treated. Nothing supports that: the facts say a password field always gets the secure rules, and a mode cannot change field protections.
+- `setting:sticker_send_mode`: affects lists setting:sticker_suggest, an id this item's facts do not name; the dependency note names only 'Stickers as you type'.
+- `setting:sticker_suggest_delay_ms`: technical says the row is at the Advanced level, and tryIt says to show the advanced rows, but this item's source excerpt shows no level for the delay row.
+- `setting:sticker_suggest_steady`: depends lists setting:sticker_suggest_style, an id this item's facts do not name; the dependency note names only 'Where they show'.
+- `setting:suggestion_long_words`: The summary says a narrowing choice brings up Narrowest letters and a shrinking choice brings up Smallest text, but this item's source excerpt does not show those rows or their visibility conditions; the ChoiceSetting is cut off before its options.
+- `setting:suggestion_new_word_color`: The technical claim that clearing the colour makes unknown words draw like any other word again is not in this item's facts: the excerpt only shows that null removes the key and that the settings picker falls back to the app theme's onSurface colour. The basis cites a code comment about clearing the key that this item does not contain.
+- `setting:suggestion_overflow`: tryIt names a setting called Scroll the suggestions, which is not named anywhere in this item's facts.
+- `setting:suggestion_primary_color`: The summary and technical claim that clearing the colour lets the strip follow the theme again is not in this item's facts: the only comment in the excerpt is about the new word colour, and the picker fallback is the settings app's onSurface colour, not the keyboard theme. The basis cites a comment this item does not contain.
+- `setting:suggestion_scrollable`: The claims that a scrolling strip draws every word whole and that Shorten long words is hidden while it is on are not in this item's facts; the excerpt only shows the More suggestions arrow row depending on scrollable. The basis cites a comment about drawing every word whole that this item does not contain.
+- `setting:suggestion_text_scale_by_lang`: The basis cites the per-language setter's comment, but this item's source excerpt does not include that comment; it starts at the function itself.
+- `setting:suggestion_tinted_slots`: The technical text says both suggestion_primary_color and suggestion_new_word_color are removed when cleared 'so the strip follows the theme again'; the source says that only for the primary colour, while clearing the new-word colour makes unknown words draw like any other again.
+- `setting:suggestions_expanded_grid`: The summary says the row appears only 'while more suggestions are available', which reads as a runtime condition; the source shows the row is visible only while a more-suggestions setting is on (moreSuggestionsOn), as the technical text says.
+- `setting:typed_word_first`: onOff.off says the word as typed 'does not take the first place', which claims it is never first; the facts only support that the switch puts it first when on, not that off keeps it out of first place.
+- `setting:dynsticker_enabled`: technical says the other rows on the page (plural) are visible only while it is on, but the source excerpt shows only the single row after the toggle gated on enabled; the rest is extrapolated.
+- `setting:dynsticker_in_tray`: summary, onOff and technical say several rows that tune what is offered show only while it is on ("the rows after it need both on"), but the excerpt shows only one following row gated on enabled && inTray, and nothing says what those rows tune.
+- `setting:smart_chip_intents`: The summary says the chip hints at translating what you type, but the facts give only the title Translate hints and the translate chip family; what brings up the chip is not stated, as the entry's own basis admits.
+- `setting:vocab_nudge_scope`: The summary says the row shows only while 'Offer stronger words' is on, but that label is not in this item's facts; the source only shows visible = nudges (vocab_nudges).
+- `setting:vocab_nudge_self`: The summary says the row shows only while 'Offer stronger words' is on, but that label is not in this item's facts; the source only shows visible = nudges (vocab_nudges).
+- `setting:word_menu_items`: The technical field gives the Correct marker as '~correct', but this item's excerpt shows only the constant name WORD_MENU_CORRECT_MARK, not its value; only ~synonyms and ~rank are given.
+
