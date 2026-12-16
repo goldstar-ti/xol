@@ -1,5 +1,5 @@
 // Draws an Ask answer: paragraphs, bullet and numbered lists, `code`, **bold** and links. No Markdown library and no raw HTML; every piece is an element React builds.
-// help:<id> and page:<path>#<anchor> open inside the panel; https links open in a new tab; any other link is shown as plain text.
+// help:<id> and page:<path>#<anchor> open inside the panel; only wmkeyboard.pages.dev links open in a new tab; any other link is shown as plain text with its URL.
 import type { ReactNode } from 'react';
 
 export type Target = { help: string } | { page: string };
@@ -32,12 +32,14 @@ export function blocks(text: string): Blk[] {
 
 export const target = (href: string): Target | null => href.startsWith('help:') && href.length > 5 ? { help: href.slice(5) } : href.startsWith('page:') && href.length > 5 ? { page: href.slice(5) } : null;
 
+export const manual = (href: string) => { try { return new URL(href).origin === 'https://wmkeyboard.pages.dev'; } catch { return false; } };
+
 function Part({ p, go }: { p: Piece; go(t: Target): void }): ReactNode {
   if (p.code) return <code className="xo-mt-code">{p.text}</code>;
   const body = p.bold ? <strong>{p.text}</strong> : p.text, t = p.href ? target(p.href) : null;
   if (t) return <button type="button" className="xo-mt-link" onClick={() => go(t)}>{body}</button>;
-  if (p.href && /^https:\/\//.test(p.href)) return <a className="xo-mt-link" href={p.href} target="_blank" rel="noreferrer">{body}</a>;
-  return body;
+  if (p.href && manual(p.href)) return <a className="xo-mt-link" href={p.href} target="_blank" rel="noreferrer">{body}</a>;
+  return p.href ? <>{body} ({p.href})</> : body;
 }
 
 export function AskText({ text, go }: { text: string; go(t: Target): void }) {

@@ -9,6 +9,7 @@ import { useStore } from '../src/lib/store';
 import type { Doc } from '../src/lib/types';
 
 const c = (field: string, value: unknown): Change => ({ field, value, why: 'because' });
+const HAS = new Set(['ai_anthropic_key']);
 const doc = () => parse(readFileSync('fixtures/public/mini.wmconfig.json', 'utf8'));
 beforeEach(() => useStore.getState().open(doc(), 'mini'));
 
@@ -28,21 +29,35 @@ describe('check', () => {
   it('refuses a value the phone would round', () => expect(check(c('long_press_delay', 500.5), d)).toMatch(/phone takes/));
 });
 
+describe('check refuses non-settings and unsafe theme fields', () => {
+  const d = doc();
+  it.each(['boardGradient.angleDeg', 'decals[].x', 'theme.decals[].x', 'theme.boardGradient.angleDeg'])('refuses the path %s', f => expect(check(c(f, 1), d, { themeId: '' })).toBe('There is no such field.'));
+  it.each(['name', 'backgroundImage', 'backgroundImageLandscape', 'fontId', 'soundCustomId', 'ruleSheet'])('refuses theme.%s', k => expect(check(c(`theme.${k}`, 'x'), d)).toBe('There is no such field.'));
+  it('refuses a theme field ending in Base64', () => expect(check(c('theme.logoBase64', 'x'), d)).toBe('There is no such field.'));
+  it('still accepts a listed theme field', () => expect(check(c('theme.keyCornerRadiusDp', 8), d)).toBeNull());
+});
+
 describe('apply', () => {
   it('writes only the rows it is given, in one undo step', () => {
     const s = useStore.getState(), before = s.past.length;
-    s.edit(x => { apply(x, [c('long_press_delay', 500)]); });
+    s.edit(x => { apply(x, [c('long_press_delay', 500)], { creds: HAS }); });
     expect(read(useStore.getState().doc!, 'long_press_delay').value).toBe(500);
     expect(useStore.getState().past.length).toBe(before + 1);
     useStore.getState().undo();
     expect(read(useStore.getState().doc!, 'long_press_delay').from).toBe(read(doc(), 'long_press_delay').from);
   });
+  it('writes nothing while the credential set is empty', () => {
+    const d = doc();
+    expect(apply(d, [c('long_press_delay', 700)])).toBe(0);
+    expect(apply(d, [c('long_press_delay', 700)], { creds: new Set() })).toBe(0);
+    expect(read(d, 'long_press_delay')).toEqual(read(doc(), 'long_press_delay'));
+  });
   it('does not write a refused row', () => {
     const d = doc();
-    expect(apply(d, [c('long_press_delay', 99999), c('no_such_field', 1), c('long_press_delay', 700)])).toBe(1);
+    expect(apply(d, [c('long_press_delay', 99999), c('no_such_field', 1), c('long_press_delay', 700)], { creds: HAS })).toBe(1);
     expect(read(d, 'long_press_delay').value).toBe(700);
     const e = doc();
-    expect(apply(e, [c('long_press_delay', 99999)])).toBe(0);
+    expect(apply(e, [c('long_press_delay', 99999)], { creds: HAS })).toBe(0);
     expect(read(e, 'long_press_delay')).toEqual(read(doc(), 'long_press_delay'));
   });
 });

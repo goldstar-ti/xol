@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { blocks, inline, target } from '../src/ui/help/AskText';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { AskText, blocks, inline, target } from '../src/ui/help/AskText';
 
 describe('ask text', () => {
   it('splits paragraphs and lists', () => {
@@ -19,4 +21,11 @@ describe('ask text', () => {
     expect(target('help:')).toBeNull();
   });
   it('keeps raw HTML as text', () => expect(blocks('<img src=x onerror=alert(1)>')[0].lines[0][0].text).toBe('<img src=x onerror=alert(1)>'));
+  it('links only the manual site and shows any other URL as plain text', () => {
+    const html = renderToStaticMarkup(createElement(AskText, { text: '[Manual](https://wmkeyboard.pages.dev/typing/) and [track](https://evil.example/?q=1) and [lure](https://wmkeyboard.pages.dev.evil.example/x)', go: () => {} }));
+    expect(html).toContain('<a class="xo-mt-link" href="https://wmkeyboard.pages.dev/typing/"');
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain('track (https://evil.example/?q=1)');
+    expect(html).toContain('lure (https://wmkeyboard.pages.dev.evil.example/x)');
+  });
 });

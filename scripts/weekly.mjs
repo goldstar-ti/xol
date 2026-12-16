@@ -40,7 +40,7 @@ export function realDeps(root) {
     read: p => existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : '',
     credentials() { loadEnv(root); return hasCredentials(); },
     released: () => ORDER.filter(a => loadReleases(root)[a]),
-    state, head: () => git('rev-parse', 'HEAD'), changed: base => changed(base, root),
+    state, head: () => git('rev-parse', 'HEAD'), hash: p => existsSync(join(root, p)) ? git('hash-object', p) : '', changed: base => changed(base, root),
   };
 }
 
@@ -48,7 +48,7 @@ export function weekly(argv, deps) {
   let o;
   try { o = parseArgs(argv); } catch (e) { deps.log(e.message); return 2; }
   const rep = { pages: 0, marked: 'not run', sent: [], spend: 0, notes: [], checks: [] };
-  const start = deps.head(), dirty = new Set(deps.changed(start));
+  const start = deps.head(), dirty = new Map(deps.changed(start).map(p => [p, deps.hash(p)]));
   const step = (name, cmd, args) => {
     const r = deps.run(cmd, args);
     if (r.status) { deps.log(r.out.split('\n').slice(-30).join('\n')); rep.checks.push(`${name} failed`); return null; }
@@ -93,7 +93,7 @@ export function weekly(argv, deps) {
     if (step(name, 'npm', args) === null) return finish();
     rep.checks.push(`${name} passed`);
   }
-  const bad = outside(deps.changed(start).filter(p => !dirty.has(p)));
+  const bad = outside(deps.changed(start).filter(p => dirty.get(p) !== deps.hash(p)));
   if (bad.length) { deps.log(`Guard failed. The run changed paths it may not touch:\n${bad.map(p => `  ${p}`).join('\n')}`); rep.checks.push('guard failed'); } else rep.checks.push('guard passed');
   return finish();
 }

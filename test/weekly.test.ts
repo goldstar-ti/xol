@@ -16,6 +16,7 @@ function setup(opts: { creds?: boolean; fail?: string; changes?: string[]; chang
     credentials: () => opts.creds ?? true,
     released: () => ['keys', 'actions'],
     state: () => ({ spent: opts.spent ?? 0, open: 1 }),
+    hash: (_p: string) => 'same',
     head: () => 'abc', changed: () => diffs.shift() ?? [],
   };
   return { deps, calls, logs };
@@ -71,5 +72,14 @@ describe('weekly', () => {
     expect(weekly(['/wm', '--dry'], deps)).toBe(1);
     expect(logs.join('')).toMatch(/src\/ui\/X\.tsx/);
     expect(logs.join('')).not.toMatch(/pre\.txt/);
+  });
+  it('fails the guard when the run edited a path that was already dirty, and not when it left it alone', () => {
+    const a = setup({ changed: [['src/ui/X.tsx'], ['src/ui/X.tsx']] });
+    let n = 0;
+    a.deps.hash = () => `h${n++}`;
+    expect(weekly(['/wm', '--dry'], a.deps)).toBe(1);
+    expect(a.logs.join('')).toMatch(/src\/ui\/X\.tsx/);
+    const b = setup({ changed: [['src/ui/X.tsx'], ['src/ui/X.tsx']] });
+    expect(weekly(['/wm', '--dry'], b.deps)).toBe(0);
   });
 });

@@ -1,6 +1,6 @@
 // The Ask tab of a help panel: the key form, or the threads, the conversation and the box to type in.
 import { useState } from 'react';
-import { capPrompt, sum, weekly } from '../../lib/askcost';
+import { capPrompt, sum, weekStart, weekly, type Usage } from '../../lib/askcost';
 import { failure } from '../../lib/askerror';
 import { useAsk } from '../../lib/askstore';
 import { AskKey, AskSettings } from './AskKey';
@@ -16,10 +16,15 @@ export function Ask({ go }: { go(t: Target): void }) {
   if (!key) return <AskKey />;
   const send = async (q: string) => {
     setOver(''); setError(''); setAsking(q); setLive(''); setText('');
+    const used: Usage[] = [];
     try {
-      const r = await (await import('../../lib/ask')).ask({ key, model, thread, question: q, onText: t => setLive(x => (x ?? '') + t) });
+      const r = await (await import('../../lib/ask')).ask({ key, model, thread, question: q, onText: t => setLive(x => (x ?? '') + t), onUsage: u => used.push(u) });
       useAsk.getState().save(thread?.id ?? null, { q, a: r.text, cost: sum(model, r.usage), model, sent: r.bodies, note: r.note }, r.messages);
-    } catch (e) { setError(failure(e)); setText(q); }
+    } catch (e) {
+      const now = new Date(), s = useAsk.getState().spent;
+      useAsk.setState({ spent: { week: weekStart(now), usd: weekly(s, now) + sum(model, used) } });
+      setError(failure(e)); setText(q);
+    }
     setLive(null);
   };
   const start = () => { const q = text.trim(), p = capPrompt(weekly(spent, new Date()), cap); if (q && live === null) p ? setOver(p) : void send(q); };
@@ -29,7 +34,7 @@ export function Ask({ go }: { go(t: Target): void }) {
       <summary>Threads ({threads.length})</summary>
       <ul className="xo-mr-list">{threads.map(t => <li key={t.id}><button type="button" className="xo-mr-item" aria-current={t.id === current ? 'true' : undefined} onClick={() => select(t.id)}>{when(t.at)}: {t.title}</button></li>)}</ul>
       <div className="xo-ask-bar">
-        <button type="button" className="wb-btn" disabled={!current} onClick={() => select(null)}>New thread</button>
+        <button type="button" className="wb-btn" disabled={!current} onClick={() => select(null)}>Start a new thread</button>
         <button type="button" className="wb-btn" disabled={!current} onClick={() => current && remove(current)}>Delete thread</button>
       </div>
     </details>

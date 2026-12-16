@@ -67,11 +67,11 @@ export async function run(name: string, input: any, d: Data): Promise<string> {
     case 'read_values': {
       if (!Array.isArray(input?.fields) || input.fields.some((f: unknown) => typeof f !== 'string')) throw new Error('fields must be a list of field names.');
       if (!doc) return 'No file is open, so there are no values to read. Ask the person to open one.';
-      const creds = credentials(await d.fields()), theme = doc.themes.find(t => t.id === themeId), out: Record<string, unknown> = {};
+      const map = await d.fields(), creds = credentials(map), theme = doc.themes.find(t => t.id === themeId), out: Record<string, unknown> = {};
       for (const f of (input.fields as string[]).slice(0, MAX_FIELDS)) {
         const sec = f.startsWith('personal:') ? sections.find(s => s.name === f.slice(9)) : undefined;
         if (f.startsWith('personal:')) out[f] = !personal ? WITHHELD : sec ? JSON.stringify(scrub(sec.value, creds)).slice(0, MAX_SECTION) : 'No such section.';
-        else if (withheld(f, creds)) out[f] = WITHHELD;
+        else if (withheld(f, creds) || (!/^(theme|key)\./.test(f) && !(f in map))) out[f] = WITHHELD;
         else { const r = read(doc, f, { theme }); out[f] = { value: scrub(r.value, creds, f), from: r.from }; }
       }
       return JSON.stringify(out);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { credentials, loadFields, scrub, WITHHELD, withheld } from '../src/lib/redact';
+import { credentials, loadFields, NOT_SECRET, scrub, WITHHELD, withheld } from '../src/lib/redact';
 
 const creds = new Set(['ai_anthropic_key', 'ai_mcp_headers']);
 
@@ -21,5 +21,16 @@ describe('redaction', () => {
     const c = credentials(await loadFields());
     expect(c.has('ai_anthropic_key')).toBe(true);
     expect(c.size).toBeGreaterThan(20);
+  });
+  it('matches secret names in any case and in the wider word list', () => {
+    expect(['API_KEY', 'AuthToken', 'client_secret', 'Passwd', 'bearer_value', 'my_credential', 'auth_header'].map(k => withheld(k, new Set()))).toEqual(Array(7).fill(true));
+  });
+  it('keeps the listed plain words and the key_ layout settings readable', () => {
+    expect(NOT_SECRET).toEqual(['keyboard', 'hotkey', 'keyword', 'keys']);
+    expect(['keyboard_alignment', 'hw_suggestion_hotkeys', 'smart_tool_keywords', 'high_contrast_keys', 'key_height', 'key_popup_radius', 'theme.keyCornerRadiusDp'].map(k => withheld(k, new Set()))).toEqual(Array(7).fill(false));
+  });
+  it('withholds a URL with credentials, a signed query and a Bearer value', () => {
+    const out = scrub({ a: 'https://user:pw@example.com/x', b: 'https://example.com/?key=abc', c: 'https://e.com/?a=1&access_token=z', d: 'Bearer abc', e: 'https://example.com/page?x=1' }, creds);
+    expect(out).toEqual({ a: WITHHELD, b: WITHHELD, c: WITHHELD, d: WITHHELD, e: 'https://example.com/page?x=1' });
   });
 });

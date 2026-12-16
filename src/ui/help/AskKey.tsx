@@ -7,7 +7,7 @@ import { Row } from '../wb';
 export function AskKey() {
   const [v, set] = useState(''), save = () => v.trim() && useAsk.getState().setKey(v);
   return <div className="xo-ask-key">
-    <p>Ask answers questions about WM Keyboard and the file you have open, using your own Anthropic API key. It sends your question, manual and help text, and the setting values it reads, to api.anthropic.com. API keys and passwords are never sent.</p>
+    <p>Ask answers questions about WM Keyboard and the file you have open, using your own Anthropic API key. It sends your question, manual and help text, and the setting values it reads, to api.anthropic.com. API keys, passwords, tokens and any setting XOL does not recognise are never sent.</p>
     <p>Make a key only for XOL, in its own Console workspace with a spend limit. XOL keeps the key in this browser only, never in a session or a saved file.</p>
     <Row label="Anthropic API key"><input className="wb-text" type="password" autoComplete="off" spellCheck={false} aria-label="Anthropic API key" value={v} onChange={e => set(e.target.value)} onKeyDown={e => e.key === 'Enter' && save()} /></Row>
     <div><button type="button" className="wb-btn wb-btn-primary" disabled={!v.trim()} onClick={save}>Save key</button></div>

@@ -14,6 +14,31 @@ const call = (name: string, input: unknown, id = 'tu1'): Reply => ({ content: [{
 const script = (...replies: Reply[]): Send => async (_b, onText) => { const r = replies.shift()!; for (const b of r.content) if (b.text) onText(b.text); return r; };
 const job = (send: Send, exec: (n: string, i: unknown) => Promise<string> = async () => 'result') => ({ send, exec, model: 'claude-opus-5-5', system: 'sys', tools: TOOLS, messages: [{ role: 'user' as const, content: 'How do I turn on glide typing?' }], onText: () => {} });
 
+describe('a cut-off answer with a tool call', () => {
+  it('answers each unrun tool_use with an error result so the thread stays valid', async () => {
+    const cut: Reply = { content: [{ type: 'text', text: 'Let me' }, { type: 'tool_use', id: 'x1', name: 'search_manual', input: {} }, { type: 'tool_use', id: 'x2', name: 'read_help', input: {} }], stop_reason: 'max_tokens', usage };
+    const r = await loop(job(script(cut)));
+    expect(r.note).toBe(CUT);
+    const last = r.messages.at(-1)!;
+    expect(last.role).toBe('user');
+    expect(last.content).toEqual(['x1', 'x2'].map(id => ({ type: 'tool_result', tool_use_id: id, content: 'The answer was cut off before this tool ran.', is_error: true })));
+  });
+  it('leaves a cut-off answer with no tool call as it was', async () => {
+    const r = await loop(job(script(say('Part', 'max_tokens'))));
+    expect(r.messages.at(-1)!.role).toBe('assistant');
+  });
+});
+
+describe('ask loop spend', () => {
+  it('reports each step\'s usage as it arrives, so a later failure keeps what was spent', async () => {
+    const replies = [call('search_manual', { query: 'a' }, 't1'), call('search_manual', { query: 'b' }, 't2')];
+    const send: Send = async (_b, onText) => { const r = replies.shift(); if (!r) throw Object.assign(new Error('boom'), { status: 500 }); for (const b of r.content) if (b.text) onText(b.text); return r; };
+    const seen: unknown[] = [];
+    await expect(loop({ ...job(send), onUsage: u => seen.push(u) })).rejects.toThrow('boom');
+    expect(seen).toEqual([usage, usage]);
+  });
+});
+
 describe('ask loop', () => {
   it('runs a tool call, sends its result in the second request, then returns the text', async () => {
     const seen: string[] = [];

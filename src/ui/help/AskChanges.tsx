@@ -25,7 +25,7 @@ function Show({ field }: { field: string }) {
 function Proposal({ id, changes }: { id: string; changes: Change[] }) {
   const map = useFields(), doc = useStore(s => s.doc), themeId = useStore(s => s.themeId), done = useDone(s => s.done[id]), sid = `ask:${id}`;
   const creds = new Set(Object.entries(map).filter(([, v]) => v.cls === 'credential').map(([k]) => k));
-  const rows = changes.map(c => ({ c, bad: check(c, doc, { creds, themeId }) })), [off, setOff] = useState<number[]>([]);
+  const ready = creds.size > 0, rows = changes.map(c => ({ c, bad: check(c, doc, { creds, themeId }) })), [off, setOff] = useState<number[]>([]);
   const ticked = rows.filter((r, i) => !r.bad && !off.includes(i)).map(r => r.c), previewing = useShow(s => s.shown?.id === sid);
   const show = (cs: Change[]) => cs.length ? useShow.getState().preview(sid, Object.fromEntries(cs.map(c => [c.field, c.value]))) : useShow.getState().stop();
   useEffect(() => { if (previewing) show(ticked); }, [off.join()]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -40,9 +40,10 @@ function Proposal({ id, changes }: { id: string; changes: Change[] }) {
       <span>{doc && !bad ? say(c.field, current(doc, c.field, themeId)) : '-'} to {say(c.field, c.value)}</span>
       <span className="xo-ask-meta">{bad ?? c.why}</span>
     </li>)}</ul>
+    {!ready && <p className="wb-note">Apply is off until the field list has loaded. Wait a moment, or reload the page.</p>}
     <div className="xo-ask-bar">
       <button type="button" className="wb-btn" aria-pressed={previewing} disabled={!ticked.length} onClick={() => previewing ? end() : show(ticked)}>Preview</button>
-      <button type="button" className="wb-btn wb-btn-primary" disabled={!ticked.length} onClick={() => { end(); useStore.getState().edit(d => { apply(d, ticked, { creds, themeId }); }); useDone.getState().mark(id, 'applied'); }}>Apply the ticked changes</button>
+      <button type="button" className="wb-btn wb-btn-primary" disabled={!ready || !ticked.length} onClick={() => { end(); useStore.getState().edit(d => { apply(d, ticked, { creds, themeId }); }); useDone.getState().mark(id, 'applied'); }}>Apply the ticked changes</button>
       <button type="button" className="wb-btn" onClick={() => { end(); useDone.getState().mark(id, 'discarded'); }}>Discard</button>
     </div>
   </div>;

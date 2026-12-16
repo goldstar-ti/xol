@@ -39,7 +39,7 @@ export function ManualReader({ start, onNav }: { start?: string; onNav?(path: st
         <span>From the WM Keyboard manual, © 2026 Wasi Master, MIT licence.</span></p></ReadWrap>;
   return <div className="xo-mr" data-menu={menu ? '' : undefined}>
     <header className="xo-mr-bar">
-      <span className="xo-mr-menu"><button className="wb-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>Contents</button></span>
+      <span className="xo-mr-menu"><button className="wb-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? 'Hide contents' : 'Show contents'}</button></span>
       <IconBtn bare icon="back" label="Go back" disabled={hist.at === 0} onClick={() => setHist(back)} />
       <IconBtn bare icon="forward" label="Go forward" disabled={hist.at === hist.ids.length - 1} onClick={() => setHist(forward)} />
       <SearchBox s={s} onPick={pick} />

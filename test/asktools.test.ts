@@ -55,6 +55,11 @@ describe('ask tools', () => {
     expect(r['theme.name'].from).toBe('yours');
     expect(r.ai_anthropic_key).toBe(WITHHELD);
   });
+  it('withholds a setting that the key bridge does not list', async () => {
+    const r = JSON.parse(await ok('read_values', { fields: ['key_gap_scale', 'not_in_the_map_at_all'] }));
+    expect(r.not_in_the_map_at_all).toBe(WITHHELD);
+    expect(r.key_gap_scale.value).toBe(1);
+  });
   it('reads at most 200 fields a call, and says so when no file is open', async () => {
     const r = JSON.parse(await ok('read_values', { fields: Array.from({ length: 300 }, (_, i) => `f${i}`) }));
     expect(Object.keys(r).length).toBe(MAX_FIELDS);
