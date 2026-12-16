@@ -18,6 +18,18 @@ Save session keeps your place, including undo history and named versions, as a `
 
 A real export holds tokens, a location and learned words. `fixtures/private/` is where you keep your own exports for local checks. It is git-ignored, along with every `*.wm*.json` outside `fixtures/public/`, so it never reaches the repository. Do not paste an export into an issue, a test or a commit. The tests read only the small hand-written files in `fixtures/public/`.
 
+## Ask box
+
+The Ask tab of a help panel (press `a`, or use the Ask button in the Help group) answers questions about WM Keyboard and the file you have open, using your own Anthropic API key. XOL talks to api.anthropic.com straight from your browser; nothing goes through a server of ours.
+
+What is sent: your question, the earlier turns of that thread, and the text of whatever the model looked up: manual sections, help entries, and the values of settings it read from your open file. Every answer has a "What was sent" link that shows the exact request bodies. Every field the key bridge classes as a credential, every key ending in `_key`, `token`, `secret`, `password` or `passphrase`, and every value that looks like a token is replaced with `[withheld]` before it is sent. The personal sections (learned words, clipboard history, location) are readable only while Show personal data is on in the Your data card.
+
+The key: make a key only for XOL, in its own Console workspace with a spend limit. It is kept in this browser under `wmks.askkey` and nowhere else: not in a session, a saved file or the help settings. Forget key, in the tab's settings, removes it. Conversations are kept in this browser too (`wmks.askthreads`), listed by date, and are never written into a session or an export.
+
+Each answer shows its cost, worked out from the usage the API returns and a dated price table (`src/lib/askprices.json`). The tab keeps a running total for the week (Monday to Sunday) against a cap you set, $5 to start; at or over the cap, Send asks first.
+
+The page sets a content-security policy in `index.html` that lets it connect only to itself and api.anthropic.com.
+
 ## Scripts
 
 - `npm run dev` starts the editor at http://localhost:5173/xol/ with hot reload.

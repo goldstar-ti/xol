@@ -1,0 +1,16 @@
+/* The Ask tab of a help panel: settings, threads, the conversation and the box to type in. Tokens only; no vertical margins. */
+.xo-ask, .xo-ask-key { display: flex; flex: 1; flex-direction: column; gap: var(--wb-pad-s); min-height: 0; min-width: 0; }
+.xo-ask > *, .xo-ask-key > * { flex: none; }
+.xo-help-body[data-manual] > .xo-ask, .xo-help-body[data-manual] > .xo-ask-key { flex: 1 1 auto; overflow: auto; }
+.xo-ask-settings, .xo-ask-threads { display: flex; flex-direction: column; gap: var(--wb-pad-s); }
+.xo-ask-settings > summary, .xo-ask-threads > summary { font-weight: 700; }
+.xo-ask-bar { display: flex; gap: var(--wb-pad-s); }
+.xo-ask > .xo-ask-thread { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--wb-pad); min-height: calc(var(--wb-control) * 4); overflow: auto; }
+.xo-ask-thread > * { flex: none; }
+.xo-ask-turn { display: flex; flex-direction: column; gap: var(--wb-pad-s); padding-bottom: var(--wb-pad); border-bottom: var(--wb-rule-w) solid var(--wb-rule); }
+.xo-ask-q { font-weight: 700; }
+.xo-ask-text { display: flex; flex-direction: column; gap: var(--wb-pad-s); }
+.xo-ask-meta { color: var(--wb-mute); font-size: var(--wb-fs-cap); }
+.xo-ask-compose { display: flex; align-items: flex-end; gap: var(--wb-pad-s); }
+.xo-ask-compose > textarea { flex: 1; min-width: 0; resize: vertical; }
+.xo-ask-json { max-height: 40vh; overflow: auto; font: var(--wb-fs-cap) / 1.4 var(--wb-mono); white-space: pre-wrap; overflow-wrap: anywhere; }

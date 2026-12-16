@@ -2,6 +2,7 @@
 // One table of keyboard shortcuts and the one window listener that runs it.
 import { useDisplay } from './display';
 import type { Rect } from './helpplace';
+import { openAsk } from './askopen';
 import { useHelp } from './helpstate';
 import { useStore } from './store';
 
@@ -28,6 +29,7 @@ export const SHORTCUTS: Shortcut[] = [
   { id: 'theme', keys: 't', title: 'Next colour mode', code: 'KeyT', shift: false, bare: true, run: () => hooks.theme() },
   { id: 'wizards', keys: 'w', title: 'Open the wizards', code: 'KeyW', shift: false, bare: true, run: () => hooks.wizards() },
   { id: 'manual', keys: 'g', title: 'Open the manual', code: 'KeyG', shift: false, bare: true, run: () => hooks.manual() },
+  { id: 'ask', keys: 'a', title: 'Open the Ask box', code: 'KeyA', shift: false, bare: true, run: openAsk },
   { id: 'hover-help', keys: 'h', title: 'Turn hover help on or off', code: 'KeyH', shift: false, bare: true, run: () => useHelp.getState().setHover(!useHelp.getState().hover) },
   { id: 'help', keys: 'F1', title: 'Open help for the control under the pointer, or the focused one', code: 'F1', shift: false, always: true, run: () => hooks.help() },
   { id: 'sheet', keys: '?', title: 'Keyboard shortcuts', code: 'Slash', shift: true, bare: true, run: () => hooks.sheet() },

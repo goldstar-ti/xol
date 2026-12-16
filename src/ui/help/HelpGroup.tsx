@@ -1,6 +1,7 @@
-// The Help group in the top bar: hover help, the manual, the wizards and the help settings.
+// The Help group in the top bar: hover help, the manual, the Ask box, the wizards and the help settings.
 import { useState, type ReactNode } from 'react';
 import { useHelp } from '../../lib/helpstate';
+import { openAsk } from '../../lib/askopen';
 import { hooks } from '../../lib/shortcuts';
 import { HelpSettings } from './HelpSettings';
 
@@ -11,6 +12,7 @@ export function HelpGroup({ tool, hasDoc }: { tool: Tool; hasDoc: boolean }) {
   return <div className="xo-helpgroup" role="group" aria-label="Help">
     {tool('Hover help (h)', 'hover-help', () => setHover(!hover), false, hover)}
     {tool('Manual (g)', 'documentation', () => hooks.manual())}
+    {tool('Ask (a)', 'ask', openAsk)}
     {tool('Wizards (w)', 'wizard', () => hooks.wizards(), !hasDoc)}
     {tool('Help settings', 'help-settings', () => setSettings(true))}
     <HelpSettings open={settings} onClose={() => setSettings(false)} />

@@ -4,7 +4,7 @@ import { toApp } from './display';
 import type { Rect } from './helpplace';
 import { back, CAP, EDGES, fitBox, forward, go, MIN_BOX, stackBox, type Edge, type Hist } from './helpwin';
 
-export type Tab = 'help' | 'manual';
+export type Tab = 'help' | 'manual' | 'ask';
 export type Panel = { key: string; hist: Hist; box: Box; dock?: Edge; locked: boolean; tab?: Tab; page?: string };
 
 export const appView = (): Rect => typeof innerWidth === 'undefined' ? { x: 0, y: 0, w: 1e5, h: 1e5 } : { x: 0, y: 0, w: toApp(innerWidth), h: toApp(innerHeight) };
@@ -31,5 +31,5 @@ export function panelOf(v: any): Panel | null {
   const ok = typeof v?.key === 'string' && Array.isArray(h?.ids) && h.ids.length > 0 && h.ids.length <= CAP && h.ids.every((i: unknown) => typeof i === 'string')
     && Number.isInteger(h.at) && h.at >= 0 && h.at < h.ids.length && [b?.x, b?.y, b?.w, b?.h].every(num) && b.w > 0 && b.h > 0
     && typeof v.locked === 'boolean' && (v.dock === undefined || EDGES.includes(v.dock));
-  return ok ? { key: v.key, hist: { ids: h.ids, at: h.at }, box: fitBox({ x: b.x, y: b.y, w: b.w, h: b.h }, appView(), MIN_BOX), dock: v.dock, locked: v.locked, ...(v.tab === 'help' || v.tab === 'manual' ? { tab: v.tab } : {}), ...(typeof v.page === 'string' ? { page: v.page } : {}) } : null;
+  return ok ? { key: v.key, hist: { ids: h.ids, at: h.at }, box: fitBox({ x: b.x, y: b.y, w: b.w, h: b.h }, appView(), MIN_BOX), dock: v.dock, locked: v.locked, ...(v.tab === 'help' || v.tab === 'manual' || v.tab === 'ask' ? { tab: v.tab } : {}), ...(typeof v.page === 'string' ? { page: v.page } : {}) } : null;
 }

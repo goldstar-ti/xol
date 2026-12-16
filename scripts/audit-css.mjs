@@ -107,12 +107,13 @@ function probe(rules, fixtures, spaceOk, counters, layoutCheck, settleCheck, spa
 const seed = `<script>indexedDB.deleteDatabase('xol'); const r = indexedDB.open('xol', 1); r.onupgradeneeded = () => r.result.createObjectStore('s').put({ format: 'xol-session', version: 1, file: 'seed.wmlayouts.json', doc: null, base: null, versions: [], opaque: null }, 'session'); r.onsuccess = () => r.result.close();</script>`;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const script = `<script>(${probe})(${JSON.stringify(rules)}, ${JSON.stringify(fixtures)}, ${JSON.stringify(spaceOk)}, ${JSON.stringify(counters)}, ${layoutCheck}, ${settleCheck}, ${spacingCheck}, ${dataStep}, ${contrastCheck}, ${titleCheck}).then(r => r, e => ({ error: String(e) })).then(r => { const p = document.createElement('pre'); p.id = 'audit'; p.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.append(p); });</script>`;
+// The probe and the seed are inline scripts, which the page's content-security policy forbids, so the audit serves the page without that one meta tag.
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const file = path.startsWith('/xol/__fx/') ? join('fixtures/public', path.slice(10)) : join('dist', path.replace(/^\/xol\/?/, '') || 'index.html');
   if (!existsSync(file) || file.includes('..') || !path.startsWith('/xol/')) return res.writeHead(404).end();
   let body = readFileSync(file);
-  if (file === join('dist', 'index.html')) body = body.toString().replace('<head>', `<head>${req.url.endsWith('?gallery') ? '' : seed}`).replace('</body>', `${req.url.endsWith('?gallery') ? gallerySource() : script}</body>`);
+  if (file === join('dist', 'index.html')) body = body.toString().replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '').replace('<head>', `<head>${req.url.endsWith('?gallery') ? '' : seed}`).replace('</body>', `${req.url.endsWith('?gallery') ? gallerySource() : script}</body>`);
   res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
 });
 
