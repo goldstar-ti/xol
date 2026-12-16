@@ -1,0 +1,1070 @@
+{
+ "card:keyboard": {
+  "id": "card:keyboard",
+  "title": "Keyboard",
+  "kind": "card",
+  "summary": "Shows the open layout or theme drawn as a keyboard, with a handle on each row for its height. Click a key to select it.",
+  "tryIt": "Drag the handle on one row to change that row's height, then click a key to select it.",
+  "values": [],
+  "options": [],
+  "technical": "The card sets no settings fields of its own. It draws the layout or theme that is open.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the card's advice line and its note that it sets no fields; the manual sections given describe other features.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "emoji/gifs",
+    "anchor": "gifs-from-your-videos"
+   },
+   {
+    "page": "tools/voice",
+    "anchor": "voice-input-for-other-apps"
+   },
+   {
+    "page": "languages/overview",
+    "anchor": "what-ships"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "fab96fa00237",
+  "reasons": []
+ },
+ "card:landscape": {
+  "id": "card:landscape",
+  "title": "Landscape",
+  "kind": "card",
+  "summary": "Shows a read-only sideways view of the open layout or theme, with a ring on any key you have selected. Landscape is sized on its own and starts shorter than portrait, because a phone turned sideways has less than half the height.",
+  "tryIt": "Select a key, then find the ring that marks it in the sideways view.",
+  "values": [],
+  "options": [],
+  "technical": "The card sets no fields and cannot be edited. In the app, landscape sizing lives under Layout & size / Size and position / Per screen, where anything left untouched on an override shape follows portrait, except landscape's own defaults.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The card's advice line, with the manual's Sizing each screen shape and Per-screen sizing sections.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "sizing-each-screen-shape"
+   },
+   {
+    "page": "reference/settings/layout",
+    "anchor": "per-screen-sizing"
+   },
+   {
+    "page": "typing/size-position",
+    "anchor": "one-handed-mode"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "256ad5989240",
+  "reasons": []
+ },
+ "card:theme-preview": {
+  "id": "card:theme-preview",
+  "title": "Theme preview",
+  "kind": "card",
+  "summary": "Shows the open layer drawn in the colours of a theme you pick, so you can see how the grid looks in that theme.",
+  "tryIt": "Pick a theme and watch the open layer redraw in its colours.",
+  "values": [],
+  "options": [],
+  "technical": "The card sets no fields. It reads the open layer and the picked theme to draw the preview.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests only on the card's advice line; no manual section or source excerpt describes it.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2c09f1f15e04",
+  "reasons": []
+ },
+ "card:corners": {
+  "id": "card:corners",
+  "title": "Corners",
+  "kind": "card",
+  "summary": "Shows the board and its keys with lime dots for rounding the board's top and bottom corners and the corners of letter, modifier and action keys. Only the Rounded and Cut key shapes follow the key radius; other shapes size their corners off the key.",
+  "tryIt": "Drag the lime dot at a top corner of the board, then drag the dot on a key, and compare the two curves.",
+  "values": [],
+  "options": [],
+  "technical": "Board corners are settings: board_corner_top, board_corner_bottom and board_inverse_corner are whole numbers from 0 to 40 dp in steps of 1, default 0, and board_corners is a set of strings naming which corners are rounded. Which corners is shown once either top or bottom is round, and while Inverse top corners is on the top corners stay square. Key corners are theme fields: keyCornerRadiusDp, modifierKeyCornerRadiusDp and actionKeyCornerRadiusDp. Cut clamps its own radius to 2 to 14 dp whatever the slider says, and a single-key style's own radius wins over the theme's.",
+  "depends": [],
+  "affects": [
+   "setting:board_corners",
+   "setting:board_corner_top",
+   "setting:board_corner_bottom",
+   "setting:board_inverse_corner"
+  ],
+  "confirmed": true,
+  "basis": "The card's field list with ranges, the theme reference's Keys and Corners sections, and the dependency notes on corner settings.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/importing-other-keyboards",
+    "anchor": "gboard-themes-and-rboard-packs"
+   },
+   {
+    "page": "reference/settings/themes",
+    "anchor": "keys"
+   },
+   {
+    "page": "reference/settings/themes",
+    "anchor": "corners"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5cf874a6a488",
+  "reasons": []
+ },
+ "card:spacing": {
+  "id": "card:spacing",
+  "title": "Spacing",
+  "kind": "card",
+  "summary": "Shows the gaps between keys and the padding at the sides of the board, with lime gap marks and hatched bands you drag to space the keys.",
+  "tryIt": "Drag a lime gap mark between two keys, then drag a hatched band at the side, and watch the keys move.",
+  "values": [],
+  "options": [],
+  "technical": "key_gap_scale (Key spacing), key_gap_column_scale (Space between columns) and key_gap_row_scale (Space between rows) are multipliers from 0 to 2 in steps of 0.05, default 1. Side padding is held in the theme as sidePadScale, sidePadLeftScale and sidePadRightScale. A layout's own key spacing and side padding win over a theme's and over Layout & size, and lose only to a size set for one screen shape.",
+  "depends": [],
+  "affects": [
+   "setting:key_gap_scale",
+   "setting:key_gap_column_scale",
+   "setting:key_gap_row_scale"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and the per-screen sizing dependency note; the manual sections given are about other features.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/cjk",
+    "anchor": "fix-spacing"
+   },
+   {
+    "page": "languages/overview",
+    "anchor": "each-language-has-its-own-screen"
+   },
+   {
+    "page": "reference/importing-other-keyboards",
+    "anchor": "how-much-comes-across"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b29b786c3725",
+  "reasons": []
+ },
+ "card:number-row": {
+  "id": "card:number-row",
+  "title": "Number row",
+  "kind": "card",
+  "summary": "Shows where the number row can appear, over the letters, on the symbols layer and over number pads, as dashed strips you click to cycle between default, on and off. The row gives the digits 1 to 0 their own keys, so they need no press and hold.",
+  "tryIt": "Click the dashed strip over the letters to cycle it, and watch the digit row appear or go.",
+  "values": [],
+  "options": [],
+  "technical": "Five true or false settings. number_row puts the 1 to 0 row above the letters, on by default, and drops the top row's digit hold while it is there. number_row_in_symbols keeps the row on the ?123 layer, on by default. number_row_on_keypad keeps a row of symbols over the keypad of a number, phone, date or time field, on by default. number_row_hints shows the corner symbols on the digit keys, on by default. number_row_shift_symbols swaps the row to symbols while a finger holds Shift, off by default. The sub-settings only apply while number_row is on.",
+  "depends": [],
+  "affects": [
+   "setting:number_row",
+   "setting:number_row_in_symbols",
+   "setting:number_row_on_keypad",
+   "setting:number_row_hints",
+   "setting:number_row_shift_symbols"
+  ],
+  "confirmed": true,
+  "basis": "The Number row reference section and the Typing basics section Number row and numerals.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/layout",
+    "anchor": "number-row"
+   },
+   {
+    "page": "typing/basics",
+    "anchor": "number-row-and-numerals"
+   },
+   {
+    "page": "reference/settings/layout",
+    "anchor": "options"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "a934f96df643",
+  "reasons": [
+   "technical says number_row_hints 'shows the corner symbols on the digit keys, on by default'; both manual sections describe Hints on the number row as turning off / hiding the corner symbols on the digit keys, so the stated direction is not supported.",
+   "technical says 'The sub-settings only apply while number_row is on'; the manual only says the sub-settings appear once Number row is on, and says the Symbol row on number pads keypad row is independent of the digit row over the letters."
+  ]
+ },
+ "card:key-states": {
+  "id": "card:key-states",
+  "title": "Key states",
+  "kind": "card",
+  "summary": "Shows a key in each of its states, such as a letter key, a modifier, Enter, a pressed key and the popup, so you can colour its face, its letter and its edge.",
+  "tryIt": "Select the pressed state, then click the key's face and pick a colour to see what a press will look like.",
+  "values": [],
+  "options": [],
+  "technical": "Each colour is a theme field: keyBackground, keyText, keyBorderColor, modifierKeyBackground, modifierKeyText, enterKeyBackground, enterKeyText, pressedKeyBackground, pressedKeyText, popupBackground, popupText and popupBorderColor. On Auto the pressed colour is derived from the letter keys and modifier key text falls back to key text. A key border shows nothing until Border width is raised above 0, and a popup coloured by hand under Key press wins over the theme's popup rows.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and the dependency notes on theme colours; no manual section describes the card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b17a7c53838e",
+  "reasons": []
+ },
+ "card:timing": {
+  "id": "card:timing",
+  "title": "Timing",
+  "kind": "card",
+  "summary": "Gathers the keyboard's delays in one place, such as Press and hold delay, Time before a key repeats, Caps Lock double press and Multi-tap pause, each set with a lime dot. A test key lets you hold down and feel the delays pass.",
+  "tryIt": "Drag the lime dot for Press and hold delay, then hold the test key and feel when each delay passes.",
+  "values": [],
+  "options": [],
+  "technical": "All values are whole milliseconds. key_debounce_ms 0 to 500, default 0 (off). long_press_delay 100 to 3000, default 300. key_repeat_start_delay 150 to 3000, default 300. key_repeat_interval 20 to 200, with no default given. key_popup_min_duration 0 to 300, default 140, and key_popup_max_duration 400 to 2000, default 750. space_hold_delay_ms 0 to 1500, default 0. shift_caps_lock_ms 150 to 600, default 350. double_space_window_ms 50 to 800, default 400. multitap_timeout_ms 300 to 3000, default 1000. The two-thumb pauses (gesture_two_thumb_pause_ms, gesture_two_thumb_tap_pause_ms, gesture_two_thumb_one_letter_pause_ms) run 100 to 1500, default 350, and gesture_two_thumb_retract_window_ms 0 to 3000, default 700. toolbar_hold_delay 0 to 2000, default 0. text_edit_repeat_ms 30 to 200, default 60. globe_typing_guard_ms 0 to 1000, default 0. handwriting_commit_delay 300 to 2000, default 700. Key repeat bypasses Ignore repeated presses, and with Use Android's hold delay on the keys follow Android's hold delay instead of long_press_delay.",
+  "depends": [],
+  "affects": [
+   "setting:key_debounce_ms",
+   "setting:key_popup_min_duration",
+   "setting:key_popup_max_duration",
+   "setting:long_press_delay",
+   "setting:key_repeat_start_delay",
+   "setting:key_repeat_interval",
+   "setting:space_hold_delay_ms",
+   "setting:shift_caps_lock_ms",
+   "setting:double_space_window_ms",
+   "setting:multitap_timeout_ms",
+   "setting:gesture_two_thumb_pause_ms",
+   "setting:gesture_two_thumb_tap_pause_ms",
+   "setting:gesture_two_thumb_one_letter_pause_ms",
+   "setting:gesture_two_thumb_retract_window_ms",
+   "setting:toolbar_hold_delay",
+   "setting:text_edit_repeat_ms",
+   "setting:globe_typing_guard_ms",
+   "setting:handwriting_commit_delay"
+  ],
+  "confirmed": true,
+  "basis": "The card's field list with ranges and defaults, the glossary entries for Ignore repeated presses and Press and hold delay, and the dependency notes on key repeat and hold delay.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/gestures",
+    "anchor": "details--edge-cases"
+   },
+   {
+    "page": "reference/settings/keypress",
+    "anchor": "options"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "368f53f2f113",
+  "reasons": []
+ },
+ "card:placement": {
+  "id": "card:placement",
+  "title": "Placement",
+  "kind": "card",
+  "summary": "Shows the keyboard in several frames, including the floating and split arrangements, with lime dots to move or size it in each.",
+  "tryIt": "In the floating frame, drag a lime dot to move the keyboard, then drag another to change its width.",
+  "values": [],
+  "options": [],
+  "technical": "keyboard_width_percent 50 to 100%, default 100, and bottom_padding 0 to 160 dp with no stored default. Positions are fractions of the screen from 0 to 1: summon_button_x and summon_button_y (defaults 1 and 0.6), floating_x and floating_y (defaults 0.5 and 1), split_left_x, split_left_y, split_right_x and split_right_y (no defaults), and voice_bar_y_bias and voice_bar_dock_bias (defaults 0.5 and 1). ai_button_x and ai_button_y have no range or default given. floating_width is 240 to 500 dp, default 320, and floating_height_scale 0.6 to 1.6, default 1. split_left_width and split_right_width are 40 to 100%, default 100, and split_gap_percent 5 to 60%, default 12. Keyboard width, position and bottom padding do not apply while the keyboard floats.",
+  "depends": [],
+  "affects": [
+   "setting:keyboard_width_percent",
+   "setting:bottom_padding",
+   "setting:summon_button_x",
+   "setting:summon_button_y",
+   "setting:floating_x",
+   "setting:floating_y",
+   "setting:floating_width",
+   "setting:floating_height_scale",
+   "setting:split_left_x",
+   "setting:split_left_y",
+   "setting:split_left_width",
+   "setting:split_right_x",
+   "setting:split_right_y",
+   "setting:split_right_width",
+   "setting:split_gap_percent",
+   "setting:ai_button_x",
+   "setting:ai_button_y",
+   "setting:voice_bar_y_bias",
+   "setting:voice_bar_dock_bias"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and the dependency notes on floating and split; no manual section describes the card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "352e83584025",
+  "reasons": [
+   "technical calls the 0 to 1 values 'fractions of the screen', including voice_bar_y_bias and voice_bar_dock_bias; the facts give only a unitless 0 to 1 range and never say what the value is a fraction of."
+  ]
+ },
+ "card:key-popup": {
+  "id": "card:key-popup",
+  "title": "Key popup",
+  "kind": "card",
+  "summary": "Shows the bubble that appears over a pressed key, with lime dots to move it, stretch it and round its corners. The bubble can grow up out of the key or float above your fingertip, and each look keeps its own height.",
+  "tryIt": "Drag the lime dot on top of the bubble to make it taller, then drag a corner dot to round it.",
+  "values": [],
+  "options": [],
+  "technical": "Popup height is stored once per look: key_popup_height for the bubble on the key, 32 to 160 dp, default 110, and key_popup_floating_height for the floating bubble, 32 to 160 dp, default 65. key_popup_offset_x (-64 to 64 dp, default 0) and key_popup_offset_y (0 to 96 dp, default 10) place the floating bubble. key_popup_preview_width_scale runs 0.6 to 2, default 1. key_popup_radius is 0 to 40 dp, default 12, and key_popup_preview_radius -1 to 40 dp, default -1. popup_font_scale is 0.7 to 1.6, default 1. key_popup_min_duration (0 to 300 ms, default 140) keeps the bubble up after a fast tap, and key_popup_max_duration (400 to 2000 ms, default 750) is a safety cap from the press. A theme's own popup height for the look in use wins, and a bubble on the key is never drawn shorter than the key plus its label.",
+  "depends": [],
+  "affects": [
+   "setting:key_popup_offset_x",
+   "setting:key_popup_offset_y",
+   "setting:key_popup_height",
+   "setting:key_popup_floating_height",
+   "setting:key_popup_preview_width_scale",
+   "setting:key_popup_radius",
+   "setting:key_popup_preview_radius",
+   "setting:popup_font_scale",
+   "setting:key_popup_min_duration",
+   "setting:key_popup_max_duration"
+  ],
+  "confirmed": true,
+  "basis": "The Key popup reference section and the card's field list.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/keypress",
+    "anchor": "key-popup"
+   },
+   {
+    "page": "reference/settings/keypress",
+    "anchor": "pop-text"
+   },
+   {
+    "page": "themes/editor",
+    "anchor": "popups"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "85a63d42c0a2",
+  "reasons": []
+ },
+ "card:toolbar": {
+  "id": "card:toolbar",
+  "title": "Toolbar",
+  "kind": "card",
+  "summary": "Shows the toolbar strip above the keys with its tools, and lime dots to size the strip, the tool buttons, the circles behind them and their icons.",
+  "tryIt": "Drag the dot on the strip's edge to make the toolbar taller, then shrink the tool circle and watch the round background behind the tools change.",
+  "values": [],
+  "options": [],
+  "technical": "toolbar_height 24 to 80 dp, default 44; a phone turned sideways uses 70% of it unless landscape has its own. tool_circle_radius 0 to 20 dp, default 20; at 0 the tool background is off, so Key outlines does not outline tools. toolbar_icon_size 14 to 30 dp, default 22. toolbar_label_size 7 to 14, default 10. toolbar_tool_width 38 to 96 dp and toolbar_tool_height 28 to 64 dp, both default 38; apps on the toolbar follow them too. toolbar_padding_top and toolbar_padding_bottom run -12 to 24 dp, defaults 4 and 0.",
+  "depends": [],
+  "affects": [
+   "setting:toolbar_height",
+   "setting:tool_circle_radius",
+   "setting:toolbar_icon_size",
+   "setting:toolbar_label_size",
+   "setting:toolbar_tool_width",
+   "setting:toolbar_tool_height",
+   "setting:toolbar_padding_top",
+   "setting:toolbar_padding_bottom"
+  ],
+  "confirmed": true,
+  "basis": "The card's field list with ranges and the dependency notes on Toolbar height, Tool circle radius and Tool button width.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "themes/editor",
+    "anchor": "toolbar-strip-and-popups"
+   },
+   {
+    "page": "smart/suggestions",
+    "anchor": "whats-on-the-strip"
+   },
+   {
+    "page": "reference/settings/languages",
+    "anchor": "each-languages-own-screen"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6caa31bf7ebc",
+  "reasons": []
+ },
+ "card:distances": {
+  "id": "card:distances",
+  "title": "Distances",
+  "kind": "card",
+  "summary": "Shows how far a finger must travel before a press counts as a flick, a one-finger swipe or a spacebar swipe, and how far a flick can go before it becomes a glide. Each distance is a ring you pull outwards.",
+  "tryIt": "Pull the flick ring outwards, then flick a key to feel that it now needs a longer movement.",
+  "values": [],
+  "options": [],
+  "technical": "flick_distance_dp 8 to 48 dp, default 22; the same value sets how short Swipe down to type the hint and Swipe up for a capital can be. gesture_one_finger_distance_dp 24 to 96 dp, default 64; it is shown only while One-finger swipes is on. space_swipe_distance_dp 6 to 60 dp, default 12; a spacebar press stops counting as a hold once the finger is 12 dp up, or this distance if shorter. flick_reach_pct 80 to 200%, default 141, is the reach past which a swipe from a flick key becomes a glide.",
+  "depends": [],
+  "affects": [
+   "setting:flick_distance_dp",
+   "setting:gesture_one_finger_distance_dp",
+   "setting:space_swipe_distance_dp",
+   "setting:flick_reach_pct"
+  ],
+  "confirmed": true,
+  "basis": "The card's field list, the glossary entries for Flick distance and Flick reach, and the dependency notes on these distances.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "8cbc52644c09",
+  "reasons": []
+ },
+ "card:cursor-control": {
+  "id": "card:cursor-control",
+  "title": "Cursor control",
+  "kind": "card",
+  "summary": "Shows how far a finger slides on the space bar for each cursor step, and how far it slides on backspace to delete one character or one word, each set with a lime dot.",
+  "tryIt": "Drag the lime dot for Cursor speed, then slide along the space bar to feel the cursor move.",
+  "values": [],
+  "options": [],
+  "technical": "space_cursor_step_dp 4 to 32 dp, default 16. space_cursor_top_speed 2 to 16, default 4. backspace_char_step_dp 8 to 48 dp, default 20. backspace_word_step_dp 32 to 120 dp, default 72. In the app, Cursor speed appears only while a spacebar swipe slot is set to Cursor; Swipe deletes shows Word delete distance in Words mode and Character delete distance in Characters mode, and Swipe up to clear all needs the finger to travel up the Word delete distance.",
+  "depends": [],
+  "affects": [
+   "setting:space_cursor_step_dp",
+   "setting:space_cursor_top_speed",
+   "setting:backspace_char_step_dp",
+   "setting:backspace_word_step_dp"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and the dependency notes on cursor and delete swipes; no manual section describes the card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "73bde7413cf2",
+  "reasons": []
+ },
+ "card:panel-heights": {
+  "id": "card:panel-heights",
+  "title": "Panel heights",
+  "kind": "card",
+  "summary": "Shows a panel such as clipboard, emoji or handwriting with a hatched band for the height added to it. Pick a panel, then pull the band's top edge to change that panel's height.",
+  "tryIt": "Pick the clipboard panel and pull the top edge of the hatched band up to give it more room.",
+  "values": [],
+  "options": [],
+  "technical": "All values are whole dp, default 0. clipboard_panel_extra_height_dp runs 0 to 600. emoji_panel_extra_height_dp runs 0 to 400; the emoji, GIF and sticker panels share one panel height. handwriting_panel_extra_height and panel_over_keys_extra_height_dp run 0 to 400. full_bleed_extra_height_dp (Tool height) runs -400 to 400.",
+  "depends": [],
+  "affects": [
+   "setting:clipboard_panel_extra_height_dp",
+   "setting:emoji_panel_extra_height_dp",
+   "setting:handwriting_panel_extra_height",
+   "setting:panel_over_keys_extra_height_dp",
+   "setting:full_bleed_extra_height_dp"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and the shared panel height note; no manual section describes the card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e49f0d2ef310",
+  "reasons": []
+ },
+ "card:glide-typing": {
+  "id": "card:glide-typing",
+  "title": "Glide typing",
+  "kind": "card",
+  "summary": "Shows a glide across the keys with its trail, the error rings around the keys and the word preview above your finger, each sized with a lime dot. The rings set how far a stroke's start, end or path may sit from a word's letters.",
+  "tryIt": "Drag the trail's lime dot to make the trail wider, then drag the preview dot to lift the word preview higher above your finger.",
+  "values": [],
+  "options": [],
+  "technical": "gesture_trail_width_dp 2 to 24 dp in steps of 0.5, default 10. gesture_trail_opacity 0 to 1, default 0.55. gesture_trail_duration_ms 100 to 1200 ms, default 350. gesture_start_radius, gesture_end_radius and gesture_near_radius are 0.5 to 4 key widths with no stored default; they are per language and follow the Advanced tuning value until you move them. gesture_loop_radius 0.35 to 1, no stored default. gesture_word_preview_offset_x -80 to 80 dp, default 0, and gesture_word_preview_offset_y 0 to 160 dp, default 56. Glide typing needs a layout that types letters and a word list that covers it.",
+  "depends": [],
+  "affects": [
+   "setting:gesture_trail_width_dp",
+   "setting:gesture_trail_opacity",
+   "setting:gesture_trail_duration_ms",
+   "setting:gesture_start_radius",
+   "setting:gesture_end_radius",
+   "setting:gesture_near_radius",
+   "setting:gesture_loop_radius",
+   "setting:gesture_word_preview_offset_x",
+   "setting:gesture_word_preview_offset_y"
+  ],
+  "confirmed": true,
+  "basis": "The card's field list, the glossary entry for Error radius, the dependency note on the error radii and the manual's Turning it on section.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/gestures",
+    "anchor": "details--edge-cases"
+   },
+   {
+    "page": "typing/glide-typing",
+    "anchor": "turning-it-on"
+   },
+   {
+    "page": "languages/overview",
+    "anchor": "each-language-has-its-own-screen"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "11d595cb3bc8",
+  "reasons": []
+ },
+ "card:trackpad": {
+  "id": "card:trackpad",
+  "title": "Trackpad",
+  "kind": "card",
+  "summary": "Shows a trackpad you can drag on to test, with lime dots for pointer speed, scroll speed and how far a finger moves for each step across or down.",
+  "tryIt": "Drag on the pad, raise Pointer speed with its lime dot, then drag again to compare.",
+  "values": [],
+  "options": [],
+  "technical": "trackpad_pointer_speed and trackpad_scroll_speed are percentages from 25 to 400 in steps of 5, default 100. trackpad_step_x_dp (Horizontal sensitivity) runs 4 to 48 dp, default 12, and trackpad_step_y_dp (Vertical sensitivity) 8 to 96 dp, default 28. The Trackpad panel's grid is a panel layout, shared by every layout unless one has its own.",
+  "depends": [],
+  "affects": [
+   "setting:trackpad_pointer_speed",
+   "setting:trackpad_scroll_speed",
+   "setting:trackpad_step_x_dp",
+   "setting:trackpad_step_y_dp"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line and field list; the manual sections only mention the Trackpad as a panel layout.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-layout"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "panel-layouts"
+   },
+   {
+    "page": "privacy/permissions",
+    "anchor": "tools-permissions-and-space"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "53e8d0dc1834",
+  "reasons": []
+ },
+ "card:sound-and-haptics": {
+  "id": "card:sound-and-haptics",
+  "title": "Key sound and haptics",
+  "kind": "card",
+  "summary": "Shows a key you click to hear its sound, with lime dots to tune the sound's volume and pitch variation and the vibration's strength and intensity.",
+  "tryIt": "Click the key to hear it, drag the volume dot, then click again to compare.",
+  "values": [],
+  "options": [],
+  "technical": "key_sound_volume 0.05 to 2, default 0.5; it multiplies with a sound pack's gain. key_sound_pitch_variation 0 to 0.2, default 0. haptic_strength 5 to 60 ms, default 15. haptic_amplitude (Haptic intensity) 1 to 255, default 255. In the app, Haptic style Custom shows both haptic sliders and Sharp shows intensity only. Silent and vibrate mode mute the key sound, and power saving can override both.",
+  "depends": [],
+  "affects": [
+   "setting:key_sound_volume",
+   "setting:key_sound_pitch_variation",
+   "setting:haptic_strength",
+   "setting:haptic_amplitude"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and the dependency notes on sound and haptics; no manual section describes the card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2424f6dc73fc",
+  "reasons": []
+ },
+ "card:handwriting": {
+  "id": "card:handwriting",
+  "title": "Handwriting pen",
+  "kind": "card",
+  "summary": "Shows a writing pad you can scribble on, with a lime dot to make the pen line thicker or thinner.",
+  "tryIt": "Scribble a letter on the pad, drag the dot to thicken the pen, then scribble again.",
+  "values": [],
+  "options": [],
+  "technical": "handwriting_pen_width runs 1 to 12 dp in steps of 0.5, default 4. handwriting_pen_color is stored as a long integer. handwriting_commit_delay (Recognition pause) runs 300 to 2000 ms, default 700.",
+  "depends": [],
+  "affects": [
+   "setting:handwriting_pen_width",
+   "setting:handwriting_pen_color",
+   "setting:handwriting_commit_delay"
+  ],
+  "confirmed": false,
+  "basis": "Rests only on the card's advice line and field list; no manual section describes the card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "eb309a712cde",
+  "reasons": []
+ },
+ "card:voice-input": {
+  "id": "card:voice-input",
+  "title": "Voice input",
+  "kind": "card",
+  "summary": "Shows a button that tests the microphone, with the voice input timers and levels beside it, such as Hold to talk, Stop after a pause and the microphone gain.",
+  "tryIt": "Press the button and speak to test the microphone, then drag the Stop after a pause timer.",
+  "values": [],
+  "options": [],
+  "technical": "voice_vad_threshold (Speech threshold) has no range or default given. voice_mic_gain_db runs -10 to 20 dB, default 0. voice_hold_to_talk_ms runs 200 to 1500 ms, default 600. voice_silence_stop_ms runs 0 to 4000 ms in steps of 50, default 0; with it set, the Phrase end detector listens for the end of an Asr4All phrase. voice_vad_grace_ms (Grace after the end) has steps of 10 ms, default 0. voice_end_after_silence_s runs 0 to 120 in steps of 5, default 15.",
+  "depends": [],
+  "affects": [
+   "setting:voice_vad_threshold",
+   "setting:voice_mic_gain_db",
+   "setting:voice_hold_to_talk_ms",
+   "setting:voice_silence_stop_ms",
+   "setting:voice_vad_grace_ms",
+   "setting:voice_end_after_silence_s"
+  ],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line, its field list and one dependency note; the manual sections describe voice input for other apps, not these timers.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "tools/voice",
+    "anchor": "voice-input-for-other-apps"
+   },
+   {
+    "page": "tools/ai-chat",
+    "anchor": "using-it-as-the-phones-assistant"
+   },
+   {
+    "page": "privacy/data",
+    "anchor": "details--edge-cases"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f309cf8df444",
+  "reasons": [
+   "technical gives voice_mic_gain_db a unit of dB ('-10 to 20 dB'); the stated range has unit none, and units may be given only from the stated range."
+  ]
+ },
+ "card:auto-theme": {
+  "id": "card:auto-theme",
+  "title": "Auto theme",
+  "kind": "card",
+  "summary": "Shows a day with the light and dark themes laid across it; drag either edge to set when the keyboard swaps between them. Auto theme picks a light and a dark theme and swaps them by system setting, time of day, or sunrise and sunset.",
+  "tryIt": "Drag the edge where the dark theme starts to an earlier time, then check the keyboard switches to the dark theme from then.",
+  "values": [],
+  "options": [],
+  "technical": "auto_theme_enabled is true or false. auto_theme_day_start (Light theme from) and auto_theme_night_start (Dark theme from) are minutes of the day from 0 to 1439, defaults 420 (7:00) and 1140 (19:00). auto_theme_light_id and auto_theme_dark_id are strings naming the theme for each half; Auto theme can name a single look of a theme with several looks. While Auto theme is on, tapping a gallery card puts it into whichever half is due now. Sunrise and sunset reads the weather tool's saved location and falls back to the system setting without one.",
+  "depends": [],
+  "affects": [
+   "setting:auto_theme_enabled",
+   "setting:auto_theme_day_start",
+   "setting:auto_theme_night_start",
+   "setting:auto_theme_light_id",
+   "setting:auto_theme_dark_id"
+  ],
+  "confirmed": true,
+  "basis": "The theme reference's Auto (light + dark) section, the Choosing a theme section and the card's field list.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/importing-other-keyboards",
+    "anchor": "themes"
+   },
+   {
+    "page": "reference/settings/themes",
+    "anchor": "auto-light--dark"
+   },
+   {
+    "page": "themes/overview",
+    "anchor": "choosing-a-theme"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "812ff8c633b8",
+  "reasons": []
+ },
+ "card:gradient": {
+  "id": "card:gradient",
+  "title": "Gradient",
+  "kind": "card",
+  "summary": "Shows the theme's board gradient and key gradient: a blend of colour stops painted over the solid colour of the board or the keys. It also shows whether the key gradient is on every key or only the letter keys.",
+  "tryIt": "Turn the dial to change the gradient's angle, then slide a stop along the bar and watch the blend move on the preview.",
+  "values": [],
+  "options": [],
+  "technical": "Stored in the theme as boardGradient, keyGradient and keyGradientEveryKey. Turning a gradient on in the app seeds a default: the board starts as a 135 degree linear blend from Background to Accent, and the keys as a subtle 90 degree white sheen. Key gradient on every key stays greyed out until the theme has a key gradient, and the other keys then follow the letter keys' gradient.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Gradients section (reference/settings/themes#gradients), backed by the glossary and dependency notes on gradients.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "themes/editor",
+    "anchor": "single-key-styles"
+   },
+   {
+    "page": "reference/settings/themes",
+    "anchor": "gradients"
+   },
+   {
+    "page": "reference/settings/tools",
+    "anchor": "the-tool-list"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9d49da45a540",
+  "reasons": []
+ },
+ "card:decals": {
+  "id": "card:decals",
+  "title": "Decals",
+  "kind": "card",
+  "summary": "Shows the decorative pictures a theme lays over its keys. They are decoration only, so typing passes straight through them.",
+  "tryIt": "Click a sticker on the preview, then drag its lime dots to move it, change its size and turn it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored in the theme as decals. The glossary describes theme stickers as up to six decorative images laid over the keys.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the card's advice line and the glossary entry for theme stickers, which is assumed to be what decals are; no manual section covers this card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "31bee47ea6de",
+  "reasons": []
+ },
+ "card:background-image": {
+  "id": "card:background-image",
+  "title": "Background image",
+  "kind": "card",
+  "summary": "Shows the photo or animation the theme carries behind its keys, with its brightness, opacity and blur. A theme can also hold a second photo used only in landscape.",
+  "tryIt": "Drag across the photo to change its brightness and opacity, then scroll over it to blur it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored in the theme as backgroundImageBase64 and backgroundImageLandscapeBase64 (the picture data written as base64 text), plus backgroundImageOpacity, backgroundImageBrightness and backgroundImageBlur. Without a landscape image the portrait one is used in landscape. Below full opacity the photo fades into the board colour laid solid under it. Blur is hidden while an animation plays. In the app, picking an image drops the board colour's opacity to zero and lowers fully opaque key colours to How solid the keys stay (62% by default).",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Setting an image and Picture on the keys sections (themes/backgrounds), with the glossary and dependency notes on background images.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "themes/online-photos",
+    "anchor": "where-it-lives"
+   },
+   {
+    "page": "themes/backgrounds",
+    "anchor": "setting-an-image"
+   },
+   {
+    "page": "themes/backgrounds",
+    "anchor": "picture-on-the-keys"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2cecb2e3a290",
+  "reasons": []
+ },
+ "card:key-press-effect": {
+  "id": "card:key-press-effect",
+  "title": "Key press effect",
+  "kind": "card",
+  "summary": "Shows the burst of particles thrown under each key press, such as stars, hearts, confetti, emoji or your own images, and how it spreads, moves and fades.",
+  "tryIt": "Drag a lime dot to shape the burst, then press a key on the preview to see it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored in the theme as keyEffect (which effect), keyEffectSpread, keyEffectSpeed, keyEffectGravity, keyEffectSize, keyEffectIntensity, keyEffectDurationMs (in milliseconds) and keyEffectColor. On the phone the effect stops under reduce motion and power saving.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary entry for Key press effect, the reduce motion dependency note and the field names; no manual section covers this card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "70e1c1f38bfa",
+  "reasons": []
+ },
+ "card:fonts": {
+  "id": "card:fonts",
+  "title": "Fonts",
+  "kind": "card",
+  "summary": "Shows the text sizes for key labels, corner hints, key popups and the suggestion strip, along with the label font, its axes and bold labels.",
+  "tryIt": "Drag a lime corner of a frame to make the text inside it larger or smaller.",
+  "values": [],
+  "options": [],
+  "technical": "Sizes are multipliers with a step of 0.05 and a default of 1: font_scale 0.7 to 2, hint_font_scale 0.5 to 3, popup_font_scale 0.7 to 1.6 and suggestion_text_scale 0.8 to 3. font_axes holds a variable font's axis values as a string. key_font_id holds the chosen font; Readable font sets it to Atkinson Hyperlegible. Bold labels are stored in the theme as boldKeyLabels, and bold also thickens the hints without making them bigger.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated ranges and defaults for each field, with the glossary and dependency notes on Readable font, font axes and bold key labels.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "label-font-and-size"
+   },
+   {
+    "page": "reference/settings",
+    "anchor": "browsing-the-six-groups"
+   },
+   {
+    "page": "reference/settings/appearance",
+    "anchor": "style"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "80a196d6ea57",
+  "reasons": []
+ },
+ "card:borders-and-elevation": {
+  "id": "card:borders-and-elevation",
+  "title": "Borders and elevation",
+  "kind": "card",
+  "summary": "Shows the outline width and raised shadow of keys, popups, tool buttons, chips and cards in the theme.",
+  "tryIt": "Pull an outline outwards to widen the border, and pull a stem down to deepen the shadow.",
+  "values": [],
+  "options": [],
+  "technical": "Stored in the theme in dp as keyBorderWidthDp, keyElevationDp, popupBorderWidthDp, popupElevationDp, toolBorderWidthDp, toolElevationDp, chipBorderWidthDp and cardElevationDp. On the phone a key border shows only once a border colour is picked and the width is above 0, and a key you can see through casts no shadow.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the field names, the advice line and the dependency notes on key border and key shadow; reading elevation as the shadow is an inference and no manual section covers this card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "142598c78bc5",
+  "reasons": []
+ },
+ "card:shades-and-tints": {
+  "id": "card:shades-and-tints",
+  "title": "Shades and tints",
+  "kind": "card",
+  "summary": "Shows how strong the overlays laid over the keyboard are: the privacy shade, the shade over a photo, the colour behind the keys, and how solid keys stay over a background photo.",
+  "tryIt": "Slide the bar under each overlay to make it stronger or weaker on the preview.",
+  "values": [],
+  "options": [],
+  "technical": "privacy_shade_opacity runs 0.5 to 1 in steps of 0.01, default 0.94. privacy_shade_photo_opacity runs 0.1 to 1, default 0.5. incognito_tint is a colour stored as a number. photo_key_opacity runs 0.2 to 1, default 0.62; it is the opacity that applying a photo gives fully opaque key and modifier colours, read when the photo is applied.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only How solid the keys stay is described in the glossary and dependency notes; the privacy shade and colour behind the keys rest on their field names and ranges alone.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4a59c82fbfd8",
+  "reasons": []
+ },
+ "card:look-switches": {
+  "id": "card:look-switches",
+  "title": "Look switches",
+  "kind": "card",
+  "summary": "Shows the choices that change the keyboard's look in one step: key shape, which corner the press and hold hint sits in, where popups appear, a colour vision filter and high contrast keys.",
+  "tryIt": "Pick a choice and the phone preview redraws at once, so you can compare shapes or filters side by side.",
+  "values": [],
+  "options": [],
+  "technical": "keyShape and popupPlacement are stored in the theme; hint_corner and color_vision_filter are strings and high_contrast_keys is a boolean. Key shapes are None, twelve original shapes and thirty Material 3 Expressive shapes. Colour vision offers Deutan, Protan, Tritan and Grey and runs after the theme resolves. High contrast keys swaps key and board colours for a flat black or white pair, drops gradients, images and animation, keeps the accent, and brings rounded keys back when the shape is None.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary and dependency notes for key shape, colour vision and high contrast keys; hint corner and popup placement are read from their field names and no manual section covers this card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "2dd2a6f2e15c",
+  "reasons": [
+   "tryIt says you can compare shapes or filters side by side; the facts only say the phone preview redraws at once after a pick, not that choices are shown together."
+  ]
+ },
+ "card:floating-button": {
+  "id": "card:floating-button",
+  "title": "Floating button",
+  "kind": "card",
+  "summary": "Shows the small round button that floats over every app and opens the keyboard where there is no text field, with its pill and the quick menu fanned out beside it.",
+  "tryIt": "Drag a lime dot to change the size of the button, the pill or the menu actions.",
+  "values": [],
+  "options": [],
+  "technical": "floating_button_size 40 to 72 dp, default 52. floating_button_corner_roundness 0 to 100%, default 0. floating_button_opacity 0.3 to 1, default 0.92. floating_button_idle_opacity 0.15 to 1, default 0.45. floating_button_pill_length 24 to 200 dp, default 72. floating_button_pill_thickness 2 to 16 dp, default 6. floating_button_menu_item_size 36 to 80 dp, default 52. floating_button_menu_gap 8 to 96 dp, default 22. On the phone the button is off by default and needs Android's Display over other apps permission.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the manual's Floating button pages and the stated ranges; what the pill and the faded opacity do is read from the field names only.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "reference/settings/floating-button",
+    "anchor": "options"
+   },
+   {
+    "page": "typing/size-position",
+    "anchor": "opening-the-keyboard-without-a-text-field"
+   },
+   {
+    "page": "reference/settings/layout",
+    "anchor": "one-handed-split-and-floating"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "41b4317660f3",
+  "reasons": []
+ },
+ "card:emoji-panel": {
+  "id": "card:emoji-panel",
+  "title": "Emoji panel",
+  "kind": "card",
+  "summary": "Shows the emoji grid: how big each cell and emoji is, how many columns and how tall each row is, how narrow a category tab may get, and the panel's height.",
+  "tryIt": "Drag a lime dot to resize the cells, rows, tabs or the panel's height and watch the grid reflow.",
+  "values": [],
+  "options": [],
+  "technical": "emoji_grid_cell_size 36 to 64 dp, default 44, is the least each cell may be. emoji_grid_emoji_size 20 to 36 dp, default 28, is how large each emoji is drawn. emoji_grid_row_height 0 to 72 dp and emoji_grid_columns 0 to 14 both default to 0. emoji_tab_min_width 24 to 48 dp, default 40, is how narrow a tab gets before the strip scrolls. emoji_panel_extra_height_dp 0 to 400 dp, default 0. The emoji, GIF and sticker panels share one panel height.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Emoji panel section (reference/settings/emoji#emoji-panel) and the stated ranges and defaults.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "emoji/kaomoji",
+    "anchor": "turning-the-tab-on"
+   },
+   {
+    "page": "reference/settings/emoji",
+    "anchor": "emoji-panel"
+   },
+   {
+    "page": "emoji/customization",
+    "anchor": "arranging-the-panel-like-your-old-keyboard"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "12f0f0c92817",
+  "reasons": []
+ },
+ "card:suggestion-bar": {
+  "id": "card:suggestion-bar",
+  "title": "Suggestion bar",
+  "kind": "card",
+  "summary": "Shows the suggestion strip's chips: the space around each one, the text size, how far long words may shrink, and the colours for the autocorrect word and new words.",
+  "tryIt": "Drag a chip's edge to change the space around it, and drag its text corner to change the text size.",
+  "values": [],
+  "options": [],
+  "technical": "suggestion_chip_padding 0 to 24 dp, default 6. suggestion_text_scale 0.8 to 3 in steps of 0.05, default 1. suggestion_smallest_text and suggestion_narrowest_letters each run 0.5 to 1 in steps of 0.01 with no default set. suggestion_primary_color and suggestion_new_word_color are colours stored as numbers.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the field names and stated ranges only; the manual section found covers the Retype button, not these settings.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "smart/suggestions",
+    "anchor": "a-retype-button-on-a-bar"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "1735c7d15031",
+  "reasons": []
+ },
+ "card:grids": {
+  "id": "card:grids",
+  "title": "Grids",
+  "kind": "card",
+  "summary": "Shows the grids in the keyboard's panels side by side: the toolbox, clipboard history, gallery, GIFs, stickers, snippets, app launcher and image grids, with how many columns each holds.",
+  "tryIt": "Pick a panel, then drag the divider to add or drop a column.",
+  "values": [],
+  "options": [],
+  "technical": "toolbox_columns 3 to 6, default 4. toolbox_cell_spacing 0 to 16 dp, default 10. clipboard_grid_columns 1 to 4, default 2, used only while the history is a grid. gallery_columns 2 to 6, default 4. gif_per_row and sticker_per_row 1 to 6, default 3. snippet_grid_columns 1 to 6, default 2. launcher_grid_columns 0 to 8, default 0; on Auto bigger icons mean fewer apps per row. launcher_icon_size 30 to 60 dp, default 42. media_grid_columns 2 to 5, default 3. media_grid_spacing 0 to 12 dp, default 4.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the field names and stated ranges, with dependency notes on the clipboard grid and launcher icons; no manual section covers this card.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "cedbc4ab3c05",
+  "reasons": [
+   "summary says the card shows the panel grids side by side; nothing in the facts supports that layout, and the advice line (Pick a panel, then drag the divider) suggests one panel is picked at a time."
+  ]
+ }
+}
