@@ -47,3 +47,25 @@ Use your own backup on the hosted page. Each wizard opens from the Wizards icon 
 - [ ] Undo: finish a wizard, then press Ctrl Z once per step it took; each press undoes one step, in order, until the file is back where it started.
 - [ ] Closing tour: after Finish, Show me where these live? spotlights each card the wizard used; Esc or Done ends it and nothing changes.
 - [ ] Help review (only if the 45 key entries were generated): open the Help review card from Hidden widgets, read each entry against the manual excerpt beside it, and approve, edit or reject it.
+
+## Phase 8 Group B gate (hover help)
+
+The content runs (P8.18 part 2) still need you: see `docs/STATE.md`. These checks need none of them.
+
+- [ ] Hover a slider: the one-line label shows after about half a second and rich help after two. Change both delays in Help settings (0 to 5 s) and confirm they apply; `h` turns hover help off and on.
+- [ ] F1 over a control, Alt + click and middle click each open help at once; Esc closes the newest unpinned help.
+- [ ] Pin a help window, drag it, resize it, dock it to each edge; a docked panel takes room from the canvas and never covers a card. Try Follow and Stay.
+- [ ] Reading controls: change size, line length, weight and the font, try each of the three bar layouts, save a reading preset.
+- [ ] Number boxes show the thin scale (floor, default, ceiling, your dot). Show me on a slider spotlights the preview; lowest, default and highest change only the preview; closing restores your value unless you choose Keep.
+- [ ] Right click a control: XOL's menu with help beside it; right click in a text box gives the browser's menu.
+- [ ] Advice lines: hide one card's line, then all of them, then bring them back from Help settings.
+- [ ] Alt + click a card's title: card help with the card tag.
+
+## Phase 8 Group C gate (the manual)
+
+- [ ] Press `g` with your file open: the Manual card shows. With no file open, `g` opens a help panel on its Manual tab.
+- [ ] Search for three things you know are in the manual (for example "glide", "clipboard", "number row"); Enter opens the first result at its heading, arrow keys move through results.
+- [ ] Follow an internal link, then Back and Forward.
+- [ ] A page with screenshots: each sits beside its text when the card is wide, and under it when narrow. Switch to a dark colour mode: the dark screenshots show.
+- [ ] Pin a help window, choose its Manual tab, reload: it is still on the Manual tab at the same page.
+- [ ] Concepts and Glossary say they are not written yet (they come from the survey run).
