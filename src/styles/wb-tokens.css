@@ -38,6 +38,9 @@
   --wb-gap: 16px;              /* between cards */
   --wb-pad: 10px;              /* horizontal padding inside rows */
   --wb-handle: 14px;           /* lime dot, 2 px ink border */
+  --wb-z-panel: 100;           /* pinned help panels; the menu and the dock hint are set from it */
+  --wb-z-help: 300;            /* quick label and help popover */
+  --wb-help-bar: calc(22px * var(--wb-tscale, 1));   /* help window title bar */
 }
 /* Keyboard colours (board, key, modifier, enter, pressed, popup, hint) are not tokens: they come from the open theme. */
 /* Reading themes. Their own block, apart from the colour tokens above, because they are the same in every colour mode (wb-modes.css overrides none of them). */

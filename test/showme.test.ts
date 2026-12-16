@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { range } from '../src/lib/preview';
+import { useCanvas } from '../src/lib/canvas';
+import { current } from '../src/lib/helppanels';
+import { useHelp } from '../src/lib/helpstate';
+import { endShowFor, range } from '../src/lib/preview';
 import { overlay, showValues, useShow } from '../src/lib/showme';
 import type { Theme } from '../src/lib/types';
 
@@ -44,7 +47,7 @@ describe('the show store', () => {
   it('starts, picks a value from the range and stops', () => {
     const s = useShow.getState();
     s.start('setting:long_press_delay', 'long_press_delay', 'timing');
-    expect(useShow.getState().shown).toEqual({ id: 'setting:long_press_delay', f: 'long_press_delay', card: 'timing' });
+    expect(useShow.getState().shown).toMatchObject({ id: 'setting:long_press_delay', f: 'long_press_delay', card: 'timing' });
     useShow.getState().pick('highest');
     expect(useShow.getState().shown).toMatchObject({ which: 'highest', v: 3000 });
     useShow.getState().pick('default');
@@ -53,4 +56,60 @@ describe('the show store', () => {
     expect(useShow.getState().shown).toBeNull();
   });
   it('picks nothing when not showing', () => { useShow.getState().pick('lowest'); expect(useShow.getState().shown).toBeNull(); });
+});
+
+const ID = 'setting:long_press_delay', box = { x: 100, y: 100, w: 400, h: 300 };
+const mem = new Map<string, string>();
+const begin = () => useShow.getState().start(ID, 'long_press_delay', 'timing');
+const panel = () => useHelp.getState().panels[0];
+beforeEach(() => {
+  mem.clear();
+  Object.assign(globalThis, { innerWidth: 1000, innerHeight: 800, localStorage: { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k) } });
+  useHelp.setState({ panels: [], open: null });
+  useCanvas.getState().open('doc', ['timing']);
+});
+
+describe('a card Show me unhid', () => {
+  it('is hidden again when Show me stops, and one that was shown is left alone', () => {
+    begin();
+    expect(useCanvas.getState().hidden).not.toContain('timing');
+    useShow.getState().stop();
+    expect(useCanvas.getState().hidden).toContain('timing');
+    useCanvas.getState().show('timing');
+    begin(); useShow.getState().stop();
+    expect(useCanvas.getState().hidden).not.toContain('timing');
+  });
+});
+
+describe('Show me cannot get stuck', () => {
+  it('ends when the panel showing its entry is closed', () => {
+    useHelp.getState().pin(ID, box); begin();
+    expect(useShow.getState().shown).not.toBeNull();
+    useHelp.getState().close(panel().key);
+    expect(useShow.getState().shown).toBeNull();
+  });
+  it('ends when the panel is routed to another entry', () => {
+    useHelp.getState().pin(ID, box); begin();
+    useHelp.getState().go(panel().key, 'setting:other');
+    expect(current(panel())).toBe('setting:other');
+    expect(useShow.getState().shown).toBeNull();
+  });
+  it('carries on while a panel still shows its entry, and while its popover is open', () => {
+    useHelp.getState().pin(ID, box); begin();
+    useHelp.getState().move(panel().key, { ...box, x: 200 });
+    expect(useShow.getState().shown).not.toBeNull();
+    useHelp.getState().close(panel().key);
+    begin(); useHelp.getState().show({ id: ID, text: '', anchor: { x: 0, y: 0, w: 1, h: 1 }, stage: 'rich' });
+    expect(useShow.getState().shown).not.toBeNull();
+  });
+});
+
+describe('a write to the shown field', () => {
+  it('ends Show me, and a write to another field does not', () => {
+    begin();
+    endShowFor(['theme.corner_radius']);
+    expect(useShow.getState().shown).not.toBeNull();
+    endShowFor(['long_press_delay']);
+    expect(useShow.getState().shown).toBeNull();
+  });
 });

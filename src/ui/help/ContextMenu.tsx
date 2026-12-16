@@ -15,8 +15,8 @@ import { Floating, GAP } from './HelpTip';
 type Menu = { groups: Item[][]; at: Rect; el: HTMLElement; hit: Hit | null; t: Target };
 const PIN = { w: 480, h: 360 }, NOT_TEXT = /^(number|checkbox|radio|range|color|file|button|submit|reset|image)$/;
 
-const ACTIONS: Record<string, (m: Menu) => void> = {
-  help: m => hooks.helpFor(m.el),
+const ACTIONS: Record<string, (m: Menu, byKey: boolean) => void> = {
+  help: (m, byKey) => hooks.helpFor(m.el, undefined, byKey),
   pin: m => { const r = m.el.getBoundingClientRect(), h = useHelp.getState(); h.pin(m.t.id!, { x: toApp(r.right) + GAP, y: toApp(r.top), ...PIN }); h.refit(); },
   reset: m => { const s = useStore.getState(), ti = cur(s).ti; s.edit(d => reset(d, [m.t.field!], { theme: d.themes[ti] })); },
   copy: m => void navigator.clipboard.writeText(m.t.field!).catch(() => {}),
@@ -45,7 +45,7 @@ function describeTarget(t: Element, hit: Hit | null): Target {
 export function ContextMenu({ hitOf }: { hitOf(t: unknown): Hit | null }) {
   const [m, setM] = useState<Menu | null>(null), now = useRef<Menu | null>(null);
   const set = (v: Menu | null) => { now.current = v; setM(v); };
-  const run = (id: string) => { const was = now.current; if (!was) return; set(null); if (was.el.isConnected) was.el.focus({ preventScroll: true }); ACTIONS[id]?.(was); };
+  const run = (id: string, byKey = false) => { const was = now.current; if (!was) return; set(null); if (was.el.isConnected) was.el.focus({ preventScroll: true }); ACTIONS[id]?.(was, byKey); };
 
   useEffect(() => {
     const items = () => [...document.querySelectorAll<HTMLElement>('#xo-ctx [role="menuitem"]')];
@@ -77,7 +77,7 @@ export function ContextMenu({ hitOf }: { hitOf(t: unknown): Hit | null }) {
       const all = items(), at = all.indexOf(document.activeElement as HTMLElement), flat = now.current.groups.flat();
       const to = e.key === 'ArrowDown' ? next(flat, at, 1) : e.key === 'ArrowUp' ? next(flat, at, -1) : e.key === 'Home' ? next(flat, -1, 1) : e.key === 'End' ? next(flat, flat.length, -1) : -1;
       if (to >= 0) all[to]?.focus({ preventScroll: true });
-      else if (e.key === 'Enter' || e.key === ' ') { if (at >= 0 && !flat[at].disabled) run(flat[at].id); }
+      else if (e.key === 'Enter' || e.key === ' ') { if (at >= 0 && !flat[at].disabled) run(flat[at].id, true); }
       else if (e.key === 'Escape') shut(true);
       else if (e.key === 'Tab') return shut();
       else return;

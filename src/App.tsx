@@ -50,7 +50,7 @@ export default function App() {
       {err && <div className="wb-alert wb-alert-error xo-notice" role="alert"><p className="wb-alert-title">{err}</p></div>}
       {confirm}
       <Wizards /><WizardStage />
-      {s.doc ? <HelpDock><Canvas id="workbench">{cards(s)}</Canvas></HelpDock> : <p className="wb-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}
+      <HelpDock>{s.doc ? <Canvas id="workbench">{cards(s)}</Canvas> : <p className="wb-empty">Drop a .wmconfig.json, .wmlayouts.json or .wmtheme.json file here, or select Open file.</p>}</HelpDock>
     </main>
     <HelpLayer />
   </div>;

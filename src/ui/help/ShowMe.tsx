@@ -1,6 +1,5 @@
 // Show me: spotlights the part of a card a setting or theme field changes, and previews its lowest, default and highest values. Nothing is written until Keep.
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useCanvas } from '../../lib/canvas';
 import { fieldOf } from '../../lib/help';
 import type { Rect } from '../../lib/helpplace';
 import { range, usePreview } from '../../lib/preview';
@@ -41,7 +40,7 @@ export function ShowMe({ id, onPin, onClear }: { id: string; onPin?(): void; onC
 
   if (!card || (f.startsWith('theme.') && !p.theme)) return null;
   const vals = showValues(f), r = range(f), bounded = !!r && Object.values(vals).some(v => v !== undefined);
-  const go = () => { onPin?.(); useCanvas.getState().show(card.id); start(id, f, card.id); };
+  const go = () => { onPin?.(); start(id, f, card.id); };
   const back = mine?.value === undefined ? 'Your value comes back' : `${mine.from === 'yours' ? 'Your value' : 'The default'}, ${text(f, mine.value)}, comes back`;
   const status = shown?.v === undefined ? `Pick a value to show on the ${card.title} card. ${back} when you stop.` : `Showing the ${shown.which}, ${text(f, shown.v)}, on the ${card.title} card. ${back} when you stop.`;
 

@@ -65,7 +65,7 @@ export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop,
   const handlers = { onPointerMove: move, onPointerUp: up, onPointerCancel: cancel };
   const title = typeof found === 'object' ? found.entry.title : 'Help';
 
-  return <section ref={ref} role="region" aria-label={`Help: ${title}`} className={`xo-help-win ${className}`} data-live={live ? '' : undefined} style={styled(live ?? box, z)} onFocus={onRaise} onClick={onRaise}>
+  return <section ref={ref} role="region" tabIndex={-1} aria-label={`Help: ${title}`} className={`xo-help-win ${className}`} data-live={live ? '' : undefined} style={styled(live ?? box, z)} onFocus={onRaise} onClick={onRaise}>
     <header className="xo-help-bar">
       <button className="xo-help-grab" aria-label={`Move ${title}. Drag, or press an arrow key. Hold Shift to resize.`} onPointerDown={down('move')} {...handlers} onKeyDown={key('move')}>
         <Icon id="grip-icon" /><span className="xo-help-title">{title}</span>

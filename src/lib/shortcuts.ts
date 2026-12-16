@@ -10,7 +10,7 @@ type Press = { code: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean
 
 const d = () => useDisplay.getState();
 const st = () => useStore.getState();
-export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {}, help: () => {}, helpFor: (() => {}) as (el: Element, avoid?: Rect) => void };
+export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {}, help: () => {}, helpFor: (() => {}) as (el: Element, avoid?: Rect, focus?: boolean) => void };
 
 export const SHORTCUTS: Shortcut[] = [
   { id: 'undo', keys: 'Ctrl Z', title: 'Undo', code: 'KeyZ', ctrl: true, shift: false, run: () => st().undo() },

@@ -7,6 +7,7 @@ import { hooks } from '../../lib/shortcuts';
 import { ContextMenu } from './ContextMenu';
 import { HelpPanels } from './HelpPanels';
 import { HelpPopover } from './HelpPopover';
+import { intent } from './helpfocus';
 import { HelpTip } from './HelpTip';
 
 const CONTROL = '[data-help],[data-tip],button,a[href],input,select,textarea';
@@ -42,7 +43,7 @@ export function HelpLayer() {
     const st = () => useHelp.getState(), inside = (t: unknown) => t instanceof Element && !!t.closest(OWN);
     let cur: Hit | null = null, under: Hit | null = null, timers: number[] = [], closer = 0, keyboard = false;
     const stop = () => { timers.forEach(clearTimeout); timers = []; clearTimeout(closer); };
-    const close = () => { stop(); cur?.el.removeAttribute('aria-describedby'); st().show(null); cur = null; };
+    const close = () => { stop(); intent.focus = false; cur?.el.removeAttribute('aria-describedby'); st().show(null); cur = null; };
     const show = (h: Hit, stage: 'label' | 'rich', avoid?: Rect) => {
       cur = h; st().show({ id: h.id, text: h.line, anchor: join(rectOf(stage === 'rich' ? h.box : h.el), avoid), stage });
       if (stage === 'label') h.el.setAttribute('aria-describedby', 'xo-help-tip'); else h.el.removeAttribute('aria-describedby');
@@ -56,7 +57,7 @@ export function HelpLayer() {
     };
     // A pinned panel in Follow mode takes the help instead of a popover; the quick label still shows.
     const deep = (h: Hit, avoid?: Rect) => show(h, h.id && !st().route(h.id) ? 'rich' : 'label', avoid);
-    const rich = (h: Hit | null, avoid?: Rect) => { if (!h) return; stop(); deep(h, avoid); };
+    const rich = (h: Hit | null, avoid?: Rect, focus = keyboard) => { if (!h) return; stop(); deep(h, avoid); intent.focus = focus && st().open?.stage === 'rich'; };
     const hover = (h: Hit) => {
       close(); cur = h;
       timers = [setTimeout(() => st().hover && show(h, 'label'), st().labelDelay), ...(h.id ? [setTimeout(() => st().hover && deep(h), st().richDelay)] : [])];
@@ -89,14 +90,16 @@ export function HelpLayer() {
     const key = (e: KeyboardEvent) => {
       keyboard = true;
       if (e.key !== 'Escape' || !st().open || (e.target instanceof Element && e.target.closest('[data-read-open]'))) return;
+      const from = cur?.el, inPop = e.target instanceof Element && !!e.target.closest('.xo-help-pop');
       e.preventDefault(); e.stopPropagation(); close();
+      if (inPop) from?.focus();
     };
-    hooks.help = () => rich(under ?? hitOf(document.activeElement));
-    hooks.helpFor = (el, avoid) => rich(hitOf(el), avoid);
+    hooks.help = () => rich(under ?? hitOf(document.activeElement), undefined, true);
+    hooks.helpFor = (el, avoid, focus = false) => rich(hitOf(el), avoid, focus);
 
     const ac = new AbortController(), { signal } = ac, cap = { capture: true, signal };
     addEventListener('pointerover', over, { signal }); addEventListener('pointerout', out, { signal });
-    addEventListener('focusin', focus, { signal }); addEventListener('focusout', e => { if (cur?.el === e.target && !inside(e.relatedTarget)) close(); }, { signal });   // focus moving into the help itself keeps it open
+    addEventListener('focusin', focus, { signal }); addEventListener('focusout', e => { if (cur?.el === e.target ? !inside(e.relatedTarget) : e.relatedTarget instanceof Element && !inside(e.relatedTarget) && e.target instanceof Element && !!e.target.closest('.xo-help-pop')) close(); }, { signal });   // focus moving into the help itself keeps it open, and leaving it for anything else closes it
     addEventListener('pointerdown', down, { signal }); addEventListener('mousedown', middle, { signal }); addEventListener('auxclick', middle, { signal });
     addEventListener('click', alt, cap); addEventListener('keydown', key, cap);
     addEventListener('scroll', e => { if (!inside(e.target)) follow(); }, cap); addEventListener('resize', () => { close(); st().refit(); }, { signal });

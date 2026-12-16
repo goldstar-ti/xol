@@ -6,6 +6,6 @@ import { useReading } from '../../lib/readstate';
 
 export function ReadWrap({ children }: { children: ReactNode }) {
   const r = useReading(s => s.reading);
-  useEffect(() => { for (const f of [r.font, r.tableFont, r.codeFont]) if (f) void loadFont(f); }, [r.font, r.tableFont, r.codeFont]);
+  useEffect(() => { for (const f of [r.font, r.tableFont, r.codeFont]) if (f) loadFont(f).catch(() => {}); }, [r.font, r.tableFont, r.codeFont]);
   return <div className="xo-read" data-theme={r.theme} data-boxed={r.theme !== 'app' || r.background ? '' : undefined} style={toVars(r) as CSSProperties}>{children}</div>;
 }

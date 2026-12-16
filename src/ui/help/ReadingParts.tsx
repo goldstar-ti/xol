@@ -1,4 +1,5 @@
 // The editors a reading control opens: a range, a list of choices, a font list with a box for an installed font, and a colour.
+import { hexOfCss } from '../../lib/colour';
 import { installed } from '../../lib/fonts';
 import { FONT_IDS, FONTS, familyOf, LIMITS, THEMES, type FontId, type Reading } from '../../lib/reading';
 import { Icon } from '../Icon';
@@ -45,11 +46,23 @@ function Font({ r, set }: Omit<E, 'c'>) {
   </div>;
 }
 
-const SWATCH = { text: '#0e1a1f', background: '#ffffff', link: '#08775f' } as const;
+// The colour the help shows now, read from the reading wrapper: its text, the first background up the tree that is not transparent, and a link.
+function startOf(k: 'text' | 'background' | 'link'): string {
+  const wrap = document.querySelector('.xo-read');
+  if (!wrap) return '#000000';
+  if (k === 'text') return hexOfCss(getComputedStyle(wrap).color) ?? '#000000';
+  if (k === 'link') {
+    const a = wrap.appendChild(document.createElement('a')), c = hexOfCss(getComputedStyle(a).color);
+    a.remove();
+    return c ?? '#000000';
+  }
+  for (let el: Element | null = wrap; el; el = el.parentElement) { const c = hexOfCss(getComputedStyle(el).backgroundColor); if (c) return c; }
+  return '#000000';
+}
 function Colour({ c, r, set }: E) {
-  const k = c.key as keyof typeof SWATCH;
+  const k = c.key as 'text' | 'background' | 'link';
   return <div className="xo-readrow">
-    <input type="color" className="xo-readcolour" aria-label={label(c)} value={r[k] ?? SWATCH[k]} onChange={e => set({ [k]: e.target.value })} />
+    <input type="color" className="xo-readcolour" aria-label={label(c)} value={r[k] ?? startOf(k)} onChange={e => set({ [k]: e.target.value })} />
     <button type="button" className="wb-btn" onClick={() => set({ [k]: null })}>Use the theme's colour</button>
   </div>;
 }

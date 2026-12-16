@@ -69,12 +69,15 @@ export function scale(r: Partial<Range> | undefined, px: number, axis = { min: 0
 // A numeric preview field as a Field, so a card can render it with `<Field row>`.
 export const fieldOf = (f: string): Field => ({ k: route(f)[1].replace(/^key\./, ''), t: Number.isInteger(range(f)?.step ?? 1) ? 'int' : 'float', g: '', nullable: true });
 
+// A write to the field Show me holds ends Show me first, so the edit applies to the real value and not the shown one.
+export const endShowFor = (fs: string[]) => { const u = useShow.getState(); if (u.shown && fs.includes(u.shown.f)) u.stop(); };
+
 // What a card needs from the open document: reads, writes and Field props for its fields.
 export function usePreview() {
   const s = useStore(), { theme: own, ti } = cur(s), shown = useShow(x => x.shown), { settings, theme } = overlay(s.doc?.settings ?? {}, own, shown);
-  const get = (f: string) => read({ settings }, f, { theme }), put = (f: string, v: unknown) => s.edit(d => write(d, f, v, { theme: d.themes[ti] }));
+  const get = (f: string) => read({ settings }, f, { theme }), put = (f: string, v: unknown) => { endShowFor([f]); s.edit(d => write(d, f, v, { theme: d.themes[ti] })); };
   return {
-    theme, settings, get, put, clear: (fs: string[]) => s.edit(d => reset(d, fs, { theme: d.themes[ti] })),
+    theme, settings, get, put, clear: (fs: string[]) => { endShowFor(fs); s.edit(d => reset(d, fs, { theme: d.themes[ti] })); },
     props: (f: string) => { const r = get(f); return { f: fieldOf(f), value: r.from === 'yours' ? r.value : undefined, onChange: (v: unknown) => put(f, v), help: helpId(f) }; },
   };
 }

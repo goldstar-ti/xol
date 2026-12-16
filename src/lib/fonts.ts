@@ -12,8 +12,11 @@ const done = new Map<string, Promise<void>>();
 export function loadFont(id: Face): Promise<void> {
   const load = CSS[id];
   if (!load) return Promise.resolve();
-  const got = done.get(id) ?? load().then(() => document.fonts.load(`1em '${FONTS[id as keyof typeof FONTS].face}'`)).then(() => undefined);
+  const cached = done.get(id);
+  if (cached) return cached;
+  const got = load().then(() => document.fonts.load(`1em '${FONTS[id as keyof typeof FONTS].face}'`)).then(() => undefined);
   done.set(id, got);
+  got.catch(() => done.delete(id));
   return got;
 }
 

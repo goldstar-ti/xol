@@ -31,6 +31,17 @@ export function stackBox(pinned: Box[], size: Size, view: Rect, gap: number): Bo
 export const dockSize = (edge: Edge, size: number, view: Rect) =>
   Math.max(MIN_DOCK, Math.min(size, (edge === 'left' || edge === 'right' ? view.w : view.h) / 2));
 
+// The sizes to draw: each docked edge capped as a drag caps it, and opposite docks shrunk together so the canvas keeps a third of the view. Saved sizes are not changed.
+export function fitDocks(docks: Record<Edge, number>, edges: Edge[], view: Rect): Record<Edge, number> {
+  const out: Record<Edge, number> = { top: 0, right: 0, bottom: 0, left: 0 };
+  for (const e of edges) out[e] = dockSize(e, docks[e], view);
+  for (const [a, b, len] of [['left', 'right', view.w], ['top', 'bottom', view.h]] as const) {
+    const total = out[a] + out[b], room = len * 2 / 3;
+    if (out[a] && out[b] && total > room) { out[a] = Math.floor(out[a] * room / total); out[b] = Math.floor(out[b] * room / total); }
+  }
+  return out;
+}
+
 export const go = (h: Hist, id: string): Hist => {
   if (h.ids[h.at] === id) return h;
   const ids = [...h.ids.slice(0, h.at + 1), id].slice(-CAP);

@@ -1,10 +1,10 @@
 // Wraps the card canvas in a grid with a slot on each edge; it is the full-bleed stage band of the shell. A docked panel sits in the flow, so the canvas narrows by its size and nothing covers a card.
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { STEP } from '../../lib/box';
 import { toApp } from '../../lib/display';
 import { appView } from '../../lib/helppanels';
 import { useHelp } from '../../lib/helpstate';
-import { dockSize, EDGES, MIN_DOCK, type Edge } from '../../lib/helpwin';
+import { dockSize, EDGES, fitDocks, MIN_DOCK, type Edge } from '../../lib/helpwin';
 import { ARROWS } from '../wb';
 import { PanelWindow } from './HelpPanels';
 
@@ -23,7 +23,9 @@ function Splitter({ edge }: { edge: Edge }) {
 }
 
 export function HelpDock({ children }: { children: ReactNode }) {
-  const { panels, docks } = useHelp(), size = (e: Edge) => panels.some(p => p.dock === e) ? `${docks[e]}px` : '0px';
+  const { panels, docks } = useHelp(), [, tick] = useState(0);
+  useEffect(() => { const r = () => tick(n => n + 1); addEventListener('resize', r); return () => removeEventListener('resize', r); }, []);
+  const fit = fitDocks(docks, EDGES.filter(e => panels.some(p => p.dock === e)), appView()), size = (e: Edge) => `${fit[e]}px`;
   return <div className="xo-stage xo-hdock" style={{ gridTemplateColumns: `${size('left')} minmax(0, 1fr) ${size('right')}`, gridTemplateRows: `${size('top')} minmax(0, 1fr) ${size('bottom')}` }}>
     {children}
     {EDGES.filter(e => panels.some(p => p.dock === e)).map(e => <div key={e} className="xo-hdock-area" data-edge={e} style={{ gridArea: e }}>

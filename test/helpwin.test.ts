@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { back, BAR, CAP, dockSize, edgeNear, fitBox, forward, go, MIN_DOCK, REACH, stackBox, type Hist } from '../src/lib/helpwin';
+import { back, BAR, CAP, dockSize, edgeNear, fitBox, fitDocks, forward, go, MIN_DOCK, REACH, stackBox, type Hist } from '../src/lib/helpwin';
 
 const view = { x: 0, y: 0, w: 1000, h: 800 }, min = { w: 240, h: 120 };
 
@@ -81,4 +81,23 @@ describe('history', () => {
     expect(forward(h).at).toBe(2);
     expect(forward(forward(h)).at).toBe(2);
   });
+});
+
+describe('fitDocks', () => {
+  const saved = { left: 900, right: 900, top: 600, bottom: 600 };
+  it('draws nothing for an edge with no panel', () => expect(fitDocks(saved, [], view)).toEqual({ top: 0, right: 0, bottom: 0, left: 0 }));
+  it('caps a lone dock as a drag does', () => expect(fitDocks(saved, ['left'], view)).toMatchObject({ left: 500, right: 0 }));
+  it('keeps a third of a narrow view for the canvas when both sides are docked', () => {
+    const narrow = { x: 0, y: 0, w: 528, h: 650 }, f = fitDocks({ ...saved, left: 480, right: 480 }, ['left', 'right'], narrow);
+    expect(f.left + f.right).toBeLessThanOrEqual(narrow.w * 2 / 3);
+    expect(f.left).toBe(f.right);
+    expect(f.left).toBeGreaterThan(0);
+  });
+  it('shrinks unequal docks in proportion and does the same for top and bottom', () => {
+    const f = fitDocks({ ...saved, left: 300, right: 150, top: 400, bottom: 400 }, ['left', 'right', 'top', 'bottom'], { x: 0, y: 0, w: 600, h: 600 });
+    expect(f.left).toBeGreaterThan(f.right);
+    expect(f.left + f.right).toBeLessThanOrEqual(400);
+    expect(f.top + f.bottom).toBeLessThanOrEqual(400);
+  });
+  it('leaves docks alone on a wide view', () => expect(fitDocks({ ...saved, left: 300, right: 300 }, ['left', 'right'], { x: 0, y: 0, w: 5000, h: 2000 })).toMatchObject({ left: 300, right: 300 }));
 });

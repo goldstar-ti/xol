@@ -46,6 +46,8 @@ test('Show me previews a value without touching the document, and Keep writes it
   await expect(box).toHaveValue(old);
 
   await panel(page).getByRole('button', { name: 'Stop showing' }).click();
+  await expect(timing(page)).toHaveCount(0);
+  await page.getByRole('group', { name: 'Hidden widgets' }).getByRole('button', { name: /Timing/ }).click();
   await expect(readout(page)).not.toHaveText(MAX);
   await expect(page.locator('[data-showme]')).toHaveCount(0);
 
