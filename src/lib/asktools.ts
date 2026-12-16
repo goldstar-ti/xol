@@ -1,7 +1,8 @@
 // The tools the Ask box lets the model call. Each only reads XOL's own data and returns text; a failure throws and the loop sends it back as an error result.
 import type { Tool } from './asktypes';
 import { snippet } from './manualnav';
-import { read } from './preview';
+import { MAX_CHANGES } from './askchange';
+import { fieldOf, known, read } from './preview';
 import { credentials, scrub, WITHHELD, withheld } from './redact';
 import { queryTerms, type Hit } from './search';
 import type { Entry } from './helptypes';
@@ -25,6 +26,8 @@ export const TOOLS: Tool[] = [
   tool('read_help', 'Read the help entry for a setting, theme field, key field or card, for example setting:haptic_style.', { id: prop('The help id.') }, ['id']),
   tool('list_fields', "Find setting and theme field names and titles that match some words, so you know what to read with read_values. Also lists personal sections as personal:<name>.", { query: prop('Words to look for.') }, ['query']),
   tool('read_values', `Read current values from the open file, at most ${MAX_FIELDS} fields a call. A field is a setting name, theme.<name>, or personal:<section>. Secrets are shown as ${WITHHELD}.`, { fields: { type: 'array', items: { type: 'string' }, description: 'Field names.' } }, ['fields']),
+  tool('show_me', 'Offer the person a Show me button for one setting or theme field, which spotlights its card and previews its lowest, default and highest values. It changes nothing and returns at once.', { field: prop('A setting name or theme.<name>.') }, ['field']),
+  tool('propose_changes', `Propose setting changes as a list the person previews and applies. It never edits and returns at once. At most ${MAX_CHANGES} changes. Use it only when asked for a change.`, { changes: { type: 'array', description: 'The changes.', items: { type: 'object', properties: { field: prop('A setting name or theme.<name>.'), value: { description: 'The new value, of the field type.' }, why: prop('Why, in one sentence.') }, required: ['field', 'value', 'why'] } } }, ['changes']),
 ];
 
 const text = (v: unknown, name: string) => { if (typeof v !== 'string' || !v.trim()) throw new Error(`${name} must be some text.`); return v; };
@@ -72,6 +75,16 @@ export async function run(name: string, input: any, d: Data): Promise<string> {
         else { const r = read(doc, f, { theme }); out[f] = { value: scrub(r.value, creds, f), from: r.from }; }
       }
       return JSON.stringify(out);
+    }
+    case 'show_me': {
+      const f = text(input?.field, 'field');
+      if (!known(f)) throw new Error('There is no such field. Use list_fields to find its name.');
+      return `Offered Show me for ${(await d.fields())[f]?.title ?? fieldOf(f).k.replace(/_/g, ' ')}.`;
+    }
+    case 'propose_changes': {
+      if (!Array.isArray(input?.changes) || !input.changes.length) throw new Error('changes must be a list with at least one change.');
+      if (input.changes.length > MAX_CHANGES) throw new Error(`Propose at most ${MAX_CHANGES} changes at a time.`);
+      return `Listed ${input.changes.length} change${input.changes.length === 1 ? '' : 's'} for the person to review.`;
     }
     default: throw new Error(`There is no tool called ${name}.`);
   }

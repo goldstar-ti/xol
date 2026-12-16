@@ -113,3 +113,19 @@ describe('a write to the shown field', () => {
     expect(useShow.getState().shown).toBeNull();
   });
 });
+
+describe('showing several fields at once', () => {
+  it('lays every field over the preview and leaves the inputs alone', () => {
+    const s = { long_press_delay: { type: 'int', value: 400 } } as any, t = theme(), before = structuredClone({ s, t });
+    const o = overlay(s, t, { id: 'ask:x', f: 'long_press_delay', card: '', v: 900, also: { 'theme.corner_radius': 9 } });
+    expect(o.settings.long_press_delay.value).toBe(900);
+    expect((o.theme as any).corner_radius).toBe(9);
+    expect({ s, t }).toEqual(before);
+  });
+  it('holds them in the store without a document, and stop restores', () => {
+    useShow.getState().preview('ask:y', { long_press_delay: 900, 'theme.corner_radius': 9 });
+    expect(useShow.getState().shown).toMatchObject({ f: 'long_press_delay', v: 900, also: { 'theme.corner_radius': 9 } });
+    useShow.getState().stop();
+    expect(useShow.getState().shown).toBeNull();
+  });
+});

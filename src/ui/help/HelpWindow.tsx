@@ -21,7 +21,7 @@ type Drag = { mode: Mode; x: number; y: number; from: Box; on: boolean; last?: B
 type Props = {
   found?: Found | 'failed'; bar: ReactNode; className?: string; box?: Box; z?: number; docked?: boolean;
   onDrop(b: Box, how: Drop): void; onPointer?(p: Pt | null): void; onRaise?(): void; onOpen?(id: string): void;
-  onPin?(b: Box): void; onClear?(r: Rect): void; tabs?: ReactNode; manual?: ReactNode;
+  onPin?(b: Box): void; onClear?(r: Rect): void; tabs?: ReactNode; manual?: ReactNode; title?: string;
 };
 
 export function useFound(id: string) {
@@ -34,7 +34,7 @@ const styled = (b?: Box, z?: number): CSSProperties | undefined => b || z !== un
 export const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { x: toApp(r.x), y: toApp(r.y), w: toApp(r.width), h: toApp(r.height) }; };
 const pt = (e: PointerEvent): Pt => ({ x: toApp(e.clientX), y: toApp(e.clientY) });
 
-export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen, onPin, onClear, tabs, manual }: Props) {
+export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen, onPin, onClear, tabs, manual, title: named }: Props) {
   const reading = useReading(s => s.open), value = useValue(typeof found === 'object' ? found.entry.id : ''), ref = useRef<HTMLElement>(null), drag = useRef<Drag | null>(null), [live, setLive] = useState<Box>();
   const down = (mode: Mode) => (e: PointerEvent<HTMLElement>) => {
     if (e.button !== 0) return;
@@ -63,7 +63,7 @@ export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop,
     onDrop({ ...b, w: Math.max(MIN_BOX.w, b.w), h: Math.max(MIN_BOX.h, b.h) }, { mode: m, travel: 0 });
   };
   const handlers = { onPointerMove: move, onPointerUp: up, onPointerCancel: cancel };
-  const title = typeof found === 'object' ? found.entry.title : 'Help';
+  const title = named ?? (typeof found === 'object' ? found.entry.title : 'Help');
 
   return <section ref={ref} role="region" tabIndex={-1} aria-label={`Help: ${title}`} className={`xo-help-win ${className}`} data-live={live ? '' : undefined} style={styled(live ?? box, z)} onFocus={onRaise} onClick={onRaise}>
     <header className="xo-help-bar">

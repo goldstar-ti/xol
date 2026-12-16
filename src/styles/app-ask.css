@@ -14,3 +14,8 @@
 .xo-ask-compose { display: flex; align-items: flex-end; gap: var(--wb-pad-s); }
 .xo-ask-compose > textarea { flex: 1; min-width: 0; resize: vertical; }
 .xo-ask-json { max-height: 40vh; overflow: auto; font: var(--wb-fs-cap) / 1.4 var(--wb-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.xo-ask-offer { display: flex; flex-direction: column; gap: var(--wb-pad-s); }
+.xo-ask-changes { display: flex; flex-direction: column; gap: var(--wb-pad-s); list-style: none; }
+.xo-ask-changes > li { display: flex; flex-direction: column; padding: var(--wb-pad-s); border: var(--wb-rule-w) solid var(--wb-rule); }
+.xo-ask-changes > li > label { display: flex; align-items: center; gap: var(--wb-pad-s); }
+.xo-ask-changes > li[data-bad] { color: var(--wb-mute); }

@@ -22,8 +22,8 @@ const data = (c: Ctx = ctx()): Data => ({ search: async q => search(ix, q, 8), p
 const ok = async (name: string, input: unknown, d = data()) => run(name, input, d);
 
 describe('ask tools', () => {
-  it('declares five tools with a schema each', () => {
-    expect(TOOLS.map(t => t.name)).toEqual(['search_manual', 'read_manual', 'read_help', 'list_fields', 'read_values']);
+  it('declares seven tools with a schema each', () => {
+    expect(TOOLS.map(t => t.name)).toEqual(['search_manual', 'read_manual', 'read_help', 'list_fields', 'read_values', 'show_me', 'propose_changes']);
     for (const t of TOOLS) expect(t.input_schema.required.length).toBe(1);
   });
   it('searches the manual and returns path, anchor, heading and a snippet', async () => {
