@@ -1,7 +1,7 @@
 // The Help review card: read the generated entries by status, see their evidence, edit, approve and export notes for `npm run helpgen -- apply`.
 import { useEffect, useMemo, useState } from 'react';
-import { areaNames, loadArea, useReview } from '../../lib/help';
-import { approve, exportNotes, group, saveEdit, saveNote, view, type State } from '../../lib/helpreview';
+import { areaNames, loadArea, loadReleases, useReview } from '../../lib/help';
+import { approve, exportNotes, group, readiness, reviewSample, saveEdit, saveNote, view, type State } from '../../lib/helpreview';
 import type { Entry } from '../../lib/helptypes';
 import { fileName, saveFile, stamp } from '../../lib/io';
 import { Head, Seg } from '../wb';
@@ -11,11 +11,12 @@ import { NoteEdit, ReviewEdit } from './ReviewEdit';
 const SITE = 'https://wmkeyboard.pages.dev/', cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export function HelpReview() {
-  const names = useMemo(() => areaNames(), []), [area, setArea] = useState(names[0] ?? ''), [all, setAll] = useState<Entry[]>([]), [q, setQ] = useState(''), [pick, setPick] = useState(''), [mode, setMode] = useState<'edit' | 'note'>();
+  const names = useMemo(() => areaNames(), []), [area, setArea] = useState(names[0] ?? ''), [all, setAll] = useState<Entry[]>([]), [q, setQ] = useState(''), [pick, setPick] = useState(''), [mode, setMode] = useState<'edit' | 'note'>(), [only, setOnly] = useState(false), [released, setReleased] = useState<Record<string, string>>({});
   const { s, set } = useReview();
   useEffect(() => { if (area) void loadArea(area).then(setAll); }, [area]);
+  useEffect(() => { void loadReleases().then(setReleased); }, []);
   if (!names.length) return <p className="wb-empty">No help entries have been generated yet. Run npm run helpgen -- estimate --area keys in the project folder to see the cost, then send and collect, and reopen this card.</p>;
-  const groups = group(all, s, q), first = groups.flatMap(g => g.entries)[0], gen = all.find(e => e.id === pick) ?? all.find(e => e.id === first?.id), cur = gen && view(gen, s), rec = gen && s[gen.id];
+  const groups = group(only ? reviewSample(all, area) : all, s, q), first = groups.flatMap(g => g.entries)[0], gen = all.find(e => e.id === pick) ?? all.find(e => e.id === first?.id), cur = gen && view(gen, s), rec = gen && s[gen.id];
   const choose = (id: string) => { setPick(id); setMode(undefined); };
   const keep = (f: (x: State) => State) => { set(f); setMode(undefined); };
   const out = () => saveFile(fileName(`help-notes-${stamp()}`, 'json'), JSON.stringify(exportNotes(s), null, 1));
@@ -23,7 +24,9 @@ export function HelpReview() {
     <div className="xo-help-list">
       <div className="xo-block xo-inset">
         {names.length > 1 && <Seg label="Area" options={names} value={area} onChange={a => { setArea(a); setMode(undefined); }} />}
+        <Seg label="Show" options={['All', 'Sample']} value={only ? 'Sample' : 'All'} onChange={v => setOnly(v === 'Sample')} />
         <input className="wb-text" type="search" placeholder="Filter entries by text" aria-label="Filter entries" value={q} onChange={e => setQ(e.target.value)} />
+        <p className="wb-intro" data-testid="readiness">{readiness(area, all, s, released[area])}</p>
         <p className="wb-intro">{groups.map(g => `${cap(g.status)} ${g.entries.length}`).join(', ')}.</p>
       </div>
       <div className="xo-scroll xo-help-groups">

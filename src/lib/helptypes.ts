@@ -4,7 +4,7 @@ export type EntryStatus = 'draft' | 'checked' | 'flagged' | 'refused' | 'approve
 export type Entry = {
   id: string;
   title: string;
-  kind: 'setting' | 'key' | 'concept' | 'action' | 'theme';
+  kind: 'setting' | 'key' | 'concept' | 'action' | 'theme' | 'card';
   summary: string;
   tryIt: string;
   values?: { value: string; meaning: string }[];

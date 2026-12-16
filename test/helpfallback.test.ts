@@ -47,3 +47,14 @@ describe('map access', () => {
     expect(internal.has('advanced_open')).toBe(true);
   });
 });
+
+describe('buildFallback for a card', () => {
+  const card = { id: 'timing', title: 'Timing', advice: 'Drag a lime dot to set a delay.', fields: [{ f: 'long_press_delay', title: 'Long press delay' }, { f: 'key_debounce_ms', title: 'Key debounce' }] };
+  it('builds a card entry from its title, advice line and field titles', () => {
+    const e = buildFallback('card:timing', undefined, undefined, card);
+    expect(e).toMatchObject({ id: 'card:timing', title: 'Timing', kind: 'card', tryIt: '', route: null, status: 'draft', confirmed: true });
+    expect(e.summary).toBe('Drag a lime dot to set a delay. It sets Long press delay, Key debounce. No full help has been written for this card yet.');
+  });
+  it('still says no help exists for a card the list does not know', () => expect(buildFallback('card:nope')).toMatchObject({ kind: 'card', title: 'Nope', summary: 'No full help has been written for this card yet.' }));
+  it('never takes a card id for a stored field name', () => expect(fieldOf('card:timing')).toBe('card:timing'));
+});

@@ -1,0 +1,1027 @@
+[
+ {
+  "id": "keyboard",
+  "title": "Keyboard",
+  "advice": "Drag a handle on a row to set its height. Click a key to select it.",
+  "fields": []
+ },
+ {
+  "id": "landscape",
+  "title": "Landscape",
+  "advice": "A read-only sideways view. Selected keys show a ring.",
+  "fields": []
+ },
+ {
+  "id": "theme-preview",
+  "title": "Theme preview",
+  "advice": "Pick a theme to preview the open layer in its colours.",
+  "fields": []
+ },
+ {
+  "id": "corners",
+  "title": "Corners",
+  "advice": "Drag a lime dot to round a board corner or a key.",
+  "fields": [
+   {
+    "f": "board_corners",
+    "title": "Which corners"
+   },
+   {
+    "f": "board_corner_top",
+    "title": "Round top corners"
+   },
+   {
+    "f": "board_corner_bottom",
+    "title": "Round bottom corners"
+   },
+   {
+    "f": "board_inverse_corner",
+    "title": "Inverse top corners"
+   },
+   {
+    "f": "theme.keyCornerRadiusDp",
+    "title": "Key Corner Radius (dp)"
+   },
+   {
+    "f": "theme.modifierKeyCornerRadiusDp",
+    "title": "Modifier Key Corner Radius (dp)"
+   },
+   {
+    "f": "theme.actionKeyCornerRadiusDp",
+    "title": "Action Key Corner Radius (dp)"
+   }
+  ]
+ },
+ {
+  "id": "spacing",
+  "title": "Spacing",
+  "advice": "Drag a lime gap mark or a hatched band to space keys.",
+  "fields": [
+   {
+    "f": "theme.sidePadLeftScale",
+    "title": "Side Pad Left Scale"
+   },
+   {
+    "f": "theme.sidePadScale",
+    "title": "Side Pad Scale"
+   },
+   {
+    "f": "key_gap_column_scale",
+    "title": "Space between columns"
+   },
+   {
+    "f": "key_gap_row_scale",
+    "title": "Space between rows"
+   },
+   {
+    "f": "key_gap_scale",
+    "title": "Key spacing"
+   },
+   {
+    "f": "theme.sidePadRightScale",
+    "title": "Side Pad Right Scale"
+   }
+  ]
+ },
+ {
+  "id": "number-row",
+  "title": "Number row",
+  "advice": "Click a dashed strip to cycle default, on and off.",
+  "fields": [
+   {
+    "f": "number_row",
+    "title": "Number row"
+   },
+   {
+    "f": "number_row_in_symbols",
+    "title": "Number row in symbols"
+   },
+   {
+    "f": "number_row_on_keypad",
+    "title": "Symbol row on number pads"
+   },
+   {
+    "f": "number_row_hints",
+    "title": "Hints on the number row"
+   },
+   {
+    "f": "number_row_shift_symbols",
+    "title": "Symbols on shift"
+   }
+  ]
+ },
+ {
+  "id": "key-states",
+  "title": "Key states",
+  "advice": "Select a state, then click its face, letter or edge.",
+  "fields": [
+   {
+    "f": "theme.keyBackground",
+    "title": "Key Background"
+   },
+   {
+    "f": "theme.keyText",
+    "title": "Key Text"
+   },
+   {
+    "f": "theme.keyBorderColor",
+    "title": "Key Border Color"
+   },
+   {
+    "f": "theme.modifierKeyBackground",
+    "title": "Modifier Key Background"
+   },
+   {
+    "f": "theme.modifierKeyText",
+    "title": "Modifier Key Text"
+   },
+   {
+    "f": "theme.enterKeyBackground",
+    "title": "Enter Key Background"
+   },
+   {
+    "f": "theme.enterKeyText",
+    "title": "Enter Key Text"
+   },
+   {
+    "f": "theme.pressedKeyBackground",
+    "title": "Pressed Key Background"
+   },
+   {
+    "f": "theme.pressedKeyText",
+    "title": "Pressed Key Text"
+   },
+   {
+    "f": "theme.popupBackground",
+    "title": "Popup Background"
+   },
+   {
+    "f": "theme.popupText",
+    "title": "Popup Text"
+   },
+   {
+    "f": "theme.popupBorderColor",
+    "title": "Popup Border Color"
+   }
+  ]
+ },
+ {
+  "id": "timing",
+  "title": "Timing",
+  "advice": "Drag a lime dot to set a delay. Hold the test key to feel them pass.",
+  "fields": [
+   {
+    "f": "key_debounce_ms",
+    "title": "Ignore repeated presses"
+   },
+   {
+    "f": "key_popup_min_duration",
+    "title": "Minimum popup duration"
+   },
+   {
+    "f": "key_popup_max_duration",
+    "title": "Key popup max duration"
+   },
+   {
+    "f": "long_press_delay",
+    "title": "Press and hold delay"
+   },
+   {
+    "f": "key_repeat_start_delay",
+    "title": "Time before a key repeats"
+   },
+   {
+    "f": "key_repeat_interval",
+    "title": "Delete repeat interval"
+   },
+   {
+    "f": "space_hold_delay_ms",
+    "title": "Hold delay"
+   },
+   {
+    "f": "shift_caps_lock_ms",
+    "title": "Caps lock double press"
+   },
+   {
+    "f": "double_space_window_ms",
+    "title": "Double space speed"
+   },
+   {
+    "f": "multitap_timeout_ms",
+    "title": "Multi-tap pause"
+   },
+   {
+    "f": "gesture_two_thumb_pause_ms",
+    "title": "Pause after a swiped word"
+   },
+   {
+    "f": "gesture_two_thumb_tap_pause_ms",
+    "title": "Pause after a tapped word"
+   },
+   {
+    "f": "gesture_two_thumb_one_letter_pause_ms",
+    "title": "Pause after a one-letter word"
+   },
+   {
+    "f": "gesture_two_thumb_retract_window_ms",
+    "title": "Take the space back"
+   },
+   {
+    "f": "toolbar_hold_delay",
+    "title": "Press and hold delay"
+   },
+   {
+    "f": "text_edit_repeat_ms",
+    "title": "Key repeat interval"
+   },
+   {
+    "f": "globe_typing_guard_ms",
+    "title": "Ignore 🌐 right after typing"
+   },
+   {
+    "f": "handwriting_commit_delay",
+    "title": "Recognition pause"
+   }
+  ]
+ },
+ {
+  "id": "placement",
+  "title": "Placement",
+  "advice": "Drag a lime dot to move or size the keyboard in each frame.",
+  "fields": [
+   {
+    "f": "keyboard_width_percent",
+    "title": "Keyboard width"
+   },
+   {
+    "f": "bottom_padding",
+    "title": "Bottom padding"
+   },
+   {
+    "f": "summon_button_x",
+    "title": "Summon button x"
+   },
+   {
+    "f": "summon_button_y",
+    "title": "Summon button y"
+   },
+   {
+    "f": "floating_x",
+    "title": "Floating x"
+   },
+   {
+    "f": "floating_y",
+    "title": "Floating y"
+   },
+   {
+    "f": "floating_width",
+    "title": "Floating keyboard width"
+   },
+   {
+    "f": "floating_height_scale",
+    "title": "Floating keyboard height"
+   },
+   {
+    "f": "split_left_x",
+    "title": "Split left x"
+   },
+   {
+    "f": "split_left_y",
+    "title": "Split left y"
+   },
+   {
+    "f": "split_left_width",
+    "title": "Left half width"
+   },
+   {
+    "f": "split_right_x",
+    "title": "Split right x"
+   },
+   {
+    "f": "split_right_y",
+    "title": "Split right y"
+   },
+   {
+    "f": "split_right_width",
+    "title": "Right half width"
+   },
+   {
+    "f": "split_gap_percent",
+    "title": "Split gap"
+   },
+   {
+    "f": "ai_button_x",
+    "title": "Ai button x"
+   },
+   {
+    "f": "ai_button_y",
+    "title": "Ai button y"
+   },
+   {
+    "f": "voice_bar_y_bias",
+    "title": "Voice bar y bias"
+   },
+   {
+    "f": "voice_bar_dock_bias",
+    "title": "Voice bar dock bias"
+   }
+  ]
+ },
+ {
+  "id": "key-popup",
+  "title": "Key popup",
+  "advice": "Drag a lime dot to move, stretch or round the popup.",
+  "fields": [
+   {
+    "f": "key_popup_offset_x",
+    "title": "Popup sideways shift"
+   },
+   {
+    "f": "key_popup_offset_y",
+    "title": "Popup distance above key"
+   },
+   {
+    "f": "key_popup_height",
+    "title": "Popup height"
+   },
+   {
+    "f": "key_popup_floating_height",
+    "title": "Popup height"
+   },
+   {
+    "f": "key_popup_preview_width_scale",
+    "title": "Preview bubble width"
+   },
+   {
+    "f": "key_popup_radius",
+    "title": "Popup corner radius"
+   },
+   {
+    "f": "key_popup_preview_radius",
+    "title": "Preview bubble corner radius"
+   },
+   {
+    "f": "popup_font_scale",
+    "title": "Popup font size"
+   },
+   {
+    "f": "key_popup_min_duration",
+    "title": "Minimum popup duration"
+   },
+   {
+    "f": "key_popup_max_duration",
+    "title": "Key popup max duration"
+   }
+  ]
+ },
+ {
+  "id": "toolbar",
+  "title": "Toolbar",
+  "advice": "Drag a lime dot to size the strip, tools, corners and icons.",
+  "fields": [
+   {
+    "f": "toolbar_height",
+    "title": "Toolbar height"
+   },
+   {
+    "f": "tool_circle_radius",
+    "title": "Tool circle radius"
+   },
+   {
+    "f": "toolbar_icon_size",
+    "title": "Tool icon size"
+   },
+   {
+    "f": "toolbar_label_size",
+    "title": "Label text size"
+   },
+   {
+    "f": "toolbar_tool_width",
+    "title": "Tool button width"
+   },
+   {
+    "f": "toolbar_tool_height",
+    "title": "Tool button height"
+   },
+   {
+    "f": "toolbar_padding_top",
+    "title": "Toolbar top padding"
+   },
+   {
+    "f": "toolbar_padding_bottom",
+    "title": "Toolbar bottom padding"
+   }
+  ]
+ },
+ {
+  "id": "distances",
+  "title": "Distances",
+  "advice": "Pull a ring outwards for a longer movement, then flick to test.",
+  "fields": [
+   {
+    "f": "flick_distance_dp",
+    "title": "Flick distance"
+   },
+   {
+    "f": "gesture_one_finger_distance_dp",
+    "title": "One-finger swipe distance"
+   },
+   {
+    "f": "space_swipe_distance_dp",
+    "title": "Space swipe distance"
+   },
+   {
+    "f": "flick_reach_pct",
+    "title": "Flick reach"
+   }
+  ]
+ },
+ {
+  "id": "cursor-control",
+  "title": "Cursor control",
+  "advice": "Drag a lime dot to set each step. Slide the space bar to test.",
+  "fields": [
+   {
+    "f": "space_cursor_step_dp",
+    "title": "Cursor speed"
+   },
+   {
+    "f": "space_cursor_top_speed",
+    "title": "Top cursor speed"
+   },
+   {
+    "f": "backspace_char_step_dp",
+    "title": "Character delete distance"
+   },
+   {
+    "f": "backspace_word_step_dp",
+    "title": "Word delete distance"
+   }
+  ]
+ },
+ {
+  "id": "panel-heights",
+  "title": "Panel heights",
+  "advice": "Pick a panel, then pull the top edge of the hatched band.",
+  "fields": [
+   {
+    "f": "clipboard_panel_extra_height_dp",
+    "title": "Panel height"
+   },
+   {
+    "f": "emoji_panel_extra_height_dp",
+    "title": "Panel height"
+   },
+   {
+    "f": "handwriting_panel_extra_height",
+    "title": "Panel height"
+   },
+   {
+    "f": "panel_over_keys_extra_height_dp",
+    "title": "Height over the keys"
+   },
+   {
+    "f": "full_bleed_extra_height_dp",
+    "title": "Tool height"
+   }
+  ]
+ },
+ {
+  "id": "glide-typing",
+  "title": "Glide typing",
+  "advice": "Drag a lime dot to size the rings, trail and word preview.",
+  "fields": [
+   {
+    "f": "gesture_trail_width_dp",
+    "title": "Trail width"
+   },
+   {
+    "f": "gesture_trail_opacity",
+    "title": "Trail opacity"
+   },
+   {
+    "f": "gesture_trail_duration_ms",
+    "title": "Trail length"
+   },
+   {
+    "f": "gesture_start_radius",
+    "title": "Start error radius"
+   },
+   {
+    "f": "gesture_end_radius",
+    "title": "End error radius"
+   },
+   {
+    "f": "gesture_near_radius",
+    "title": "Path error radius"
+   },
+   {
+    "f": "gesture_loop_radius",
+    "title": "Loop centring"
+   },
+   {
+    "f": "gesture_word_preview_offset_x",
+    "title": "Preview sideways shift"
+   },
+   {
+    "f": "gesture_word_preview_offset_y",
+    "title": "Preview distance above finger"
+   }
+  ]
+ },
+ {
+  "id": "trackpad",
+  "title": "Trackpad",
+  "advice": "Drag on the pad to test, then set steps and speeds with lime dots.",
+  "fields": [
+   {
+    "f": "trackpad_pointer_speed",
+    "title": "Pointer speed"
+   },
+   {
+    "f": "trackpad_scroll_speed",
+    "title": "Scroll speed"
+   },
+   {
+    "f": "trackpad_step_x_dp",
+    "title": "Horizontal sensitivity"
+   },
+   {
+    "f": "trackpad_step_y_dp",
+    "title": "Vertical sensitivity"
+   }
+  ]
+ },
+ {
+  "id": "sound-and-haptics",
+  "title": "Key sound and haptics",
+  "advice": "Click the key to hear it. Drag a lime dot to tune sound or pulse.",
+  "fields": [
+   {
+    "f": "key_sound_volume",
+    "title": "Sound volume"
+   },
+   {
+    "f": "key_sound_pitch_variation",
+    "title": "Key sound pitch variation"
+   },
+   {
+    "f": "haptic_strength",
+    "title": "Haptic strength"
+   },
+   {
+    "f": "haptic_amplitude",
+    "title": "Haptic intensity"
+   }
+  ]
+ },
+ {
+  "id": "handwriting",
+  "title": "Handwriting pen",
+  "advice": "Scribble on the pad, then drag the dot to thicken the pen.",
+  "fields": [
+   {
+    "f": "handwriting_pen_width",
+    "title": "Pen thickness"
+   },
+   {
+    "f": "handwriting_pen_color",
+    "title": "Pen color"
+   },
+   {
+    "f": "handwriting_commit_delay",
+    "title": "Recognition pause"
+   }
+  ]
+ },
+ {
+  "id": "voice-input",
+  "title": "Voice input",
+  "advice": "Press the button to test the microphone, then set the timers.",
+  "fields": [
+   {
+    "f": "voice_vad_threshold",
+    "title": "Speech threshold"
+   },
+   {
+    "f": "voice_mic_gain_db",
+    "title": "Voice mic gain db"
+   },
+   {
+    "f": "voice_hold_to_talk_ms",
+    "title": "Hold to talk"
+   },
+   {
+    "f": "voice_silence_stop_ms",
+    "title": "Stop after a pause"
+   },
+   {
+    "f": "voice_vad_grace_ms",
+    "title": "Grace after the end"
+   },
+   {
+    "f": "voice_end_after_silence_s",
+    "title": "Voice end after silence s"
+   }
+  ]
+ },
+ {
+  "id": "auto-theme",
+  "title": "Auto theme",
+  "advice": "Drag either edge of the day to set when the themes swap.",
+  "fields": [
+   {
+    "f": "auto_theme_enabled",
+    "title": "Auto theme"
+   },
+   {
+    "f": "auto_theme_day_start",
+    "title": "Light theme from"
+   },
+   {
+    "f": "auto_theme_night_start",
+    "title": "Dark theme from"
+   },
+   {
+    "f": "auto_theme_light_id",
+    "title": "Auto theme light id"
+   },
+   {
+    "f": "auto_theme_dark_id",
+    "title": "Auto theme dark id"
+   }
+  ]
+ },
+ {
+  "id": "gradient",
+  "title": "Gradient",
+  "advice": "Turn the dial for the angle, and slide stops along the bar.",
+  "fields": [
+   {
+    "f": "theme.boardGradient",
+    "title": "Board Gradient"
+   },
+   {
+    "f": "theme.keyGradient",
+    "title": "Key Gradient"
+   },
+   {
+    "f": "theme.keyGradientEveryKey",
+    "title": "Key Gradient Every Key"
+   }
+  ]
+ },
+ {
+  "id": "decals",
+  "title": "Decals",
+  "advice": "Click a sticker, then drag its lime dots to move, scale and turn.",
+  "fields": [
+   {
+    "f": "theme.decals",
+    "title": "Decals"
+   }
+  ]
+ },
+ {
+  "id": "background-image",
+  "title": "Background image",
+  "advice": "Drag across the photo to set brightness and opacity. Scroll to blur.",
+  "fields": [
+   {
+    "f": "theme.backgroundImageBase64",
+    "title": "Background Image Base64"
+   },
+   {
+    "f": "theme.backgroundImageLandscapeBase64",
+    "title": "Background Image Landscape Base64"
+   },
+   {
+    "f": "theme.backgroundImageOpacity",
+    "title": "Background Image Opacity"
+   },
+   {
+    "f": "theme.backgroundImageBrightness",
+    "title": "Background Image Brightness"
+   },
+   {
+    "f": "theme.backgroundImageBlur",
+    "title": "Background Image Blur"
+   }
+  ]
+ },
+ {
+  "id": "key-press-effect",
+  "title": "Key press effect",
+  "advice": "Drag a lime dot to shape the burst, then press the key to see it.",
+  "fields": [
+   {
+    "f": "theme.keyEffect",
+    "title": "Key Effect"
+   },
+   {
+    "f": "theme.keyEffectSpread",
+    "title": "Key Effect Spread"
+   },
+   {
+    "f": "theme.keyEffectSpeed",
+    "title": "Key Effect Speed"
+   },
+   {
+    "f": "theme.keyEffectGravity",
+    "title": "Key Effect Gravity"
+   },
+   {
+    "f": "theme.keyEffectSize",
+    "title": "Key Effect Size"
+   },
+   {
+    "f": "theme.keyEffectIntensity",
+    "title": "Key Effect Intensity"
+   },
+   {
+    "f": "theme.keyEffectDurationMs",
+    "title": "Key Effect Duration Ms"
+   },
+   {
+    "f": "theme.keyEffectColor",
+    "title": "Key Effect Color"
+   }
+  ]
+ },
+ {
+  "id": "fonts",
+  "title": "Fonts",
+  "advice": "Drag a lime corner to scale the text it frames.",
+  "fields": [
+   {
+    "f": "font_scale",
+    "title": "Font size"
+   },
+   {
+    "f": "hint_font_scale",
+    "title": "Key hint font size"
+   },
+   {
+    "f": "popup_font_scale",
+    "title": "Popup font size"
+   },
+   {
+    "f": "suggestion_text_scale",
+    "title": "Suggestion text size"
+   },
+   {
+    "f": "font_axes",
+    "title": "Font axes"
+   },
+   {
+    "f": "key_font_id",
+    "title": "Readable font"
+   },
+   {
+    "f": "theme.boldKeyLabels",
+    "title": "Bold Key Labels"
+   }
+  ]
+ },
+ {
+  "id": "borders-and-elevation",
+  "title": "Borders and elevation",
+  "advice": "Pull an outline outwards for width, and a stem down for shadow.",
+  "fields": [
+   {
+    "f": "theme.keyBorderWidthDp",
+    "title": "Key Border Width (dp)"
+   },
+   {
+    "f": "theme.keyElevationDp",
+    "title": "Key Elevation (dp)"
+   },
+   {
+    "f": "theme.popupBorderWidthDp",
+    "title": "Popup Border Width (dp)"
+   },
+   {
+    "f": "theme.popupElevationDp",
+    "title": "Popup Elevation (dp)"
+   },
+   {
+    "f": "theme.toolBorderWidthDp",
+    "title": "Tool Border Width (dp)"
+   },
+   {
+    "f": "theme.toolElevationDp",
+    "title": "Tool Elevation (dp)"
+   },
+   {
+    "f": "theme.chipBorderWidthDp",
+    "title": "Chip Border Width (dp)"
+   },
+   {
+    "f": "theme.cardElevationDp",
+    "title": "Card Elevation (dp)"
+   }
+  ]
+ },
+ {
+  "id": "shades-and-tints",
+  "title": "Shades and tints",
+  "advice": "Slide the bar to set how strong each overlay is.",
+  "fields": [
+   {
+    "f": "privacy_shade_opacity",
+    "title": "Opacity"
+   },
+   {
+    "f": "privacy_shade_photo_opacity",
+    "title": "Photo opacity"
+   },
+   {
+    "f": "incognito_tint",
+    "title": "Colour behind the keys"
+   },
+   {
+    "f": "photo_key_opacity",
+    "title": "How solid the keys stay"
+   }
+  ]
+ },
+ {
+  "id": "look-switches",
+  "title": "Look switches",
+  "advice": "Pick a choice and the phone preview redraws at once.",
+  "fields": [
+   {
+    "f": "theme.keyShape",
+    "title": "Key Shape"
+   },
+   {
+    "f": "hint_corner",
+    "title": "Key hint corner"
+   },
+   {
+    "f": "theme.popupPlacement",
+    "title": "Popup Placement"
+   },
+   {
+    "f": "color_vision_filter",
+    "title": "Colour vision"
+   },
+   {
+    "f": "high_contrast_keys",
+    "title": "High contrast keys"
+   }
+  ]
+ },
+ {
+  "id": "floating-button",
+  "title": "Floating button",
+  "advice": "Drag a lime dot to size the button, pill or menu.",
+  "fields": [
+   {
+    "f": "floating_button_size",
+    "title": "Size"
+   },
+   {
+    "f": "floating_button_corner_roundness",
+    "title": "Corner roundness"
+   },
+   {
+    "f": "floating_button_opacity",
+    "title": "Opacity"
+   },
+   {
+    "f": "floating_button_idle_opacity",
+    "title": "Faded opacity"
+   },
+   {
+    "f": "floating_button_pill_length",
+    "title": "Pill height"
+   },
+   {
+    "f": "floating_button_pill_thickness",
+    "title": "Pill thickness"
+   },
+   {
+    "f": "floating_button_menu_item_size",
+    "title": "Action size"
+   },
+   {
+    "f": "floating_button_menu_gap",
+    "title": "Distance from the button"
+   }
+  ]
+ },
+ {
+  "id": "emoji-panel",
+  "title": "Emoji panel",
+  "advice": "Drag a lime dot to size the cells, rows, tabs and height.",
+  "fields": [
+   {
+    "f": "emoji_grid_cell_size",
+    "title": "Grid size"
+   },
+   {
+    "f": "emoji_grid_emoji_size",
+    "title": "Emoji size"
+   },
+   {
+    "f": "emoji_grid_row_height",
+    "title": "Row height"
+   },
+   {
+    "f": "emoji_grid_columns",
+    "title": "Columns"
+   },
+   {
+    "f": "emoji_tab_min_width",
+    "title": "Narrowest tab"
+   },
+   {
+    "f": "emoji_panel_extra_height_dp",
+    "title": "Panel height"
+   }
+  ]
+ },
+ {
+  "id": "suggestion-bar",
+  "title": "Suggestion bar",
+  "advice": "Drag a chip's edge for padding and its text corner for size.",
+  "fields": [
+   {
+    "f": "suggestion_chip_padding",
+    "title": "Suggestion spacing"
+   },
+   {
+    "f": "suggestion_text_scale",
+    "title": "Suggestion text size"
+   },
+   {
+    "f": "suggestion_smallest_text",
+    "title": "Smallest text"
+   },
+   {
+    "f": "suggestion_narrowest_letters",
+    "title": "Narrowest letters"
+   },
+   {
+    "f": "suggestion_primary_color",
+    "title": "Autocorrect word color"
+   },
+   {
+    "f": "suggestion_new_word_color",
+    "title": "New word color"
+   }
+  ]
+ },
+ {
+  "id": "grids",
+  "title": "Grids",
+  "advice": "Pick a panel, then drag the divider to add or drop a column.",
+  "fields": [
+   {
+    "f": "toolbox_columns",
+    "title": "Toolbox grid size"
+   },
+   {
+    "f": "toolbox_cell_spacing",
+    "title": "Space around each tool"
+   },
+   {
+    "f": "clipboard_grid_columns",
+    "title": "Grid columns"
+   },
+   {
+    "f": "gallery_columns",
+    "title": "Columns"
+   },
+   {
+    "f": "gif_per_row",
+    "title": "Gif per row"
+   },
+   {
+    "f": "sticker_per_row",
+    "title": "Sticker per row"
+   },
+   {
+    "f": "snippet_grid_columns",
+    "title": "Panel columns"
+   },
+   {
+    "f": "launcher_grid_columns",
+    "title": "Apps per row"
+   },
+   {
+    "f": "launcher_icon_size",
+    "title": "Icon size"
+   },
+   {
+    "f": "media_grid_columns",
+    "title": "Images per row"
+   },
+   {
+    "f": "media_grid_spacing",
+    "title": "Gap between cells"
+   }
+  ]
+ }
+]

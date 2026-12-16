@@ -1,6 +1,7 @@
 // Review state for the Help review card: approvals, edits and notes, kept in this browser only and exported as notes for `helpgen apply`.
 // No React and no runtime imports, so scripts/helpgen/apply.mjs can load it too.
 import type { Entry, EntryStatus } from './helptypes.ts';
+import { sample } from './sample.ts';
 
 export type Line = { value: string; meaning: string };
 export type Edit = { summary?: string; tryIt?: string; values?: Line[] };
@@ -57,3 +58,19 @@ export const exportNotes = (s: State, at = new Date()): Notes => ({
   format: 'xol-help-notes', version: 1, at: at.toISOString(),
   entries: Object.entries(s).map(([id, r]) => ({ id, area: r.area, sourceHash: r.sourceHash, ...(r.approve && { approve: true as const }), ...(r.edit && { edit: r.edit }), ...(r.note && { note: r.note }) })),
 });
+
+const OPEN: EntryStatus[] = ['flagged', 'refused', 'stale'];
+const upper = (a: string) => a[0].toUpperCase() + a.slice(1);
+
+// The area's review sample (30 entries chosen by the area name, as `helpgen release` chooses them) plus every entry that still blocks a release.
+export function reviewSample(entries: Entry[], area: string): Entry[] {
+  const ids = new Set(sample(entries.map(e => e.id), area));
+  return entries.filter(e => ids.has(e.id) || OPEN.includes(e.status));
+}
+
+export function readiness(area: string, entries: Entry[], s: State, released?: string): string {
+  if (released) return `${upper(area)} is released.`;
+  const ids = new Set(sample(entries.map(e => e.id), area)), seen = entries.map(e => view(e, s));
+  const done = seen.filter(e => ids.has(e.id) && (e.status === 'approved' || e.status === 'edited')).length, open = seen.filter(e => OPEN.includes(e.status)).length;
+  return `${upper(area)}: ${done} of ${ids.size} sample entries approved, ${open ? `${open} flagged left` : 'none flagged'}. ${done < ids.size || open ? 'Approve the rest, export' : 'Export'} the notes, run npm run helpgen -- apply <notes>, then npm run helpgen -- release ${area}.`;
+}

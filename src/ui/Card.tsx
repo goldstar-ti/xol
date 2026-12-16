@@ -21,7 +21,7 @@ export function Card({ p, b, pinned, z, on, line }: { p: WidgetProps; b: Box; pi
   return <section className="wb-card xo-widget" data-card={p.id} style={{ left: b.x, top: b.y, width: b.w, height: b.h, zIndex: z }} onPointerDown={on.raise}>
     <header className="wb-card-bar" onPointerDown={on.down('move')} onPointerMove={on.move} onPointerUp={on.up} onPointerCancel={on.cancel}>
       <button className="wb-icon-bare xo-grab" data-tip="Move card" aria-label={`Move ${p.title}. Drag, or press an arrow key.`} disabled={pinned} onKeyDown={on.key('move')}><Icon id="grip-icon" /></button>
-      <h2>{p.title}</h2>{p.caption && <span>{p.caption}</span>}{p.actions}
+      <h2 data-help={p.advice ? `card:${p.id}` : undefined}>{p.title}</h2>{p.caption && <span>{p.caption}</span>}{p.actions}
       <IconBtn bare icon="fit" label={`Fit ${p.title} to its content`} hint="Fit to content" disabled={pinned} onClick={on.fit} />
       <IconBtn bare icon="pin" label={pinned ? `Unpin ${p.title}` : `Pin ${p.title}`} pressed={pinned} onClick={on.pin} />
       <IconBtn bare icon="eye" label={`Hide ${p.title}`} onClick={on.hide} />

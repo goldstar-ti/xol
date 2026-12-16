@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { approve, exportNotes, group, load, KEY, save, saveEdit, saveNote, view, type State } from '../src/lib/helpreview';
+import { approve, exportNotes, group, load, KEY, readiness, reviewSample, save, saveEdit, saveNote, view, type State } from '../src/lib/helpreview';
 import type { Entry } from '../src/lib/helptypes';
 // @ts-expect-error a plain script with no types
 import { main } from '../scripts/helpgen/main.mjs';
@@ -73,4 +73,23 @@ describe('help review', () => {
     expect(lines.join('\n')).toMatch(/sample-0001 then, changed now/);
     expect(area()[a.id].summary).toBe(a.summary);
   });
+});
+
+describe('review sample and readiness', () => {
+  const many = Array.from({ length: 40 }, (_, i) => ({ ...a, id: `setting:s${i}`, sourceHash: `h${i}`, status: i === 3 ? 'flagged' as const : 'checked' as const }));
+  it('shows 30 entries for a big area plus every flagged one, the same 30 every time', () => {
+    const s = reviewSample(many, 'look');
+    expect(s.length).toBeGreaterThanOrEqual(30);
+    expect(s.length).toBeLessThanOrEqual(31);
+    expect(s.map(e => e.id)).toContain('setting:s3');
+    expect(reviewSample(many, 'look').map(e => e.id)).toEqual(s.map(e => e.id));
+  });
+  it('shows every entry of a small area', () => expect(reviewSample([a, b, c], 'sample')).toHaveLength(3));
+  it('counts approved sample entries and flagged entries left', () => {
+    expect(readiness('look', many, {})).toBe('Look: 0 of 30 sample entries approved, 1 flagged left. Approve the rest, export the notes, run npm run helpgen -- apply <notes>, then npm run helpgen -- release look.');
+    const s = approve({}, many[0], 'look');
+    const ids = reviewSample(many, 'look');
+    expect(readiness('look', many, s)).toMatch(ids.some(e => e.id === many[0].id) ? /^Look: 1 of 30/ : /^Look: 0 of 30/);
+  });
+  it('says an area is released from releases.json', () => expect(readiness('look', many, {}, '2026-12-16T00:00:00.000Z')).toBe('Look is released.'));
 });

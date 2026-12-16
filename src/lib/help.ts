@@ -15,7 +15,9 @@ const sampleFiles = import.meta.glob('../../fixtures/public/help/*.json', { impo
 const sampleOn = () => typeof location !== 'undefined' && /[?&]helpsample\b/.test(location.search);
 const name = (f: string) => f.slice(f.lastIndexOf('/') + 1, -5);
 
-export const areaNames = () => [...Object.keys(areaFiles).map(name).filter(n => n !== 'concepts'), ...(sampleOn() && Object.keys(sampleFiles).length ? ['sample'] : [])];
+export const areaNames = () => [...Object.keys(areaFiles).map(name).filter(n => n !== 'concepts' && n !== 'releases'), ...(sampleOn() && Object.keys(sampleFiles).length ? ['sample'] : [])];
+
+export const loadReleases = () => areaFiles['../schema/help/releases.json']?.() as unknown as Promise<Record<string, string>> ?? Promise.resolve({});
 
 const areas = new Map<string, Promise<Entry[]>>();
 export function loadArea(area: string): Promise<Entry[]> {
@@ -39,7 +41,7 @@ export function sectionOf(body: MNode[], anchor: string): MNode[] {
 }
 
 // A setting, key or theme entry id as the field name preview.ts knows it.
-export const fieldOf = (id: string) => { const [kind, ...rest] = id.split(':'), n = rest.join(':'); return kind === 'theme' ? `theme.${n}` : kind === 'key' ? `key.${n}` : n; };
+export const fieldOf = (id: string) => { const [kind, ...rest] = id.split(':'), n = rest.join(':'); return kind === 'theme' ? `theme.${n}` : kind === 'key' ? `key.${n}` : kind === 'card' ? id : n; };
 
 // The inverse of fieldOf: the help id of a field name preview.ts knows.
 export const helpId = (f: string) => f.startsWith('theme.') ? `theme:${f.slice(6)}` : f.startsWith('key.') ? `key:${f.slice(4)}` : `setting:${f}`;

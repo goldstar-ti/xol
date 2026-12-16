@@ -6,7 +6,7 @@
   "properties": {
     "id": { "type": "string" },
     "title": { "type": "string" },
-    "kind": { "type": "string", "enum": ["setting", "key", "concept", "action", "theme"] },
+    "kind": { "type": "string", "enum": ["setting", "key", "concept", "action", "theme", "card"] },
     "summary": { "type": "string" },
     "tryIt": { "type": "string" },
     "values": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["value", "meaning"], "properties": { "value": { "type": "string" }, "meaning": { "type": "string" } } } },

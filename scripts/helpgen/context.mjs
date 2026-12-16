@@ -48,6 +48,11 @@ export function facts(repo, id) {
   } else if (kind === 'action') {
     lines = [`Action type: ${name}`, ACTION_EXTRA[name] && `Extra values: ${ACTION_EXTRA[name].map(f => f.k).join(', ')}`, schemaLines(repo, 'Actions', new RegExp(`\`${name}\``))];
     secs = mentioning(repo, name, 2);
+  } else if (kind === 'card') {
+    const c = json(repo, 'src/schema/help.cards.json').find(x => x.id === name), cat = json(repo, 'src/schema/settings.catalog.json'), rg = json(repo, 'src/schema/preview.ranges.json');
+    lines = [`Card: ${c.title}`, `Advice line the card shows: ${c.advice}`, c.fields.length ? 'Fields the card sets:' : 'The card sets no fields; it shows the open layout or theme.',
+      ...c.fields.map(({ f, title }) => { const r = rg[f]; return `- ${title} (${f}): ${cat.find(x => x.k === f)?.t ?? 'unknown'}${r ? `, min ${r.min}, max ${r.max}, step ${r.step}, unit ${r.unit || 'none'}, default ${r.def}` : ''}`; })];
+    secs = mentioning(repo, c.title);
   } else {
     const t = json(repo, 'src/schema/theme.fields.json').find(x => x.k === name);
     lines = [`Theme field: ${name}`, `Type: ${t.t}`, `Group: ${t.g}`];

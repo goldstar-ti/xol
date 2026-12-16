@@ -20,7 +20,7 @@ export function HelpEntry({ entry: e, compact, go, onOpen, value, area }: Props)
     <SinceMark since={e.since} />
     <Where e={e} />
     <Qr key={e.id} e={e} />
-    {!compact && <details className="xo-help-tech"><summary>Technical detail</summary>
+    {!compact && e.kind !== 'card' && <details className="xo-help-tech"><summary>Technical detail</summary>
       <div className="xo-help-sec"><dl className="xo-help-values">
         <div><dt>Stored name</dt><dd><code>{fieldOf(e.id)}</code></dd></div>
         {range && <div><dt>Range</dt><dd>{range}</dd></div>}

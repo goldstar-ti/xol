@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 // @ts-expect-error a plain script with no types
@@ -114,5 +114,29 @@ describe('helpgen send', () => {
     const m = mock();
     await run(m.client, 'send', '--area', 'keys', '--budget', '50', '--only', 'key:label');
     expect(existsSync(join(work, '.helpgen/runs/keys.json'))).toBe(true);
+  });
+});
+
+describe('helpgen send release gate', () => {
+  const release = (...areas: string[]) => {
+    mkdirSync(join(work, 'src/schema/help'), { recursive: true });
+    writeFileSync(join(work, 'src/schema/help/releases.json'), JSON.stringify(Object.fromEntries(areas.map(a => [a, '2026-12-16T00:00:00.000Z']))));
+  };
+  it('refuses look while keys, actions or cards is unreleased, before any client is made', async () => {
+    let made = 0;
+    const c = { repo, work, log: (s: string) => out.push(s), getClient: async () => { made++; return mock().client; } };
+    expect(await main(['send', '--area', 'look', '--budget', '50'], c)).toBe(2);
+    expect(out.join('\n')).toContain('Release the keys area first: npm run helpgen -- release keys.');
+    release('keys', 'actions');
+    out = [];
+    expect(await main(['send', '--area', 'look', '--budget', '50'], c)).toBe(2);
+    expect(out.join('\n')).toContain('Release the cards area first');
+    expect(made).toBe(0);
+  });
+  it('accepts look once keys, actions and cards are released', async () => {
+    release('keys', 'actions', 'cards');
+    const m = mock();
+    expect(await run(m.client, 'send', '--area', 'look', '--budget', '500', '--only', 'setting:auto_theme_enabled')).toBe(0);
+    expect(m.created).toHaveLength(1);
   });
 });

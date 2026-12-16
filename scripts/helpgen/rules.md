@@ -12,6 +12,7 @@ Evidence
 
 Fields
 - `summary`: one or two sentences. `tryIt`: one concrete thing to do in the app to see the effect. `technical`: how it is stored and read, for someone editing an export, no secrets or real values.
+- A `card:` entry is for a visual card: `summary` says what the card shows, `tryIt` says how to use it (the advice line is a start), and `values`, `options` and `onOff` are empty lists and null.
 - `values`, `options` and `onOff` apply to number or choice fields, lists of choices, and on or off switches. Leave the others as empty lists, and give `onOff` as null when the control is not a switch.
 
 Checking
