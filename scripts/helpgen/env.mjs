@@ -6,8 +6,10 @@ import { join } from 'node:path';
 export function loadEnv(work, env = process.env) {
   const f = join(work, '.env.local');
   if (env.ANTHROPIC_API_KEY || !existsSync(f)) return;
-  const m = readFileSync(f, 'utf8').match(/^\s*ANTHROPIC_API_KEY\s*=\s*(.+?)\s*$/m);
-  if (m) env.ANTHROPIC_API_KEY = m[1].replace(/^["']|["']$/g, '');
+  // [ \t] only, never \s: \s crosses a line break, so an empty "ANTHROPIC_API_KEY=" would take the next line as the key.
+  const m = readFileSync(f, 'utf8').match(/^[ \t]*ANTHROPIC_API_KEY[ \t]*=[ \t]*(\S[^\r\n]*?)[ \t]*\r?$/m);
+  const key = m?.[1].replace(/^["']|["']$/g, '');
+  if (key) env.ANTHROPIC_API_KEY = key;
 }
 
 export function hasCredentials(env = process.env, home = homedir()) {
