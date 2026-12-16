@@ -46,9 +46,9 @@ export function Qr({ e }: { e: Entry }) {
 const useTitle = (id: string) => {
   const [got, set] = useState<{ id: string; title: string }>();
   useEffect(() => { let live = true; findEntry(id).then(f => live && set({ id, title: f.entry.title }), () => undefined); return () => { live = false; }; }, [id]);
-  return got?.id === id ? got.title : id;
+  return got?.id === id && got.title ? got.title : id;
 };
-const Link = ({ id, onOpen }: { id: string; onOpen?(id: string): void }) => <button className="wb-tag xo-help-tag" onClick={() => onOpen?.(id)}>{useTitle(id)}</button>;
+const Link = ({ id, onOpen }: { id: string; onOpen?(id: string): void }) => { const title = useTitle(id); return <button className="wb-tag xo-help-tag" aria-label={`Open help for ${title}`} onClick={() => onOpen?.(id)}>{title}</button>; };
 
 export const Related = ({ e, onOpen }: { e: Entry; onOpen?(id: string): void }) => e.depends.length || e.affects.length
   ? <div className="xo-help-links">

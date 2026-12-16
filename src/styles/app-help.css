@@ -1,6 +1,6 @@
 /* The help entry, the manual text and the Help review card. Tokens only; no vertical margins, the containers' gaps space the boxes. */
 :root { --wb-help-list-w: 260px; --wb-help-text-min: 320px; }
-.xo-help-review { display: grid; grid-template-columns: var(--wb-help-list-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.xo-help-review { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--wb-help-list-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .xo-help-list { display: flex; flex-direction: column; min-height: 0; border-right: var(--wb-rule-w) solid var(--wb-rule); }
 .xo-help-groups, .xo-help-detail { display: flex; flex-direction: column; gap: var(--wb-gap); }
 .xo-help-groups { flex: 1; padding: var(--wb-pad); }
@@ -43,7 +43,7 @@
 .xo-mt-table th, .xo-mt-table td { padding: var(--wb-gap-xs) var(--wb-gap-s); border-bottom: var(--wb-rule-w) solid var(--wb-rule); vertical-align: top; }
 .xo-mt-table th { border-bottom-color: var(--wb-line); font-weight: 700; }
 .xo-mt-card { display: flex; flex-direction: column; gap: var(--wb-gap-xs); padding: var(--wb-pad-s); border: var(--wb-rule-w) solid var(--wb-rule); border-radius: var(--wb-radius-s); }
-.xo-help-groups .xo-item { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: var(--wb-gap-xs); }
+.xo-help-groups .xo-item { --xo-item-align: flex-start; --xo-item-gap: 0; --xo-item-pad-block: var(--wb-gap-xs); flex-direction: column; justify-content: center; }
 /* The quick label, the help popover and the Help group in the top bar. Fixed boxes sit in the zoomed app, so helpplace works in app px. */
 :root { --wb-help-pop-w: 480px; --wb-help-tip-w: 360px; }
 .xo-helpgroup { display: flex; align-items: center; gap: var(--wb-gap-s); }

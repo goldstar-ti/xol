@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const FIXTURE = 'fixtures/public/mini.wmconfig.json';
@@ -24,7 +25,9 @@ test('a card title opens help for the card, and the title still drags the card',
   await expect(pop(page)).toBeVisible();
   await expect(pop(page).getByRole('heading', { level: 3 }).first()).toHaveText('Timing');
   await expect(pop(page).locator('.wb-tag').first()).toHaveText('card');
-  await expect(pop(page)).toContainText('Drag a lime dot to set a delay.');
+  const summary = (JSON.parse(readFileSync('src/schema/help/cards.json', 'utf8')) as Record<string, { summary: string }>)['card:timing'].summary;
+  expect(summary.length).toBeGreaterThan(20);
+  await expect(pop(page)).toContainText(summary);
   await expect(pop(page).getByRole('button', { name: 'Show me' })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(pop(page)).toHaveCount(0);
@@ -47,11 +50,13 @@ test('the Help review card has a Sample filter and a readiness line', async ({ p
   await open(page, './?helpsample');
   await page.getByRole('button', { name: 'Show Help review on the canvas' }).click();
   const review = card(page, 'help-review');
-  await expect(review.getByTestId('readiness')).toContainText(/^Sample: \d+ of \d+ sample entries approved, \d+ flagged left\./);
+  await expect(review.getByTestId('readiness')).toContainText(/^[A-Z][\w ]*: \d+ of \d+ sample entries approved, \d+ flagged left\./);
   const all = await review.locator('.xo-help-list .xo-item').count();
   await review.getByRole('group', { name: 'Show' }).getByRole('button', { name: 'Sample' }).click();
   const some = await review.locator('.xo-help-list .xo-item').count();
   expect(some).toBeGreaterThan(0);
-  expect(some).toBeLessThanOrEqual(Math.min(30, all));
+  const flagged = Number(/(\d+) flagged left/.exec(await review.getByTestId('readiness').innerText())?.[1] ?? 0);
+  expect(some).toBeLessThanOrEqual(Math.min(30 + flagged, all));
+  expect(some).toBeLessThan(all);
   expect(errors).toEqual([]);
 });

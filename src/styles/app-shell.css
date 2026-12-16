@@ -20,7 +20,7 @@
 .xo-results { position: absolute; top: calc(100% + var(--wb-gap-s)); left: 0; right: 0; z-index: 100; margin: 0; padding: 0; list-style: none; background: var(--wb-panel); border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-card-radius); box-shadow: var(--wb-shadow); }
 .xo-outline { display: flex; flex-direction: column; gap: var(--wb-gap-s); }
 .xo-outline .xo-split { grid-template-columns: 1fr; }
-.xo-item { display: flex; align-items: center; gap: var(--wb-pad-s); box-sizing: border-box; width: 100%; min-height: var(--wb-row); padding: 0 var(--wb-pad-s) 0 var(--wb-pad); border: 0; color: var(--wb-text); font-family: var(--wb-sans); font-size: var(--wb-fs); text-align: left; }
+.xo-item { display: flex; align-items: var(--xo-item-align, center); gap: var(--xo-item-gap, var(--wb-pad-s)); box-sizing: border-box; width: 100%; min-height: var(--wb-row); padding: var(--xo-item-pad-block, 0) var(--wb-pad-s) var(--xo-item-pad-block, 0) var(--wb-pad); border: 0; color: var(--wb-text); font-family: var(--wb-sans); font-size: var(--wb-fs); text-align: left; }
 .xo-item:not([aria-current]) { background-color: transparent; font-weight: 500; }
 .xo-item[aria-current] { background-color: var(--wb-sel); font-weight: 700; }
 .xo-item > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }

@@ -20,7 +20,7 @@ export function HelpReview() {
   const choose = (id: string) => { setPick(id); setMode(undefined); };
   const keep = (f: (x: State) => State) => { set(f); setMode(undefined); };
   const out = () => saveFile(fileName(`help-notes-${stamp()}`, 'json'), JSON.stringify(exportNotes(s), null, 1));
-  return <div className="xo-bleed xo-help-review">
+  return <div className="xo-help-review">
     <div className="xo-help-list">
       <div className="xo-block xo-inset">
         {names.length > 1 && <Seg label="Area" options={names} value={area} onChange={a => { setArea(a); setMode(undefined); }} />}

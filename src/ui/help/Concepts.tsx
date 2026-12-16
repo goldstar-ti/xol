@@ -20,6 +20,6 @@ export function Glossary({ data, start = '' }: { data?: ConceptData; start?: str
   return <div className="xo-mt-text">
     <h3 className="xo-mt-h">Glossary</h3>
     <input className="wb-text" type="search" placeholder="Filter terms" aria-label="Filter glossary terms" value={q} onChange={e => setQ(e.target.value)} />
-    {shown.length ? <dl className="xo-mr-gloss">{shown.map(t => <div key={t.term}><dt>{t.term}</dt><dd>{t.meaning}</dd></div>)}</dl> : <p className="wb-intro">No glossary term matches. Clear the filter to see them all.</p>}
+    {shown.length ? <dl className="xo-mr-gloss">{shown.map(t => <div key={t.term}><dt data-anchor={t.term}>{t.term}</dt><dd>{t.meaning}</dd></div>)}</dl> : <p className="wb-intro">No glossary term matches. Clear the filter to see them all.</p>}
   </div>;
 }

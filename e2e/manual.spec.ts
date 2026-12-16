@@ -36,7 +36,7 @@ test('searching glide opens the first result with its heading in view', async ({
   const heading = (await first.locator('.xo-mr-hit-title').textContent())!.split(' / ').slice(1).join(' / ');
   await reader(page).getByRole('searchbox').press('Enter');
   await expect(reader(page).getByRole('list', { name: 'Search results' })).toBeHidden();
-  if (heading) await expect(reader(page).locator('.xo-mt-h', { hasText: heading }).first()).toBeInViewport();
+  if (heading) await expect(reader(page).locator('.xo-mt-h, .xo-mr-gloss dt', { hasText: heading }).first()).toBeInViewport();
   else await expect(reader(page).locator('.xo-mt').first()).toBeInViewport();
 });
 
