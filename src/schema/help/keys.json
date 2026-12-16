@@ -1,0 +1,1315 @@
+{
+ "key:label": {
+  "id": "key:label",
+  "title": "Label",
+  "kind": "key",
+  "summary": "The text drawn on the key. On shift and caps lock it replaces the arrow and is lit in the accent colour while shift is on, and on any other action key a blank label draws the action's icon.",
+  "tryIt": "Tap a letter key in the layout editor, type a new label in Label and action, and watch the key change in the pinned grid.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the key's `label` string, null when blank. When `output` is blank the key types this label.",
+  "depends": [],
+  "affects": [
+   "key:output"
+  ],
+  "confirmed": true,
+  "basis": "The manual's Editing a key and A key's settings sections.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "reference/settings/keymaps",
+    "anchor": "a-keys-settings"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-layout"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f137fa80bc15",
+  "reasons": []
+ },
+ "key:output": {
+  "id": "key:output",
+  "title": "Output",
+  "kind": "key",
+  "summary": "What the key actually types. Leave it blank and the key types its label; an output that is one combining accent (U+0300 to U+036F) makes the key a dead key that types nothing yet and puts its accent on the next letter.",
+  "tryIt": "Set a key's output to U+0301 (the acute accent), then press it and a letter to see the accent land on that letter.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the key's `output` string, null when blank, which means the key types its `label`. Since 0.6.8 dead keys stack in the order you press them, and where Unicode has no single character the letter is typed with its accents as combining marks after it.",
+  "depends": [
+   "key:label"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Editing a key section.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "languages/bengali",
+    "anchor": "options"
+   },
+   {
+    "page": "languages/burmese",
+    "anchor": "options"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3af1a31e149d",
+  "reasons": []
+ },
+ "key:shiftLabel": {
+  "id": "key:shiftLabel",
+  "title": "Shift label",
+  "kind": "key",
+  "summary": "Text for the key to use while shift is on, in place of its usual label. Leave it blank to keep the normal behaviour.",
+  "tryIt": "Give a key a shift label, then press shift on the keyboard and look at that key.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the key's `shiftLabel` string, null when blank.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only the field name and its schema line; what it does is inferred from the name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d2e417113760",
+  "reasons": []
+ },
+ "key:action": {
+  "id": "key:action",
+  "title": "Action",
+  "kind": "key",
+  "summary": "What the key does when pressed. By default it types text; other actions turn it into a key such as Tab, an arrow, Escape, a layer key, an Open a layout key or a broadcast key.",
+  "tryIt": "Change a key's action in the Label and action group, leave its label blank, and see the action's icon drawn on the key.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a JSON object under `action` with a `type` field. The blank value is {\"type\":\"text\"}. It is not in the editor's field list.",
+  "depends": [],
+  "affects": [
+   "key:label"
+  ],
+  "confirmed": false,
+  "basis": "The manual names action keys only through the icon a blank label draws for each; the list of actions and the meaning of the blank value are inferred from that.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "reference/settings/keymaps",
+    "anchor": "a-keys-settings"
+   },
+   {
+    "page": "reference/settings/floating-button",
+    "anchor": "quick-menu"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ac200fac797b",
+  "reasons": []
+ },
+ "key:width": {
+  "id": "key:width",
+  "title": "Width",
+  "kind": "key",
+  "summary": "How wide the key is compared with an ordinary key. 1 is the usual width, a bigger number makes the key wider and a smaller one narrower.",
+  "tryIt": "Set a key's width to 2 and watch it take more room in its row in the pinned grid.",
+  "values": [
+   {
+    "value": "1",
+    "meaning": "The default, an ordinary key's width."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the float `width`. Unlike the other float key fields it cannot be null, and it defaults to 1.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The key edit sheet lists width, and the schema gives a float defaulting to 1; the meaning of the number is inferred.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "narrowing-and-repositioning-it"
+   },
+   {
+    "page": "reference/settings/layout",
+    "anchor": "bottom-row-keys"
+   },
+   {
+    "page": "typing/size-position",
+    "anchor": "splitting-the-keyboard-in-half"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "02531312b4df",
+  "reasons": [
+   "The facts give only a float defaulting to 1 and the key edit sheet listing width; the unit (relative to an ordinary key, 1 being the usual width) is not stated.",
+   "tryIt uses a width of 2 and promises the key takes more room, but no range or unit is given in the facts."
+  ]
+ },
+ "key:rowSpan": {
+  "id": "key:rowSpan",
+  "title": "Row span",
+  "kind": "key",
+  "summary": "How many rows the key covers. At 1 it sits in one row; a higher number makes it reach into the rows below.",
+  "tryIt": "Set a key's row span to 2 and look at the pinned grid to see it grow taller.",
+  "values": [
+   {
+    "value": "1",
+    "meaning": "The default, one row."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int `rowSpan`, default 1.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only the schema line (an int with default 1); what it does is inferred from the name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "7ec489dc13ef",
+  "reasons": [
+   "Only the schema line (int, default 1) is given; the claim that a higher number makes the key reach into the rows below states a direction that no fact supports.",
+   "tryIt promises the key grows taller in the pinned grid, a behaviour not described in the facts."
+  ]
+ },
+ "key:showOn": {
+  "id": "key:showOn",
+  "title": "Show on",
+  "kind": "key",
+  "summary": "Which way round the screen must be for the key to appear. Pick portrait or landscape to keep the key to that orientation only.",
+  "tryIt": "Set a key to landscape, then turn the phone sideways and back to see the key come and go.",
+  "values": [],
+  "options": [
+   {
+    "name": "ALWAYS",
+    "meaning": "The default: the key shows in portrait and landscape."
+   },
+   {
+    "name": "PORTRAIT",
+    "meaning": "The key shows only in portrait."
+   },
+   {
+    "name": "LANDSCAPE",
+    "meaning": "The key shows only in landscape."
+   }
+  ],
+  "technical": "Stored as `showOn`, the enum KeyScreen, with values ALWAYS, PORTRAIT and LANDSCAPE and a default of ALWAYS.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The schema's enum values and default; what each value does is inferred from its name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "464c9c612fd2",
+  "reasons": []
+ },
+ "key:longPress": {
+  "id": "key:longPress",
+  "title": "Press and hold alternates",
+  "kind": "key",
+  "summary": "The characters the key's popup offers when you hold it past the long-press delay, such as digits, symbols or accents. The first one shows as the corner hint on the key.",
+  "tryIt": "Add a few characters to a key's press and hold list, then hold that key on the keyboard and slide to one.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as `longPress`, a JSON list that is empty when blank. It is not in the editor's field list.",
+  "depends": [],
+  "affects": [
+   "key:hint"
+  ],
+  "confirmed": false,
+  "basis": "The concept guide's description of press and hold alternates, matched to this field by its name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "0cf4716e1682",
+  "reasons": [
+   "The claim that the first entry of this list shows as the corner hint is not supported: the facts say the first alternate of the popup shows as the hint, but the keyboard can add its own entries to the popup (Only this key's own entries, top row digit holds), so the first entry here is not necessarily the first alternate."
+  ]
+ },
+ "key:actionAlternates": {
+  "id": "key:actionAlternates",
+  "title": "Action alternates",
+  "kind": "key",
+  "summary": "Actions the key offers in its press and hold popup, as well as any characters. An editing command such as copy or paste is one kind of entry that can sit there.",
+  "tryIt": "Add an action to a key's alternates, then hold the key on the keyboard to find it in the popup.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as `actionAlternates`, a list of KeyAlternate entries, empty by default.",
+  "depends": [],
+  "affects": [
+   "key:actionAlternatesFirst"
+  ],
+  "confirmed": false,
+  "basis": "The schema line and the glossary's Hold shortcut entry; what the field holds is inferred from its name and Long press group.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "17c89769feba",
+  "reasons": [
+   "The claim that an editing command such as copy or paste can sit in this list is not in the facts; the Hold shortcut glossary entry describes the keyboard placing editing commands at the end of a letter's popup, not this field."
+  ]
+ },
+ "key:actionAlternatesFirst": {
+  "id": "key:actionAlternatesFirst",
+  "title": "Action alternates first",
+  "kind": "key",
+  "summary": "Puts the key's action alternates ahead of its other alternates in the press and hold popup.",
+  "tryIt": "Turn it on for a key with action alternates, then hold the key and see which entries come first.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `actionAlternatesFirst`, default false.",
+  "depends": [
+   "key:actionAlternates"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only the schema's boolean and default; the order it changes is inferred from the name.",
+  "onOff": {
+   "on": "The action alternates come first in the popup.",
+   "off": "The action alternates come after the other alternates."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "77ead72e2896",
+  "reasons": []
+ },
+ "key:alternateColumns": {
+  "id": "key:alternateColumns",
+  "title": "Alternate columns",
+  "kind": "key",
+  "summary": "How many columns the key's press and hold popup lays its alternates in. At 0 it follows the keyboard-wide Alternate key columns row under Key press, and a number set here wins for this key.",
+  "tryIt": "Set a key with several alternates to 2 columns, then hold it on the keyboard and see the popup rearrange.",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "The default: follow the keyboard-wide Alternate key columns setting."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the int `alternateColumns`, default 0, where 0 means follow the setting.",
+  "depends": [],
+  "affects": [
+   "key:longPress"
+  ],
+  "confirmed": true,
+  "basis": "The schema line and the dependency note for Alternate key columns (Key press).",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "71e7f65a7809",
+  "reasons": []
+ },
+ "key:clipboardAction": {
+  "id": "key:clipboardAction",
+  "title": "Clipboard action",
+  "kind": "key",
+  "summary": "Ties one editing command to the key: select all, copy, paste, cut, undo or redo. Leave it blank for none.",
+  "tryIt": "Set a key's clipboard action to Paste, copy some text, and use the key in a text field to see what it does.",
+  "values": [],
+  "options": [
+   {
+    "name": "SELECT_ALL",
+    "meaning": "Select all."
+   },
+   {
+    "name": "COPY",
+    "meaning": "Copy."
+   },
+   {
+    "name": "PASTE",
+    "meaning": "Paste."
+   },
+   {
+    "name": "CUT",
+    "meaning": "Cut."
+   },
+   {
+    "name": "UNDO",
+    "meaning": "Undo."
+   },
+   {
+    "name": "REDO",
+    "meaning": "Redo."
+   }
+  ],
+  "technical": "Stored as `clipboardAction`, the nullable enum ClipboardKeyAction, null when blank.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The schema's enum values and the glossary's list of hold shortcut commands; how the key uses the command is inferred.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9422100bea36",
+  "reasons": []
+ },
+ "key:role": {
+  "id": "key:role",
+  "title": "Role",
+  "kind": "key",
+  "summary": "Marks the key as the full stop key, the comma key or a plain key. Email and web address fields change two bottom-row keys, and this tells the keyboard which part this key plays.",
+  "tryIt": "Set a key's role, then open an email field and see whether the key changes.",
+  "values": [],
+  "options": [
+   {
+    "name": "Period",
+    "meaning": "The key is treated as the full stop key."
+   },
+   {
+    "name": "Comma",
+    "meaning": "The key is treated as the comma key."
+   },
+   {
+    "name": "Plain",
+    "meaning": "The key is treated as neither."
+   }
+  ],
+  "technical": "Stored as `role`, the nullable enum KeyRole, with values Period, Comma and Plain; null when blank.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The schema's enum values and the concept guide's note that email and URL fields change two bottom-row keys; the link between them is inferred.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "development/addon-repos/sound-packs",
+    "anchor": "roles"
+   },
+   {
+    "page": "development/addon-repos/sound-packs",
+    "anchor": "key-down-and-key-up"
+   },
+   {
+    "page": "development/addon-repos/sound-packs",
+    "anchor": "per-key-sounds"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2e68e857fd69",
+  "reasons": []
+ },
+ "key:icon": {
+  "id": "key:icon",
+  "title": "Icon",
+  "kind": "key",
+  "summary": "An icon to draw on the key. Leave it blank and the key shows its label, or on an action key with no label, its action's icon.",
+  "tryIt": "Give a key an icon and see it drawn on the key in the pinned grid.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the nullable string `icon`, null when blank.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The schema line and the manual's note on how a blank label draws an action's icon; what this field sets is inferred from its name and Icons group.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "tools/overview",
+    "anchor": "tools-outside-the-keyboard"
+   },
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "development/addon-repos/repo-format",
+    "anchor": "icon-packs"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2937fe49dfb5",
+  "reasons": []
+ },
+ "key:iconHint": {
+  "id": "key:iconHint",
+  "title": "Icon hint",
+  "kind": "key",
+  "summary": "An icon drawn in the key's corner where a hint would go.",
+  "tryIt": "Give a key an icon hint and look at the corner of that key in the pinned grid.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the nullable string `iconHint`, null when blank.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only the schema line; what it does is inferred from the name and its Icons group.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "af5b4b811511",
+  "reasons": []
+ },
+ "key:hint": {
+  "id": "key:hint",
+  "title": "Hint",
+  "kind": "key",
+  "summary": "The small character printed in the key's corner. Normally it shows the first alternate a hold will offer; text set here is drawn there.",
+  "tryIt": "Type a character into a key's hint and see it appear in the key's corner.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the nullable string `hint`, null when blank. The hint's size comes from Key hint font size under Appearance / Keys, and with shift on it shows capitals.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The glossary's Corner hint entry and the Appearance / Keys section; that this field replaces the hint text is inferred.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "reference/settings/appearance",
+    "anchor": "keys"
+   },
+   {
+    "page": "reference/settings/keymaps",
+    "anchor": "a-keys-settings"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a901a9857f8f",
+  "reasons": []
+ },
+ "key:hideHint": {
+  "id": "key:hideHint",
+  "title": "Hide hint",
+  "kind": "key",
+  "summary": "Keeps the corner hint off this key, whatever the keyboard-wide Press and hold hints switch says.",
+  "tryIt": "Turn it on for a key with alternates and see its corner hint disappear while the other keys keep theirs.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `hideHint`, default false.",
+  "depends": [],
+  "affects": [
+   "key:hint"
+  ],
+  "confirmed": false,
+  "basis": "The dependency note that Never and Always override Press and hold hints for one key; matching this field to Never is inferred.",
+  "onOff": {
+   "on": "This key shows no corner hint.",
+   "off": "This key follows the keyboard-wide Press and hold hints switch."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f00c6693ae42",
+  "reasons": []
+ },
+ "key:forceHint": {
+  "id": "key:forceHint",
+  "title": "Force hint",
+  "kind": "key",
+  "summary": "Shows the corner hint on this key even when the keyboard-wide Press and hold hints switch is off.",
+  "tryIt": "Turn off Press and hold hints, turn this on for one key, and see that key alone keep its hint.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `forceHint`, default false.",
+  "depends": [],
+  "affects": [
+   "key:hint"
+  ],
+  "confirmed": false,
+  "basis": "The dependency note that Never and Always override Press and hold hints for one key; matching this field to Always is inferred.",
+  "onOff": {
+   "on": "This key always shows its corner hint.",
+   "off": "This key follows the keyboard-wide Press and hold hints switch."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "38d3233b9af2",
+  "reasons": []
+ },
+ "key:flick": {
+  "id": "key:flick",
+  "title": "Flick directions",
+  "kind": "key",
+  "summary": "The characters the key types on a short swipe in each of up to eight directions, while a tap still types the centre one. Each arm is drawn small in the hint colour at the edge or corner you swipe towards.",
+  "tryIt": "Open a key's Flicks fold, put a character on the up arm, then swipe up from that key on the keyboard to type it.",
+  "values": [],
+  "options": [
+   {
+    "name": "left",
+    "meaning": "Swipe left."
+   },
+   {
+    "name": "up",
+    "meaning": "Swipe up."
+   },
+   {
+    "name": "right",
+    "meaning": "Swipe right."
+   },
+   {
+    "name": "down",
+    "meaning": "Swipe down."
+   },
+   {
+    "name": "up_left",
+    "meaning": "Swipe up and to the left."
+   },
+   {
+    "name": "up_right",
+    "meaning": "Swipe up and to the right."
+   },
+   {
+    "name": "down_left",
+    "meaning": "Swipe down and to the left."
+   },
+   {
+    "name": "down_right",
+    "meaning": "Swipe down and to the right."
+   }
+  ],
+  "technical": "Stored as `flick`, a JSON map keyed by direction (left, up, right, down, up_left, up_right, down_left, down_right), empty when blank. The maps `flickShift`, `flickActions` and `flickReturn` use the same keys. Show flick arms on keys can turn off the drawing of the arms.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Flick keys section and the schema's direction keys.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   },
+   {
+    "page": "typing/gestures",
+    "anchor": "flick-keys"
+   },
+   {
+    "page": "typing/gestures",
+    "anchor": "details--edge-cases"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "da6c10e839b8",
+  "reasons": []
+ },
+ "key:bendsVowels": {
+  "id": "key:bendsVowels",
+  "title": "Bends vowels",
+  "kind": "key",
+  "summary": "Going by its name, this marks the key as one that changes the vowel typed with it. It is off by default.",
+  "tryIt": "Turn it on for a key in a layout that types vowels and compare what the key types before and after.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean `bendsVowels`, default false.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only the field name and its default of false; no manual section describes it.",
+  "onOff": {
+   "on": "The key is marked as one that bends vowels.",
+   "off": "The default: the key is not marked."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "d5a674d5ccb0",
+  "reasons": [
+   "The summary's meaning (a key that changes the vowel typed with it) is a guess from the name; no fact describes what the field does.",
+   "tryIt says to compare what the key types before and after, but the field sits in the Hints group and nothing in the facts says it changes typed output."
+  ]
+ },
+ "key:flickShift": {
+  "id": "key:flickShift",
+  "title": "Flick characters with Shift",
+  "kind": "key",
+  "summary": "Gives a flick key a separate character for each direction to type while Shift is on.",
+  "tryIt": "On a flick key that already has arms, add an entry for up here, then turn Shift on and flick up on the phone to see which character comes out.",
+  "values": [],
+  "options": [],
+  "technical": "A JSON object keyed by direction: left, up, right, down, up_left, up_right, down_left and down_right. Blank is {}. It sits beside flick, flickActions and flickReturn in K/KeyboardLayout.kt.",
+  "depends": [
+   "key:flick"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name and the schema note that it is a map keyed by the eight flick directions; no manual text describes it.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "175c838b6637",
+  "reasons": []
+ },
+ "key:flickActions": {
+  "id": "key:flickActions",
+  "title": "Flick actions",
+  "kind": "key",
+  "summary": "Lets a flick in a given direction run an action instead of typing a character. A flick key types its centre character on a tap and something else on a short swipe in up to eight directions.",
+  "tryIt": "Give a flick key an action for one direction, load the layout on the phone and flick that way to see the action run.",
+  "values": [],
+  "options": [],
+  "technical": "A JSON object keyed by direction: left, up, right, down, up_left, up_right, down_left and down_right. Blank is {}. It sits beside flick, flickShift and flickReturn in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the glossary's Flick key and Arm entries and the schema note that this is a map keyed by direction; what each entry holds is inferred from the name.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "73db44359c69",
+  "reasons": []
+ },
+ "key:flickReturn": {
+  "id": "key:flickReturn",
+  "title": "Out and back flicks",
+  "kind": "key",
+  "summary": "Sets, for each direction, what the key does when you swipe out to an arm and back more than halfway. Without its own result, out and back types the arm's capital.",
+  "tryIt": "Add an entry for left on a flick key, then on the phone swipe left and back past halfway before lifting, and compare it with a plain left flick.",
+  "values": [],
+  "options": [],
+  "technical": "A JSON object keyed by direction: left, up, right, down, up_left, up_right, down_left and down_right. Blank is {}. It sits beside flick, flickShift and flickActions in K/KeyboardLayout.kt.",
+  "depends": [
+   "key:flick"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Matched by name to the glossary's Out and back entry; the field itself is not described anywhere in the facts.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "7075e603f5e8",
+  "reasons": [
+   "Nothing in the facts ties the flickReturn field to the glossary's Out and back gesture; the title and summary rest on a name guess, and 'Return' could as well mean returning to a layer.",
+   "'Without its own result, out and back types the arm's capital' is stated as a fact, but the glossary only says out and back types the arm's capital or runs its own action; it does not say this field supplies that action or what the default is."
+  ]
+ },
+ "key:spaceCycle": {
+  "id": "key:spaceCycle",
+  "title": "Space cycle",
+  "kind": "key",
+  "summary": "Holds a list of entries the key steps through in turn. The facts given do not say what starts the cycle or what each entry types.",
+  "tryIt": "Add two or three entries on one key, load the layout on the phone and press the key and space a few times to see how it steps.",
+  "values": [],
+  "options": [],
+  "technical": "A JSON list, blank []. Listed with the key's other strings and lists (label, output, shiftLabel, longPress, shiftText, multitap) in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Only the field name and its type are known from the schema note; its behaviour is inferred.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "e84b65d14fd3",
+  "reasons": [
+   "The technical field says the list sits in K/KeyboardLayout.kt, but the schema note for strings and lists names no file.",
+   "'Steps through in turn' and the tryIt's 'press the key and space a few times to see how it steps' describe behaviour the facts do not give; only the name, type and blank value are known.",
+   "The summary sentence 'The facts given do not say...' talks about the evidence rather than the control, which does not belong in a user-facing summary."
+  ]
+ },
+ "key:labelScale": {
+  "id": "key:labelScale",
+  "title": "Label size",
+  "kind": "key",
+  "summary": "Makes this key's main label bigger or smaller than the rest. Leave it empty to keep the normal size.",
+  "tryIt": "Set a value a little above the normal size on one key and compare its label with the keys beside it on the phone.",
+  "values": [],
+  "options": [],
+  "technical": "A float that can be null; null means not set. Read as a scale for the label. No range is documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name, its Hints group and the schema note that it is a nullable float.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ba8ad169ac72",
+  "reasons": []
+ },
+ "key:hintScale": {
+  "id": "key:hintScale",
+  "title": "Hint size",
+  "kind": "key",
+  "summary": "Makes this key's corner hint, the small character showing the first alternate a hold will offer, bigger or smaller. Leave it empty to keep the normal size.",
+  "tryIt": "Raise the value on a key that shows a corner hint and compare the hint with the one on the next key.",
+  "values": [],
+  "options": [],
+  "technical": "A float that can be null; null means not set. Read as a scale for the hint. No range is documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name, its Hints group and the glossary's Corner hint entry.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "39cb209fd4db",
+  "reasons": []
+ },
+ "key:hintShiftXDp": {
+  "id": "key:hintShiftXDp",
+  "title": "Hint position across",
+  "kind": "key",
+  "summary": "Moves this key's corner hint sideways by a set distance. Leave it empty to keep the hint where it normally sits.",
+  "tryIt": "Enter a small value on a key with a corner hint and watch the hint move sideways on the phone.",
+  "values": [],
+  "options": [],
+  "technical": "A float in dp that can be null; null means no shift. No range or sign convention is documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name, its Hints group and the schema note that it is a nullable float.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7fc21ddf7d8f",
+  "reasons": []
+ },
+ "key:hintShiftYDp": {
+  "id": "key:hintShiftYDp",
+  "title": "Hint position up and down",
+  "kind": "key",
+  "summary": "Moves this key's corner hint up or down by a set distance. Leave it empty to keep the hint where it normally sits.",
+  "tryIt": "Enter a small value on a key with a corner hint and watch the hint move up or down on the phone.",
+  "values": [],
+  "options": [],
+  "technical": "A float in dp that can be null; null means no shift. No range or sign convention is documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name, its Hints group and the schema note that it is a nullable float.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f5f10fc6523e",
+  "reasons": []
+ },
+ "key:labelShiftY": {
+  "id": "key:labelShiftY",
+  "title": "Label position up and down",
+  "kind": "key",
+  "summary": "Moves this key's main label up or down. Leave it empty to keep the label in its usual place.",
+  "tryIt": "Enter a small value on one key and compare where its label sits against the keys beside it.",
+  "values": [],
+  "options": [],
+  "technical": "A float that can be null; null means no shift. The unit, range and sign convention are not documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name and the schema note that it is a nullable float.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "35f7817f60c7",
+  "reasons": []
+ },
+ "key:flickScale": {
+  "id": "key:flickScale",
+  "title": "Flick arm size",
+  "kind": "key",
+  "summary": "Makes the flick arms drawn on this key's face bigger or smaller. Leave it empty to keep the normal size.",
+  "tryIt": "On a flick key, raise the value and compare the arms drawn on its face with another flick key.",
+  "values": [],
+  "options": [],
+  "technical": "A float that can be null; null means not set. No range is documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name, its Flick group and the note that the keyboard draws each flick on the key face.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ac0e0f5fd762",
+  "reasons": []
+ },
+ "key:flickInsetDp": {
+  "id": "key:flickInsetDp",
+  "title": "Flick arm inset",
+  "kind": "key",
+  "summary": "Sets how far in from the key's edge the flick arms are drawn. Leave it empty to keep the usual spacing.",
+  "tryIt": "On a flick key, enter a larger value and watch the arms on its face move towards the centre.",
+  "values": [],
+  "options": [],
+  "technical": "A float in dp that can be null; null means not set. No range is documented.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name, its Flick group and the note that the keyboard draws each flick on the key face.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b68853ecbd61",
+  "reasons": []
+ },
+ "key:letters": {
+  "id": "key:letters",
+  "title": "Letters this key stands for",
+  "kind": "key",
+  "summary": "Puts a set of letters on one key, so a press counts as any of them and the word list works out which word you meant. This is how ambiguous layouts such as T9 and Compact QWERTY work, and they need the word list on the device.",
+  "tryIt": "Enter abc on a key, load the layout on the phone and type a word that uses one of those letters; the suggestions should pick the right one. Hold the key to spell one letter exactly.",
+  "values": [],
+  "options": [],
+  "technical": "Text that can be null, null by default, holding the letters as plain text such as abc. Defined in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entries for Letters this key stands for and Ambiguous layout, with the schema note giving abc as an example.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/fancy-text",
+    "anchor": "details--edge-cases"
+   },
+   {
+    "page": "typing/glide-typing",
+    "anchor": "how-it-picks-a-word"
+   },
+   {
+    "page": "tools/clipboard",
+    "anchor": "tidying-copies-with-rules"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "862ca4af6f5b",
+  "reasons": []
+ },
+ "key:iconBesideLabel": {
+  "id": "key:iconBesideLabel",
+  "title": "Icon beside label",
+  "kind": "key",
+  "summary": "Draws the key's icon next to its label so both show together.",
+  "tryIt": "Give a key both an icon and a label, turn this on and compare the key on the phone with it off.",
+  "values": [],
+  "options": [],
+  "technical": "A boolean, false by default. Defined in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name and its Icons group; only its type and default are documented.",
+  "onOff": {
+   "on": "The icon and the label show side by side.",
+   "off": "The key draws as usual. This is the default."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b17bae2dc0c6",
+  "reasons": []
+ },
+ "key:repeatOnHold": {
+  "id": "key:repeatOnHold",
+  "title": "Repeat while held",
+  "kind": "key",
+  "summary": "Makes the key type again and again while you hold it, the way backspace and space do. It takes over the key's press and hold, so the alternates fields go away while it is on.",
+  "tryIt": "Turn it on for a letter key, then hold that key in a text field on the phone and watch the letter repeat.",
+  "values": [],
+  "options": [],
+  "technical": "A boolean, false by default. Defined in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [
+   "key:longPress"
+  ],
+  "confirmed": true,
+  "basis": "The dependency note that Repeat while held takes the key's press and hold, so the alternates fields vanish.",
+  "onOff": {
+   "on": "Holding the key repeats it, and the key has no alternates.",
+   "off": "Holding the key opens its alternates as usual. This is the default."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6c4ea80cd28e",
+  "reasons": []
+ },
+ "key:kanaVariantWhileComposing": {
+  "id": "key:kanaVariantWhileComposing",
+  "title": "Kana variant while composing",
+  "kind": "key",
+  "summary": "Changes how the key behaves while a Japanese reading is still being composed, so it works on a variant of the kana rather than acting as a plain key.",
+  "tryIt": "Turn it on for a key on a Japanese layout, start typing a reading on the phone and press the key before you pick a candidate.",
+  "values": [],
+  "options": [],
+  "technical": "A boolean, false by default. Defined in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name alone; only its type and default are documented.",
+  "onOff": {
+   "on": "The key acts on the kana being composed.",
+   "off": "The key behaves as usual. This is the default."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6a48b42aae15",
+  "reasons": []
+ },
+ "key:multitap": {
+  "id": "key:multitap",
+  "title": "Multi-tap characters",
+  "kind": "key",
+  "summary": "Gives the key a cycle of characters. Tapping it again within the pause swaps what it just typed for the next one, and the Multi-tap pause setting under Key press sets how long a pause ends the cycle.",
+  "tryIt": "Put a, b and c in the list, then tap the key three times quickly on the phone and watch the character change.",
+  "values": [],
+  "options": [],
+  "technical": "A JSON list of the characters in the cycle, blank []. Listed with the key's other strings and lists in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary's Multi-tap entry and the Multi-tap pause dependency.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "4379297ef572",
+  "reasons": [
+   "The technical field says the list is in K/KeyboardLayout.kt, but the schema note for strings and lists names no file."
+  ]
+ },
+ "key:actionAlternatesAt": {
+  "id": "key:actionAlternatesAt",
+  "title": "Place of action entries",
+  "kind": "key",
+  "summary": "Sets where in the press and hold popup the key's action entries, such as editing shortcuts, are placed. Leave it empty to keep the usual place.",
+  "tryIt": "Enter a small number on a letter key that has hold shortcuts, then hold it on the phone and see where the shortcuts sit in the popup.",
+  "values": [],
+  "options": [],
+  "technical": "An integer that can be null; null means not set. No range is documented. Defined in K/KeyboardLayout.kt alongside actionAlternatesFirst.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name and the glossary's Hold shortcut entry; only its type is documented.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "574a568bee85",
+  "reasons": [
+   "The technical field says it is defined in K/KeyboardLayout.kt 'alongside actionAlternatesFirst', but the Int schema note names no file, and actionAlternatesFirst is listed in a separate booleans note (line 131 against 424), so 'alongside' is not supported."
+  ]
+ },
+ "key:holdAction": {
+  "id": "key:holdAction",
+  "title": "Action on press and hold",
+  "kind": "key",
+  "summary": "Gives the key one action to run when you hold it. It takes over the key's press and hold, so the alternates fields go away while it is set.",
+  "tryIt": "Set a hold action on a key, then hold that key on the phone and check the action runs instead of a popup opening.",
+  "values": [],
+  "options": [],
+  "technical": "A nullable KeyAlternate object (K/KeyboardLayout.kt:441). Null means no hold action.",
+  "depends": [],
+  "affects": [
+   "key:longPress"
+  ],
+  "confirmed": true,
+  "basis": "The dependency note that Action on press and hold takes the key's press and hold, with the schema note on its type.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c002d70e38a8",
+  "reasons": []
+ },
+ "key:shiftText": {
+  "id": "key:shiftText",
+  "title": "Text typed with Shift",
+  "kind": "key",
+  "summary": "Sets what the key types while Shift is on, in place of its usual output. Leave it empty to let Shift work as normal.",
+  "tryIt": "Enter a different character here, then turn Shift on on the phone and press the key to see what it types.",
+  "values": [],
+  "options": [],
+  "technical": "Text that can be null; null means not set. Listed with label, output and shiftLabel in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the field name and its place beside output and shiftLabel in the schema note.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "2f3950d37dab",
+  "reasons": [
+   "The technical field says it is listed in K/KeyboardLayout.kt, but the schema note for strings and lists names no file."
+  ]
+ },
+ "key:holdAsLaidOut": {
+  "id": "key:holdAsLaidOut",
+  "title": "Only this key's own entries",
+  "kind": "key",
+  "summary": "Keeps the key's press and hold popup to exactly the entries you gave it, so the keyboard stops adding its own.",
+  "tryIt": "Turn it on for a letter key, then hold the key on the phone and compare the popup with a neighbouring key.",
+  "values": [],
+  "options": [],
+  "technical": "A boolean, false by default. Defined in K/KeyboardLayout.kt.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note for Only this key's own entries on the press and hold popup.",
+  "onOff": {
+   "on": "The popup shows only this key's own entries.",
+   "off": "The keyboard can add its own entries to the popup. This is the default."
+  },
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "11011770eba9",
+  "reasons": []
+ },
+ "concept:choose-action": {
+  "id": "concept:choose-action",
+  "title": "Choosing what a key does",
+  "kind": "concept",
+  "summary": "A key can run an action instead of typing text, and it can have a separate action for press and hold. An action key with a blank label draws its action's icon.",
+  "tryIt": "Tap a key in the layout editor, pick an action under Label and action and clear the label: the key shows the action's icon in the grid preview.",
+  "values": [],
+  "options": [],
+  "technical": "The key's action is stored in its action field. The press and hold action is stored in holdAction, which can be null and has the same shape as a popup alternate (KeyAlternate in KeyboardLayout.kt).",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the field list, the schema note that holdAction is a nullable KeyAlternate and the manual's Editing a key text; the extra values some actions need are not described.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "1f064a25a6ee",
+  "reasons": [
+   "technical says holdAction has the same shape as a popup alternate; the facts only say holdAction is a nullable KeyAlternate and never tie KeyAlternate to the popup's alternates."
+  ]
+ },
+ "concept:press-kinds": {
+  "id": "concept:press-kinds",
+  "title": "Kinds of press",
+  "kind": "concept",
+  "summary": "Holding a key can open a popup of alternates, run one action, or repeat the key, and these take turns rather than combine. Multi-tap is separate: tapping the same key again within the pause swaps what it just typed for the next character in its cycle.",
+  "tryIt": "In the layout editor, tap a key and turn on Repeat while held: the fields for press and hold alternates disappear because repeating takes the hold.",
+  "values": [],
+  "options": [],
+  "technical": "longPress and multitap are strings or lists. actionAlternates is a list of KeyAlternate, empty by default, and holdAction is a nullable KeyAlternate. actionAlternatesFirst, repeatOnHold and holdAsLaidOut are booleans that default to false. actionAlternatesAt is a nullable integer.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found, so this rests on the schema field types, the glossary entries for alternates and multi-tap, and the dependency notes for Repeat while held and Action on press and hold.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "33822356308b",
+  "reasons": [
+   "summary says a popup of alternates, one action and repeat all take turns rather than combine; the facts only say Repeat while held and Action on press and hold each remove the alternates fields, and say nothing about repeat and a hold action excluding each other."
+  ]
+ },
+ "concept:flick": {
+  "id": "concept:flick",
+  "title": "Flicks on a key",
+  "kind": "concept",
+  "summary": "A flick key types its centre character on a tap and something else on a short swipe in up to eight directions. Each direction can carry its own character, a character for when Shift is on, an action, and a result for swiping out and back.",
+  "tryIt": "Tap a key in the layout editor, open the Flicks fold, set a character for up, then swipe up from that key on the keyboard to type it.",
+  "values": [],
+  "options": [],
+  "technical": "flick, flickShift, flickActions and flickReturn are maps keyed by direction: left, up, right, down, up_left, up_right, down_left and down_right. flickScale and flickInsetDp are optional numbers.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the schema's direction maps, the concept description and the glossary entries for flick keys and out and back; what flickScale and flickInsetDp do is not stated.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6189b1deaee7",
+  "reasons": []
+ },
+ "concept:shift-text": {
+  "id": "concept:shift-text",
+  "title": "What a key shows and types",
+  "kind": "concept",
+  "summary": "The label is what is drawn on the key and the output is what it types; leave the output blank and the key types its label. The shift label and shift text are the same pair for when Shift is on.",
+  "tryIt": "Set a key's output to U+0301, the combining acute, then press it and type a: the key types nothing itself and puts the accent on the a.",
+  "values": [],
+  "options": [],
+  "technical": "label, output, shiftLabel and shiftText are text fields on the key. An empty output falls back to the label. An output that is one combining accent from U+0300 to U+036F makes the key a dead key, and since 0.6.8 dead keys stack in the order pressed.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Label and output come from the manual's Editing a key section; the shift label and shift text are inferred from the concept description.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "languages/custom-layouts",
+    "anchor": "editing-a-key"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2649640a17ae",
+  "reasons": []
+ },
+ "concept:apply-to-keys": {
+  "id": "concept:apply-to-keys",
+  "title": "How far an edit reaches",
+  "kind": "concept",
+  "summary": "Covers how far a change reaches when several keys are selected or a key is copied. The facts given do not say which settings carry across.",
+  "tryIt": "Select several keys, change one setting, then check each key to see which of them took the change.",
+  "values": [],
+  "options": [],
+  "technical": "A key's press and hold entries are stored in actionAlternates, a list of KeyAlternate that is empty by default, and holdAction, a nullable KeyAlternate.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section was found; this rests only on the concept description and the schema notes for actionAlternates and holdAction.",
+  "path": [],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "676e38b993ec",
+  "reasons": [
+   "summary repeats the concept label back and tells the reader that the facts do not say which settings carry across; that is a note about the evidence, not help text that says what the control does.",
+   "technical calls actionAlternates the key's press and hold entries; this item's facts only say it is a list of KeyAlternate, empty by default.",
+   "technical describes the storage of actionAlternates and holdAction, but nothing in the facts links those fields to how far an edit reaches across selected or copied keys."
+  ]
+ }
+}
