@@ -1,0 +1,2038 @@
+{
+ "setting:auto_theme_day_start": {
+  "id": "setting:auto_theme_day_start",
+  "kind": "setting",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Midnight, the earliest time you can set."
+   },
+   {
+    "value": "420",
+    "meaning": "7:00 in the morning, the default."
+   },
+   {
+    "value": "1439",
+    "meaning": "23:59, the latest time you can set."
+   }
+  ],
+  "options": [],
+  "depends": [
+   "setting:auto_theme_enabled",
+   "setting:auto_theme_trigger"
+  ],
+  "affects": [],
+  "title": "Light theme from",
+  "summary": "When Auto theme swaps by the clock, this is the time of day the light theme takes over. The keyboard keeps the light half until the Dark theme from time comes round.",
+  "tryIt": "Turn on Auto theme, pick the clock as the trigger, then set this a minute or two ahead of now and watch the keyboard change to the light theme.",
+  "technical": "Stored as an int under auto_theme_day_start, counted in minutes after midnight and clamped to 0 to 1439. With no stored value the default of 420 is used. The row shows only while Auto theme is on and its trigger is the clock schedule.",
+  "confirmed": false,
+  "basis": "Rests on the app title, the stored range and the source excerpt, which shows the row only under the schedule trigger; no manual section describes it.",
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Light theme from"
+  ],
+  "route": "themes/modes",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e897e8040cf1",
+  "reasons": []
+ },
+ "setting:auto_theme_enabled": {
+  "id": "setting:auto_theme_enabled",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [
+   "setting:auto_theme_trigger",
+   "setting:auto_theme_day_start",
+   "setting:auto_theme_night_start",
+   "setting:auto_theme_shuffle_interval"
+  ],
+  "title": "Auto theme",
+  "summary": "Gives the keyboard a light theme and a dark theme and swaps between them by the system setting, the time of day, or sunrise and sunset. While it is on, tapping a gallery card puts that theme into whichever half is due now.",
+  "tryIt": "Turn it on, choose a light theme and a dark theme, then switch your phone between light and dark mode and watch the keyboard follow.",
+  "technical": "Stored as a boolean under auto_theme_enabled. The light and dark picks, the trigger, the clock times and the random sets are stored beside it under other auto_theme_ keys. Auto theme names single looks by their own id, so the day and night looks of one family can fill different halves.",
+  "confirmed": true,
+  "basis": "The glossary entry for Auto theme and the dependency notes on Light theme, Dark theme and gallery card taps.",
+  "onOff": {
+   "on": "You pick a light theme, a dark theme and a trigger, and the keyboard swaps between them by itself.",
+   "off": "The keyboard keeps the one theme you picked in the gallery."
+  },
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Auto theme"
+  ],
+  "route": "themes/modes",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/importing-other-keyboards",
+    "anchor": "themes"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f1bc0ef4f397",
+  "reasons": [
+   "tryIt says that after turning it on and picking two themes, switching the phone between light and dark mode makes the keyboard follow. That only holds when the trigger is the system setting, and the facts do not give the default trigger. The step to pick the system setting as the trigger is missing."
+  ]
+ },
+ "setting:auto_theme_night_start": {
+  "id": "setting:auto_theme_night_start",
+  "kind": "setting",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Midnight, the earliest time you can set."
+   },
+   {
+    "value": "1140",
+    "meaning": "19:00 in the evening, the default."
+   },
+   {
+    "value": "1439",
+    "meaning": "23:59, the latest time you can set."
+   }
+  ],
+  "options": [],
+  "depends": [
+   "setting:auto_theme_enabled",
+   "setting:auto_theme_trigger"
+  ],
+  "affects": [],
+  "title": "Dark theme from",
+  "summary": "When Auto theme swaps by the clock, this is the time of day the dark theme takes over. The keyboard keeps the dark half until the Light theme from time comes round.",
+  "tryIt": "Turn on Auto theme, pick the clock as the trigger, then set this a minute or two ahead of now and watch the keyboard change to the dark theme.",
+  "technical": "Stored as an int under auto_theme_night_start, counted in minutes after midnight and clamped to 0 to 1439. With no stored value the default of 1140 is used. The row shows only while Auto theme is on and its trigger is the clock schedule.",
+  "confirmed": false,
+  "basis": "Rests on the app title, the stored range and the source excerpt, which shows the row only under the schedule trigger; no manual section describes it.",
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Dark theme from"
+  ],
+  "route": "themes/modes",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b307f72baf9d",
+  "reasons": []
+ },
+ "setting:auto_theme_shuffle_interval": {
+  "id": "setting:auto_theme_shuffle_interval",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [
+   "setting:auto_theme_enabled",
+   "setting:auto_theme_light_random",
+   "setting:auto_theme_dark_random"
+  ],
+  "affects": [],
+  "title": "Change the theme",
+  "summary": "When a half of Auto theme is set to Random, this sets how often the keyboard picks a new theme from that half's ticked set.",
+  "tryIt": "Set the light or dark half of Auto theme to Random, tick a few themes, then pick a short interval here and check the keyboard again once it has passed.",
+  "technical": "Stored as a string under auto_theme_shuffle_interval, holding the name of one interval choice; a name the build does not know falls back to the default. The row appears only while a half is set to Random, and at the Advanced depth.",
+  "confirmed": false,
+  "basis": "Rests on the dependency note that the row shows only while a half is set to Random and on the glossary entry for Random; the list of intervals is not given.",
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Change the theme"
+  ],
+  "route": "themes/modes",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6db7864e68b6",
+  "reasons": []
+ },
+ "setting:board_corner_bottom": {
+  "id": "setting:board_corner_bottom",
+  "kind": "setting",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Square corners, the default."
+   },
+   {
+    "value": "1 to 40",
+    "meaning": "The corner radius in dp; higher values give a wider curve."
+   }
+  ],
+  "options": [],
+  "depends": [],
+  "affects": [
+   "setting:board_corners"
+  ],
+  "title": "Round bottom corners",
+  "summary": "Rounds the bottom corners of the keyboard's board by the radius you set. At 0 the corners stay square.",
+  "tryIt": "Drag the slider to about 20 dp and look at the lower edge of the keyboard: its corners curve instead of meeting at a point.",
+  "technical": "Stored as an int under board_corner_bottom, in dp, clamped to 0 to 40, default 0. The slider sits at the Advanced depth. Once this or the top radius is above 0, Which corners appears.",
+  "confirmed": true,
+  "basis": "The stated range and default, the source excerpt that shows 0 as square, and the dependency note on Which corners.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Round bottom corners"
+  ],
+  "route": "layout/size",
+  "since": "0.5.12",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f7701fa3e9f1",
+  "reasons": []
+ },
+ "setting:board_corner_top": {
+  "id": "setting:board_corner_top",
+  "kind": "setting",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Square corners, the default."
+   },
+   {
+    "value": "1 to 40",
+    "meaning": "The corner radius in dp; higher values give a wider curve."
+   }
+  ],
+  "options": [],
+  "depends": [
+   "setting:board_inverse_corner"
+  ],
+  "affects": [
+   "setting:board_corners"
+  ],
+  "title": "Round top corners",
+  "summary": "Rounds the top corners of the keyboard's board by the radius you set. At 0 the corners stay square.",
+  "tryIt": "Drag the slider to about 20 dp and look at the upper edge of the keyboard: its corners curve instead of meeting at a point.",
+  "technical": "Stored as an int under board_corner_top, in dp, clamped to 0 to 40, default 0. The slider sits at the Advanced depth. While Inverse top corners is on, the top corners stay square whatever this says. Once this or the bottom radius is above 0, Which corners appears.",
+  "confirmed": true,
+  "basis": "The stated range and default, the source excerpt that shows 0 as square, and the dependency notes on Inverse top corners and Which corners.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Round top corners"
+  ],
+  "route": "layout/size",
+  "since": "0.5.12",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "cbc47cc9c532",
+  "reasons": []
+ },
+ "setting:board_corners": {
+  "id": "setting:board_corners",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [
+   "setting:board_corner_top",
+   "setting:board_corner_bottom"
+  ],
+  "affects": [],
+  "title": "Which corners",
+  "summary": "Picks which of the board's corners get the rounding set by Round top corners and Round bottom corners. You can tick more than one.",
+  "tryIt": "Set Round top corners above 0, then untick one corner here and see that only the ticked corners stay curved.",
+  "technical": "Stored as a string set under board_corners, one name per chosen corner. Names the build does not know are dropped when read rather than causing an error. The row appears only once either corner radius is above 0, at the Advanced depth.",
+  "confirmed": false,
+  "basis": "Rests on the app title, the dependency note that the row shows once either corner is round, and the multi-choice source excerpt; the corner names are not listed.",
+  "path": [
+   "Which corners"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "ef77b89434ec",
+  "reasons": [
+   "tryIt assumes the corners start ticked (\"untick one corner\") and that unticking any one corner shows a change. The facts give neither the default set nor the corner names, and with only Round top corners set, unticking a bottom corner would change nothing."
+  ]
+ },
+ "setting:board_inverse_corner": {
+  "id": "setting:board_inverse_corner",
+  "kind": "setting",
+  "values": [
+   {
+    "value": "0",
+    "meaning": "Off, the default."
+   },
+   {
+    "value": "1 to 40",
+    "meaning": "The size of the curves in dp."
+   }
+  ],
+  "options": [],
+  "depends": [],
+  "affects": [
+   "setting:board_corner_top"
+  ],
+  "title": "Inverse top corners",
+  "summary": "Draws inverse curves at the top corners of the keyboard, sized by the slider. While these curves are on, the top corners stay square instead of rounding.",
+  "tryIt": "Drag the slider to about 20 dp and look where the top of the keyboard meets the app above it.",
+  "technical": "Stored as an int under board_inverse_corner, in dp, clamped to 0 to 40, default 0, with 0 shown as Off. The slider sits at the Advanced depth.",
+  "confirmed": false,
+  "basis": "Rests on the stated range, the source excerpt that shows 0 as Off and the dependency note that the top corners stay square while the curves are on; how the curves look is not described.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Inverse top corners"
+  ],
+  "route": "layout/size",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5a2dbb9ae196",
+  "reasons": []
+ },
+ "setting:bold_key_labels": {
+  "id": "setting:bold_key_labels",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "Bold key labels",
+  "summary": "Draws the characters on the keys in bold so they are easier to read. The corner hints get thicker too, but not bigger.",
+  "tryIt": "Turn it on and compare the key labels and corner hints with how they looked before.",
+  "technical": "Stored as a boolean under bold_key_labels. With a variable font that has a weight axis, bold is drawn 300 above the weight you set. When the active theme sets bold labels itself, the row is greyed out and says why.",
+  "confirmed": true,
+  "basis": "The dependency notes on Key hint font size and on font weight, with the source excerpt for the greyed-out row.",
+  "onOff": {
+   "on": "Key labels and hints are drawn bold.",
+   "off": "Key labels use their normal weight."
+  },
+  "path": [
+   "Accessibility",
+   "Bold key labels"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b23b973b87ee",
+  "reasons": []
+ },
+ "setting:braille_table": {
+  "id": "setting:braille_table",
+  "kind": "setting",
+  "values": [],
+  "options": [
+   {
+    "name": "Uncontracted",
+    "meaning": "Each cell types as you enter it."
+   },
+   {
+    "name": "A contracted table",
+    "meaning": "Braille goes through that downloaded liblouis table, and cells wait for the whole word."
+   }
+  ],
+  "depends": [],
+  "affects": [],
+  "title": "Contractions",
+  "summary": "Picks whether braille is typed uncontracted or through a contracted braille table. With a contracted table, cells wait until the word is whole before they type.",
+  "tryIt": "On the braille language's settings, pick a contracted table, download it, then type a short word and watch it appear only once the word is finished.",
+  "technical": "Stored as a string under braille_table: empty means uncontracted, otherwise it holds the id of a contracted table. The row shows only on the braille language's settings. Until the chosen table is downloaded, typing stays on uncontracted decoding.",
+  "confirmed": true,
+  "basis": "The glossary entry for contracted braille, the dependency note on contracted braille tables and the source excerpt.",
+  "path": [
+   "Contractions"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a2cbfcf3ab23",
+  "reasons": []
+ },
+ "setting:color_vision_filter": {
+  "id": "setting:color_vision_filter",
+  "kind": "setting",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "No filter; the theme's colours show as they are."
+   },
+   {
+    "name": "Deutan",
+    "meaning": "Corrects the palette for deuteranopia."
+   },
+   {
+    "name": "Protan",
+    "meaning": "Corrects the palette for protanopia."
+   },
+   {
+    "name": "Tritan",
+    "meaning": "Corrects the palette with the Tritan filter."
+   },
+   {
+    "name": "Grey",
+    "meaning": "Applies the Grey filter to the palette."
+   }
+  ],
+  "depends": [],
+  "affects": [],
+  "title": "Colour vision",
+  "summary": "Applies a real-time colour correction filter to the keyboard's palette. It runs after the theme is worked out, so it works over a built-in theme, a custom theme or dynamic colour.",
+  "tryIt": "Pick Deutan and compare the keyboard's colours with Off; the theme itself is left unchanged.",
+  "technical": "Stored as a string under color_vision_filter, holding the filter's name, such as NONE, DEUTERANOPIA or PROTANOPIA. A name the build does not know falls back to the default. The filter is applied after the theme resolves and is never written into the theme.",
+  "confirmed": true,
+  "basis": "The glossary entry for Colour vision and the dependency note on the theme.",
+  "path": [
+   "Accessibility",
+   "Colour vision"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d2c17aaeabe5",
+  "reasons": []
+ },
+ "setting:colored_tool_icons": {
+  "id": "setting:colored_tool_icons",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [
+   "setting:tool_color_overrides",
+   "setting:tool_icon_gradients"
+  ],
+  "title": "Colorful tool icons",
+  "summary": "Gives tool icons colour. A tool icon that sets no colour of its own picks up that tool's accent colour, and a plugin's own icon colour shows in the toolbox.",
+  "tryIt": "Turn it on and open the toolbox to see the tool icons in colour.",
+  "technical": "Stored as a boolean under colored_tool_icons. Per-tool colours are stored separately under tool_color_overrides, and the gradient row (tool_icon_gradients) is nested under this switch because with colours off there is nothing for a gradient to be made of.",
+  "confirmed": true,
+  "basis": "The concept guide's note on the Icon colour override, the dependency notes on plugin icon colour and icon packs, and the source excerpt.",
+  "onOff": {
+   "on": "Tool icons are coloured, and each tool's Icon colour override row appears.",
+   "off": "Tool icons are drawn without their colours, and the colour override and gradient rows are hidden."
+  },
+  "path": [
+   "Tools",
+   "Colorful tool icons"
+  ],
+  "route": "tools",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5f7f39122a80",
+  "reasons": []
+ },
+ "setting:dynamic_color": {
+  "id": "setting:dynamic_color",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "Material You colors",
+  "summary": "Makes the Default (system) theme and the settings app take their palette from your wallpaper. Built-in and custom themes are not changed.",
+  "tryIt": "Turn it on with the Default (system) theme in use, then change your wallpaper and open the keyboard again.",
+  "technical": "Stored as a boolean under dynamic_color. It needs Android 12 or later. It is read only for the Default theme and the settings app, which are generated live, so nothing is written into any stored theme.",
+  "confirmed": true,
+  "basis": "The glossary entry for Material You colors and the dependency note on the Default (system) theme.",
+  "onOff": {
+   "on": "The Default theme and the settings app use colours from your wallpaper.",
+   "off": "The Default theme and the settings app keep their own palette."
+  },
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Material You colors"
+  ],
+  "route": "themes/modes",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0fe261b1fdc1",
+  "reasons": []
+ },
+ "setting:emoji_font": {
+  "id": "setting:emoji_font",
+  "kind": "setting",
+  "values": [],
+  "options": [
+   {
+    "name": "System",
+    "meaning": "The phone's own emoji font."
+   },
+   {
+    "name": "Google",
+    "meaning": "Google's emoji font."
+   },
+   {
+    "name": "Installed",
+    "meaning": "An emoji font from your font library."
+   },
+   {
+    "name": "Custom",
+    "meaning": "A custom emoji font."
+   }
+  ],
+  "depends": [],
+  "affects": [],
+  "title": "Emoji font",
+  "summary": "Picks the font the keyboard draws emoji with while you compose. It only changes what you see, because the text you send is plain Unicode.",
+  "tryIt": "Switch between System and another choice, then open the emoji panel and compare how the same emoji looks.",
+  "technical": "Stored as a string under emoji_font, holding the choice's name. Picking a font from the library writes its id to emoji_font_installed_id and sets this to INSTALLED in one step; deleting that font sets it back to SYSTEM. Send emoji as image draws in this font, while kaomoji ignore it because they are plain text.",
+  "confirmed": false,
+  "basis": "The concept guide and glossary give the four choices and what the font changes, but what Google and Custom draw from is not described.",
+  "path": [
+   "Emoji",
+   "Emoji font"
+  ],
+  "route": "emoji",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "65165e33b148",
+  "reasons": []
+ },
+ "setting:font_scale": {
+  "id": "setting:font_scale",
+  "kind": "setting",
+  "values": [
+   {
+    "value": "0.7x",
+    "meaning": "The smallest labels."
+   },
+   {
+    "value": "1x",
+    "meaning": "Normal size, the default."
+   },
+   {
+    "value": "2x",
+    "meaning": "The largest labels."
+   }
+  ],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "Font size",
+  "summary": "Scales the size of the labels on the keys, from 0.7 times to 2 times the normal size.",
+  "tryIt": "Move the slider to 1.5x and look at how much larger the letters on the keys are.",
+  "technical": "Stored as a float under font_scale, clamped to 0.7 to 2 in steps of 0.05, default 1. Each override screen shape can hold its own value under a key built from the same base name plus the shape's suffix. Resetting the Appearance page removes it.",
+  "confirmed": false,
+  "basis": "Rests on the stated range and default and the source excerpt, which ties the value to the key font scale; no manual section describes it.",
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Landscape",
+   "Font size"
+  ],
+  "route": "layout/size/landscape",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a0b463b5a72d",
+  "reasons": []
+ },
+ "setting:full_width_bars": {
+  "id": "setting:full_width_bars",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "Full-width toolbar",
+  "summary": "Lets the toolbar, the suggestion strip and any open panel keep the whole width of the screen while only the key rows take the narrower width and padding.",
+  "tryIt": "Set Keyboard width below 100%, turn this on, and see the toolbar stretch across the screen above the narrower keys.",
+  "technical": "Stored as a boolean under full_width_bars, off by default. Each override screen shape can hold its own value. The row appears only once the keys are narrower than the screen, through Keyboard width or either padding.",
+  "confirmed": true,
+  "basis": "The manual section Narrowing and repositioning it.",
+  "onOff": {
+   "on": "The bars and panels span the full screen and only the key rows narrow.",
+   "off": "The whole keyboard narrows together, the default."
+  },
+  "path": [
+   "Layout & size",
+   "Size and position",
+   "Full-width toolbar"
+  ],
+  "route": "layout/size",
+  "since": "0.6.5",
+  "manual": [
+   {
+    "page": "typing/size-position",
+    "anchor": "narrowing-and-repositioning-it"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5887c6731638",
+  "reasons": []
+ },
+ "setting:hide_composing_underline": {
+  "id": "setting:hide_composing_underline",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "Hide the underline under the word being typed",
+  "summary": "Removes the underline that marks the word you are still typing, the unfinished draft that autocorrect and suggestions read.",
+  "tryIt": "Turn it on, type half a word in any text field and see that it has no underline until you finish it.",
+  "technical": "Stored as a boolean under hide_composing_underline. The switch sits in the Composing group of the typing settings.",
+  "confirmed": false,
+  "basis": "Rests on the app title, the glossary entry for Composing and the source excerpt; no manual section describes the switch.",
+  "onOff": {
+   "on": "The word being typed shows without an underline.",
+   "off": "The word being typed is underlined until you finish it."
+  },
+  "path": [
+   "Typing",
+   "Capitals, punctuation and spacing",
+   "Hide the underline under the word being typed"
+  ],
+  "route": "typing/writing",
+  "since": "0.6.6",
+  "manual": [
+   {
+    "page": "languages/bengali",
+    "anchor": "typing-phonetically-with-avro"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "dfe4f0d1dece",
+  "reasons": []
+ },
+ "setting:high_contrast_keys": {
+  "id": "setting:high_contrast_keys",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "High contrast keys",
+  "summary": "Replaces the theme's key and board colours with a flat black-or-white pair and forces the labels to the opposite extreme. Images, gradients, animation, glass and other decoration are stripped while it is on; the accent colour stays.",
+  "tryIt": "Turn it on with a picture theme in use and see the keys go plain black and white, then turn it off to get the theme back.",
+  "technical": "Stored as a boolean under high_contrast_keys. It is laid over the active theme as it is drawn and never written into it, so turning it off restores the theme. If the key shape is None, keys come back rounded while it is on. The theme gallery and editor show a note with a button to turn it off, and rotating backgrounds are not refilled while it is on.",
+  "confirmed": true,
+  "basis": "The glossary entry for High contrast keys and the dependency notes on themes, key shape and rotating backgrounds.",
+  "onOff": {
+   "on": "Keys and board are flat black or white with opposite labels, and theme decoration is dropped.",
+   "off": "The active theme is drawn as it is."
+  },
+  "path": [
+   "Accessibility",
+   "High contrast keys"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e077efd1a9b5",
+  "reasons": []
+ },
+ "setting:hint_corner": {
+  "id": "setting:hint_corner",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [],
+  "affects": [],
+  "title": "Key hint corner",
+  "summary": "Picks where on a key the corner hint sits, the small character that shows the first alternate a hold will offer. There are six positions to choose from.",
+  "tryIt": "Pick a different position and look at where the small hint characters move to on the letter keys.",
+  "technical": "Stored as a string under hint_corner, holding the position's name, such as TOP_START. A name the build does not know falls back to the default. Resetting the Appearance page removes it.",
+  "confirmed": false,
+  "basis": "Rests on the app title, the glossary entry for Corner hint and a source comment that there are six choices; the choices are not all named.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key hint corner"
+  ],
+  "route": "appearance/keys",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "272a07e13bb4",
+  "reasons": []
+ },
+ "setting:hint_flick": {
+  "id": "setting:hint_flick",
+  "kind": "setting",
+  "values": [],
+  "options": [],
+  "depends": [
+   "setting:flick_distance_dp"
+  ],
+  "affects": [],
+  "title": "Swipe down to type the hint",
+  "summary": "A quick swipe down on a key types its corner hint, so you do not have to hold the key and pick from the popup.",
+  "tryIt": "Turn it on, then flick down on a letter key that shows a corner hint and check that the hint character is typed.",
+  "technical": "Stored as a boolean under hint_flick. Flick distance sets how short the swipe can be. With glide typing on, a swipe that ends in the middle of another letter is read as a word. A key with its own swipes or text arms gives up the hint swipe, and while this is on, a one-finger swipe down needs at least 64 dp to run its action.",
+  "confirmed": true,
+  "basis": "The source comment that a quick flick down types the corner hint, and the dependency notes on flick distance, glide typing, swipes on keys and one-finger swipes.",
+  "onOff": {
+   "on": "A short swipe down on a key types its corner hint.",
+   "off": "A swipe down on a key does not type its hint."
+  },
+  "path": [
+   "Typing",
+   "Gestures",
+   "Flicks and swipes",
+   "Swipe down to type the hint"
+  ],
+  "route": "typing/gestures/flicks",
+  "since": "0.5.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d4eb23c1a75c",
+  "reasons": []
+ },
+ "setting:hint_font_scale": {
+  "id": "setting:hint_font_scale",
+  "title": "Key hint font size",
+  "kind": "setting",
+  "summary": "Sets how big the small corner hints on the keys are drawn, as a multiple of their normal size. Raise it if a hint such as an accent mark is too small to read.",
+  "tryIt": "In Appearance, drag Key hint font size up to 2x and look at the corner hints on the letter keys.",
+  "values": [
+   {
+    "value": "0.5x",
+    "meaning": "The smallest hints, half the normal size."
+   },
+   {
+    "value": "1x",
+    "meaning": "The default size."
+   },
+   {
+    "value": "3x",
+    "meaning": "The largest hints the slider allows."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as a float under hint_font_scale and read as the layout behaviour's hint font scale, falling back to the default of 1 when absent. Writes are clamped to 0.5 to 3 in steps of 0.05. The Appearance screen's reset removes the key.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, the source excerpt, and the dependency note that Key hint font size in Appearance makes hints bigger.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key hint font size"
+  ],
+  "route": "appearance/keys",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "e8ec20a48242",
+  "reasons": [
+   "technical: 'The Appearance screen's reset removes the key' is not supported; the excerpt shows an unnamed reset block that removes hint_font_scale, and nothing in the facts says it belongs to the Appearance screen.",
+   "technical: 'Writes are clamped to 0.5 to 3 in steps of 0.05' overstates the setter, which only clamps to 0.5 to 3; the 0.05 step belongs to the slider range, not to the write."
+  ]
+ },
+ "setting:hint_offset_dp": {
+  "id": "setting:hint_offset_dp",
+  "title": "Key hint position",
+  "kind": "setting",
+  "summary": "Moves the corner hint on each key nearer to or further from its corner. It can go below 0, so a large hint can sit right up in the corner.",
+  "tryIt": "Raise Key hint font size, then move Key hint position below 0 and watch the hint tuck into the corner of a key.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as an int in dp under hint_offset_dp and clamped to the app's hint offset range when read and written. It sits beside hint_offset_x_dp, the sideways position. The Appearance screen's reset removes it.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, the stored key name and a source comment saying the value can go below 0 so a large hint can sit in the corner; no range or default was given.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key hint position"
+  ],
+  "route": "appearance/keys",
+  "since": "0.5.9",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "93a7e6858cf0",
+  "reasons": [
+   "technical: 'The Appearance screen's reset removes it' is not supported; the excerpt shows an unnamed reset block, and nothing in the facts names the screen it belongs to."
+  ]
+ },
+ "setting:hint_offset_x_dp": {
+  "id": "setting:hint_offset_x_dp",
+  "title": "Key hint side position",
+  "kind": "setting",
+  "summary": "Moves the corner hint on each key sideways, nearer to or further from the key's edge. It works alongside Key hint position, which moves the hint the other way.",
+  "tryIt": "Move Key hint side position a few steps and watch where the small hint character sits on a letter key.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as an int in dp under hint_offset_x_dp and clamped to the same hint offset range as hint_offset_dp when read and written. The Appearance screen's reset removes it.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, the stored key name and the source excerpt; no range, default or description was given.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key hint side position"
+  ],
+  "route": "appearance/keys",
+  "since": "0.6.4",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "fbb410c92664",
+  "reasons": [
+   "technical: 'The Appearance screen's reset removes it' is not supported; the excerpt shows an unnamed reset block, and nothing in the facts names the screen it belongs to.",
+   "summary: the control name 'Key hint position' and the claim that it moves the hint 'the other way' are not in this item's facts, which give only the stored key hint_offset_dp."
+  ]
+ },
+ "setting:icon_pack_id": {
+  "id": "setting:icon_pack_id",
+  "title": "Built-in icons",
+  "kind": "setting",
+  "summary": "Picks which icon pack draws the glyphs around the keys, or goes back to the app's own built-in icons. An icon you picked by hand for one slot still wins over the pack.",
+  "tryIt": "Switch to an installed icon pack and look at the toolbar and key icons, then pick Built-in icons to put the app's own icons back.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string under icon_pack_id holding the active pack's id; a blank value means the built-in icons. Per-slot choices live separately under icon_overrides. Reset all icons removes both keys. Deleting a pack clears icon_pack_id if it named that pack and drops any slot override pinned to it.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source excerpt, which says a blank pack id goes back to the built-in icons, with the glossary entries for icon pack, per-slot overrides and Reset all icons.",
+  "path": [
+   "Built-in icons"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d265d5243f42",
+  "reasons": []
+ },
+ "setting:key_corner_radius": {
+  "id": "setting:key_corner_radius",
+  "title": "Key corner radius",
+  "kind": "setting",
+  "summary": "Sets how rounded the corners of the keys are. Only the Rounded and Cut key shapes follow it; the other shapes size their corners from the key.",
+  "tryIt": "Drag Key corner radius to 0 and then to its top end, and compare square and rounded keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as an int in dp under key_corner_radius, clamped to 0 to 28 when written. The row is drawn on both Appearance and Layout & size, and both screens' resets remove it. Turning on Corner radii for this theme seeds the theme's own key radius from this value.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source excerpt, including the setter's 0 to 28 clamp and the comment about both screens, with the key shape and Corner radii for this theme dependency notes.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key corner radius"
+  ],
+  "route": "appearance/keys",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "fa338fb46798",
+  "reasons": []
+ },
+ "setting:key_font_id": {
+  "id": "setting:key_font_id",
+  "title": "Readable font",
+  "kind": "setting",
+  "summary": "A one-tap shortcut that sets the English key font to Atkinson Hyperlegible, a typeface that keeps easily confused characters distinct. The English font also draws Cyrillic and Greek keys.",
+  "tryIt": "Turn on Readable font in Accessibility and compare letters such as l, I and 1 on the keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string under key_font_id, the English font's id, which Appearance / Keyboard font also writes. Importing a single font file writes custom here and keeps its name in custom_font_name. Removing an installed font that was in use puts the key back to the default font id. Other scripts keep their choices in script_font_ids.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The manual and glossary say Readable font sets the English font to Atkinson Hyperlegible and is the same setting as the English font; what the switch shows when off is inferred.",
+  "onOff": {
+   "on": "The English keys are drawn in Atkinson Hyperlegible.",
+   "off": "The English keys use the face picked in the Keyboard font row instead."
+  },
+  "path": [
+   "Accessibility",
+   "Readable font"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "reference/settings/fonts",
+    "anchor": "options"
+   }
+  ],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "1a876586467d",
+  "reasons": [
+   "technical: 'Importing a single font file writes custom here' conflicts with the manual, which says importing writes into the one shared Installed fonts library; the excerpt that sets key_font_id to custom is unnamed and matches the manual's legacy single-file slot, not ordinary importing.",
+   "tryIt: the example letters l, I and 1 are not in the facts, which say only that the typeface keeps easily confused characters distinct."
+  ]
+ },
+ "setting:key_label_case": {
+  "id": "setting:key_label_case",
+  "title": "Letter case on keys",
+  "kind": "setting",
+  "summary": "Decides whether the letters on the keys are drawn in capitals, in small letters, or change with Shift. It changes only how the keys look, not what they type.",
+  "tryIt": "Set Letter case on keys to small letters, press Shift, and see that the keys stay small while a capital is still typed.",
+  "values": [],
+  "options": [
+   {
+    "name": "Follow Shift",
+    "meaning": "Key letters change case as Shift is turned on and off."
+   },
+   {
+    "name": "Lower case",
+    "meaning": "Key letters are always drawn small."
+   },
+   {
+    "name": "Upper case",
+    "meaning": "Key letters are always drawn as capitals."
+   }
+  ],
+  "technical": "Stored as a string under key_label_case holding FOLLOW_SHIFT, LOWER or UPPER; an unknown or missing value falls back to the default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The source excerpt's three choices and its comment that this is the case letters are drawn in whatever Shift types; the option labels and the default are not given.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Letter case on keys"
+  ],
+  "route": "appearance/keys",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c0467f6af0a1",
+  "reasons": []
+ },
+ "setting:key_outlines": {
+  "id": "setting:key_outlines",
+  "title": "Key outlines",
+  "kind": "setting",
+  "summary": "Draws a border around every key and around the background behind every toolbar tool, so keys stand apart from the board. A theme that already has its own key border or tool outline keeps what it has.",
+  "tryIt": "Turn on Key outlines in Accessibility and look at the edges of the keys and toolbar tools.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under key_outlines in the accessibility group. Tools are not outlined when the tool circle radius is 0, because the tool background is then off.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entry for Key outlines and the dependency notes on key shape, tool circle radius and themes with their own borders.",
+  "onOff": {
+   "on": "Every key and toolbar tool background gets an outline, and a theme with no key shape gets rounded keys back.",
+   "off": "Keys and tools are drawn as the theme sets them."
+  },
+  "path": [
+   "Accessibility",
+   "Key outlines"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5c7ee8e205c0",
+  "reasons": []
+ },
+ "setting:key_popup": {
+  "id": "setting:key_popup",
+  "title": "Key popup",
+  "kind": "setting",
+  "summary": "Shows a bubble over the key you are pressing with its character in it, so you can check what you hit before letting go. The other popup rows on this screen appear only while it is on.",
+  "tryIt": "Turn Key popup on, press and hold a letter, and watch the bubble appear above it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under key_popup and read as the popup settings' enabled flag. A Setting switch custom button can flip it. On a television it is switched off however it is set.",
+  "depends": [],
+  "affects": [
+   "setting:key_popup_in_numeric_fields",
+   "setting:key_popup_min_duration",
+   "setting:key_popup_background",
+   "setting:key_popup_offset_x",
+   "setting:key_popup_offset_y",
+   "setting:key_popup_preview_radius"
+  ],
+  "confirmed": true,
+  "basis": "The glossary entry for Key popup, the dependency notes on Popup on number pads and televisions, and the source showing the other rows visible only while it is on.",
+  "onOff": {
+   "on": "A bubble with the key's character shows while you press a key.",
+   "off": "No bubble shows, and the popup rows that depend on it are hidden."
+  },
+  "path": [
+   "Key press",
+   "Key popup",
+   "Key popup"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "626fdf24585c",
+  "reasons": [
+   "summary and onOff: 'The other popup rows on this screen appear only while it is on' is not supported by this item's facts; only Popup on number pads is stated to depend on Key popup.",
+   "affects: setting:key_popup_min_duration, setting:key_popup_background, setting:key_popup_offset_x, setting:key_popup_offset_y and setting:key_popup_preview_radius are not named in this item's facts as depending on Key popup.",
+   "basis: it cites 'the source showing the other rows visible only while it is on', but this item's source excerpt shows no row visibility."
+  ]
+ },
+ "setting:key_popup_background": {
+  "id": "setting:key_popup_background",
+  "title": "Popup color",
+  "kind": "setting",
+  "summary": "Paints the key popup bubble in a colour you choose instead of the theme's popup colour. Clear it to put the bubble back on the theme's colour.",
+  "tryIt": "Pick a bright Popup color, then press a key and see the bubble in that colour.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a long colour value under key_popup_background. Clearing the colour removes the key, which returns the bubble to the theme's colour. A colour set here wins over the theme's Popup background row. The row shows only while Key popup is on.",
+  "depends": [
+   "setting:key_popup"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source excerpt, which says clearing the key puts the bubble back on the theme's colour, and the dependency note that a bubble coloured under Key press wins over the theme's popup rows.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup color"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "d8b215c81b65",
+  "reasons": [
+   "basis: it says the source excerpt states that clearing the key puts the bubble back on the theme's colour, but this item's excerpt only shows that a null value removes the key; the return to the theme's colour is inferred from the dependency note, so the basis misstates its source."
+  ]
+ },
+ "setting:key_popup_floating_height": {
+  "id": "setting:key_popup_floating_height",
+  "title": "Popup height",
+  "kind": "setting",
+  "summary": "Sets how tall the key popup bubble is when it floats above the key rather than sitting on it.",
+  "tryIt": "With Popup on key off, drag Popup height up and press a key to see a taller bubble.",
+  "values": [
+   {
+    "value": "32 dp",
+    "meaning": "The shortest bubble."
+   },
+   {
+    "value": "65 dp",
+    "meaning": "The default for the floating bubble."
+   },
+   {
+    "value": "160 dp",
+    "meaning": "The tallest bubble."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under key_popup_floating_height. The one Popup height slider writes this key while Popup on key is off and key_popup_height while it is on, clamped to 32 to 160. A theme that sets its own popup height greys the slider out and shows why.",
+  "depends": [
+   "setting:key_popup_on_key"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, and the source excerpt showing the slider writes this key only while the bubble is not on the key.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup height"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "62da91e0eeac",
+  "reasons": []
+ },
+ "setting:key_popup_height": {
+  "id": "setting:key_popup_height",
+  "title": "Popup height",
+  "kind": "setting",
+  "summary": "Sets how tall the key popup bubble is when it is drawn on the key itself.",
+  "tryIt": "With Popup on key on, drag Popup height down and press a key to see a shorter bubble.",
+  "values": [
+   {
+    "value": "32 dp",
+    "meaning": "The shortest bubble."
+   },
+   {
+    "value": "110 dp",
+    "meaning": "The default for the on-key bubble."
+   },
+   {
+    "value": "160 dp",
+    "meaning": "The tallest bubble."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under key_popup_height. The one Popup height slider writes this key while Popup on key is on and key_popup_floating_height while it is off, clamped to 32 to 160. A theme that sets its own popup height greys the slider out and shows why.",
+  "depends": [
+   "setting:key_popup_on_key"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, and the source excerpt showing the slider writes this key only while the bubble is drawn on the key.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup height"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "8a5adc842566",
+  "reasons": []
+ },
+ "setting:key_popup_in_numeric_fields": {
+  "id": "setting:key_popup_in_numeric_fields",
+  "title": "Popup on number pads",
+  "kind": "setting",
+  "summary": "Decides whether the key popup bubble also shows on the keypads used in number, phone, date and time fields.",
+  "tryIt": "Turn this on, open a phone number field, and press a digit to see whether a bubble appears.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under key_popup_in_numeric_fields and read as the popup settings' inNumericFields flag. The row is an advanced one and shows only while Key popup is on.",
+  "depends": [
+   "setting:key_popup"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, the dependency note that it shows only once Key popup is on, and the manual's description of the numeric keypads.",
+  "onOff": {
+   "on": "The bubble shows on number, phone, date and time keypads too.",
+   "off": "The bubble does not show on those keypads."
+  },
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup on number pads"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "typing/field-adaptation",
+    "anchor": "typing-in-number-phone-date-and-time-fields"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ce5b1e26a2a0",
+  "reasons": []
+ },
+ "setting:key_popup_min_duration": {
+  "id": "setting:key_popup_min_duration",
+  "title": "Minimum popup duration",
+  "kind": "setting",
+  "summary": "Sets the shortest time the key popup bubble stays on screen, so a quick tap still shows it long enough to see.",
+  "tryIt": "Set Minimum popup duration to 300 ms, tap keys quickly, and see the bubbles linger.",
+  "values": [
+   {
+    "value": "0 ms",
+    "meaning": "No minimum."
+   },
+   {
+    "value": "140 ms",
+    "meaning": "The default."
+   },
+   {
+    "value": "300 ms",
+    "meaning": "The longest minimum the slider allows."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in ms under key_popup_min_duration, clamped to 0 to 300 in steps of 10. A separate key_popup_max_duration holds the longest time. The row is an advanced one and shows only while Key popup is on.",
+  "depends": [
+   "setting:key_popup"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The stated range and default and the source excerpt; what the minimum does is inferred from the title.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Minimum popup duration"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a97f3a0a9497",
+  "reasons": []
+ },
+ "setting:key_popup_offset_x": {
+  "id": "setting:key_popup_offset_x",
+  "title": "Popup sideways shift",
+  "kind": "setting",
+  "summary": "Moves the floating key popup bubble to one side of the key, for example so your finger does not cover it.",
+  "tryIt": "With Popup on key off, move Popup sideways shift away from 0 and press a key to see the bubble sit off centre.",
+  "values": [
+   {
+    "value": "-64 dp",
+    "meaning": "The furthest shift below 0."
+   },
+   {
+    "value": "0 dp",
+    "meaning": "The default, centred over the key."
+   },
+   {
+    "value": "64 dp",
+    "meaning": "The furthest shift above 0."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under key_popup_offset_x and clamped to -64 to 64. The row is an advanced one and shows only while Key popup is on and Popup on key is off.",
+  "depends": [
+   "setting:key_popup",
+   "setting:key_popup_on_key"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The stated range and default and the source excerpt showing when the row is visible; which way each sign moves the bubble is not given.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup sideways shift"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "159a4ba9d06d",
+  "reasons": []
+ },
+ "setting:key_popup_offset_y": {
+  "id": "setting:key_popup_offset_y",
+  "title": "Popup distance above key",
+  "kind": "setting",
+  "summary": "Sets how far above the key the floating key popup bubble sits. Raise it if your finger hides the bubble.",
+  "tryIt": "With Popup on key off, raise Popup distance above key and press a key to see the bubble lift higher.",
+  "values": [
+   {
+    "value": "0 dp",
+    "meaning": "The bubble sits closest to the key."
+   },
+   {
+    "value": "10 dp",
+    "meaning": "The default."
+   },
+   {
+    "value": "96 dp",
+    "meaning": "The furthest above the key."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under key_popup_offset_y and clamped to 0 to 96. The row is an advanced one and shows only while Key popup is on and Popup on key is off.",
+  "depends": [
+   "setting:key_popup",
+   "setting:key_popup_on_key"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default, the app title and the source excerpt showing when the row is visible.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup distance above key"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "e9cb085a0d82",
+  "reasons": [
+   "summary: 'Raise it if your finger hides the bubble' is not supported; the source comment says a different slider, the one above, is what carries the bubble past the finger."
+  ]
+ },
+ "setting:key_popup_on_key": {
+  "id": "setting:key_popup_on_key",
+  "title": "Popup on key",
+  "kind": "setting",
+  "summary": "Chooses between a key popup drawn on the key itself and one that floats above it. Each style keeps its own height, and the distance and sideways shift rows apply only to the floating one.",
+  "tryIt": "Flip Popup on key, then press a letter each time and compare where the bubble appears.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under key_popup_on_key. It decides whether the popup height is read from key_popup_height or key_popup_floating_height, and which of the two the height slider writes. A theme whose popup placement is not on Default sets this itself, and the row then shows the theme's note.",
+  "depends": [],
+  "affects": [
+   "setting:key_popup_height",
+   "setting:key_popup_floating_height",
+   "setting:key_popup_offset_x",
+   "setting:key_popup_offset_y"
+  ],
+  "confirmed": true,
+  "basis": "The source excerpt, which picks the height key from this switch and hides the offset rows while it is on, with the dependency note that a theme's Popup placement on Default follows Key press.",
+  "onOff": {
+   "on": "The bubble is drawn on the key, using the on-key Popup height.",
+   "off": "The bubble floats above the key, using the floating Popup height, distance and sideways shift."
+  },
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup on key"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "2be0ce08a0e6",
+  "reasons": [
+   "summary and onOff: 'the distance and sideways shift rows apply only to the floating one' is not shown in this item's facts; the excerpt covers only the height keys and the theme pin.",
+   "basis: it cites the source excerpt as hiding the offset rows while the switch is on, but this item's excerpt contains no such visibility rule."
+  ]
+ },
+ "setting:key_popup_pop_text": {
+  "id": "setting:key_popup_pop_text",
+  "title": "Pop text",
+  "kind": "setting",
+  "summary": "A decoration that floats what you type up out of the keyboard and fades it. Nothing shows while Reduce motion is on or power saving stops animations, whatever this is set to.",
+  "tryIt": "Set Pop text to Every key and type a short sentence to see letters rise from the keys and words rise from the space bar.",
+  "values": [],
+  "options": [
+   {
+    "name": "Never",
+    "meaning": "Nothing floats up."
+   },
+   {
+    "name": "Corrections",
+    "meaning": "Only a word that autocorrect changed rises from the space bar."
+   },
+   {
+    "name": "Words",
+    "meaning": "Every word rises as you finish it."
+   },
+   {
+    "name": "Keys only",
+    "meaning": "Each character floats up from the key you pressed, and no word rises from the space bar."
+   },
+   {
+    "name": "Every key",
+    "meaning": "Each character rises from its key and each finished word from the space bar."
+   }
+  ],
+  "technical": "Stored as a string under key_popup_pop_text holding the mode's name, such as NEVER, CORRECTIONS or WORDS; an unknown value falls back to the default. The row's subtitle changes to say so while Reduce motion is on.",
+  "depends": [
+   "setting:reduce_motion"
+  ],
+  "affects": [
+   "setting:key_popup_pop_text_copies"
+  ],
+  "confirmed": true,
+  "basis": "The manual section Key press / Key popup / Pop text and the source excerpt.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Pop text"
+  ],
+  "route": "keypress/popup",
+  "since": "0.6.7",
+  "manual": [
+   {
+    "page": "reference/settings/keypress",
+    "anchor": "pop-text"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "49c75cc8be7a",
+  "reasons": []
+ },
+ "setting:key_popup_pop_text_copies": {
+  "id": "setting:key_popup_pop_text_copies",
+  "title": "Copies per key press",
+  "kind": "setting",
+  "summary": "Sends more than one copy of each character up from its key, one shortly after another, so a single press looks like several. The key still types once, and a finished word still rises only once.",
+  "tryIt": "Set Pop text to Keys only, raise Copies per key press, and tap a key to see several copies float up.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as an int under key_popup_pop_text_copies, clamped to the app's copies range when read and written. The row shows only while Pop text is set to a mode that floats characters from their keys.",
+  "depends": [
+   "setting:key_popup_pop_text"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual's Pop text section describing Copies per key press, and the source showing the row only with the modes that float characters.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Copies per key press"
+  ],
+  "route": "keypress/popup",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "89dc017818fe",
+  "reasons": [
+   "summary: 'one shortly after another', 'The key still types once' and 'a finished word still rises only once' are not in this item's facts; it has no manual section, and the source comment says only that a character is the only thing that rises more than once.",
+   "tryIt: the Pop text option name 'Keys only' is not given in this item's facts.",
+   "basis: it cites 'the manual's Pop text section', but this item lists no manual sections."
+  ]
+ },
+ "setting:key_popup_preview_radius": {
+  "id": "setting:key_popup_preview_radius",
+  "title": "Preview bubble corner radius",
+  "kind": "setting",
+  "summary": "Sets how rounded the corners of the key preview bubble are. At its lowest setting the bubble takes its corners from the popups instead.",
+  "tryIt": "Move Preview bubble corner radius from its follow setting to 0, then press a key to see square corners.",
+  "values": [
+   {
+    "value": "-1",
+    "meaning": "The default: follow the popups."
+   },
+   {
+    "value": "0 dp",
+    "meaning": "Square corners."
+   },
+   {
+    "value": "40 dp",
+    "meaning": "The roundest corners."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under key_popup_preview_radius and clamped to -1 to 40; -1 means follow the popups and the slider labels it that way. The row is an advanced one and shows only while Key popup is on.",
+  "depends": [
+   "setting:key_popup"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated range and default and the source comment that -1 follows the popups.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Preview bubble corner radius"
+  ],
+  "route": "keypress/popup",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d5f418ee40e4",
+  "reasons": []
+ },
+ "setting:key_popup_preview_width_scale": {
+  "id": "setting:key_popup_preview_width_scale",
+  "title": "Preview bubble width",
+  "kind": "setting",
+  "summary": "Makes the bubble that appears over a pressed key narrower or wider. It is a multiplier, so 1x keeps the normal width.",
+  "tryIt": "Set it to 2x, then press a letter key and compare the bubble's width with how it looked at 1x.",
+  "values": [
+   {
+    "value": "0.6x",
+    "meaning": "The narrowest the bubble can be."
+   },
+   {
+    "value": "1x",
+    "meaning": "The default width."
+   },
+   {
+    "value": "2x",
+    "meaning": "The widest the bubble can be."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as a float under key_popup_preview_width_scale, from 0.6 to 2 in steps of 0.05. A value that is not a finite number is ignored and the default is used; anything outside the range is clamped when read and when written. The row shows only while key popups are on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, the stated range and the source excerpt; what the width is measured against is not stated.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Preview bubble width"
+  ],
+  "route": "keypress/popup",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "48487c08bd02",
+  "reasons": []
+ },
+ "setting:key_popup_radius": {
+  "id": "setting:key_popup_radius",
+  "title": "Popup corner radius",
+  "kind": "setting",
+  "summary": "Sets how rounded the corners of the key popups are. At 0 the corners are square, and higher values round them more.",
+  "tryIt": "Drag the slider to 40 dp, then hold a key with alternates and look at the popup's corners.",
+  "values": [
+   {
+    "value": "0 dp",
+    "meaning": "Square corners."
+   },
+   {
+    "value": "12 dp",
+    "meaning": "The default rounding."
+   },
+   {
+    "value": "40 dp",
+    "meaning": "The most rounding allowed."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as an int in dp under key_popup_radius, clamped to 0 to 40 when written. The bubble's own corner radius (key_popup_preview_radius) follows this value while it is stored as -1. A theme with Corner radii for this theme on seeds its own popup corner radius from this global value.",
+  "depends": [],
+  "affects": [
+   "setting:key_popup_preview_radius"
+  ],
+  "confirmed": true,
+  "basis": "The source excerpt, which gives the range, the clamp and the note that the bubble's radius follows the popups at -1.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup corner radius"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3db3621ef482",
+  "reasons": []
+ },
+ "setting:key_popup_shape": {
+  "id": "setting:key_popup_shape",
+  "title": "Popup shape",
+  "kind": "setting",
+  "summary": "Sets the outline of the keyboard's popup surfaces, such as the bubble over a pressed key and the press-and-hold alternates. The highlight and menus take their shape from it unless you set them apart.",
+  "tryIt": "Pick a different shape, then hold a key with alternates and watch the popup's outline change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string under key_popup_shape holding a key shape name. A name the build does not recognise is ignored and the default shape is used. A theme follows this global shape until a popup shape is picked in the theme. The highlight takes the popup's shape unless Highlight shape differs, and menus on Automatic take a safe derivative of it. With Alternates as separate keys on, each alternate is drawn as its own small key in this shape.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The Popups section of the theme editor manual and the dependency notes on Popup shape, Highlight shape and Menu shape.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup shape"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "themes/editor",
+    "anchor": "popups"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "757b1c2e6265",
+  "reasons": []
+ },
+ "setting:key_popup_text_color": {
+  "id": "setting:key_popup_text_color",
+  "title": "Popup text color",
+  "kind": "setting",
+  "summary": "Picks the colour of the characters in the key popups. A colour set here wins over the theme's own popup text colour.",
+  "tryIt": "Pick a bright colour, then press a letter and hold a key with alternates to see the new text colour.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a long colour value under key_popup_text_color. Clearing the colour removes the key, and the app then falls back to its own default colour. The row shows only while key popups are on. A bubble coloured by hand under Key press wins over the theme's Popup text row.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source excerpt and the dependency note that a bubble coloured by hand under Key press wins over the theme's popup rows.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup text color"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "b087f8b9352b",
+  "reasons": [
+   "technical says that once the colour is cleared the app falls back to its own default colour; the facts only say a colour set by hand under Key press wins over the theme's popup rows, which points to the theme's Popup text applying when none is set. Nothing supports an app default being used instead.",
+   "tryIt and summary say the colour reaches the press-and-hold alternates ('hold a key with alternates'); the facts only tie this setting to the bubble over a pressed key."
+  ]
+ },
+ "setting:key_popup_window_band": {
+  "id": "setting:key_popup_window_band",
+  "title": "Space above the keyboard",
+  "kind": "setting",
+  "summary": "Decides whether the keyboard keeps a band of room above its top edge for key popups. It is offered only while key popups are on.",
+  "tryIt": "Turn it off, then press a key on the top row and see whether its popup is still drawn in full above the keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under key_popup_window_band. When the key is missing, the app's default is used. The switch sits at the Advanced depth and shows only while key popups are on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt alone; no manual text or info text describes what the band does.",
+  "onOff": {
+   "on": "The keyboard keeps a band of space above itself for popups.",
+   "off": "No extra band is kept above the keyboard."
+  },
+  "path": [
+   "Key press",
+   "Key popup",
+   "Space above the keyboard"
+  ],
+  "route": "keypress/popup",
+  "since": "0.6.2",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3c95a194d48c",
+  "reasons": []
+ },
+ "setting:keyboard_theme_id": {
+  "id": "setting:keyboard_theme_id",
+  "title": "Create theme",
+  "kind": "setting",
+  "summary": "Holds which theme the keyboard is wearing. Create theme adds a new theme of your own to the gallery, starting from the look the keyboard has now.",
+  "tryIt": "Open Appearance / Keyboard themes, use Create theme, and see the new theme appear under Your themes.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string under keyboard_theme_id naming the active theme. A theme you create gets an id that starts with custom_ followed by a timestamp, and custom themes are stored separately under custom_themes. When a theme is deleted, any setting that named it, this one and both Auto theme halves included, is moved to a fallback theme id. While Auto theme is on, a tapped gallery card goes into whichever half is due now.",
+  "depends": [
+   "setting:auto_theme_enabled"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the source excerpt and the concept guide; the link between the Create theme title and this stored key is inferred.",
+  "path": [
+   "Create theme"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4cb2346f271e",
+  "reasons": []
+ },
+ "setting:label_offset_x_dp": {
+  "id": "setting:label_offset_x_dp",
+  "title": "Key label across",
+  "kind": "setting",
+  "summary": "Moves the labels on the keys to the left or right of where they normally sit. Use it to nudge labels that look off centre.",
+  "tryIt": "Move the slider one way, then look at where the letters sit on the keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as an int in dp under label_offset_x_dp and clamped to the app's label offset range when read and written. The slider sits at the Advanced depth. A reset of that page removes this key along with the hint position and the other label offset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt; the range and the direction of each end are not stated.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key label across"
+  ],
+  "route": "appearance/keys",
+  "since": "0.6.4",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "8aa1d9bddbfc",
+  "reasons": []
+ },
+ "setting:label_offset_y_dp": {
+  "id": "setting:label_offset_y_dp",
+  "title": "Key label up or down",
+  "kind": "setting",
+  "summary": "Moves the labels on the keys higher or lower than where they normally sit. Use it to nudge labels that look too high or too low.",
+  "tryIt": "Move the slider one way, then look at where the letters sit on the keys.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as an int in dp under label_offset_y_dp and clamped to the app's label offset range when read and written. The slider sits at the Advanced depth. A reset of that page removes this key along with the hint position and the other label offset.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt; the range and the direction of each end are not stated.",
+  "path": [
+   "Appearance",
+   "Keys",
+   "Key label up or down"
+  ],
+  "route": "appearance/keys",
+  "since": "0.6.4",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "83dd412aaf0b",
+  "reasons": []
+ },
+ "setting:large_next_words": {
+  "id": "setting:large_next_words",
+  "title": "Larger next-word model",
+  "kind": "setting",
+  "summary": "Uses a larger model for the words offered after you finish a word. Turning it on may ask to download the model.",
+  "tryIt": "Turn it on, accept any download it asks for, then type a word and a space and compare the next-word suggestions.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under large_next_words. When the key is missing, the app's default is used. Turning it on checks which model is picked under next_word_model and may ask before downloading it.",
+  "depends": [
+   "setting:next_word_model"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows a download prompt tied to the picked next-word model.",
+  "onOff": {
+   "on": "Next-word suggestions use the larger model.",
+   "off": "Next-word suggestions use the usual model."
+  },
+  "path": [
+   "Typing",
+   "Automatic corrections",
+   "Larger next-word model"
+  ],
+  "route": "typing/corrections",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3fee043a6391",
+  "reasons": []
+ },
+ "setting:legacy_fonts": {
+  "id": "setting:legacy_fonts",
+  "title": "Write for a legacy font",
+  "kind": "setting",
+  "summary": "Lets a language write text for an old pre-Unicode font. For Hindi, picking Kruti Dev 010 / DevLys 010 adds a KD button beside the suggestions on every Hindi layout.",
+  "tryIt": "Pick Kruti Dev 010 / DevLys 010 for Hindi, then open a Hindi layout and look for the KD button beside the suggestions.",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "The language writes ordinary Unicode text."
+   },
+   {
+    "name": "Kruti Dev 010 / DevLys 010",
+    "meaning": "Adds a KD button beside the suggestions on every Hindi layout."
+   }
+  ],
+  "technical": "Stored as a string set under legacy_fonts, one entry per language in the form langId=fontId. Picking Off removes that language's entry. An entry without an equals sign is ignored when read. The picker sits in its own group at the Advanced depth.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note on Write for a legacy font and the KD button, with the Kruti Dev glossary entry and the source excerpt.",
+  "path": [
+   "Languages & layouts",
+   "Write for a legacy font"
+  ],
+  "route": "languages",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "600aad035f01",
+  "reasons": []
+ },
+ "setting:magnifier_follows_text": {
+  "id": "setting:magnifier_follows_text",
+  "title": "Follow the text",
+  "kind": "setting",
+  "summary": "Decides whether the cursor magnifier bubble moves along with the text while you drag the cursor. It is offered only while the cursor magnifier is on.",
+  "tryIt": "Turn on the cursor magnifier, then drag along the spacebar with this on and again with it off, and watch where the bubble sits.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under magnifier_follows_text. When the key is missing, the app's default is used. The switch sits at the Advanced depth and shows only while space_cursor_magnifier is on.",
+  "depends": [
+   "setting:space_cursor_magnifier"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, the source excerpt and the Cursor magnifier glossary entry; no text says exactly how the bubble follows.",
+  "onOff": {
+   "on": "The magnifier bubble follows the text as the cursor moves.",
+   "off": "The magnifier bubble does not follow the text."
+  },
+  "path": [
+   "Typing",
+   "Gestures",
+   "Spacebar",
+   "Follow the text"
+  ],
+  "route": "typing/gestures/spacebar",
+  "since": "0.6.5",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7c6173530619",
+  "reasons": []
+ },
+ "setting:panel_motion": {
+  "id": "setting:panel_motion",
+  "title": "Animate panels",
+  "kind": "setting",
+  "summary": "Turns on animation for panels, the tool views that take the place of the keys. Reduce motion overrides it.",
+  "tryIt": "Turn it off, then open a tool such as the clipboard from the toolbar and compare how the panel appears.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under panel_motion with the Accessibility settings. When the key is missing, the app's default is used. Reduce motion overrides it.",
+  "depends": [
+   "setting:reduce_motion"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the dependency note that Reduce motion overrides it; which panel movements it covers is inferred.",
+  "onOff": {
+   "on": "Panels animate, unless Reduce motion is on.",
+   "off": "Panels appear without animation."
+  },
+  "path": [
+   "Accessibility",
+   "Animate panels"
+  ],
+  "route": "accessibility",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9df011be5595",
+  "reasons": []
+ },
+ "setting:popup_font_scale": {
+  "id": "setting:popup_font_scale",
+  "title": "Popup font size",
+  "kind": "setting",
+  "summary": "Makes the character in the bubble over a pressed key smaller or larger. The press-and-hold alternates use this size too until their own size is changed.",
+  "tryIt": "Set it to 1.6x, then press a letter and look at the size of the character in the bubble.",
+  "values": [
+   {
+    "value": "0.7x",
+    "meaning": "The smallest size."
+   },
+   {
+    "value": "1x",
+    "meaning": "The default size."
+   },
+   {
+    "value": "1.6x",
+    "meaning": "The largest size."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as a float under popup_font_scale, clamped to 0.7 to 1.6 when written. The alternates' text size (alternates_font_scale) falls back to this value until its own slider is touched, and that one reaches 3.2.",
+  "depends": [],
+  "affects": [
+   "setting:alternates_font_scale"
+  ],
+  "confirmed": true,
+  "basis": "The source excerpt, which gives the clamp and the alternates' fallback to this value.",
+  "path": [
+   "Key press",
+   "Key popup",
+   "Popup font size"
+  ],
+  "route": "keypress/popup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f400c3478d48",
+  "reasons": []
+ },
+ "setting:reduce_motion": {
+  "id": "setting:reduce_motion",
+  "title": "Reduce motion",
+  "kind": "setting",
+  "summary": "Turns off transitions and animations on the keyboard and in the settings app, while keeping feedback that tells you something. Theme effects such as moving backgrounds and key lighting stop too, unless Theme effects with Reduce motion is on.",
+  "tryIt": "Turn it on, then switch themes in the gallery and see the keyboard snap to the new theme instead of crossfading.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under reduce_motion. It overrides Animate panels, Animate text selection, Animate language switch and Animate grammar and translate results, and turns off screen transitions. Power saving's Animations toggle and Android's Remove animations bring the same behaviour without writing to this switch. A custom button can also turn it on and off.",
+  "depends": [],
+  "affects": [
+   "setting:panel_motion",
+   "setting:selection_motion",
+   "setting:language_switch_motion",
+   "setting:tool_result_motion",
+   "setting:theme_effects_with_reduce_motion"
+  ],
+  "confirmed": true,
+  "basis": "The Reduce motion glossary entry and the dependency notes on the motion switches, theme crossfade and theme effects.",
+  "onOff": {
+   "on": "Animations and transitions stop; feedback that tells you something stays.",
+   "off": "Animations play as each of their own settings says."
+  },
+  "path": [
+   "Accessibility",
+   "Reduce motion"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "8127cd6b2144",
+  "reasons": []
+ },
+ "setting:screen_reader_mode": {
+  "id": "setting:screen_reader_mode",
+  "title": "TalkBack support",
+  "kind": "setting",
+  "summary": "Sets what a screen reader speaks and how keys respond to touch while one is running. Explore and Gestures only change behaviour while a screen reader is exploring by touch; otherwise every mode types by direct touch.",
+  "tryIt": "With TalkBack running, set it to Explore, then slide a finger across the keys to hear them and lift to type.",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "No special screen reader handling."
+   },
+   {
+    "name": "Labels",
+    "meaning": "Every key has a spoken name, but typing still happens by direct touch."
+   },
+   {
+    "name": "Explore",
+    "meaning": "Slide across keys to hear them and double-tap or lift to type. This is on in a fresh install."
+   },
+   {
+    "name": "Gestures",
+    "meaning": "Keeps the keyboard's own touch handling under a screen reader, so cursor slide, word-swipe, glide typing and handwriting keep working. Needs the WM Keyboard gestures service, and behaves like Explore without it."
+   }
+  ],
+  "technical": "Stored as a string under screen_reader_mode holding the mode's name in capitals, such as OFF or EXPLORE. A name the build does not recognise is ignored and the default is used. Picking Gestures shows a row asking you to turn on the pass-through service. The Play Store build has no accessibility service, so it does not offer Gestures.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The TalkBack support glossary entries and the dependency notes on the pass-through service, the Play Store build and a running screen reader.",
+  "path": [
+   "Accessibility",
+   "TalkBack support"
+  ],
+  "route": "accessibility",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "49afd0d844c8",
+  "reasons": []
+ },
+ "setting:shift_hints": {
+  "id": "setting:shift_hints",
+  "title": "Repeated hint with Shift on",
+  "kind": "setting",
+  "summary": "Decides what a key's corner hint shows while Shift is on, when the first alternate is the same as the capital already on the key. One choice moves the hint to the next character, and the swipe down then types that one.",
+  "tryIt": "Turn on Shift and look at the corner hints, then pick another option and compare.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a string under shift_hints holding a mode name. A name the build does not recognise is ignored and the default is used. With Shift on, the popup and hint show capitals. If the corner moves to the next character, Swipe down to type the hint types that character.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title, a source comment about a key showing its Shift character twice, and the dependency note on Swipe down to type the hint; the option names are not given.",
+  "path": [
+   "Key press",
+   "Press and hold shortcuts",
+   "Repeated hint with Shift on"
+  ],
+  "route": "keypress/shortcuts",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0830e5b533fc",
+  "reasons": []
+ },
+ "setting:show_all_popup_keys": {
+  "id": "setting:show_all_popup_keys",
+  "title": "All accents on press and hold",
+  "kind": "setting",
+  "summary": "Puts every accented form of a letter in its press-and-hold popup. No accents on press and hold wins when both are on.",
+  "tryIt": "Turn it on, then hold a letter such as e and count the accented letters in its popup.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under show_all_popup_keys. When the key is missing, the app's default is used. If no_letter_accents is also on, that switch wins.",
+  "depends": [
+   "setting:no_letter_accents"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the dependency note that No accents wins; what the usual set of accents is, is not stated.",
+  "onOff": {
+   "on": "Letter popups offer all accents, unless No accents on press and hold is on.",
+   "off": "Letter popups offer their usual set of accents."
+  },
+  "path": [
+   "Key press",
+   "Press and hold shortcuts",
+   "All accents on press and hold"
+  ],
+  "route": "keypress/shortcuts",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "61c4ff35fef4",
+  "reasons": []
+ },
+ "setting:theme_effects_with_reduce_motion": {
+  "id": "setting:theme_effects_with_reduce_motion",
+  "title": "Theme effects with Reduce motion",
+  "kind": "setting",
+  "summary": "Lets a theme's moving background, key lighting, touch bloom and press splashes keep playing while Reduce motion keeps everything else still. Power saving can still stop them.",
+  "tryIt": "Turn on Reduce motion and a theme with a moving background, then turn this on and watch the background move again.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as a boolean under theme_effects_with_reduce_motion with the Accessibility settings. When the key is missing, the app's default is used. It brings back the moving background, key lighting, touch bloom, glide trail and font motion under reduce motion, but Power saving can still stop them.",
+  "depends": [
+   "setting:reduce_motion"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency notes on Theme effects with Reduce motion.",
+  "onOff": {
+   "on": "Theme effects keep playing under Reduce motion.",
+   "off": "Theme effects stop while Reduce motion is on."
+  },
+  "path": [
+   "Accessibility",
+   "Theme effects with Reduce motion"
+  ],
+  "route": "accessibility",
+  "since": "0.6.6",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c13573cc729b",
+  "reasons": []
+ }
+}

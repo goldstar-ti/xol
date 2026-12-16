@@ -45,3 +45,21 @@ Flagged (first reason):
 - `card:look-switches`: tryIt says you can compare shapes or filters side by side; the facts only say the phone preview redraws at once after a pick, not that choices are shown together.
 - `card:grids`: summary says the card shows the panel grids side by side; nothing in the facts supports that layout, and the advice line (Pick a panel, then drag the divider) suggests one panel is picked at a time.
 
+## look
+
+58 entries: 46 checked, 12 flagged. Not confirmed by the writer: 26. Left unwritten: none.
+
+Flagged (first reason):
+- `setting:auto_theme_enabled`: tryIt says that after turning it on and picking two themes, switching the phone between light and dark mode makes the keyboard follow. That only holds when the trigger is the system setting, and the facts do not give the default trigger. The step to pick the system setting as the trigger is missing.
+- `setting:board_corners`: tryIt assumes the corners start ticked ("untick one corner") and that unticking any one corner shows a change. The facts give neither the default set nor the corner names, and with only Round top corners set, unticking a bottom corner would change nothing.
+- `setting:hint_font_scale`: technical: 'The Appearance screen's reset removes the key' is not supported; the excerpt shows an unnamed reset block that removes hint_font_scale, and nothing in the facts says it belongs to the Appearance screen.
+- `setting:hint_offset_dp`: technical: 'The Appearance screen's reset removes it' is not supported; the excerpt shows an unnamed reset block, and nothing in the facts names the screen it belongs to.
+- `setting:hint_offset_x_dp`: technical: 'The Appearance screen's reset removes it' is not supported; the excerpt shows an unnamed reset block, and nothing in the facts names the screen it belongs to.
+- `setting:key_font_id`: technical: 'Importing a single font file writes custom here' conflicts with the manual, which says importing writes into the one shared Installed fonts library; the excerpt that sets key_font_id to custom is unnamed and matches the manual's legacy single-file slot, not ordinary importing.
+- `setting:key_popup`: summary and onOff: 'The other popup rows on this screen appear only while it is on' is not supported by this item's facts; only Popup on number pads is stated to depend on Key popup.
+- `setting:key_popup_background`: basis: it says the source excerpt states that clearing the key puts the bubble back on the theme's colour, but this item's excerpt only shows that a null value removes the key; the return to the theme's colour is inferred from the dependency note, so the basis misstates its source.
+- `setting:key_popup_offset_y`: summary: 'Raise it if your finger hides the bubble' is not supported; the source comment says a different slider, the one above, is what carries the bubble past the finger.
+- `setting:key_popup_on_key`: summary and onOff: 'the distance and sideways shift rows apply only to the floating one' is not shown in this item's facts; the excerpt covers only the height keys and the theme pin.
+- `setting:key_popup_pop_text_copies`: summary: 'one shortly after another', 'The key still types once' and 'a finished word still rises only once' are not in this item's facts; it has no manual section, and the source comment says only that a character is the only thing that rises more than once.
+- `setting:key_popup_text_color`: technical says that once the colour is cleared the app falls back to its own default colour; the facts only say a colour set by hand under Key press wins over the theme's popup rows, which points to the theme's Popup text applying when none is set. Nothing supports an app default being used instead.
+
