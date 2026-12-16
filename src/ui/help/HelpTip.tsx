@@ -10,8 +10,19 @@ type FloatingProps = { anchor: Rect; maxH?: number } & HTMLAttributes<HTMLDivEle
 export function Floating({ anchor, maxH, style, ...rest }: FloatingProps) {
   const ref = useRef<HTMLDivElement>(null), [box, setBox] = useState<Placed>();
   useLayoutEffect(() => {
-    const b = ref.current!.getBoundingClientRect();
-    setBox(place(app(anchor), { w: toApp(b.width), h: toApp(b.height) }, { x: 0, y: 0, w: toApp(innerWidth), h: toApp(innerHeight) }, GAP));
+    const el = ref.current!, view = () => ({ x: 0, y: 0, w: toApp(innerWidth), h: toApp(innerHeight) });
+    const run = () => {
+      const { maxWidth, maxHeight } = el.style;
+      el.style.maxWidth = el.style.maxHeight = '';
+      const b = el.getBoundingClientRect(), w = b.width, h = b.height;
+      el.style.maxWidth = maxWidth; el.style.maxHeight = maxHeight;
+      const next = place(app(anchor), { w: toApp(w), h: toApp(h) }, view(), GAP);
+      setBox(was => was && was.x === next.x && was.y === next.y && was.w === next.w && was.h === next.h && was.side === next.side ? was : next);
+    };
+    run();
+    const watch = new MutationObserver(run);
+    watch.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => watch.disconnect();
   }, [anchor]);
   return <div ref={ref} {...rest} data-placed={box ? '' : undefined} style={{ ...style, ...(box ? { left: box.x, top: box.y, maxWidth: box.w, maxHeight: box.h } : { maxHeight: maxH }) }} />;
 }

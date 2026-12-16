@@ -43,10 +43,12 @@ test('a pinned panel stays when the pointer leaves and after a reload', async ({
 test('Follow sends the next help to the panel, Back returns, Lock holds it, and Stay opens a popover', async ({ page }) => {
   await open(page);
   await pin(page);
+  await expect(title(page)).not.toHaveText('Help');
   const first = await title(page).textContent();
   await page.mouse.move(2, 2);
   await toggle(page, 1).hover();
   await expect(title(page)).not.toHaveText(first!, { timeout: 3000 });
+  await expect(title(page)).not.toHaveText('Help');
   await expect(pop(page)).toBeHidden();
   const second = await title(page).textContent();
   await panel(page).getByRole('button', { name: 'Go back' }).click();
