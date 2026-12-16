@@ -354,3 +354,29 @@ End-to-end failures seen before shipping tools (not in the known list, pushed an
 - e2e/helpwin.spec.ts:43:1 › Follow sends the next help to the panel, Back returns, Lock holds it, and Stay opens a popover
 - e2e/reading.spec.ts:109:1 › a greyed control says why in the bar, and Escape closes only the open panel
 
+## theme
+
+143 entries: 123 checked, 20 flagged. Not confirmed by the writer: 143. Left unwritten: none.
+
+Flagged (first reason):
+- `theme:backgroundPhoto`: technical says the field is empty when the theme has no photo; the facts do not say what the record holds or when it is empty.
+- `theme:backgroundPhotoLandscape`: technical says the field is empty when no landscape photo is set; the facts do not say what the record holds or when it is empty.
+- `theme:oneHandedPanelBackground`: summary and tryIt describe a panel shown beside the keys in one-handed mode; the facts only say one-handed mode shrinks the keyboard toward the left or right edge and never mention such a panel.
+- `theme:oneHandedPanelIcon`: summary and tryIt describe icons on a panel shown beside the keys in one-handed mode; no such panel or its icons appear in the facts.
+- `theme:keyShape`: The Cut option is described as having cut corners; the facts name the Cut shape and say it follows the corner radius, but do not describe what it looks like.
+- `theme:keyTexture`: technical says the field is 'read when the keys are drawn'; no fact states when or how keyTexture is read.
+- `theme:keyTextureOpacity`: summary says the texture is blended 'with the key colour'; the glossary only says the image is worn instead of a flat colour and blended with Texture opacity, and names no key colour it blends with.
+- `theme:keyGradient`: technical says the JSON field 'holds the gradient's kind and colour stops'; the facts give only the type json and do not describe what the stored value contains.
+- `theme:keyBorderColor`: tryIt says to pick a colour and look at the key edges, but the facts say nothing shows until the border width is raised above 0, so this step alone may show no change.
+- `theme:accent`: technical says Auto rows derived from the accent are worked out when the theme is drawn; the facts only say Auto rows are derived from other theme colours, not when.
+- `theme:chipBackground`: tryIt says typing makes chips appear above the keys; nothing in the facts says which chips this field colours or that typing alone brings them up, so the step is invented and not concrete.
+- `theme:secondarySuggestionText`: tryIt has you compare the words on either side of the strip, which assumes the main suggestion sits in the middle; the facts only show Best suggestion in the middle as a separate setting, so this layout is not supported.
+- `theme:chipText`: tryIt says typing makes chips appear above the keys; nothing in the facts says which chips this field colours or that typing alone brings them up, so the step is invented and not concrete.
+- `theme:chipActiveBackground`: tryIt says to select a chip above the keys, but the facts name no selectable chip in the suggestion area, so the step is invented and not concrete.
+- `theme:chipActiveText`: tryIt says to select a chip above the keys, but the facts name no selectable chip in the suggestion area, so the step is invented and not concrete.
+- `theme:chipBorderColor`: tryIt says typing makes chips appear; nothing in the facts says which chips this field outlines or that typing alone brings them up, so the step is invented and not concrete.
+- `theme:popupFloatingHeightDp`: The summary says the value is a height for 'floating popups', but no fact names a kind of popup called floating. The field name could just as well mean how high a popup floats above its key, so this reading is unsupported.
+- `theme:keyEffectSize`: The summary claims 'Larger values make each burst easier to see'. No range, direction or visual outcome was given, so this behaviour is invented beyond what the field name supports.
+- `theme:keyIcons`: The technical field describes the JSON as 'a value that maps icon slots to the theme's glyphs'. No source or manual section gives this structure, so the storage format is invented; only 'a JSON value' is supported.
+- `theme:familyName`: tryIt says to type a family name and look at the card's label, but the facts say the group name is typed once a theme has two looks and a family card with its label is drawn only when Theme gallery style is Grouped; on a single-look theme the step shows nothing, and the entry does not state these conditions.
+
