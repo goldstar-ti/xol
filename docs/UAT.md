@@ -69,3 +69,14 @@ The content runs (P8.18 part 2) still need you: see `docs/STATE.md`. These check
 - [ ] A page with screenshots: each sits beside its text when the card is wide, and under it when narrow. Switch to a dark colour mode: the dark screenshots show.
 - [ ] Pin a help window, choose its Manual tab, reload: it is still on the Manual tab at the same page.
 - [ ] Concepts and Glossary say they are not written yet (they come from the survey run).
+
+## Phase 8 Group D (the other five wizards)
+
+Open each from the Wizards icon (or `w`) with your own backup. For each, note the goals and steps you would change; the orchestrator chose them.
+
+- [ ] Size and position: Keep it clear of the gesture bar, choose Large, finish; check on the phone. Drag a dot on the Placement stage: it follows the pointer exactly, on the PC and on the Boox.
+- [ ] Typing feel: Fewer accidental long presses with Patient; Sound and vibration with Quiet. Check both on the phone.
+- [ ] Toolbars: Choose and order the toolbar's tools, drag one tool to a new place, finish; the toolbar on the phone shows the new order (your backup is the first real test of this).
+- [ ] Build a theme (open a theme or a backup with one): Start from a colour, choose High contrast, read the Contrast list, change a key colour and watch its row update.
+- [ ] Tools: Set up clipboard history and Choose an AI provider and model; no key or token appears anywhere in the wizard.
+- [ ] In each: Hold to compare, Cancel puts everything back, and undo after Finish steps back one wizard step at a time.
