@@ -16,17 +16,19 @@ import { Grid } from './many/Grid';
 import { Pattern } from './many/Pattern';
 import { Shared } from './many/Shared';
 import { atOf, Presets } from './Presets';
+import { Contrast } from './theme/Contrast';
 import { TryKey } from './TryKey';
 
 const STAGES: Record<string, (p: { step: Step }) => ReactNode> = { fields: FieldsStage, typing: WhatItTypes, presses: PressKinds, flick: FlickStep, action: ActionStep, look: LookStep, try: TryKey, spread: Spread, shared: Shared, pattern: Pattern, grid: Grid };
+const BELOW: Record<string, () => ReactNode> = { contrast: Contrast };
 export const STAGE_IDS = Object.keys(STAGES);
 
 export function StepFrame({ wizard, step }: { wizard: Wizard; step: Step }) {
-  const s = useStore(), Stage = step.card ? CardStage : STAGES[step.stage] ?? FieldsStage;
+  const s = useStore(), Stage = step.card ? CardStage : STAGES[step.stage] ?? FieldsStage, Below = step.below ? BELOW[step.below] : undefined;
   return <section className="xo-wiz-step"><h3>{step.title}</h3>
     {step.starts && <div className="xo-cluster" role="group" aria-label="Starting points">{step.starts.map(x =>
       <button key={x.name} className="wb-btn" onClick={() => s.edit(d => { applyPreset(d, x, step.fields, atOf(d, s.themeId)); })}>Start from {x.name}</button>)}</div>}
-    <Stage step={step} /><Presets wizard={wizard} step={step} /></section>;
+    <Stage step={step} />{Below && <Below />}<Presets wizard={wizard} step={step} /></section>;
 }
 
 export function StepHelp({ ids }: { ids: string[] }) {

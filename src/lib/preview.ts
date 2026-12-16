@@ -2,6 +2,7 @@
 // A field is a setting key, `theme.name` or `key.name`; a theme or key write needs the draft in `at`.
 import ranges from '../schema/preview.ranges.json';
 import catalog from '../schema/settings.catalog.json';
+import themeFields from '../schema/theme.fields.json';
 import { helpId } from './help';
 import { overlay, useShow } from './showme';
 import { cur, useStore } from './store';
@@ -12,6 +13,7 @@ export type At = { theme?: Theme; key?: Obj };
 export type Read = { value: any; from: 'yours' | 'default' };
 type Draft = Pick<Doc, 'settings'>;
 
+const THEME = new Map((themeFields as Field[]).map(f => [f.k, f]));
 const TYPE = new Map((catalog as { k: string; t: Pref['type'] }[]).map(e => [e.k, e.t]));
 const route = (f: string): ['setting' | 'theme' | 'key', string] => f.startsWith('theme.') ? ['theme', f.slice(6)] : f.startsWith('key.') ? ['key', f] : ['setting', f];
 const target = (f: string, at: At): [Obj | undefined, string] => { const [kind, name] = route(f); return [kind === 'theme' ? at.theme : kind === 'key' ? at.key : undefined, kind === 'key' ? name.slice(4) : name]; };
@@ -68,10 +70,10 @@ export function scale(r: Partial<Range> | undefined, px: number, axis = { min: 0
   return [v => (v - min) / (max - min) * px, x => Number(snap(min + x / px * (max - min)).toFixed(6))];
 }
 
-// A preview field as a Field (typed from the catalogue when it lists the setting), so a card can render it with `<Field row>`.
-export const fieldOf = (f: string): Field => ({ k: route(f)[1].replace(/^key\./, ''), t: TYPE.has(f) ? CONTROL[TYPE.get(f)!] : Number.isInteger(range(f)?.step ?? 1) ? 'int' : 'float', g: '', nullable: true });
-// Whether f is a catalogue setting, or a theme or key field with a range.
-export const known = (f: string) => TYPE.has(f) || !!range(f);
+// A preview field as a Field (a theme field is the theme editor's own row; a setting is typed from the catalogue when it lists it), so a card can render it with `<Field row>`.
+export const fieldOf = (f: string): Field => (route(f)[0] === 'theme' && THEME.get(route(f)[1])) || ({ k: route(f)[1].replace(/^key\./, ''), t: TYPE.has(f) ? CONTROL[TYPE.get(f)!] : Number.isInteger(range(f)?.step ?? 1) ? 'int' : 'float', g: '', nullable: true });
+// Whether f is a catalogue setting, a theme field the theme editor lists, or a theme or key field with a range.
+export const known = (f: string) => TYPE.has(f) || (route(f)[0] === 'theme' && THEME.has(route(f)[1])) || !!range(f);
 
 // A write to the field Show me holds ends Show me first, so the edit applies to the real value and not the shown one.
 export const endShowFor = (fs: string[]) => { const u = useShow.getState(); if (u.shown && fs.includes(u.shown.f)) u.stop(); };

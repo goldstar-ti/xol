@@ -58,3 +58,9 @@
 .xo-tour { position: fixed; right: var(--wb-gap-l); bottom: var(--wb-gap-l); z-index: 200; display: flex; flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-card); padding: var(--wb-pad); box-shadow: var(--wb-shadow); }
 .xo-tour h2 > span { color: var(--wb-mute); font-weight: 400; }
 [data-tour] { z-index: 150 !important; outline: calc(var(--wb-border) * 2) solid var(--wb-accent-deep); outline-offset: var(--wb-gap-xs); }
+.xo-wiz-contrast { display: flex; flex-direction: column; gap: var(--wb-pad-s); max-width: var(--wb-wiz-col); }
+.xo-wiz-contrast ul { display: flex; flex-direction: column; gap: var(--wb-gap-xs); }
+.xo-contrast-row { display: flex; align-items: center; gap: var(--wb-pad-s); }
+.xo-contrast-name { min-width: 8ch; }
+.xo-contrast-ratio { min-width: 9ch; font-variant-numeric: tabular-nums; }
+.xo-contrast-row[data-verdict="poor"] { font-weight: 700; }

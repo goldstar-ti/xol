@@ -4,7 +4,7 @@ import type { Stop } from './tour';
 import type { Doc } from './types';
 
 export type Start = { name: string; values: Record<string, unknown> };
-export type Step = { id: string; title: string; help: string[]; fields: string[]; stage: string; last?: boolean; starts?: Start[]; card?: string; note?: string; skip?(doc: Doc): boolean };
+export type Step = { id: string; title: string; help: string[]; fields: string[]; stage: string; last?: boolean; starts?: Start[]; card?: string; below?: string; note?: string; skip?(doc: Doc): boolean };
 export type Goal = { id: string; text: string; steps: string[] };
 export type Wizard = { id: string; title: string; goals: Goal[]; steps: Step[]; tour?: Stop[] };
 
