@@ -34,7 +34,6 @@ export function CardStage({ step }: { step: Step }) {
     <div ref={frame} className="xo-wiz-cardstage" style={{ height: e.h * k }} onPointerDownCapture={hold}>
       <div className="xo-wiz-cardfit" style={{ width: e.w * k, height: e.h * k }}>
         <div className="xo-widget-body xo-wiz-cardbody" style={{ width: e.w, height: e.h, transform: `scale(${k})` }}>{e.render()}</div></div></div>
-    {step.note && <p className="wb-note">{step.note}</p>}
     {step.fields.length > 0 && <section className="xo-wiz-fields" aria-label="Or set them by number"><h4>Or set them by number</h4><FieldsStage step={step} /></section>}
   </>;
 }

@@ -25,7 +25,7 @@ export const STAGE_IDS = Object.keys(STAGES);
 
 export function StepFrame({ wizard, step }: { wizard: Wizard; step: Step }) {
   const s = useStore(), Stage = step.card ? CardStage : STAGES[step.stage] ?? FieldsStage, Below = step.below ? BELOW[step.below] : undefined;
-  return <section className="xo-wiz-step"><h3>{step.title}</h3>
+  return <section className="xo-wiz-step"><h3>{step.title}</h3>{step.note && <p className="wb-note">{step.note}</p>}
     {step.starts && <div className="xo-cluster" role="group" aria-label="Starting points">{step.starts.map(x =>
       <button key={x.name} className="wb-btn" onClick={() => s.edit(d => { applyPreset(d, x, step.fields, atOf(d, s.themeId)); })}>Start from {x.name}</button>)}</div>}
     <Stage step={step} />{Below && <Below />}<Presets wizard={wizard} step={step} /></section>;

@@ -1,3 +1,4 @@
+import help from '../src/schema/help.map.json';
 import { describe, expect, it } from 'vitest';
 import { known, range } from '../src/lib/preview';
 import { REGISTRY } from '../src/ui/registry';
@@ -22,5 +23,13 @@ describe('every wizard', () => {
   });
   it('names only steps the wizard has in every goal', () => {
     for (const w of wizards()) for (const g of w.goals) for (const id of g.steps) expect(w.steps.map(s => s.id), `${w.id}/${g.id}`).toContain(id);
+  });
+  it('lists no credential field (help class, or a key, token, secret, password, auth or headers word in the name)', () => {
+    const cls = help as unknown as Record<string, { cls: string }>, word = /(_key|token|secret|password|passphrase|auth|headers?)(_|$)/;
+    for (const { w, s } of all) for (const f of s.fields) {
+      const name = f.replace(/^(theme|key)\./, '');
+      expect(cls[name]?.cls, `${w.id}/${s.id}/${f}`).not.toBe('credential');
+      expect(word.test(name), `${w.id}/${s.id}/${f}`).toBe(false);
+    }
   });
 });
