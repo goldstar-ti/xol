@@ -3,7 +3,8 @@ import { WIZARDS, type Wizard } from '../../lib/wizard';
 import { DEMO } from './demo';
 import { SETUP_KEY } from './key/setupKey';
 import { SETUP_MANY } from './many/setupMany';
+import { TOOLBARS } from './bars/toolbars';
 import { TYPING_FEEL } from './feel/typingFeel';
 import { SIZE_POSITION } from './size/sizePosition';
 
-export const wizards = (): Wizard[] => [...WIZARDS, SETUP_KEY, SETUP_MANY, SIZE_POSITION, TYPING_FEEL, ...(typeof location !== 'undefined' && /[?&]wizarddemo\b/.test(location.search) ? [DEMO] : [])];
+export const wizards = (): Wizard[] => [...WIZARDS, SETUP_KEY, SETUP_MANY, SIZE_POSITION, TYPING_FEEL, TOOLBARS, ...(typeof location !== 'undefined' && /[?&]wizarddemo\b/.test(location.search) ? [DEMO] : [])];
