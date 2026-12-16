@@ -90,3 +90,9 @@ Open each from the Wizards icon (or `w`) with your own backup. For each, note th
 - [ ] Ask for a change ("make long press a bit slower"): the list previews on the cards without changing the file; Apply makes one undo step; Ctrl Z puts it back.
 - [ ] Turn Show personal data off on the Your data card and ask about learned words: the answer says it cannot see them.
 - [ ] Forget key: the key form comes back and the threads stay.
+
+## Phase 8 gate
+
+- [ ] Review and release the help areas in order, starting with keys (docs/HELP-RUN.md has the steps). Every hover, F1 and card title shows the written entries; flagged ones say why.
+- [ ] Work through the Group B to E lists above on your own backup, on the PC and on the Boox.
+- [ ] When ready, create the weekly task from docs/WEEKLY.md (key made only for it, spend limit, $10 per run).
