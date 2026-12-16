@@ -5,9 +5,8 @@ import { useCanvas } from '../lib/canvas';
 import { classes } from '../lib/helpfallback';
 import { useHelp } from '../lib/helpstate';
 import { SECRET, usePersonal } from '../lib/personal';
-import { invalid, write } from '../lib/preview';
+import { CONTROL, invalid, write } from '../lib/preview';
 import { useStore } from '../lib/store';
-import type { Field as F } from '../lib/types';
 import { useView } from '../lib/view';
 import { label } from './Field';
 import type { Entry } from './registry';
@@ -18,7 +17,6 @@ const ROWS = catalog as Setting[], HELP = 'https://wmkeyboard.pages.dev/referenc
 const HIDDEN = new Set(['custom_layouts', 'custom_themes']);
 // The command bar never finds a secret setting; the browser lists it masked and read-only.
 export const findSettings = (q: string, secrets = false) => ROWS.filter(r => !HIDDEN.has(r.k) && (secrets || !SECRET.test(r.k)) && r.k.includes(q.toLowerCase().replace(/ /g, '_')));
-const CONTROL: Record<string, F['t']> = { boolean: 'bool', int: 'int', long: 'int', float: 'float', string: 'text', stringSet: 'json' };
 export const loadFavs = (): string[] => { try { const v = JSON.parse(localStorage.getItem(FAV) ?? '[]'); return Array.isArray(v) && v.every(x => typeof x === 'string') ? v : []; } catch { return []; } };
 
 export function SettingsBrowser({ entries }: { entries: Entry[] }) {
@@ -55,7 +53,7 @@ export function SettingsBrowser({ entries }: { entries: Entry[] }) {
     </div>
     <section className="xo-scroll">
       <Head title={filtering ? 'Matching settings' : label(group ?? 'Other')} note={`${list.length.toLocaleString()}${shown.length < list.length ? ` · ${shown.length} shown` : ''}`} />
-      {shown.map(r => <SettingRow key={r.k} r={r} f={{ k: r.k, t: CONTROL[r.t], g: r.g, nullable: true }} value={set?.[r.k]?.value} help={HELP} secret={SECRET.test(r.k) ? (show ? 'show' : 'hide') : undefined}
+      {shown.map(r => <SettingRow key={r.k} r={r} f={{ k: r.k, t: CONTROL[r.t as keyof typeof CONTROL], g: r.g, nullable: true }} value={set?.[r.k]?.value} help={HELP} secret={SECRET.test(r.k) ? (show ? 'show' : 'hide') : undefined}
         owner={(o => o && o.when(doc) ? o : undefined)(owner.get(r.k))} fav={favs.includes(r.k)} onFav={() => toggleFav(r.k)} onOpen={reveal}
         onChange={v => { const why = invalid(r.k, v); if (why) return why; s.edit(d => write(d, r.k, v)); }} />)}
       {!shown.length && <p className="wb-empty">No settings match. Clear the filter, or turn off Changed only and Favourites.</p>}

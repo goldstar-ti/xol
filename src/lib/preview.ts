@@ -16,6 +16,8 @@ const TYPE = new Map((catalog as { k: string; t: Pref['type'] }[]).map(e => [e.k
 const route = (f: string): ['setting' | 'theme' | 'key', string] => f.startsWith('theme.') ? ['theme', f.slice(6)] : f.startsWith('key.') ? ['key', f] : ['setting', f];
 const target = (f: string, at: At): [Obj | undefined, string] => { const [kind, name] = route(f); return [kind === 'theme' ? at.theme : kind === 'key' ? at.key : undefined, kind === 'key' ? name.slice(4) : name]; };
 
+// The control a catalogue type draws as; SettingsBrowser uses the same mapping for its rows.
+export const CONTROL: Record<Pref['type'], Field['t']> = { boolean: 'bool', int: 'int', long: 'int', float: 'float', string: 'text', stringSet: 'json' };
 export const range = (f: string) => (ranges as unknown as Record<string, Range>)[route(f)[1]];
 
 export function read(d: Draft, f: string, at: At = {}): Read {
@@ -66,8 +68,10 @@ export function scale(r: Partial<Range> | undefined, px: number, axis = { min: 0
   return [v => (v - min) / (max - min) * px, x => Number(snap(min + x / px * (max - min)).toFixed(6))];
 }
 
-// A numeric preview field as a Field, so a card can render it with `<Field row>`.
-export const fieldOf = (f: string): Field => ({ k: route(f)[1].replace(/^key\./, ''), t: Number.isInteger(range(f)?.step ?? 1) ? 'int' : 'float', g: '', nullable: true });
+// A preview field as a Field (typed from the catalogue when it lists the setting), so a card can render it with `<Field row>`.
+export const fieldOf = (f: string): Field => ({ k: route(f)[1].replace(/^key\./, ''), t: TYPE.has(f) ? CONTROL[TYPE.get(f)!] : Number.isInteger(range(f)?.step ?? 1) ? 'int' : 'float', g: '', nullable: true });
+// Whether f is a catalogue setting, or a theme or key field with a range.
+export const known = (f: string) => TYPE.has(f) || !!range(f);
 
 // A write to the field Show me holds ends Show me first, so the edit applies to the real value and not the shown one.
 export const endShowFor = (fs: string[]) => { const u = useShow.getState(); if (u.shown && fs.includes(u.shown.f)) u.stop(); };
