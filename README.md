@@ -47,3 +47,5 @@ The look of the app comes from `docs/design/workbench/`. Read `SPEC.md` there fo
 The help text and screenshots under `manual/` and `public/manual/` are the WM Keyboard manual, MIT licensed, © 2026 Wasi Master (see `manual/LICENSE.md`). Refresh them with `npm run manual -- <path to a wmkeyboard checkout>`.
 
 The Manual card (Help group, or press `g`) reads that manual inside the editor, with contents, search, a concept guide and glossary, and the same reading controls as help. A pinned help panel has a Manual tab too.
+
+The weekly manual sync and its cloud task are described in `docs/WEEKLY.md`.

@@ -33,6 +33,7 @@ Commands
   collect --area <area>               Fetch finished batches, write drafts, submit the checker batch.
   apply <notes.json>                  Write the edits and approvals exported by the Help review card into src/schema/help/. A note on an entry whose source changed is reported, not applied.
   release <area>                      Mark an area released once it has no flagged, refused or stale entries and its review sample of 30 is approved. Spends nothing.
+  mark-changed                        Mark entries stale ('manual changed') when their manual page is in manual/changes.json. Spends nothing.
   status [--area <area>]              Counts by status and the spend so far.
   survey --budget <usd> [--approve]   One pass per manual area for the guide, glossary and dependency map. --approve copies the result to src/schema/help/concepts.json.
 

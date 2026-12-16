@@ -15,7 +15,9 @@
     "e2e": "npm run build && playwright test",
     "manual": "node scripts/manual-sync.mjs",
     "help-map": "node scripts/help-map.mjs",
-    "helpgen": "node scripts/helpgen.mjs"
+    "helpgen": "node scripts/helpgen.mjs",
+    "weekly": "node scripts/weekly.mjs",
+    "audit:helpsync": "node scripts/audit-helpsync.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

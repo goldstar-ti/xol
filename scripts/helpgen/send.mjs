@@ -26,7 +26,7 @@ export async function send(ctx, o) {
     return 1;
   }
   const reqs = want.filter(id => !fly.has(id)).map(id => writerRequest(ctx, id))
-    .filter(r => (!entries[r.id] || (o.changed && entries[r.id].sourceHash !== r.sourceHash)) && !(run.refused[r.id] && !o.only));
+    .filter(r => (!entries[r.id] || (o.changed && (entries[r.id].sourceHash !== r.sourceHash || (entries[r.id].status === 'stale' && entries[r.id].reasons?.includes('manual changed'))))) && !(run.refused[r.id] && !o.only));
   if (!reqs.length) { ctx.log('Nothing to send: every entry is written or in flight.'); return 0; }
   const client = await ctx.getClient(), est = await estimate({ ...ctx, client }, reqs);
   if (est.worst > o.budget - spent) {
