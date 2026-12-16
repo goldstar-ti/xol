@@ -80,3 +80,13 @@ Open each from the Wizards icon (or `w`) with your own backup. For each, note th
 - [ ] Build a theme (open a theme or a backup with one): Start from a colour, choose High contrast, read the Contrast list, change a key colour and watch its row update.
 - [ ] Tools: Set up clipboard history and Choose an AI provider and model; no key or token appears anywhere in the wizard.
 - [ ] In each: Hold to compare, Cancel puts everything back, and undo after Finish steps back one wizard step at a time.
+
+## Phase 8 Group E (Ask)
+
+- [ ] In the Console, make a key only for XOL in its own workspace with a spend limit. Press `a`, paste the key, Save key.
+- [ ] Ask three questions about your own file (for example "Why does my long press feel slow?"). Each answer shows its cost; the week's total and the cap are under Settings and spend.
+- [ ] Open What was sent on one answer: it shows your question, the tools' results and no key or token.
+- [ ] Follow a manual link in an answer: the panel switches to the Manual tab at that page.
+- [ ] Ask for a change ("make long press a bit slower"): the list previews on the cards without changing the file; Apply makes one undo step; Ctrl Z puts it back.
+- [ ] Turn Show personal data off on the Your data card and ask about learned words: the answer says it cannot see them.
+- [ ] Forget key: the key form comes back and the threads stay.
