@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { load, ordered, snapMs, useHelp } from '../src/lib/helpstate';
 
-const D = { follow: true, internal: false, panels: [], docks: { left: 480, right: 480, top: 320, bottom: 320 } };
+const D = { follow: true, internal: false, advice: true, hiddenAdvice: [] as string[], panels: [], docks: { left: 480, right: 480, top: 320, bottom: 320 } };
 const box = { x: 100, y: 100, w: 400, h: 300 };
 
 const mem = new Map<string, string>();
@@ -25,6 +25,18 @@ describe('help state', () => {
   });
   it('gives the default for a bad saved internal switch', () => {
     for (const v of ['yes', 1, null]) { mem.set('wmks.help', JSON.stringify({ internal: v })); expect(load().internal).toBe(false); }
+  });
+  it('gives the defaults for a bad saved advice switch and list, keeping only distinct strings', () => {
+    for (const v of ['yes', 1, null]) { mem.set('wmks.help', JSON.stringify({ advice: v, hiddenAdvice: v })); expect(load()).toMatchObject({ advice: true, hiddenAdvice: [] }); }
+    mem.set('wmks.help', JSON.stringify({ hiddenAdvice: ['timing', 3, 'timing', null, 'corners'] }));
+    expect(load().hiddenAdvice).toEqual(['timing', 'corners']);
+  });
+  it('hides advice per card, shows it all again, and saves the switch', () => {
+    const h = useHelp.getState();
+    h.hideAdvice('timing'); h.hideAdvice('timing'); h.hideAdvice('corners');
+    expect(load().hiddenAdvice).toEqual(['timing', 'corners']);
+    h.showAllAdvice(); h.setAdvice(false);
+    expect(load()).toMatchObject({ advice: false, hiddenAdvice: [] });
   });
   it('moves a panel to another entry with history', () => {
     const h = useHelp.getState(); h.pin('setting:a', box);

@@ -1,6 +1,7 @@
 // file: src/ui/registry.tsx
 // Every card on the one canvas. A later package replaces an entry's render and keeps its id.
 import type { ReactNode } from 'react';
+import { ADVICE } from '../lib/advice';
 import { usePreview } from '../lib/preview';
 import { cur, type useStore } from '../lib/store';
 import type { Doc } from '../lib/types';
@@ -119,4 +120,4 @@ function ResetBtn({ title, fields }: { title: string; fields: string[] }) {
 }
 
 export const cards = (s: S) => REGISTRY.filter(e => s.doc && e.when(s.doc)).map(e =>
-  <Widget key={e.id} id={e.id} title={titleOf(e, s)} hidden={!e.shown} w={e.w} h={e.h} minW={e.minW} minH={e.minH} actions={e.fields && <ResetBtn title={e.title} fields={e.fields} />}>{() => e.render()}</Widget>);
+  <Widget key={e.id} id={e.id} title={titleOf(e, s)} hidden={!e.shown} advice={ADVICE[e.id]} w={e.w} h={e.h} minW={e.minW} minH={e.minH} actions={e.fields && <ResetBtn title={e.title} fields={e.fields} />}>{() => e.render()}</Widget>);

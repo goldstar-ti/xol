@@ -14,7 +14,7 @@ export function stack(cards: Record<string, Box>): Record<string, Box> {
 const designed = stack(arrangement.cards);
 const reading = Object.entries(designed).sort(([, a], [, b]) => a.x - b.x || a.y - b.y).map(([id]) => id);
 
-type Item = Size & { id: string; size?: Size };
+type Item = Size & { id: string; size?: Size; extra?: number };
 export function defaults(items: Item[]): Record<string, Box> {
   let y = TOP;
   const x = Math.max(...Object.values(designed).map(d => d.x + d.w)) + GAP;
@@ -34,6 +34,7 @@ export function free(x: number, w: number, h: number, placed: Box[], from: numbe
 
 export function pack(width: number, cards: (Item & { fixed?: Box })[]): Record<string, Box> {
   const home = defaults(cards), out: Record<string, Box> = {}, placed: Box[] = [];
+  for (const c of cards) home[c.id].h += c.extra ?? 0;   // a card's own extra (its advice line) joins its home height, never a saved size or a fixed box
   const put = (id: string, b: Box) => { out[id] = b; placed.push(b); };
   // At the designed width every designed card keeps its column and order, resting under the cards above it, so a
   // hidden or moved card leaves no hole, and it steps down past a fixed card. A card the arrangement has no spot for packs into the room left over.

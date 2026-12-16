@@ -89,3 +89,21 @@ describe('edge snap', () => {
     expect(settle('n', { x: 1200, y: 24, w: 200, h: 200 }, [wide], [], 5000, min).n.x).toBe(1200);
   });
 });
+
+describe('extra height', () => {
+  const full = pack(SCREEN, cards), top = full.timing, below = Object.entries(full).filter(([, b]) => b.x < top.x + top.w && top.x < b.x + b.w && b.y > top.y).sort(([, a], [, b]) => a.y - b.y)[0][0];
+  const withExtra = (extra: number, over: object = {}) => pack(SCREEN, cards.map(c => c.id === 'timing' ? { ...c, extra, ...over } : c));
+  it('makes a designed card taller and pushes the card below it down by the same amount', () => {
+    const out = withExtra(24);
+    expect(out.timing.h).toBe(top.h + 24);
+    expect(out[below].y).toBe(full[below].y + 24);
+  });
+  it('adds nothing to a saved size or a fixed box', () => {
+    expect(withExtra(24, { size: { w: 500, h: 300 } }).timing.h).toBe(300);
+    const fixed = { x: 40, y: 40, w: 500, h: 300 };
+    expect(withExtra(24, { fixed }).timing).toEqual(fixed);
+  });
+  it('adds to the height of a card with no designed place', () => {
+    expect(pack(1920, [{ id: 'new', w: 400, h: 200, extra: 24 }]).new.h).toBe(224);
+  });
+});

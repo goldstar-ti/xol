@@ -1,0 +1,4 @@
+/* The advice line under a card's title bar. Its height is ADVICE_H in src/lib/advice.ts, the extra height pack gives the card. No vertical margins. */
+:root { --wb-advice-h: var(--wb-gap-l); }
+.xo-advice { display: flex; flex: none; align-items: center; gap: var(--wb-gap-s); box-sizing: border-box; height: var(--wb-advice-h); margin: 0; padding: 0 var(--xo-inset); color: var(--wb-mute); font: var(--wb-fs-value) / 1 var(--wb-sans); white-space: nowrap; }
+.xo-advice .wb-icon-bare { margin-inline-start: auto; }

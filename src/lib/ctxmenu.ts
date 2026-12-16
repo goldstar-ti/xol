@@ -2,7 +2,7 @@
 import { SHORTCUTS } from './shortcuts';
 
 export type Target = {
-  id?: string; name: string; field?: string; yours?: boolean; card?: { id: string; title: string };
+  id?: string; name: string; field?: string; yours?: boolean; card?: { id: string; title: string; advice?: boolean };
   canUndo: boolean; canRedo: boolean; hover: boolean; pinned: boolean; clipboard: boolean;
 };
 export type Item = { id: string; label: string; keys?: string; disabled?: string };
@@ -19,7 +19,7 @@ export function menuFor(t: Target): Item[][] {
     entry('reset', `Reset ${t.name} to the default`, { off: !t.yours && `${name} already uses the default.` }),
     entry('copy', 'Copy the stored name', { off: !t.clipboard && 'The clipboard is not available here.' }),
   ] : [];
-  const card = t.card ? [entry('hide', `Hide the ${t.card.title} card`), entry('tidy', 'Reset the arrangement', { key: 'tidy' })] : [];
+  const card = t.card ? [entry('hide', `Hide the ${t.card.title} card`), ...(t.card.advice ? [entry('advice', 'Hide the advice on this card')] : []), entry('tidy', 'Reset the arrangement', { key: 'tidy' })] : [];
   const app = [
     entry('undo', 'Undo', { key: 'undo', off: !t.canUndo && 'There is nothing to undo.' }),
     entry('redo', 'Redo', { key: 'redo', off: !t.canRedo && 'There is nothing to redo.' }),

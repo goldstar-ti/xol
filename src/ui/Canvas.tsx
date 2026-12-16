@@ -1,6 +1,8 @@
 import { Children, isValidElement, useEffect, useState, useRef, type ReactElement } from 'react';
 import { toApp } from '../lib/display';
 import { clamp, dropped, MARGIN, pack, settle, shift, STEP, useCanvas, type Box, type Mode } from '../lib/canvas';
+import { ADVICE_H } from '../lib/advice';
+import { useHelp } from '../lib/helpstate';
 import { hooks } from '../lib/shortcuts';
 import { Card, type Ctl, type WidgetProps } from './Card';
 import { measureFit } from './fit';
@@ -22,7 +24,8 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
   const byDefault = specs.filter(p => p.hidden).map(p => p.id).join();
   useEffect(() => { useCanvas.getState().open(id, byDefault ? byDefault.split(',') : []); }, [id, byDefault]);
   const shown = cid === id ? specs.filter(p => !hidden.includes(p.id)) : [];
-  const laid = pack(width, shown.map(p => ({ id: p.id, w: p.w, h: p.h, size: cards[p.id]?.size, fixed: cards[p.id]?.box })));
+  const { advice, hiddenAdvice } = useHelp(), line = (p: WidgetProps) => advice && !hiddenAdvice.includes(p.id) ? p.advice : undefined;
+  const laid = pack(width, shown.map(p => ({ id: p.id, w: p.w, h: p.h, extra: line(p) ? ADVICE_H : 0, size: cards[p.id]?.size, fixed: cards[p.id]?.box })));
   const box = (p: WidgetProps) => live[p.id] ?? laid[p.id];
   const min = (p: WidgetProps) => ({ w: p.minW, h: p.minH });
   const room = () => ref.current!.clientHeight - 2 * STEP;
@@ -73,7 +76,7 @@ export function Canvas({ id, children }: { id: string; children: ReactElement<Wi
     <div className="xo-canvas" ref={ref}>
     {width > 0 && shown.map(p => {
       const b = clamp(box(p), width, min(p)), pinned = !!cards[p.id]?.pinned;
-      return <Card key={p.id} p={p} b={b} pinned={pinned} z={order.indexOf(p.id) + 2} on={ctl(p, b, pinned)} />;
+      return <Card key={p.id} p={p} b={b} pinned={pinned} line={line(p)} z={order.indexOf(p.id) + 2} on={ctl(p, b, pinned)} />;
     })}
     </div>
   </div>;

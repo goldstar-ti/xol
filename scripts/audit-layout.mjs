@@ -30,6 +30,9 @@ export function layoutCheck(where, n) {
     const body = s.parentElement;
     if (body?.matches('.xo-widget-body') && body.scrollHeight > body.clientHeight + 1) out.push(`${where}: card "${title}" is ${body.scrollHeight - body.clientHeight}px too short for its preview at its size; set its height in src/lib/arrangement.json or the registry`);
   }
+  for (const a of document.querySelectorAll('.xo-advice')) {
+    if (a.scrollWidth > a.clientWidth + 1) out.push(`${where}: the advice on card "${a.closest('.xo-widget')?.querySelector('h2')?.textContent}" overflows its line by ${a.scrollWidth - a.clientWidth}px; shorten it in src/lib/advice.ts`);
+  }
   for (const w of document.querySelectorAll('.xo-widget')) if (w.offsetLeft < 0) out.push(`${where}: card "${w.querySelector('h2')?.textContent}" starts ${-w.offsetLeft}px left of the canvas, so its move grip is out of reach`);
   if (de.scrollWidth > de.clientWidth) {
     const wide = [...document.body.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > de.clientWidth + 1).slice(0, 3).map(name);

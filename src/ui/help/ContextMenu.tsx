@@ -21,6 +21,7 @@ const ACTIONS: Record<string, (m: Menu) => void> = {
   reset: m => { const s = useStore.getState(), ti = cur(s).ti; s.edit(d => reset(d, [m.t.field!], { theme: d.themes[ti] })); },
   copy: m => void navigator.clipboard.writeText(m.t.field!).catch(() => {}),
   hide: m => useCanvas.getState().hide(m.t.card!.id),
+  advice: m => useHelp.getState().hideAdvice(m.t.card!.id),
   tidy: () => hooks.tidy(), wizards: () => hooks.wizards(), sheet: () => hooks.sheet(),
   undo: () => useStore.getState().undo(), redo: () => useStore.getState().redo(),
   hover: m => useHelp.getState().setHover(!m.t.hover),
@@ -36,7 +37,7 @@ function describeTarget(t: Element, hit: Hit | null): Target {
   const field = id && /^(setting|theme):/.test(id) ? fieldOf(id) : undefined;
   return {
     id, name: hit ? nameOf(hit) : '', field, yours: !!field && !!s.doc && read(s.doc, field, { theme: cur(s).theme }).from === 'yours',
-    card: card ? { id: card.dataset.card!, title: card.querySelector('h2')?.textContent ?? '' } : undefined,
+    card: card ? { id: card.dataset.card!, title: card.querySelector('h2')?.textContent ?? '', advice: !!card.querySelector(':scope > .xo-advice') } : undefined,
     canUndo: s.past.length > 0, canRedo: s.future.length > 0, hover: help.hover, pinned: help.panels.length > 0, clipboard: !!navigator.clipboard,
   };
 }

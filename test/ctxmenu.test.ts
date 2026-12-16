@@ -29,6 +29,12 @@ describe('context menu entries', () => {
     expect(menuFor(t).map(x => x.map(i => i.id))).toEqual([['hide', 'tidy'], ['undo', 'redo', 'hover', 'wizards', 'sheet']]);
     expect(find(t, 'hide')!.label).toBe('Hide the Timing card');
   });
+  it('offers to hide the advice on a card only when the card shows it', () => {
+    const t = { ...base, name: '', card: { id: 'timing', title: 'Timing', advice: true } };
+    expect(menuFor(t).map(x => x.map(i => i.id))[0]).toEqual(['hide', 'advice', 'tidy']);
+    expect(find(t, 'advice')!.label).toBe('Hide the advice on this card');
+    expect(find({ ...t, card: { ...t.card, advice: false } }, 'advice')).toBeUndefined();
+  });
   it('gives a plain button with only a quick label help but no pin and no field group', () => {
     const t = { ...base, name: 'Save' };
     expect(menuFor(t).map(x => x.map(i => i.id))[0]).toEqual(['help']);
