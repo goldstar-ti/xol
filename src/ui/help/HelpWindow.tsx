@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { shift, STEP, type Box, type Mode } from '../../lib/box';
 import { toApp } from '../../lib/display';
 import { findEntry, type Found } from '../../lib/helpfallback';
+import type { Rect } from '../../lib/helpplace';
 import { MIN_BOX, type Pt } from '../../lib/helpwin';
 import { useReading } from '../../lib/readstate';
 import { Icon } from '../Icon';
@@ -11,6 +12,7 @@ import { ARROWS } from '../wb';
 import { HelpEntry } from './HelpEntry';
 import { ReadingBar, ReadingToggle } from './ReadingBar';
 import { ReadWrap } from './ReadingWrap';
+import { ShowMe } from './ShowMe';
 import { useValue } from './useValue';
 
 const DEAD = 4;
@@ -19,6 +21,7 @@ type Drag = { mode: Mode; x: number; y: number; from: Box; on: boolean; last?: B
 type Props = {
   found?: Found | 'failed'; bar: ReactNode; className?: string; box?: Box; z?: number; docked?: boolean;
   onDrop(b: Box, how: Drop): void; onPointer?(p: Pt | null): void; onRaise?(): void; onOpen?(id: string): void;
+  onPin?(b: Box): void; onClear?(r: Rect): void;
 };
 
 export function useFound(id: string) {
@@ -31,7 +34,7 @@ const styled = (b?: Box, z?: number): CSSProperties | undefined => b || z !== un
 export const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { x: toApp(r.x), y: toApp(r.y), w: toApp(r.width), h: toApp(r.height) }; };
 const pt = (e: PointerEvent): Pt => ({ x: toApp(e.clientX), y: toApp(e.clientY) });
 
-export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen }: Props) {
+export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop, onPointer, onRaise, onOpen, onPin, onClear }: Props) {
   const reading = useReading(s => s.open), value = useValue(typeof found === 'object' ? found.entry.id : ''), ref = useRef<HTMLElement>(null), drag = useRef<Drag | null>(null), [live, setLive] = useState<Box>();
   const down = (mode: Mode) => (e: PointerEvent<HTMLElement>) => {
     if (e.button !== 0) return;
@@ -72,6 +75,7 @@ export function HelpWindow({ found, bar, className = '', box, z, docked, onDrop,
     </header>
     <div className="xo-help-body">
       {reading && <ReadingBar />}
+      {typeof found === 'object' && <ShowMe id={found.entry.id} onPin={onPin && (() => onPin(boxOf(ref.current!)))} onClear={onClear} />}
       {!found && <p>Loading help.</p>}
       {found === 'failed' && <p>Help could not load. Check your connection, then hover the control again.</p>}
       {typeof found === 'object' && <>

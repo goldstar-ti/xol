@@ -1,0 +1,4 @@
+/* Show me: the button row, the status line and the spotlight on the marked part of a card. Tokens only; no vertical margins. */
+.xo-showme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wb-gap-s); }
+.xo-showme-status { flex: 1 1 100%; color: var(--wb-mute); font-size: var(--wb-fs-cap); }
+[data-showme] { outline: var(--wb-border) solid var(--wb-ink); outline-offset: var(--wb-border); box-shadow: 0 0 0 calc(var(--wb-border) * 2) var(--wb-lime); }

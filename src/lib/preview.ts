@@ -3,6 +3,7 @@
 import ranges from '../schema/preview.ranges.json';
 import catalog from '../schema/settings.catalog.json';
 import { helpId } from './help';
+import { overlay, useShow } from './showme';
 import { cur, useStore } from './store';
 import type { Doc, Field, Obj, Pref, Theme } from './types';
 
@@ -70,10 +71,10 @@ export const fieldOf = (f: string): Field => ({ k: route(f)[1].replace(/^key\./,
 
 // What a card needs from the open document: reads, writes and Field props for its fields.
 export function usePreview() {
-  const s = useStore(), { theme, ti } = cur(s), doc = s.doc ?? { settings: {} };
-  const get = (f: string) => read(doc, f, { theme }), put = (f: string, v: unknown) => s.edit(d => write(d, f, v, { theme: d.themes[ti] }));
+  const s = useStore(), { theme: own, ti } = cur(s), shown = useShow(x => x.shown), { settings, theme } = overlay(s.doc?.settings ?? {}, own, shown);
+  const get = (f: string) => read({ settings }, f, { theme }), put = (f: string, v: unknown) => s.edit(d => write(d, f, v, { theme: d.themes[ti] }));
   return {
-    theme, settings: doc.settings, get, put, clear: (fs: string[]) => s.edit(d => reset(d, fs, { theme: d.themes[ti] })),
+    theme, settings, get, put, clear: (fs: string[]) => s.edit(d => reset(d, fs, { theme: d.themes[ti] })),
     props: (f: string) => { const r = get(f); return { f: fieldOf(f), value: r.from === 'yours' ? r.value : undefined, onChange: (v: unknown) => put(f, v), help: helpId(f) }; },
   };
 }

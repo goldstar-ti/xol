@@ -48,6 +48,7 @@ import { EmojiPanel, FIELDS as EMOJI } from './widgets/EmojiPanel';
 import { FloatingButton, FIELDS as FLOATING } from './widgets/FloatingButton';
 import { Grids, FIELDS as GRIDS } from './widgets/Grids';
 import { SuggestionBar, FIELDS as SUGGESTIONS } from './widgets/SuggestionBar';
+import { showCards } from '../lib/showme';
 
 type S = ReturnType<typeof useStore.getState>;
 export type Entry = {
@@ -105,6 +106,8 @@ export const REGISTRY: Entry[] = [
   fit(GRIDS, card('grids', 'Grids', 'Panels', [600, 328, 480, 200], config, () => <Grids />)),
   card('settings', 'Settings', 'Typing feel', [1100, 620, 480, 260], config, () => <SettingsBrowser entries={REGISTRY} />),
 ];
+
+showCards.of = f => REGISTRY.find(e => e.fields?.includes(f));
 
 export const titleOf = (e: Entry, s: S) => e.heading?.(s) ?? e.title;
 

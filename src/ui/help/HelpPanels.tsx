@@ -1,15 +1,26 @@
 // Pinned help panels. PanelWindow is one panel, floating or docked; HelpPanels draws the floating ones and the strip that shows where a drag will dock.
 import { useState, type CSSProperties } from 'react';
+import { toApp } from '../../lib/display';
+import { place, type Rect } from '../../lib/helpplace';
+import type { Box } from '../../lib/box';
 import { appView, current, type Panel } from '../../lib/helppanels';
 import { useHelp } from '../../lib/helpstate';
 import { edgeNear, fitBox, MIN_BOX, REACH, type Edge } from '../../lib/helpwin';
 import { IconBtn } from '../wb';
 import { HelpWindow, useFound } from './HelpWindow';
 
+const GAP = 8;
+// Moves a panel beside `a` (app px) when it covers it, keeping its size.
+function clearOf(b: Box, a: Rect, to: (b: Box) => void) {
+  if (b.x >= a.x + a.w || a.x >= b.x + b.w || b.y >= a.y + a.h || a.y >= b.y + b.h) return;
+  const q = place(a, b, appView(), GAP);
+  to({ x: q.x, y: q.y, w: q.w, h: q.h });
+}
+
 export function PanelWindow({ p, docked, z, onRaise, onPointer }: { p: Panel; docked?: boolean; z?: number; onRaise?(): void; onPointer?(pt: { x: number; y: number } | null): void }) {
   const { follow, nav, lock, setFollow, close, move, dock, go } = useHelp(), found = useFound(current(p));
   return <HelpWindow found={found} className={docked ? 'xo-help-panel xo-help-docked' : 'xo-help-panel'} box={docked ? undefined : p.box} z={z} docked={docked}
-    onRaise={onRaise} onPointer={onPointer} onOpen={id => go(p.key, id)}
+    onRaise={onRaise} onPointer={onPointer} onClear={docked ? undefined : r => clearOf(p.box, { x: toApp(r.x), y: toApp(r.y), w: toApp(r.w), h: toApp(r.h) }, b => move(p.key, b))} onOpen={id => go(p.key, id)}
     onDrop={(b, { mode, p: pt, travel }) => {
       const edge = mode === 'move' && pt ? edgeNear(pt, appView(), REACH) : undefined, box = fitBox(b, appView(), MIN_BOX);
       if (edge) dock(p.key, edge);
