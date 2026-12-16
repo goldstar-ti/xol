@@ -230,3 +230,23 @@ Flagged (first reason):
 - `setting:vocab_nudge_self`: The summary says the row shows only while 'Offer stronger words' is on, but that label is not in this item's facts; the source only shows visible = nudges (vocab_nudges).
 - `setting:word_menu_items`: The technical field gives the Correct marker as '~correct', but this item's excerpt shows only the constant name WORD_MENU_CORRECT_MARK, not its value; only ~synonyms and ~rank are given.
 
+## data
+
+110 entries: 96 checked, 14 flagged. Not confirmed by the writer: 86. Left unwritten: none.
+
+Flagged (first reason):
+- `setting:data_saver_manual`: technical says the row sits beside 'Turn on by itself', but the facts for this item only show an unnamed choice row after it in the same group; that label is not given here.
+- `setting:download_mirror`: values lists an 'Empty' value, but this is a free text field, not a number or choice field, so values should be an empty list.
+- `setting:invite_pretix_url`: The summary says the Organizer row and a token field appear once the address is filled in, but this item's source only shows that some text field follows inside the not-blank check; neither the Organizer label nor a token field is in the facts.
+- `setting:onboarding_persona_languages`: The entry title is 'How many languages you type', but the app title given in the facts is 'Just one'.
+- `setting:power_saving_drop_animations`: The technical claim that picking Custom writes nothing is not in this item's facts: the source shows only the bundle writing every drop key, and the dependency notes say only that What to drop reads Custom when a switch is changed by hand.
+- `setting:power_saving_trigger`: The options list names four choices (Off, Battery saver, Low battery, Either) that the facts do not list; the rules allow options only when the facts give them.
+- `setting:secure_window`: The only evidence is the title and a source comment saying the keyboard is kept out of screenshots 'where what is typed is private', which may mean only in private contexts. The on value ('The keyboard is left out of screenshots') and the tryIt (any field: 'the keyboard should not appear in it') claim it works everywhere, and nothing in the facts supports that.
+- `setting:settings_favourites_button`: The summary says the button 'takes you to the settings you marked as favourites', but no fact says what the button opens. The entry's own basis says what it opens is not described, so the summary states as fact something the basis admits is unknown.
+- `setting:status_icon_chips`: The summary and onOff say a status icon itself first appears as a chip; the facts give only the title 'Show a chip first' and that it is an advanced status icon row, so what is shown as a chip, and before what, is not supported.
+- `setting:status_icon_clock`: The summary, tryIt and onOff place the icon on the toolbar, but this item's facts show only the stored key among the status icon preferences; nothing in them says where the icon appears.
+- `setting:status_icon_special_days`: The tryIt says to look at the end of the toolbar; this item's facts tie the setting to toolbar status icons but say nothing about the icon sitting at the end of the toolbar.
+- `setting:status_icon_todo`: The summary, tryIt and onOff place the icon on the toolbar, and the tryIt at its end; this item's facts show only the stored key among the status icon preferences, the to-do toolbar tool and its backup section, not where a status icon appears.
+- `setting:typing_stats_enabled`: The technical text says stats_version is raised by one 'when the statistics change version'; the excerpt shows only that bumpStatsVersion adds one, not when or why it is called.
+- `setting:verify_checksums`: The summary says each downloaded file is checked against its published checksum; the glossary says a checksum is optional for every addon type except plugins, and an addon from a manifest with no checksum is installed unverified, so not every download has a checksum to check.
+

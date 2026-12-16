@@ -1,0 +1,3322 @@
+{
+ "setting:app_colors_enabled": {
+  "id": "setting:app_colors_enabled",
+  "title": "Match the app colors",
+  "kind": "setting",
+  "summary": "Recolours the keyboard to match the app you are typing in. The colours are laid over your theme as the keyboard draws it, nothing is saved into the theme, and the keyboard's own settings app is never recoloured.",
+  "tryIt": "Turn on Match the app colors under Appearance / Keyboard themes / Theme modes, then type in another app and use the This app row in the Appearance tool to pick one of its colours or the struck-through circle for no colour.",
+  "values": [],
+  "options": [],
+  "technical": "Boolean stored under app_colors_enabled. It is read together with the other app colour keys (scope, source, style and the per-app picks in app_colors_picks) into one group, and an unset key falls back to the app's default. Nothing is written into the theme itself.",
+  "depends": [],
+  "affects": [
+   "setting:app_colors_scope",
+   "setting:app_colors_source",
+   "setting:app_colors_style"
+  ],
+  "confirmed": true,
+  "basis": "Manual section reference/settings/themes#app-colors.",
+  "onOff": {
+   "on": "While you type in an app, its colours are laid over the theme as the keyboard draws it.",
+   "off": "The keyboard keeps the theme's own colours in every app."
+  },
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Match the app colors"
+  ],
+  "route": "themes/modes",
+  "since": "0.6.0",
+  "manual": [
+   {
+    "page": "reference/settings/themes",
+    "anchor": "app-colors"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e656f8e4eac5",
+  "reasons": []
+ },
+ "setting:app_colors_scope": {
+  "id": "setting:app_colors_scope",
+  "title": "Themes that change",
+  "kind": "setting",
+  "summary": "Decides which themes take on an app's colours while Match the app colors is on. The default, Default and wallpaper themes, covers the Default theme and any theme with Follow wallpaper colors on.",
+  "tryIt": "With Match the app colors on, open Themes that change, read the note under each choice, pick one, then type in another app to see whether your theme changes colour.",
+  "values": [],
+  "options": [
+   {
+    "name": "Default and wallpaper themes",
+    "meaning": "The default. The Default theme and any theme with Follow wallpaper colors on take the app's colours."
+   }
+  ],
+  "technical": "String stored under app_colors_scope holding the name of a scope choice. A missing or unrecognised name falls back to the app's default. The row is shown only while app_colors_enabled is on.",
+  "depends": [
+   "setting:app_colors_enabled"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; rests on the source excerpt and the system notes that this row applies once Match the app colors is on and that its default is Default and wallpaper themes.",
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Themes that change"
+  ],
+  "route": "themes/modes",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "767481b5241e",
+  "reasons": []
+ },
+ "setting:app_colors_source": {
+  "id": "setting:app_colors_source",
+  "title": "Find colors in",
+  "kind": "setting",
+  "summary": "Sets where the keyboard looks for an app's colours when Match the app colors is on. It is an advanced row, and each choice carries its own short description.",
+  "tryIt": "With Match the app colors on, open Find colors in, pick a different choice, then type in another app and compare the keyboard's colours.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under app_colors_source holding the name of a source choice. A missing or unrecognised name falls back to the app's default. The row is shown at the Advanced level only while app_colors_enabled is on.",
+  "depends": [
+   "setting:app_colors_enabled"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label, the source excerpt and the system note that this row applies once Match the app colors is on.",
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Find colors in"
+  ],
+  "route": "themes/modes",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "97bc1670ee48",
+  "reasons": []
+ },
+ "setting:app_colors_style": {
+  "id": "setting:app_colors_style",
+  "title": "Palette style",
+  "kind": "setting",
+  "summary": "Chooses how an app's colour is grown into a full palette for the keyboard while Match the app colors is on. Each choice shows a swatch and a short description.",
+  "tryIt": "With Match the app colors on, open Palette style, compare the swatches, pick another style and then type in another app to see the new palette.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under app_colors_style holding the name of a palette style. A missing or unrecognised name falls back to the app's default. The row is shown only while app_colors_enabled is on.",
+  "depends": [
+   "setting:app_colors_enabled"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; rests on the glossary entry for Palette style and the source excerpt.",
+  "path": [
+   "Appearance",
+   "Keyboard themes",
+   "Theme modes",
+   "Palette style"
+  ],
+  "route": "themes/modes",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7e283b932a8b",
+  "reasons": []
+ },
+ "setting:app_lock_allow_credential": {
+  "id": "setting:app_lock_allow_credential",
+  "title": "Allow the screen lock instead",
+  "kind": "setting",
+  "summary": "Lets the phone's own screen lock answer the app lock in place of the usual check.",
+  "tryIt": "Turn on Allow the screen lock instead in the app lock settings, then open something the app lock guards and look for the choice to use your screen lock.",
+  "values": [],
+  "options": [],
+  "technical": "Boolean stored under app_lock_allow_credential, read into the app lock group with the other app_lock_* keys. An unset key falls back to the app lock's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt only.",
+  "onOff": {
+   "on": "The phone's screen lock can be used to answer the app lock.",
+   "off": "The phone's screen lock is not offered as an answer."
+  },
+  "path": [
+   "Privacy",
+   "App lock",
+   "Allow the screen lock instead"
+  ],
+  "route": "applock",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "474f98f80058",
+  "reasons": []
+ },
+ "setting:app_lock_biometric_shortcut": {
+  "id": "setting:app_lock_biometric_shortcut",
+  "title": "Offer the fingerprint first",
+  "kind": "setting",
+  "summary": "Starts the app lock check on the fingerprint. When no fingerprint is ready on the phone, the row says it is unavailable.",
+  "tryIt": "Turn on Offer the fingerprint first in the app lock settings, then open something the app lock guards and see which check appears first.",
+  "values": [],
+  "options": [],
+  "technical": "Boolean stored under app_lock_biometric_shortcut, read into the app lock group. An unset key falls back to the app lock's default. The row's note changes depending on whether the phone's fingerprint is ready.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt, which shows a different note when the fingerprint is not ready.",
+  "onOff": {
+   "on": "The check opens on the fingerprint first.",
+   "off": "The check does not open on the fingerprint first."
+  },
+  "path": [
+   "Privacy",
+   "App lock",
+   "Offer the fingerprint first"
+  ],
+  "route": "applock",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "dc5a107c07bb",
+  "reasons": []
+ },
+ "setting:app_lock_enabled": {
+  "id": "setting:app_lock_enabled",
+  "title": "Use the app lock",
+  "kind": "setting",
+  "summary": "Turns the app lock on or off. When the lock cannot be turned on yet, the switch is greyed out and the row says why.",
+  "tryIt": "Open the app lock settings and turn on Use the app lock; if the switch is greyed out, read the reason shown under it.",
+  "values": [],
+  "options": [],
+  "technical": "Boolean stored under app_lock_enabled. The app lock keys are stored like other settings but read into their own group rather than the main keyboard settings. An unset key falls back to the app lock's default. The switch is controlled, so the value is written only after a step the excerpt does not show.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; rests on the label and the source excerpt, which shows the switch can be disabled with a reason.",
+  "onOff": {
+   "on": "The app lock is in use.",
+   "off": "The app lock is not in use."
+  },
+  "path": [
+   "Privacy",
+   "App lock",
+   "Use the app lock"
+  ],
+  "route": "applock",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2bec936ee88c",
+  "reasons": []
+ },
+ "setting:app_lock_method": {
+  "id": "setting:app_lock_method",
+  "title": "Answer the lock with",
+  "kind": "setting",
+  "summary": "Picks how you answer the app lock: the phone's fingerprint prompt, or a PIN, password or pattern kept for this app only. A new PIN, password or pattern is asked for twice, and nothing changes until both match.",
+  "tryIt": "Go to Privacy / App lock / Answer the lock with, pick PIN and type the same PIN twice; then pick Fingerprint again to remove the stored PIN.",
+  "values": [],
+  "options": [
+   {
+    "name": "Fingerprint",
+    "meaning": "Hands the check to the phone's own prompt (a fingerprint or face, and the screen lock too if Allow the screen lock instead is on). Picking it again deletes a stored PIN, password or pattern."
+   },
+   {
+    "name": "PIN",
+    "meaning": "A PIN set here for this app only, separate from the phone's screen lock. Works with no fingerprint reader and no screen lock."
+   },
+   {
+    "name": "Password",
+    "meaning": "A password set here for this app only, separate from the phone's screen lock. Works with no fingerprint reader and no screen lock."
+   },
+   {
+    "name": "Pattern",
+    "meaning": "A pattern set here for this app only, separate from the phone's screen lock. Works with no fingerprint reader and no screen lock."
+   }
+  ],
+  "technical": "String stored under app_lock_method holding the method's name; the fingerprint is stored as BIOMETRIC. A hash of the PIN, password or pattern is kept under a separate key and written in the same step as the method, and choosing the fingerprint removes it. A secret method with no stored secret reads as the fingerprint.",
+  "depends": [
+   "setting:app_lock_allow_credential",
+   "setting:app_lock_biometric_shortcut"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section reference/settings/app-lock#unlock-with.",
+  "path": [
+   "Privacy",
+   "App lock",
+   "Answer the lock with"
+  ],
+  "route": "applock",
+  "since": "0.6.0",
+  "manual": [
+   {
+    "page": "reference/settings/app-lock",
+    "anchor": "unlock-with"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "22474b20d025",
+  "reasons": []
+ },
+ "setting:app_lock_relock": {
+  "id": "setting:app_lock_relock",
+  "title": "Ask again",
+  "kind": "setting",
+  "summary": "Sets when the app lock asks for its answer again. The row shows only while the app lock is on.",
+  "tryIt": "With Use the app lock on, change Ask again in the app lock settings, then leave and come back to see when you are asked again.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under app_lock_relock holding the name of a re-lock choice. An unreadable name, such as one restored from a newer build, falls back to the default instead of crashing the screen.",
+  "depends": [
+   "setting:app_lock_enabled"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt, which shows the row only while the lock is on.",
+  "path": [
+   "Privacy",
+   "App lock",
+   "Ask again"
+  ],
+  "route": "applock",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b1566e684f5d",
+  "reasons": []
+ },
+ "setting:app_lock_targets": {
+  "id": "setting:app_lock_targets",
+  "title": "Use the app lock",
+  "kind": "setting",
+  "summary": "Holds the list of things the app lock guards. Ticking a row adds it to the list and unticking it takes it off.",
+  "tryIt": "In the app lock settings, tick or untick one of the lockable rows and check the tick is still there when you come back.",
+  "values": [],
+  "options": [],
+  "technical": "String set stored under app_lock_targets, one id per lockable thing. Each tick adds or removes a single id, reading the stored set fresh so two rows toggled at once cannot overwrite each other. An unset key falls back to the app lock's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; rests on the source excerpt alone.",
+  "path": [
+   "Privacy",
+   "App lock",
+   "Use the app lock"
+  ],
+  "route": "applock",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "04a42d6c59b7",
+  "reasons": []
+ },
+ "setting:app_name_suggestions": {
+  "id": "setting:app_name_suggestions",
+  "title": "Suggest app names",
+  "kind": "setting",
+  "summary": "Lets the suggestion strip offer app names as you type. It is an advanced row among the typing suggestion settings.",
+  "tryIt": "Turn on Suggest app names, then start typing the name of an app on your phone and watch the suggestion strip.",
+  "values": [],
+  "options": [],
+  "technical": "Boolean stored under app_name_suggestions, read into the suggestion sources group. An unset key falls back to the app's default. The row is shown at the Advanced level.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt only.",
+  "onOff": {
+   "on": "App names can appear among the suggestions.",
+   "off": "App names are not offered as suggestions."
+  },
+  "path": [
+   "Typing",
+   "Suggestions",
+   "Suggest app names"
+  ],
+  "route": "typing/suggestions",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c25c2535c70f",
+  "reasons": []
+ },
+ "setting:cloud_backup": {
+  "id": "setting:cloud_backup",
+  "title": "Back up with Android",
+  "kind": "setting",
+  "summary": "Opts the keyboard into Android's own backup and phone-to-phone transfer. It is off by default and separate from exporting a backup yourself.",
+  "tryIt": "Turn on Back up with Android in the backup group of the Privacy settings, then run Android's own backup or move to a new phone.",
+  "values": [],
+  "options": [],
+  "technical": "Boolean stored under cloud_backup. It is also read from the locked copy of the settings, and only a stored true counts as opted in. An unset key falls back to the app's default, off.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entry for Back up with Android and its dependency notes in the system text.",
+  "onOff": {
+   "on": "Android's backup and transfer can carry the keyboard's data, including GIF favourites and recent GIFs. The clipboard history is still left out.",
+   "off": "Android carries no WM Keyboard data across a device switch; only a backup you export yourself does."
+  },
+  "path": [
+   "Backup & restore",
+   "Back up with Android"
+  ],
+  "route": "backup",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e507f5672c9b",
+  "reasons": []
+ },
+ "setting:data_saver_addon_refresh": {
+  "id": "setting:data_saver_addon_refresh",
+  "title": "Add-on updates",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about checking add-on repositories for updates on a metered connection. The row is treated as background work.",
+  "tryIt": "On the Data saver screen, change Add-on updates, then on a metered connection open the Add-ons screen and see whether the update check runs.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_addon_refresh holding the name of a metered-connection policy. An unset key uses the app's default. The settings row is marked as a background row.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label, the source excerpt and the system notes on add-on update checks.",
+  "path": [
+   "Data saver",
+   "Add-on updates"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "203e8ce517bf",
+  "reasons": []
+ },
+ "setting:data_saver_animated_emoji": {
+  "id": "setting:data_saver_animated_emoji",
+  "title": "Animated emoji",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about animated emoji on a metered connection. Animated emoji loop an emoji's animation in its long-press popup and can be sent as a GIF.",
+  "tryIt": "On the Data saver screen, change Animated emoji, then on a metered connection long-press an emoji that has an animation.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_animated_emoji holding the name of a metered-connection policy. An unset key uses the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label, the source excerpt and the glossary entry for Animated emoji.",
+  "path": [
+   "Data saver",
+   "Animated emoji"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e3c1ac1fd852",
+  "reasons": []
+ },
+ "setting:data_saver_cloud_ai": {
+  "id": "setting:data_saver_cloud_ai",
+  "title": "Cloud AI",
+  "kind": "setting",
+  "summary": "Sets whether cloud AI requests go ahead on a metered connection. While Data saver holds cloud AI back, AI suggestions make no request and a deep research run is held.",
+  "tryIt": "On the Data saver screen, set Cloud AI to Ask each time, then on a metered connection press Generate in the sticker generator and see that it needs a second press.",
+  "values": [],
+  "options": [
+   {
+    "name": "Ask each time",
+    "meaning": "On a metered connection the sticker generator needs a second press of Generate."
+   },
+   {
+    "name": "Turn off",
+    "meaning": "On a metered connection the sticker generator is left with only the phone's own model."
+   }
+  ],
+  "technical": "String stored under data_saver_cloud_ai holding the name of a metered-connection policy. An unset key uses the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; rests on the dependency notes in the system text about Data saver and cloud AI.",
+  "path": [
+   "Data saver",
+   "Cloud AI"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c80937c3d4f4",
+  "reasons": []
+ },
+ "setting:data_saver_cloud_grammar": {
+  "id": "setting:data_saver_cloud_grammar",
+  "title": "Online grammar check",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about the online grammar check on a metered connection. It offers only two answers, because the check runs on every pause in typing and there is no one moment to ask.",
+  "tryIt": "On the Data saver screen, change Online grammar check, then type on a metered connection and pause to see whether the check runs.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_cloud_grammar holding the name of a metered-connection policy. An unset key uses the app's default. The settings row is marked as a background row.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt, whose comment explains the two answers.",
+  "path": [
+   "Data saver",
+   "Online grammar check"
+  ],
+  "route": "datasaver",
+  "since": "0.6.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f6a469f57c4c",
+  "reasons": []
+ },
+ "setting:data_saver_cloud_music": {
+  "id": "setting:data_saver_cloud_music",
+  "title": "Song recognition online",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about recognising a song through an online service on a metered connection.",
+  "tryIt": "On the Data saver screen, change Song recognition online, then try recognising a song on a metered connection.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_cloud_music holding the name of a metered-connection policy. An unset key uses the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt only.",
+  "path": [
+   "Song recognition online"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f6f4bd84e11d",
+  "reasons": []
+ },
+ "setting:data_saver_cloud_voice": {
+  "id": "setting:data_saver_cloud_voice",
+  "title": "Transcription server",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about sending speech to a transcription server on a metered connection.",
+  "tryIt": "On the Data saver screen, change Transcription server, then dictate on a metered connection and see whether the server is used.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_cloud_voice holding the name of a metered-connection policy. An unset key uses the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt only.",
+  "path": [
+   "Data saver",
+   "Transcription server"
+  ],
+  "route": "datasaver",
+  "since": "0.5.11",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "bb90ccd65a8e",
+  "reasons": []
+ },
+ "setting:data_saver_currency_rates": {
+  "id": "setting:data_saver_currency_rates",
+  "title": "Exchange rates",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about fetching currency exchange rates on a metered connection. The row is treated as background work.",
+  "tryIt": "On the Data saver screen, change Exchange rates, then convert a currency on a metered connection and see whether fresh rates are fetched.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_currency_rates holding the name of a metered-connection policy. An unset key uses the app's default. The settings row is marked as a background row.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt only.",
+  "path": [
+   "Data saver",
+   "Exchange rates"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c4fef94040cd",
+  "reasons": []
+ },
+ "setting:data_saver_dictionary_lookup": {
+  "id": "setting:data_saver_dictionary_lookup",
+  "title": "Word look-ups",
+  "kind": "setting",
+  "summary": "Sets what Data saver does about looking words up online on a metered connection. The row is treated as background work.",
+  "tryIt": "On the Data saver screen, change Word look-ups, then look up a word on a metered connection and see whether it is fetched.",
+  "values": [],
+  "options": [],
+  "technical": "String stored under data_saver_dictionary_lookup holding the name of a metered-connection policy. An unset key uses the app's default. The settings row is marked as a background row.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "No manual section; inferred from the label and the source excerpt only.",
+  "path": [
+   "Data saver",
+   "Word look-ups"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "68cbd95883b9",
+  "reasons": []
+ },
+ "setting:data_saver_downloads": {
+  "id": "setting:data_saver_downloads",
+  "title": "Downloads",
+  "kind": "setting",
+  "summary": "While data saver is on, this decides what Download all does: ask first with a confirmation that names the size, go straight out on whatever connection is up, or refuse. The same row covers the Whisper and on-device AI model downloads.",
+  "tryIt": "With data saver on, set Advanced / Data saver / Downloads to Ask each time, then press Download all on a language's screen and read the size in the confirmation.",
+  "values": [],
+  "options": [
+   {
+    "name": "Ask each time",
+    "meaning": "The default. Download all shows a confirmation that names the size before it fetches anything."
+   },
+   {
+    "name": "Allow",
+    "meaning": "Download all goes straight out on whatever connection is up."
+   },
+   {
+    "name": "Turn off",
+    "meaning": "Download all says it is turned off instead of downloading."
+   }
+  ],
+  "technical": "Stored as the string key data_saver_downloads, holding the name of the chosen policy. An older boolean key, confirm_metered_downloads, is retired but still read once so an existing choice never to ask carries over to this row.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section The one that checks your connection, which gives the path, the default and what each answer does.",
+  "path": [
+   "Data saver",
+   "Downloads"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [
+   {
+    "page": "languages/downloads",
+    "anchor": "the-one-that-checks-your-connection"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d02f87442fac",
+  "reasons": []
+ },
+ "setting:data_saver_file_send": {
+  "id": "setting:data_saver_file_send",
+  "title": "Send files",
+  "kind": "setting",
+  "summary": "Sets how data saving treats the Send files tool. Sending a whole file over mobile data asks first, the way a download does.",
+  "tryIt": "On mobile data with data saving on, send a whole file with the Send files tool (Tools / Send files) and watch for the question before it goes.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_file_send, holding the name of the chosen policy. It is one of the policy rows on the Data saver screen, and an unset key takes the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "One sentence in the Send files manual section plus the source showing a policy row; the choices on the row and its default are not given.",
+  "path": [
+   "Send files"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [
+   {
+    "page": "tools/send",
+    "anchor": "settings"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "7d061e1475f0",
+  "reasons": []
+ },
+ "setting:data_saver_link_previews": {
+  "id": "setting:data_saver_link_previews",
+  "title": "Link previews",
+  "kind": "setting",
+  "summary": "Sets how data saver treats link previews, the opt-in feature that fetches a page title in the background when you copy a web address or scan a QR code.",
+  "tryIt": "Turn data saver on, copy a web address, and see whether a page title is fetched for it under your Link previews choice.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_link_previews, holding the name of the chosen policy. The row is marked as a background fetch and sits in the part of the Data saver screen that depends on data saver being active.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source policy row and the glossary entry for Link previews; no manual section describes this row or its choices.",
+  "path": [
+   "Data saver",
+   "Link previews"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "96acd720014d",
+  "reasons": []
+ },
+ "setting:data_saver_manual": {
+  "id": "setting:data_saver_manual",
+  "title": "Save data now",
+  "kind": "setting",
+  "summary": "Turns data saver on by hand, straight away, so the rows on the Data saver screen start holding back what the keyboard fetches.",
+  "tryIt": "Turn on Save data now, then look at the rows below it on the Data saver screen, which now apply.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key data_saver_manual. It sits in the first group of the Data saver screen beside Turn on by itself, and an unset key takes the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source toggle and its title; no manual section describes it and its default is not given.",
+  "onOff": {
+   "on": "Data saver is on now, whatever the connection.",
+   "off": "Data saver is not turned on by hand."
+  },
+  "path": [
+   "Data saver",
+   "Save data now"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "4c492eab3fe5",
+  "reasons": [
+   "technical says the row sits beside 'Turn on by itself', but the facts for this item only show an unnamed choice row after it in the same group; that label is not given here.",
+   "onOff 'on' says data saver is on 'whatever the connection'; nothing in the facts says how the manual switch interacts with the connection."
+  ]
+ },
+ "setting:data_saver_media_search": {
+  "id": "setting:data_saver_media_search",
+  "title": "GIFs and stickers",
+  "kind": "setting",
+  "summary": "Sets how data saver treats online GIF and sticker searches. Your own stickers and offline GIF packs need no connection.",
+  "tryIt": "Turn data saver on, open the GIF panel and search, and see what your GIFs and stickers choice lets through.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_media_search, holding the name of the chosen policy. The row sits in the part of the Data saver screen that depends on data saver being active.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source policy row, its title and the concept guide on GIFs and stickers; no manual section describes the row or its choices.",
+  "path": [
+   "Data saver",
+   "GIFs and stickers"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3240372e3285",
+  "reasons": []
+ },
+ "setting:data_saver_photo_backgrounds": {
+  "id": "setting:data_saver_photo_backgrounds",
+  "title": "Photo backgrounds",
+  "kind": "setting",
+  "summary": "Sets how data saver treats photos fetched in the background for keyboard backgrounds.",
+  "tryIt": "Turn data saver on and change the Photo backgrounds row, then watch whether a background photo is fetched.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_photo_backgrounds, holding the name of the chosen policy. The row is marked as a background fetch on the Data saver screen.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source policy row and its title; no manual section describes what it covers or its choices.",
+  "path": [
+   "Data saver",
+   "Photo backgrounds"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4ac71d339b40",
+  "reasons": []
+ },
+ "setting:data_saver_speed_test": {
+  "id": "setting:data_saver_speed_test",
+  "title": "Speed test",
+  "kind": "setting",
+  "summary": "Sets how data saver treats a speed test while data saver is on.",
+  "tryIt": "Turn data saver on and change the Speed test row, then start a speed test to see whether it runs.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_speed_test, holding the name of the chosen policy. It is one of the policy rows on the Data saver screen.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source policy row and its title alone; nothing describes the speed test or the row's choices.",
+  "path": [
+   "Speed test"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "86906785bd88",
+  "reasons": []
+ },
+ "setting:data_saver_trigger": {
+  "id": "setting:data_saver_trigger",
+  "title": "Turn on by itself",
+  "kind": "setting",
+  "summary": "Picks when data saver turns itself on, without you turning it on by hand.",
+  "tryIt": "Open the Data saver screen, pick a choice under Turn on by itself, and read the explanation shown for it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_trigger, holding the name of the chosen trigger. A value the app does not recognise falls back to the default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source choice row and its title; the list of triggers and the default are not given.",
+  "path": [
+   "Data saver",
+   "Turn on by itself"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "da153a0e6d97",
+  "reasons": []
+ },
+ "setting:data_saver_weather_chip": {
+  "id": "setting:data_saver_weather_chip",
+  "title": "Weather chip",
+  "kind": "setting",
+  "summary": "Sets how data saver treats the weather chip's background fetches.",
+  "tryIt": "Turn data saver on and change the Weather chip row, then see whether the weather chip still updates.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_weather_chip, holding the name of the chosen policy. The row is marked as a background fetch on the Data saver screen.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source policy row and its title; no manual section describes the row or its choices.",
+  "path": [
+   "Data saver",
+   "Weather chip"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "bfe101db714d",
+  "reasons": []
+ },
+ "setting:data_saver_web_search": {
+  "id": "setting:data_saver_web_search",
+  "title": "Web and image search",
+  "kind": "setting",
+  "summary": "Sets how data saver treats web and image searches. While data saver holds web search back, an AI model's searches and page fetches are off too.",
+  "tryIt": "Turn data saver on, set Web and image search to hold searches back, then run a web search and see it held.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string key data_saver_web_search, holding the name of the chosen policy. The row sits in the part of the Data saver screen that depends on data saver being active.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source policy row and the dependency notes on data saver and web search; no manual section describes the row's choices.",
+  "path": [
+   "Data saver",
+   "Web and image search"
+  ],
+  "route": "datasaver",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0eb70e971476",
+  "reasons": []
+ },
+ "setting:download_mirror": {
+  "id": "setting:download_mirror",
+  "title": "GitHub mirror",
+  "kind": "setting",
+  "summary": "An address to fetch GitHub downloads through. Left empty, no mirror is used.",
+  "tryIt": "Type an address into GitHub mirror and read the hint under the box: an address the keyboard cannot use shows a warning there.",
+  "values": [
+   {
+    "value": "Empty",
+    "meaning": "The default. No mirror is set."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the string key download_mirror. Spaces around the address are trimmed, and an empty entry removes the key. The box checks whether the address is usable and warns if not.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source text field, its title and the check on the address; no manual section describes what the mirror is used for.",
+  "path": [
+   "Privacy",
+   "GitHub mirror"
+  ],
+  "route": "privacy",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "fc72893ae943",
+  "reasons": [
+   "values lists an 'Empty' value, but this is a free text field, not a number or choice field, so values should be an empty list."
+  ]
+ },
+ "setting:frequent_backup_encrypt": {
+  "id": "setting:frequent_backup_encrypt",
+  "title": "Encrypt frequent backups",
+  "kind": "setting",
+  "summary": "Encrypts the frequent backups. It needs a backup passphrase: without one the switch is greyed out and reads as off.",
+  "tryIt": "Turn on frequent backups, set a backup passphrase, then turn on Encrypt frequent backups.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key frequent_backup_encrypt. The row shows only while frequent backups are on, and it is disabled and read as off while no passphrase is set.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source toggle, which shows the passphrase condition and visibility; its default and exact effect are not described.",
+  "onOff": {
+   "on": "Frequent backups are encrypted, as long as a passphrase is set.",
+   "off": "Frequent backups are not encrypted."
+  },
+  "path": [
+   "Encrypt frequent backups"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "366970096da4",
+  "reasons": []
+ },
+ "setting:frequent_backup_interval_hours": {
+  "id": "setting:frequent_backup_interval_hours",
+  "title": "How often, frequent backup",
+  "kind": "setting",
+  "summary": "Sets how long the keyboard waits between frequent backups.",
+  "tryIt": "Turn on frequent backups and move the How often slider, reading the interval it shows.",
+  "values": [
+   {
+    "value": "1 to 720 hours",
+    "meaning": "The stored limits, from one hour to 30 days. The slider steps through a fixed list of intervals inside this range."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer key frequent_backup_interval_hours, in hours, clamped to 1 to 720. The slider shows only while frequent backups are on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The source slider and the clamp on the stored value; the slider's steps and default are not given.",
+  "path": [
+   "How often, frequent backup"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ff86d9012640",
+  "reasons": []
+ },
+ "setting:frequent_backup_keep": {
+  "id": "setting:frequent_backup_keep",
+  "title": "Frequent backups to keep",
+  "kind": "setting",
+  "summary": "Sets how many frequent backups are kept.",
+  "tryIt": "Turn on frequent backups and move the Frequent backups to keep slider, reading the count it shows.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the integer key frequent_backup_keep, clamped to the app's allowed range for kept backups. The slider shows only while frequent backups are on.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source slider and its title; the range and default are not given as numbers.",
+  "path": [
+   "Frequent backups to keep"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3b0e2f43827c",
+  "reasons": []
+ },
+ "setting:incognito": {
+  "id": "setting:incognito",
+  "title": "Incognito mode",
+  "kind": "setting",
+  "summary": "Pauses learning and clipboard capture until you turn it off. Words the keyboard already learned are left alone.",
+  "tryIt": "Turn Incognito mode on, copy some text, then open the clipboard and see that the copy was not added.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key incognito. A custom button and the Incognito tool can switch it, and an unset key takes the default, off.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The glossary entry for Incognito mode and its dependency note on Learn from typing.",
+  "onOff": {
+   "on": "Learning and clipboard capture are paused.",
+   "off": "The default. The keyboard learns and captures copies as usual."
+  },
+  "path": [
+   "Privacy",
+   "Incognito mode"
+  ],
+  "route": "privacy",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "168d7654c7fe",
+  "reasons": []
+ },
+ "setting:incognito_badge": {
+  "id": "setting:incognito_badge",
+  "title": "Badge on the toolbar",
+  "kind": "setting",
+  "summary": "Shows a badge on the toolbar so you can see that incognito is on.",
+  "tryIt": "Turn on Badge on the toolbar, turn incognito on, and look at the toolbar.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key incognito_badge, set on the incognito tool's settings page. An unset key takes the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source toggle and its title; no manual section describes it and its default is not given.",
+  "onOff": {
+   "on": "A badge shows on the toolbar.",
+   "off": "No badge shows on the toolbar."
+  },
+  "path": [
+   "Badge on the toolbar"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "8fa12b265428",
+  "reasons": []
+ },
+ "setting:incognito_pauses_clipboard": {
+  "id": "setting:incognito_pauses_clipboard",
+  "title": "Pause clipboard capture",
+  "kind": "setting",
+  "summary": "While incognito is on, copies are not added to the clipboard history.",
+  "tryIt": "Turn on Pause clipboard capture, turn incognito on, copy some text and check the clipboard history.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key incognito_pauses_clipboard, set in the incognito group of the tool's settings page. An unset key takes the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source toggle, its title and the glossary note that incognito pauses clipboard capture; its default is not given.",
+  "onOff": {
+   "on": "Incognito stops copies going into the clipboard history.",
+   "off": "Copies are still captured while incognito is on."
+  },
+  "path": [
+   "Tools",
+   "Incognito",
+   "Pause clipboard capture"
+  ],
+  "route": "tool/INCOGNITO",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "579feb89aade",
+  "reasons": []
+ },
+ "setting:incognito_pauses_learning": {
+  "id": "setting:incognito_pauses_learning",
+  "title": "Pause learning",
+  "kind": "setting",
+  "summary": "While incognito is on, the keyboard stops learning from what you type, including emoji learned as part of the phrase around them.",
+  "tryIt": "Turn on Pause learning, turn incognito on, type a new word, and see that it is not offered later.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key incognito_pauses_learning. It shows at the Advanced depth in the incognito group, and an unset key takes the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source toggle, its title and the dependency note on Pause learning and emoji suggestions; its default is not given.",
+  "onOff": {
+   "on": "Incognito pauses learning.",
+   "off": "The keyboard keeps learning while incognito is on."
+  },
+  "path": [
+   "Tools",
+   "Incognito",
+   "Pause learning"
+  ],
+  "route": "tool/INCOGNITO",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "19e32f3a2434",
+  "reasons": []
+ },
+ "setting:incognito_private_clipboard": {
+  "id": "setting:incognito_private_clipboard",
+  "title": "Keep copies in the keyboard",
+  "kind": "setting",
+  "summary": "While incognito is on, copies you make are kept inside the keyboard.",
+  "tryIt": "Turn on Keep copies in the keyboard, turn incognito on, copy some text and see where the copy can be pasted.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean key incognito_private_clipboard, set in the incognito group of the tool's settings page. An unset key takes the app's default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source toggle and its title alone; no manual section describes it and its default is not given.",
+  "onOff": {
+   "on": "Copies made in incognito stay in the keyboard.",
+   "off": "Copies made in incognito are handled as usual."
+  },
+  "path": [
+   "Tools",
+   "Incognito",
+   "Keep copies in the keyboard"
+  ],
+  "route": "tool/INCOGNITO",
+  "since": "0.5.13",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "981c47e126fd",
+  "reasons": []
+ },
+ "setting:incognito_tint": {
+  "id": "setting:incognito_tint",
+  "title": "Colour behind the keys",
+  "kind": "setting",
+  "summary": "Puts a colour behind the keys while incognito is on, so the whole keyboard looks different and not just carries a faint sign.",
+  "tryIt": "Turn on Colour behind the keys, pick a colour in the row that appears, then turn incognito on.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the long key incognito_tint, holding the colour. Turning the switch on writes a default colour and turning it off removes the key, so no key means no tint.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source toggle with its default of off and the comment describing the colour behind the keys while incognito.",
+  "onOff": {
+   "on": "A colour shows behind the keys while incognito is on, and a row to pick it appears.",
+   "off": "The default. No colour is added."
+  },
+  "path": [
+   "Tools",
+   "Incognito",
+   "Colour behind the keys"
+  ],
+  "route": "tool/INCOGNITO",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3e8bb1c484a6",
+  "reasons": []
+ },
+ "setting:incognito_watermark": {
+  "id": "setting:incognito_watermark",
+  "title": "Mark on the keyboard",
+  "kind": "setting",
+  "summary": "Shows a mark on the keyboard so you can tell that incognito mode is on. Incognito mode pauses learning and clipboard capture until you turn it off.",
+  "tryIt": "Turn Mark on the keyboard on, turn incognito mode on, and look at the keyboard for the mark.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean incognito_watermark with the other incognito display settings. When the key is missing, the app's built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored key, which sits beside the incognito badge and tint settings; no manual section describes it.",
+  "onOff": {
+   "on": "The keyboard carries a mark while incognito mode is on.",
+   "off": "No mark is drawn on the keyboard for incognito mode."
+  },
+  "path": [
+   "Tools",
+   "Incognito",
+   "Mark on the keyboard"
+  ],
+  "route": "tool/INCOGNITO",
+  "since": "0.6.6",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a1e3bf98f403",
+  "reasons": []
+ },
+ "setting:invite_mobilizon_url": {
+  "id": "setting:invite_mobilizon_url",
+  "title": "Mobilizon instance",
+  "kind": "setting",
+  "summary": "The address of the Mobilizon server your account is on, used when Invite online publishes a calendar event as a sign-up page. Once you type it, Email, Password and Sign in appear, and changing it signs you out.",
+  "tryIt": "Type your Mobilizon server address in Mobilizon instance, then change it to a different address and see that you are signed out.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string invite_mobilizon_url, empty by default, with spaces trimmed from each end. Saving a different address clears the stored sign-in tokens, because they belong to one server.",
+  "depends": [],
+  "affects": [
+   "setting:invite_mobilizon_email"
+  ],
+  "confirmed": true,
+  "basis": "The dependency note on Mobilizon instance and Invite online, backed by the source that clears the tokens when the address changes.",
+  "path": [
+   "Tools",
+   "Calendar",
+   "Mobilizon instance"
+  ],
+  "route": "tool/CALENDAR",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "d07563c1dce3",
+  "reasons": []
+ },
+ "setting:invite_pretix_currency": {
+  "id": "setting:invite_pretix_currency",
+  "title": "Currency",
+  "kind": "setting",
+  "summary": "The currency used for events you publish to your Pretix account with Invite online. Whatever you type is saved in capital letters.",
+  "tryIt": "Type a currency code in Currency in lower case, leave the field, and see it saved in capitals.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string invite_pretix_currency, empty by default. Spaces are trimmed from each end and the text is changed to upper case before it is saved.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the Pretix settings source, which shows only that the value is trimmed and saved in upper case.",
+  "path": [
+   "Currency"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "05b4a7af2768",
+  "reasons": []
+ },
+ "setting:invite_pretix_organizer": {
+  "id": "setting:invite_pretix_organizer",
+  "title": "Organizer",
+  "kind": "setting",
+  "summary": "The Pretix organiser that Invite online publishes your events under. The row shows only once a Pretix server address is filled in.",
+  "tryIt": "Once the Pretix server address is filled in, type your organiser in Organizer.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string invite_pretix_organizer, empty by default, with spaces trimmed from each end. The field is drawn only while invite_pretix_url is not blank.",
+  "depends": [
+   "setting:invite_pretix_url"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source, which shows the field appears only once the Pretix server address is set.",
+  "path": [
+   "Organizer"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "fbf867a90b8c",
+  "reasons": []
+ },
+ "setting:invite_pretix_url": {
+  "id": "setting:invite_pretix_url",
+  "title": "Pretix server",
+  "kind": "setting",
+  "summary": "The address of the Pretix server your account is on, used when Invite online publishes a calendar event as a sign-up page. Once it is filled in, the Organizer row and a token field appear.",
+  "tryIt": "Type your Pretix server address in Pretix server and watch more rows appear below it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string invite_pretix_url, empty by default, with spaces trimmed from each end. The organiser and token fields are drawn only while it is not blank.",
+  "depends": [],
+  "affects": [
+   "setting:invite_pretix_organizer"
+  ],
+  "confirmed": false,
+  "basis": "Built from the glossary entry for Invite online and the source that shows the later Pretix rows only once this address is set.",
+  "path": [
+   "Tools",
+   "Calendar",
+   "Pretix server"
+  ],
+  "route": "tool/CALENDAR",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "7d01e629111b",
+  "reasons": [
+   "The summary says the Organizer row and a token field appear once the address is filled in, but this item's source only shows that some text field follows inside the not-blank check; neither the Organizer label nor a token field is in the facts.",
+   "The technical text says the organiser and token fields are drawn only while the address is not blank; the facts given do not name which fields sit under that check.",
+   "affects lists setting:invite_pretix_organizer, but no fact in this item ties the organiser field to this address."
+  ]
+ },
+ "setting:location_format": {
+  "id": "setting:location_format",
+  "title": "Default format",
+  "kind": "setting",
+  "summary": "Picks the form your place takes when you share it from the Location tool.",
+  "tryIt": "Change Default format, then share your place again and compare the text it types.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string location_format, holding the id of the chosen format. An unknown or missing id falls back to the built-in default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and its place in the sharing group of the Location settings; the choices are not listed in the facts.",
+  "path": [
+   "Tools",
+   "Location",
+   "Default format"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6148dd9323ed",
+  "reasons": []
+ },
+ "setting:location_locate_on_open": {
+  "id": "setting:location_locate_on_open",
+  "title": "Locate when the tool opens",
+  "kind": "setting",
+  "summary": "Has the Location tool find where you are as soon as you open it, instead of waiting for you to ask.",
+  "tryIt": "Turn Locate when the tool opens on, then open the Location tool and see whether it starts finding your place straight away.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean location_locate_on_open. When the key is missing, the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored key; no manual section describes it.",
+  "onOff": {
+   "on": "Opening the Location tool starts finding your place at once.",
+   "off": "The Location tool waits until you ask it to find your place."
+  },
+  "path": [
+   "Tools",
+   "Location",
+   "Locate when the tool opens"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c88e1452eb3e",
+  "reasons": []
+ },
+ "setting:location_lookup_address": {
+  "id": "setting:location_lookup_address",
+  "title": "Look up the address",
+  "kind": "setting",
+  "summary": "Has the Location tool look up an address for the place it finds. The camera's place stamp follows this setting too.",
+  "tryIt": "Turn Look up the address on, find your place again, and see whether an address comes with it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean location_lookup_address. When the key is missing, the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, with the dependency note that the camera's place stamp follows the Location tool's address lookup.",
+  "onOff": {
+   "on": "An address is looked up for the place found.",
+   "off": "No address is looked up."
+  },
+  "path": [
+   "Tools",
+   "Location",
+   "Look up the address"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "f19fde471d15",
+  "reasons": []
+ },
+ "setting:location_map_link": {
+  "id": "setting:location_map_link",
+  "title": "Map link",
+  "kind": "setting",
+  "summary": "Picks which map link goes with your place when you share it from the Location tool.",
+  "tryIt": "Change Map link, then share your place again and look at the link it adds.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string location_map_link, holding the id of the chosen link. An unknown or missing id falls back to the built-in default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stored key; the choices are not listed in the facts.",
+  "path": [
+   "Tools",
+   "Location",
+   "Map link"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "1fbaaa9a61d0",
+  "reasons": []
+ },
+ "setting:location_precision": {
+  "id": "setting:location_precision",
+  "title": "Precision",
+  "kind": "setting",
+  "summary": "Sets how exactly the Location tool gives your place. The camera's place stamp follows the same precision.",
+  "tryIt": "Change Precision, then find your place again and compare what it shows.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string location_precision, holding the id of the chosen level. An unknown or missing id falls back to the built-in default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, with the dependency note that the camera's place stamp follows the Location tool's precision; the choices are not listed.",
+  "path": [
+   "Tools",
+   "Location",
+   "Precision"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "0790a0f3bb30",
+  "reasons": []
+ },
+ "setting:location_template": {
+  "id": "setting:location_template",
+  "title": "Template",
+  "kind": "setting",
+  "summary": "The text pattern your place is written with when you share it. The preview below it uses a fixed, well-known place, so it never shows where you actually are.",
+  "tryIt": "Edit Template and watch the preview below it change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string location_template exactly as typed. When the key is missing, the app's built-in default template is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source, which shows the built-in default template and the fixed-place preview.",
+  "path": [
+   "Tools",
+   "Location",
+   "Template"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "538c70428daa",
+  "reasons": []
+ },
+ "setting:location_tile_url": {
+  "id": "setting:location_tile_url",
+  "title": "Tile server",
+  "kind": "setting",
+  "summary": "The address the map pictures are fetched from. It takes the {z}, {x} and {y} parts shown in the example in the box.",
+  "tryIt": "Type a tile address shaped like the example shown in Tile server.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string location_tile_url, empty by default, with spaces trimmed from each end. The address uses {z}, {x} and {y} placeholders.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the example address shown in the field.",
+  "path": [
+   "Tools",
+   "Location",
+   "Tile server"
+  ],
+  "route": "tool/LOCATION",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "828b01366dc6",
+  "reasons": []
+ },
+ "setting:network_log_keep": {
+  "id": "setting:network_log_keep",
+  "title": "Keep a network log",
+  "kind": "setting",
+  "summary": "Keeps a record of the keyboard's network activity, so you can look back at it on the network activity screen.",
+  "tryIt": "Turn Keep a network log on, use a tool that goes online, then come back to this screen and look for the entry.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean network_log_keep. When the key is missing, the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and its place in the options of the network activity screen.",
+  "onOff": {
+   "on": "Network activity is recorded and kept.",
+   "off": "Network activity is not kept."
+  },
+  "path": [
+   "Keep a network log"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b721e3a488d9",
+  "reasons": []
+ },
+ "setting:network_log_on_keyboard": {
+  "id": "setting:network_log_on_keyboard",
+  "title": "Show activity on the keyboard",
+  "kind": "setting",
+  "summary": "Shows a sign on the keyboard itself when it uses the network, so you see it as it happens.",
+  "tryIt": "Turn Show activity on the keyboard on, then use a tool that goes online and watch the keyboard.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean network_log_on_keyboard. When the key is missing, the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and its place on the network activity screen; no manual section describes it.",
+  "onOff": {
+   "on": "The keyboard shows when it uses the network.",
+   "off": "Nothing on the keyboard shows network use."
+  },
+  "path": [
+   "Show activity on the keyboard"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "6282cd522167",
+  "reasons": []
+ },
+ "setting:new_word_sightings": {
+  "id": "setting:new_word_sightings",
+  "title": "Remember a new word after",
+  "kind": "setting",
+  "summary": "Sets how many times you have to type a new word before the keyboard learns it. At 1 it learns the word the first time.",
+  "tryIt": "Set Remember a new word after to 3, type a made-up word three times, and see when it starts to be suggested.",
+  "values": [
+   {
+    "value": "1",
+    "meaning": "A new word is learned the first time you type it."
+   },
+   {
+    "value": "2 to 10",
+    "meaning": "A new word is learned once you have typed it that many times."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer new_word_sightings, kept between 1 and 10 in whole steps. The slider is hidden while ask_before_learning is on and shows at the Advanced depth.",
+  "depends": [
+   "setting:ask_before_learning"
+  ],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title; the 1 to 10 range and the hiding under ask_before_learning come from the source.",
+  "path": [
+   "Typing",
+   "Suggestions",
+   "Remember a new word after"
+  ],
+  "route": "typing/suggestions",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "14feb1234036",
+  "reasons": []
+ },
+ "setting:offline_fallback": {
+  "id": "setting:offline_fallback",
+  "title": "Use on-device models offline",
+  "kind": "setting",
+  "summary": "When the phone has no connection, or the server does not answer, three tools that use a server change to the on-device model you downloaded. A short message tells you the first time a tool changes over, and again after the server has answered in between.",
+  "tryIt": "Turn Use on-device models offline on and, with an on-device model downloaded, run Translate with no connection: the result shows On device, offline.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean offline_fallback with the data saver settings, off by default. A tool with no model downloaded still shows its own error, and AI chat always uses the provider you picked.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Manual section With no connection under Advanced / Data saver.",
+  "onOff": {
+   "on": "With no connection, or no answer from the server, those tools use your downloaded on-device model.",
+   "off": "Each tool shows its own error when it cannot reach its server."
+  },
+  "path": [
+   "Data saver",
+   "Use on-device models offline"
+  ],
+  "route": "datasaver",
+  "since": "0.5.13",
+  "manual": [
+   {
+    "page": "privacy/data-saver",
+    "anchor": "with-no-connection"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "540ca9e21b39",
+  "reasons": []
+ },
+ "setting:onboarding_persona_languages": {
+  "id": "setting:onboarding_persona_languages",
+  "title": "How many languages you type",
+  "kind": "setting",
+  "summary": "The setup quiz's question about how many languages you type. Your answer writes settings straight away: Just one sets both spacebar swipe directions to Cursor, while several languages sets both to Language.",
+  "tryIt": "Answer Just one in the setup quiz, then swipe sideways on the spacebar and see the cursor move.",
+  "values": [],
+  "options": [
+   {
+    "name": "Just one",
+    "meaning": "You type in one language, so both spacebar swipe directions are set to Cursor."
+   }
+  ],
+  "technical": "Stored as the string onboarding_persona_languages, holding the answer's name, such as ONE. Presets are written when you answer during the first run, not when the wizard is replayed from About / Run setup again.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The quiz glossary entry and the dependency note for the how many languages answer, backed by the source that skips presets on a replay.",
+  "path": [
+   "Just one"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "7706ccc0f9d0",
+  "reasons": [
+   "The entry title is 'How many languages you type', but the app title given in the facts is 'Just one'."
+  ]
+ },
+ "setting:power_saving_adapt_to_load": {
+  "id": "setting:power_saving_adapt_to_load",
+  "title": "Adapt to the phone's load",
+  "kind": "setting",
+  "summary": "Lets the keyboard settle into calm, busy or struggling states and save work when the phone is strained. In the struggling state, Words on the keys, moving themes and animations are dropped until the load eases.",
+  "tryIt": "Turn Adapt to the phone's load on, then type while the phone is busy with something heavy and watch for animations to stop.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_adapt_to_load with the power saving settings. It is a view over your settings: it drops features while in force and changes nothing stored.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "Glossary entry for Adapt to the phone's load and its dependency note on Words on the keys, moving themes and animations.",
+  "onOff": {
+   "on": "The keyboard drops costly features while the phone is struggling.",
+   "off": "The keyboard does not react to how busy the phone is."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Adapt to the phone's load"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "506648094774",
+  "reasons": []
+ },
+ "setting:power_saving_battery_percent": {
+  "id": "setting:power_saving_battery_percent",
+  "title": "Low battery is",
+  "kind": "setting",
+  "summary": "Sets the battery level that counts as low when power saving turns on by itself with a low battery trigger. The slider shows only for the low battery triggers.",
+  "tryIt": "Move Low battery is to a new level and check the percentage it shows.",
+  "values": [
+   {
+    "value": "5% to 50%",
+    "meaning": "The battery level treated as low by the low battery triggers."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the integer power_saving_battery_percent, kept between 5 and 50 and shown as a percentage. It shows at the Advanced depth, and the automatic triggers are ignored while the charger is plugged in.",
+  "depends": [
+   "setting:power_saving_trigger"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The source's 5 to 50 range, with the dependency notes that the slider appears only on the low battery triggers.",
+  "path": [
+   "Tools",
+   "Power saving",
+   "Low battery is"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "ea5664df9e59",
+  "reasons": []
+ },
+ "setting:power_saving_dark_theme": {
+  "id": "setting:power_saving_dark_theme",
+  "title": "Dark theme",
+  "kind": "setting",
+  "summary": "Has power saving switch the keyboard to a dark look while it is on. Nothing stored is rewritten, so your own theme is back when power saving ends.",
+  "tryIt": "Turn Dark theme on, turn power saving on, and look at the keyboard's colours.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_dark_theme with the power saving settings. When the key is missing, the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and its place among the power saving settings; no manual section describes it.",
+  "onOff": {
+   "on": "The keyboard turns dark while power saving is on.",
+   "off": "Power saving leaves the keyboard's look alone."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Dark theme"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "55835da3f37a",
+  "reasons": []
+ },
+ "setting:power_saving_drop_animations": {
+  "id": "setting:power_saving_drop_animations",
+  "title": "Animations",
+  "kind": "setting",
+  "summary": "When on, power saving stills the keyboard's transitions and animations while it is active, the same way Reduce motion does. Your Reduce motion switch is never changed, and everything moves again once power saving ends.",
+  "tryIt": "Turn on Animations, switch power saving on, then open a panel and see it appear without its transition.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_animations. When the key is missing the app's built-in default applies. Picking a What to drop bundle rewrites this key along with the other drop switches; Custom writes nothing. Power saving reads it as a view over your settings and never writes to the Reduce motion setting.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that power saving's Animations toggle turns on the same behaviour as Reduce motion without writing to its switch.",
+  "onOff": {
+   "on": "While power saving is active, animations are dropped as if Reduce motion were on.",
+   "off": "Power saving leaves animations playing."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Animations"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "1442e44d335e",
+  "reasons": [
+   "The technical claim that picking Custom writes nothing is not in this item's facts: the source shows only the bundle writing every drop key, and the dependency notes say only that What to drop reads Custom when a switch is changed by hand."
+  ]
+ },
+ "setting:power_saving_drop_background_network": {
+  "id": "setting:power_saving_drop_background_network",
+  "title": "Background network",
+  "kind": "setting",
+  "summary": "When on, power saving stops the keyboard's background network look-ups, such as link previews, while it is active. Fetches you start yourself are not part of this.",
+  "tryIt": "Turn on Background network, switch power saving on, then copy a web address and see that no page title is fetched for it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_background_network. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches. The row sits in an Advanced group and is hidden in the offline build, which has no internet permission.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that power saving can drop link previews along with the other background network fetches, plus the source showing the row hidden in the offline build.",
+  "onOff": {
+   "on": "While power saving is active, background network fetches such as link previews are dropped.",
+   "off": "Background network fetches carry on under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Background network"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a4212f9a41bd",
+  "reasons": []
+ },
+ "setting:power_saving_drop_emoji_prediction": {
+  "id": "setting:power_saving_drop_emoji_prediction",
+  "title": "Emoji suggestions",
+  "kind": "setting",
+  "summary": "When on, power saving holds back the emoji that are normally offered on the suggestion strip as you finish a word. They come back when power saving ends.",
+  "tryIt": "Turn on Emoji suggestions here, switch power saving on, then type a word that usually brings up an emoji and see that none is offered.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_emoji_prediction. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches. The Emoji suggestions setting itself is never changed.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that Power Saving mode has its own setting that can suppress emoji predictions.",
+  "onOff": {
+   "on": "While power saving is active, emoji suggestions are suppressed.",
+   "off": "Emoji suggestions keep appearing under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Emoji suggestions"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "8f9454183517",
+  "reasons": []
+ },
+ "setting:power_saving_drop_floating_button": {
+  "id": "setting:power_saving_drop_floating_button",
+  "title": "Floating button",
+  "kind": "setting",
+  "summary": "When on, power saving takes away the small round button that floats over other apps to open the keyboard, while power saving is active. It comes back when power saving ends.",
+  "tryIt": "With the floating button showing, turn this on and switch power saving on, then check whether the button is gone from the screen.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_floating_button. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key, the app title and the glossary's description of the floating button; no manual section describes this switch.",
+  "onOff": {
+   "on": "While power saving is active, the floating button is dropped.",
+   "off": "The floating button stays under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Floating button"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.6",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "07b3fda713ff",
+  "reasons": []
+ },
+ "setting:power_saving_drop_gesture_typing": {
+  "id": "setting:power_saving_drop_gesture_typing",
+  "title": "Glide typing",
+  "kind": "setting",
+  "summary": "When on, power saving turns glide typing off while it is active, so a swipe across the letters no longer writes a word. By default power saving keeps glide typing and drops only its trail.",
+  "tryIt": "Turn this on, switch power saving on, then try to swipe a word across the letters and see that it is not typed.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_gesture_typing. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches. The row sits in an Advanced group. Your glide typing setting is not rewritten.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that power saving by default drops only the glide trail and that turning glide typing off is a separate option.",
+  "onOff": {
+   "on": "While power saving is active, glide typing is switched off.",
+   "off": "Glide typing keeps working under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Glide typing"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "308aeebeafd7",
+  "reasons": []
+ },
+ "setting:power_saving_drop_glass_blur": {
+  "id": "setting:power_saving_drop_glass_blur",
+  "title": "Glass blur",
+  "kind": "setting",
+  "summary": "When on, power saving switches off the blur of the app behind the keyboard that a glass theme asks for. Without this switch, power saving leaves that blur alone.",
+  "tryIt": "Use a glass theme with Blur behind the keyboard on, turn on Glass blur, then switch power saving on and see the app behind stop being blurred.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_glass_blur. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches. The theme's own glass settings are not changed.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that power saving switches Blur behind the keyboard off only while its Glass blur switch is on.",
+  "onOff": {
+   "on": "While power saving is active, the blur behind the keyboard is switched off.",
+   "off": "Power saving does not touch the blur behind the keyboard."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Glass blur"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3c1505b74d9a",
+  "reasons": []
+ },
+ "setting:power_saving_drop_glide_trail": {
+  "id": "setting:power_saving_drop_glide_trail",
+  "title": "Glide trail",
+  "kind": "setting",
+  "summary": "When on, power saving hides the fading line that follows your finger during a glide, while glide typing itself keeps working. This is what power saving drops from glide typing by default.",
+  "tryIt": "Switch power saving on, swipe a word across the letters and see that no trail follows your finger.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_glide_trail. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that power saving by default drops only the glide trail, and that the glide trail stops under power saving.",
+  "onOff": {
+   "on": "While power saving is active, the glide trail is not drawn.",
+   "off": "The glide trail stays under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Glide trail"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "1017266c1394",
+  "reasons": []
+ },
+ "setting:power_saving_drop_haptics": {
+  "id": "setting:power_saving_drop_haptics",
+  "title": "Key vibration",
+  "kind": "setting",
+  "summary": "When on, power saving stops the vibration on each key press while it is active, whatever your own vibration setting says. Your setting is untouched and applies again once power saving ends.",
+  "tryIt": "Turn on Key vibration here, switch power saving on, then type a few letters and feel that the keys no longer vibrate.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_haptics. When the key is missing the app's built-in default applies. Picking a What to drop bundle writes every drop switch, this one included, in one go; Custom is your own mix and writes nothing.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that while power saving is active its Key vibration and Key sounds switches override what you set.",
+  "onOff": {
+   "on": "While power saving is active, key press vibration is dropped.",
+   "off": "Keys keep vibrating as you set them under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Key vibration"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b9e62ba78786",
+  "reasons": []
+ },
+ "setting:power_saving_drop_key_sound": {
+  "id": "setting:power_saving_drop_key_sound",
+  "title": "Key sounds",
+  "kind": "setting",
+  "summary": "When on, power saving silences the key press sound while it is active, whatever your own key sound setting says. Your setting applies again once power saving ends.",
+  "tryIt": "With key sounds on, turn this on, switch power saving on, then type and listen for the clicks to stop.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_key_sound. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that while power saving is active its Key vibration and Key sounds switches override what you set.",
+  "onOff": {
+   "on": "While power saving is active, key sounds are dropped.",
+   "off": "Key sounds keep playing under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Key sounds"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "469df9b2709b",
+  "reasons": []
+ },
+ "setting:power_saving_drop_media_pin": {
+  "id": "setting:power_saving_drop_media_pin",
+  "title": "Media tool pin",
+  "kind": "setting",
+  "summary": "When on, power saving takes the media tool off its pinned place while power saving is active. It returns when power saving ends.",
+  "tryIt": "Turn this on, switch power saving on, then look at the toolbar to see whether the media tool is still pinned.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_media_pin. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title only; no manual section or description says what the media tool pin is.",
+  "onOff": {
+   "on": "While power saving is active, the media tool pin is dropped.",
+   "off": "The media tool pin stays under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Media tool pin"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a15ce78b27a4",
+  "reasons": []
+ },
+ "setting:power_saving_drop_moving_themes": {
+  "id": "setting:power_saving_drop_moving_themes",
+  "title": "Moving themes",
+  "kind": "setting",
+  "summary": "When on, power saving stops a theme's moving effects, such as a moving background, key lighting and touch bloom, while it is active. The theme itself is not changed.",
+  "tryIt": "Use a theme with a moving background, turn this on, then switch power saving on and see the background hold still.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_moving_themes. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches. Nothing is written into the theme.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the general notes that moving effects stop under power saving; no note ties those effects to this switch by name.",
+  "onOff": {
+   "on": "While power saving is active, moving theme effects are stopped.",
+   "off": "Moving theme effects keep playing under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Moving themes"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.6",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "71fd6950a3d7",
+  "reasons": []
+ },
+ "setting:power_saving_drop_on_device_models": {
+  "id": "setting:power_saving_drop_on_device_models",
+  "title": "On-device models",
+  "kind": "setting",
+  "summary": "When on, power saving holds back AI models that run on the phone itself while it is active. They are available again when power saving ends.",
+  "tryIt": "With an on-device model in use, turn this on, switch power saving on, then run an AI action and see whether the phone's model answers.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_on_device_models. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title; no manual section describes what this switch stops.",
+  "onOff": {
+   "on": "While power saving is active, on-device models are dropped.",
+   "off": "On-device models keep running under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "On-device models"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "77c648ea7eaf",
+  "reasons": []
+ },
+ "setting:power_saving_drop_screenshot_watch": {
+  "id": "setting:power_saving_drop_screenshot_watch",
+  "title": "Screenshot watching",
+  "kind": "setting",
+  "summary": "When on, power saving stops the keyboard watching for new screenshots while it is active. Watching resumes when power saving ends.",
+  "tryIt": "Turn this on, switch power saving on, take a screenshot and see whether the keyboard picks it up.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_screenshot_watch. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title; no manual section says which features watch for screenshots.",
+  "onOff": {
+   "on": "While power saving is active, screenshot watching is dropped.",
+   "off": "The keyboard keeps watching for screenshots under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Screenshot watching"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "3d0ae916a87a",
+  "reasons": []
+ },
+ "setting:power_saving_drop_smart_chips": {
+  "id": "setting:power_saving_drop_smart_chips",
+  "title": "Smart chips",
+  "kind": "setting",
+  "summary": "When on, power saving holds back smart chips while it is active. They come back when power saving ends.",
+  "tryIt": "Turn this on, switch power saving on, then type as usual and see whether smart chips still appear.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_smart_chips. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title only; no manual section says which chips count as smart chips.",
+  "onOff": {
+   "on": "While power saving is active, smart chips are dropped.",
+   "off": "Smart chips keep appearing under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Smart chips"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "360b4de6d7da",
+  "reasons": []
+ },
+ "setting:power_saving_drop_suggestions": {
+  "id": "setting:power_saving_drop_suggestions",
+  "title": "Word suggestions",
+  "kind": "setting",
+  "summary": "When on, power saving turns off word suggestions while it is active. Your suggestion settings are left as they are and apply again when power saving ends.",
+  "tryIt": "Turn this on, switch power saving on, then type a word and see whether the suggestion strip offers anything.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_suggestions. When the key is missing the app's built-in default applies. Power saving is a view over your settings, so nothing stored is rewritten.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title; no manual section describes this switch.",
+  "onOff": {
+   "on": "While power saving is active, word suggestions are dropped.",
+   "off": "Word suggestions keep showing under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Word suggestions"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "235e66725ded",
+  "reasons": []
+ },
+ "setting:power_saving_drop_warm_models": {
+  "id": "setting:power_saving_drop_warm_models",
+  "title": "Loaded models",
+  "kind": "setting",
+  "summary": "When on, power saving stops the keyboard keeping models loaded and ready while it is active, so a model may take longer to start when you next need it.",
+  "tryIt": "Turn this on, switch power saving on, then use a feature that needs a model and see whether it takes longer to begin.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_drop_warm_models. When the key is missing the app's built-in default applies. A What to drop bundle rewrites it with the other drop switches.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title; no manual section says which models are kept loaded.",
+  "onOff": {
+   "on": "While power saving is active, models are not kept loaded.",
+   "off": "Models stay loaded under power saving."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Loaded models"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.6.6",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "46a23b2bf413",
+  "reasons": []
+ },
+ "setting:power_saving_manual": {
+  "id": "setting:power_saving_manual",
+  "title": "Power saving now",
+  "kind": "setting",
+  "summary": "Turns power saving on by hand, straight away. While it is on, the keyboard drops the costly features you picked, such as vibration, key sounds and animations, and puts every setting back exactly when you turn it off.",
+  "tryIt": "Turn on Power saving now, type a few letters and notice what has stopped, then turn it off and see everything return.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_manual. When the key is missing the app's built-in default applies. Power saving reduces settings only while in force and writes nothing to them. Off while charging suppresses the automatic triggers but never this switch.",
+  "depends": [],
+  "affects": [
+   "setting:power_saving_drop_haptics",
+   "setting:power_saving_drop_key_sound",
+   "setting:power_saving_drop_animations",
+   "setting:power_saving_drop_glide_trail",
+   "setting:power_saving_drop_key_popup",
+   "setting:power_saving_drop_glass_blur"
+  ],
+  "confirmed": true,
+  "basis": "The power saving glossary entry and the dependency notes that settings are restored exactly when it ends and that Off while charging never suppresses the manual switch.",
+  "onOff": {
+   "on": "Power saving is in force now, whatever the automatic triggers say.",
+   "off": "Power saving runs only when one of its automatic triggers turns it on."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Power saving now"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "80c4396d043b",
+  "reasons": []
+ },
+ "setting:power_saving_off_while_charging": {
+  "id": "setting:power_saving_off_while_charging",
+  "title": "Off while charging",
+  "kind": "setting",
+  "summary": "When on, the automatic power saving triggers are ignored while the phone is plugged in, so a low battery or battery saver does not cut features as you charge. Turning power saving on by hand still works.",
+  "tryIt": "Set Turn on by itself to a trigger, turn this on, then plug the charger in and see that power saving does not start by itself.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean power_saving_off_while_charging. When the key is missing the app's built-in default applies. The row shows at the Advanced depth and only while Turn on by itself is not set to Off.",
+  "depends": [
+   "setting:power_saving_trigger"
+  ],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The dependency note that Off while charging suppresses the automatic triggers while charging and never the manual switch, plus the source showing the row only when the trigger is not Off.",
+  "onOff": {
+   "on": "Automatic triggers are suppressed while charging; the manual switch still works.",
+   "off": "Automatic triggers can turn power saving on while charging."
+  },
+  "path": [
+   "Tools",
+   "Power saving",
+   "Off while charging"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "323d2ae4f2ab",
+  "reasons": []
+ },
+ "setting:power_saving_trigger": {
+  "id": "setting:power_saving_trigger",
+  "title": "Turn on by itself",
+  "kind": "setting",
+  "summary": "Picks what turns power saving on without you: Android's battery saver, a low battery, either of them, or nothing. A low battery choice also shows a slider for the battery level.",
+  "tryIt": "Set Turn on by itself to follow a low battery, then check that the Low battery is slider appears.",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "Power saving never turns on by itself."
+   },
+   {
+    "name": "Battery saver",
+    "meaning": "Power saving follows Android's battery saver."
+   },
+   {
+    "name": "Low battery",
+    "meaning": "Power saving turns on when the battery falls to the Low battery is level."
+   },
+   {
+    "name": "Either",
+    "meaning": "Power saving turns on with Android's battery saver or a low battery."
+   }
+  ],
+  "technical": "Stored as the string power_saving_trigger holding the name of the chosen trigger. An unknown name falls back to the app's built-in default. The related battery level key, power_saving_battery_percent, is kept between 5 and 50. Automatic triggers are ignored while charging when Off while charging is on.",
+  "depends": [],
+  "affects": [
+   "setting:power_saving_off_while_charging",
+   "setting:power_saving_battery_percent"
+  ],
+  "confirmed": false,
+  "basis": "The dependency note that the trigger can follow Android's battery saver, a low battery or either; the option labels shown here are inferred, as the facts do not give them.",
+  "path": [
+   "Tools",
+   "Power saving",
+   "Turn on by itself"
+  ],
+  "route": "tool/POWER_SAVING",
+  "since": "0.5.3",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "97c2ad09157f",
+  "reasons": [
+   "The options list names four choices (Off, Battery saver, Low battery, Either) that the facts do not list; the rules allow options only when the facts give them.",
+   "The Off choice, where power saving never turns on by itself (\"or nothing\" in the summary), is not supported by this item's facts: the dependency note names only battery saver, a low battery or either."
+  ]
+ },
+ "setting:privacy_shade_dim_screen": {
+  "id": "setting:privacy_shade_dim_screen",
+  "title": "Lowest brightness",
+  "kind": "setting",
+  "summary": "When on, the privacy shade turns the screen down to its lowest brightness while it is showing.",
+  "tryIt": "Turn on Lowest brightness, then bring up the privacy shade and see whether the screen dims.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean privacy_shade_dim_screen, read with the other privacy shade settings. When the key is missing the app's built-in default applies.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the stored key and the app title only; no manual section describes the privacy shade.",
+  "onOff": {
+   "on": "The screen drops to its lowest brightness while the privacy shade is up.",
+   "off": "The privacy shade leaves the screen brightness alone."
+  },
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Lowest brightness"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4728a1729da4",
+  "reasons": []
+ },
+ "setting:privacy_shade_keep_screen_on": {
+  "id": "setting:privacy_shade_keep_screen_on",
+  "title": "Keep the screen on",
+  "kind": "setting",
+  "summary": "Stops the phone's screen from going off while the privacy shade is up. It is meant for leaving a black shade over a video or a download.",
+  "tryIt": "Turn on Keep the screen on, put the shade up over a video or a download, and leave the phone alone: the screen should stay on behind the shade.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean privacy_shade_keep_screen_on, part of the privacy shade settings. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and a source comment about a black screen over a video or a download; no manual section describes it.",
+  "onOff": {
+   "on": "The screen stays on while the shade is up.",
+   "off": "The phone's own screen timeout applies while the shade is up."
+  },
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Keep the screen on"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "c9e3a76a1449",
+  "reasons": []
+ },
+ "setting:privacy_shade_opacity": {
+  "id": "setting:privacy_shade_opacity",
+  "title": "Opacity",
+  "kind": "setting",
+  "summary": "Sets how solid the privacy shade is. Lower values let more of the app show through; at 100% the shade is fully solid.",
+  "tryIt": "Drag the Opacity slider down towards 50%, then put the shade up and see how much of the app shows through.",
+  "values": [
+   {
+    "value": "50%",
+    "meaning": "The lowest setting: the shade is at its most see-through."
+   },
+   {
+    "value": "94%",
+    "meaning": "The default."
+   },
+   {
+    "value": "100%",
+    "meaning": "The shade is fully solid."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the float privacy_shade_opacity, from 0.5 to 1 in steps of 0.01, default 0.94. The slider shows it as a percentage, and any stored value outside the range is clamped to it when read or written.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the stated range and default and the slider source; no manual section describes what the shade looks like.",
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Opacity"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "b46074d755f0",
+  "reasons": []
+ },
+ "setting:privacy_shade_opacity_slider": {
+  "id": "setting:privacy_shade_opacity_slider",
+  "title": "Opacity slider on the shade",
+  "kind": "setting",
+  "summary": "Puts an opacity slider on the privacy shade itself, so you can change how solid it is while it is up. It sets the same opacity as the slider in settings.",
+  "tryIt": "Turn on Opacity slider on the shade, put the shade up, and move the slider on it to make the shade lighter or darker.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean privacy_shade_opacity_slider, part of the privacy shade settings. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and a source comment saying it is the same opacity, set on the shade itself while it is up.",
+  "onOff": {
+   "on": "The shade shows a slider for its opacity while it is up.",
+   "off": "The shade shows no slider; opacity is set in settings only."
+  },
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Opacity slider on the shade"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "25dcce280379",
+  "reasons": []
+ },
+ "setting:privacy_shade_photo_opacity": {
+  "id": "setting:privacy_shade_photo_opacity",
+  "title": "Photo opacity",
+  "kind": "setting",
+  "summary": "Sets how strongly the shade's photo shows. The row appears only once the shade has a photo.",
+  "tryIt": "Give the shade a photo, then drag Photo opacity down towards 10% and put the shade up to see the photo fade.",
+  "values": [
+   {
+    "value": "10%",
+    "meaning": "The lowest setting: the photo is at its faintest."
+   },
+   {
+    "value": "50%",
+    "meaning": "The default."
+   },
+   {
+    "value": "100%",
+    "meaning": "The photo shows at full strength."
+   }
+  ],
+  "options": [],
+  "technical": "Stored as the float privacy_shade_photo_opacity, from 0.1 to 1 in steps of 0.01, default 0.5. The slider shows it as a percentage, and stored values outside the range are clamped to it. The slider is only drawn while a shade photo is set.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the stated range and default and the source, which shows the slider only when there is a photo; no manual section describes it.",
+  "path": [
+   "Photo opacity"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "508f116e2f35",
+  "reasons": []
+ },
+ "setting:privacy_shade_style": {
+  "id": "setting:privacy_shade_style",
+  "title": "Colour",
+  "kind": "setting",
+  "summary": "Picks the colour of the privacy shade that covers the screen.",
+  "tryIt": "Pick a different choice under Colour, such as Warm, then put the shade up to see the new colour.",
+  "values": [],
+  "options": [
+   {
+    "name": "Dark",
+    "meaning": "A dark shade."
+   },
+   {
+    "name": "Black",
+    "meaning": "A black shade."
+   },
+   {
+    "name": "Grey",
+    "meaning": "A grey shade."
+   },
+   {
+    "name": "Light",
+    "meaning": "A light shade."
+   },
+   {
+    "name": "Warm",
+    "meaning": "A warm-coloured shade."
+   }
+  ],
+  "technical": "Stored as the string privacy_shade_style, holding the id of the chosen style. A value that is not a known style falls back to the built-in default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Option names are read from the style names in the source; their exact labels and look are not described in any manual section.",
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Colour"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "9841b4ffa976",
+  "reasons": []
+ },
+ "setting:privacy_shade_timer_minutes": {
+  "id": "setting:privacy_shade_timer_minutes",
+  "title": "Take down after",
+  "kind": "setting",
+  "summary": "Takes the privacy shade down by itself after the number of minutes you pick, or never.",
+  "tryIt": "Pick a number of minutes under Take down after, put the shade up, and wait: it should come down on its own when the time is up.",
+  "values": [],
+  "options": [
+   {
+    "name": "Never",
+    "meaning": "The shade is not taken down by a timer."
+   },
+   {
+    "name": "A number of minutes",
+    "meaning": "The shade comes down by itself after that many minutes."
+   }
+  ],
+  "technical": "Stored as the int privacy_shade_timer_minutes, holding one of a fixed list of minute choices, where 0 means Never. A stored value not in the list falls back to the default when read, and is saved as 0 when written.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the source choice list; the exact minute choices and the default are not given.",
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Take down after"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "79e14124ee19",
+  "reasons": []
+ },
+ "setting:privacy_shade_touch_through": {
+  "id": "setting:privacy_shade_touch_through",
+  "title": "Touch the app through the shade",
+  "kind": "setting",
+  "summary": "Decides whether your touches reach the app under the privacy shade or are stopped by the shade.",
+  "tryIt": "Turn on Touch the app through the shade, put the shade up, and try scrolling the app underneath.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean privacy_shade_touch_through, part of the privacy shade settings. When the key is absent the built-in default is used. The row's subtitle changes with the switch.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and source; the on and off subtitles' wording is not given and no manual section describes it.",
+  "onOff": {
+   "on": "You can touch and use the app under the shade.",
+   "off": "The shade takes your touches, so the app under it is not touched."
+  },
+  "path": [
+   "Tools",
+   "Privacy shade",
+   "Touch the app through the shade"
+  ],
+  "route": "tool/PRIVACY_SHADE",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "a4ff0f484ed1",
+  "reasons": []
+ },
+ "setting:secure_window": {
+  "id": "setting:secure_window",
+  "title": "Hide the keyboard from screenshots",
+  "kind": "setting",
+  "summary": "Keeps the keyboard out of screenshots, for when what you type is private.",
+  "tryIt": "Turn on Hide the keyboard from screenshots, open the keyboard, and take a screenshot: the keyboard should not appear in it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean secure_window, read with the keyboard's layout behaviour settings. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and a source comment about keeping the keyboard out of screenshots where what is typed is private; no manual section describes it.",
+  "onOff": {
+   "on": "The keyboard is left out of screenshots.",
+   "off": "Screenshots can show the keyboard."
+  },
+  "path": [
+   "Privacy",
+   "Hide the keyboard from screenshots"
+  ],
+  "route": "privacy",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "aa6897b8d4bb",
+  "reasons": [
+   "The only evidence is the title and a source comment saying the keyboard is kept out of screenshots 'where what is typed is private', which may mean only in private contexts. The on value ('The keyboard is left out of screenshots') and the tryIt (any field: 'the keyboard should not appear in it') claim it works everywhere, and nothing in the facts supports that."
+  ]
+ },
+ "setting:self_hosted_repos": {
+  "id": "setting:self_hosted_repos",
+  "title": "Folder address",
+  "kind": "setting",
+  "summary": "The address of the folder a service's repository is read from, when that repository is set to a folder rather than a hosted one.",
+  "tryIt": "Set a repository's location to a folder, then type the folder's address in Folder address.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string self_hosted_repos, one encoded map from each service repository's id to its location. The Folder address box edits the host of a folder location. Clearing a repository's location removes its entry, and the key is removed when the map is empty.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the source, which shows the Folder address box only for a folder location; no manual section describes it.",
+  "path": [
+   "Folder address"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2b414ed563c5",
+  "reasons": []
+ },
+ "setting:settings_ai_chat_button_everywhere": {
+  "id": "setting:settings_ai_chat_button_everywhere",
+  "title": "Chat button on every screen",
+  "kind": "setting",
+  "summary": "Puts the round AI chat button on every settings screen, not just the AI screen. It opens your list of saved conversations.",
+  "tryIt": "Turn on AI / Chat button on every screen, then open any other settings screen and tap the round chat button in the bottom corner.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_ai_chat_button_everywhere in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section Chatting in the app (tools/ai-chat#chatting-in-the-app).",
+  "onOff": {
+   "on": "The chat button shows on every settings screen. Where a screen has its own button, such as the plus that adds something, the chat button sits above it in a smaller size. It stays off the chat screens and the Settings assistant.",
+   "off": "Only the AI screen has the chat button."
+  },
+  "path": [
+   "AI",
+   "Chat button on every screen"
+  ],
+  "route": "ai",
+  "since": "0.6.2",
+  "manual": [
+   {
+    "page": "tools/ai-chat",
+    "anchor": "chatting-in-the-app"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5c93b26cd45c",
+  "reasons": []
+ },
+ "setting:settings_also_under": {
+  "id": "setting:settings_also_under",
+  "title": "Other paths under the path bar",
+  "kind": "setting",
+  "summary": "Shows the other places a setting can also be found, under the path bar in the settings app.",
+  "tryIt": "Turn on Other paths under the path bar, then open a setting and look under the path bar for other paths to it.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_also_under in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title alone; neither the source nor a manual section says what the line shows.",
+  "onOff": {
+   "on": "Other paths to a setting are listed under the path bar.",
+   "off": "Only the path bar shows."
+  },
+  "path": [
+   "About",
+   "Other paths under the path bar"
+  ],
+  "route": "about",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "5e50f5671338",
+  "reasons": []
+ },
+ "setting:settings_assistant": {
+  "id": "setting:settings_assistant",
+  "title": "Offer the Settings assistant",
+  "kind": "setting",
+  "summary": "Turns the Settings assistant on or off. It is a chat about the keyboard itself that finds settings, explains them and links to their rows.",
+  "tryIt": "Turn Offer the Settings assistant off, then open the settings search screen: the assistant button at the top is gone.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_assistant in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The manual section The Settings assistant (tools/ai-chat#the-settings-assistant), with the source for what turning it off does.",
+  "onOff": {
+   "on": "The assistant is offered from the settings search screen and from Tools / AI writing tools / Settings assistant.",
+   "off": "Its button on the search screen, both of its rows and its search result go. A question still waiting for an answer is dropped, and nothing more is sent."
+  },
+  "path": [
+   "AI",
+   "Offer the Settings assistant"
+  ],
+  "route": "ai",
+  "since": "0.6.3",
+  "manual": [
+   {
+    "page": "tools/ai-chat",
+    "anchor": "the-settings-assistant"
+   }
+  ],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e940f6ce6a6e",
+  "reasons": []
+ },
+ "setting:settings_depth": {
+  "id": "setting:settings_depth",
+  "title": "How many settings to show",
+  "kind": "setting",
+  "summary": "Decides how many rows the settings screens show. Some rows only appear at a deeper level, so a shallower choice keeps the screens shorter.",
+  "tryIt": "Change How many settings to show, then open a settings screen and see rows appear or go.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the string settings_depth, holding the name of the chosen depth. A name that is not a known depth falls back to the built-in default.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source; the list of depths and the default are not given.",
+  "path": [
+   "About",
+   "How many settings to show"
+  ],
+  "route": "about",
+  "since": "0.6.4",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "42094f982de7",
+  "reasons": []
+ },
+ "setting:settings_favourites_button": {
+  "id": "setting:settings_favourites_button",
+  "title": "Favourites button",
+  "kind": "setting",
+  "summary": "Shows or hides a button in the settings app that takes you to the settings you marked as favourites.",
+  "tryIt": "Turn Favourites button off and on and watch for the button in the settings app.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_favourites_button in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source; where the button sits and what it opens are not described.",
+  "onOff": {
+   "on": "The favourites button is shown.",
+   "off": "The favourites button is hidden."
+  },
+  "path": [
+   "Accessibility",
+   "Favourites button"
+  ],
+  "route": "accessibility",
+  "since": "0.6.4",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "168db18a9b03",
+  "reasons": [
+   "The summary says the button 'takes you to the settings you marked as favourites', but no fact says what the button opens. The entry's own basis says what it opens is not described, so the summary states as fact something the basis admits is unknown."
+  ]
+ },
+ "setting:settings_hidden_rows": {
+  "id": "setting:settings_hidden_rows",
+  "title": "Show where settings are hidden",
+  "kind": "setting",
+  "summary": "Marks the places in the settings app where rows are hidden from view, so you know there is more to find there.",
+  "tryIt": "Turn on Show where settings are hidden, then look through a settings screen for the marks.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_hidden_rows in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title alone; the source does not say how hidden rows are shown.",
+  "onOff": {
+   "on": "Places with hidden rows are marked.",
+   "off": "Hidden rows leave no mark."
+  },
+  "path": [
+   "About",
+   "Show where settings are hidden"
+  ],
+  "route": "about",
+  "since": "0.6.4",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2f21c87ab4c1",
+  "reasons": []
+ },
+ "setting:settings_keyboard_preview_button": {
+  "id": "setting:settings_keyboard_preview_button",
+  "title": "Keyboard test button",
+  "kind": "setting",
+  "summary": "Shows a button in the settings app for bringing up the keyboard to try it while you change settings. The Resize by dragging row is hidden while this button is off.",
+  "tryIt": "Turn on Keyboard test button, then use the button in the settings app to bring up the keyboard.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_keyboard_preview_button in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the stated rule that Resize by dragging is hidden while the test button is off; what the button opens is inferred.",
+  "onOff": {
+   "on": "The test button is shown.",
+   "off": "The test button is hidden, and so is the Resize by dragging row."
+  },
+  "path": [
+   "Accessibility",
+   "Keyboard test button"
+  ],
+  "route": "accessibility",
+  "since": "0.5.14",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "4d4b9acfce4d",
+  "reasons": []
+ },
+ "setting:settings_pick_pictures_with_apps": {
+  "id": "setting:settings_pick_pictures_with_apps",
+  "title": "Pick pictures with other apps",
+  "kind": "setting",
+  "summary": "When you pick a picture, such as a theme's background image, you choose it with an app of your choice instead of the system photo picker.",
+  "tryIt": "Turn on Pick pictures with other apps, then pick a picture in the settings app: you are asked which app to pick it with.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_pick_pictures_with_apps in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": true,
+  "basis": "The stated rule that, when it is on under Accessibility / Settings app, a background image is picked with an app you choose instead of the system photo picker.",
+  "onOff": {
+   "on": "Pictures are picked with an app you choose.",
+   "off": "Pictures are picked with the system photo picker."
+  },
+  "path": [
+   "Accessibility",
+   "Pick pictures with other apps"
+  ],
+  "route": "accessibility",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "e4a234d11c93",
+  "reasons": []
+ },
+ "setting:settings_row_icons": {
+  "id": "setting:settings_row_icons",
+  "title": "Icons in settings",
+  "kind": "setting",
+  "summary": "Shows or hides the icons beside rows in the settings app. With Reduce motion on, the icons change at once instead of shrinking or growing.",
+  "tryIt": "Turn Icons in settings off and back on and watch the rows in the settings app.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_row_icons in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the stated Reduce motion rule; no manual section describes the icons.",
+  "onOff": {
+   "on": "Rows in the settings app show their icons.",
+   "off": "Rows show without icons."
+  },
+  "path": [
+   "Accessibility",
+   "Icons in settings"
+  ],
+  "route": "accessibility",
+  "since": "0.5.12",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "84ae3735a190",
+  "reasons": []
+ },
+ "setting:settings_screen_transitions": {
+  "id": "setting:settings_screen_transitions",
+  "title": "Screen transitions",
+  "kind": "setting",
+  "summary": "Animates the move from one settings screen to the next. Reduce motion already turns these transitions off, so this switch changes nothing while Reduce motion is on.",
+  "tryIt": "Turn Screen transitions off, then open a few settings screens: they should change without the animation.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_screen_transitions in the settings app's own options. When the key is absent the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Rests on the app title and the stated rule that Reduce motion already turns these transitions off.",
+  "onOff": {
+   "on": "Moving between settings screens is animated.",
+   "off": "Settings screens change without a transition."
+  },
+  "path": [
+   "Accessibility",
+   "Screen transitions"
+  ],
+  "route": "accessibility",
+  "since": "0.5.12",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2a6db53e8c8d",
+  "reasons": []
+ },
+ "setting:settings_setting_links": {
+  "id": "setting:settings_setting_links",
+  "title": "Setting links",
+  "kind": "setting",
+  "summary": "Decides whether and how you can get a link to a settings row. The change shows on the rows straight away, this one included.",
+  "tryIt": "Pick each choice under Setting links in turn and watch how this row and its heading change.",
+  "values": [],
+  "options": [
+   {
+    "name": "Off",
+    "meaning": "Rows offer no setting link."
+   },
+   {
+    "name": "Hold",
+    "meaning": "A row's link is reached by pressing and holding the row."
+   },
+   {
+    "name": "Button",
+    "meaning": "A row's link is reached from a button on the row."
+   }
+  ],
+  "technical": "Stored as the string settings_setting_links, holding the name of the chosen mode (OFF, HOLD or BUTTON). A name that is not a known mode falls back to the built-in default. Rows read the mode as they are drawn, so a change shows at once.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "The three choices come from the source; what Hold and Button do is inferred from their names, and no manual section describes them.",
+  "path": [
+   "About",
+   "Setting links"
+  ],
+  "route": "about",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "818ed014923b",
+  "reasons": []
+ },
+ "setting:settings_split_tool_panels": {
+  "id": "setting:settings_split_tool_panels",
+  "title": "Split the Panels group",
+  "kind": "setting",
+  "summary": "Changes how the list of tools is grouped in settings. On, the tools that open as panels are split into smaller groups instead of sitting in one Panels group.",
+  "tryIt": "Turn Split the Panels group on and watch the groups in the tool list below it change.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_split_tool_panels in the app's settings preferences. When it is missing the app's built-in default is used. It only picks which fixed grouping the settings screen draws; the keyboard itself is not changed.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows the switch choosing between a split and a standard tool grouping; no manual section describes it.",
+  "onOff": {
+   "on": "The tool list uses the split grouping.",
+   "off": "The tool list uses the standard grouping, with one Panels group."
+  },
+  "path": [
+   "Tools",
+   "Split the Panels group"
+  ],
+  "route": "tools",
+  "since": "0.6.2",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "723c3aa8d841",
+  "reasons": []
+ },
+ "setting:settings_switched_off_rows": {
+  "id": "setting:settings_switched_off_rows",
+  "title": "Show switched-off settings",
+  "kind": "setting",
+  "summary": "Decides whether the settings app lists rows for things that are currently switched off. Off keeps the screens shorter; on shows those rows as well.",
+  "tryIt": "Turn Show switched-off settings on, then open a settings screen and look for rows that were not listed before.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean settings_switched_off_rows in the app's settings preferences, read into the settings app's display options. When it is missing the built-in default is used. It changes only what the settings app lists, not the keyboard.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which only shows the switch and where it is stored; no manual section describes it.",
+  "onOff": {
+   "on": "Rows for switched-off settings are shown.",
+   "off": "Rows for switched-off settings are left out."
+  },
+  "path": [
+   "About",
+   "Show switched-off settings"
+  ],
+  "route": "about",
+  "since": "0.6.7",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "05dd3da5cd4f",
+  "reasons": []
+ },
+ "setting:status_icon_alarm": {
+  "id": "setting:status_icon_alarm",
+  "title": "Alarm about to ring",
+  "kind": "setting",
+  "summary": "Shows a status icon at the far end of the toolbar when an alarm is about to ring, so you see it coming while you type.",
+  "tryIt": "Turn Alarm about to ring on, then set an alarm a few minutes ahead and watch the end of the toolbar.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean status_icon_alarm, one of the toolbar status icon settings. Only values that change are written. While it is on, an advanced row for status_icon_alarm_minutes is shown to set how far ahead the icon appears.",
+  "depends": [],
+  "affects": [
+   "setting:status_icon_alarm_minutes"
+  ],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which places it among the status icons at the toolbar's far end and shows the minutes row appearing only while it is on.",
+  "onOff": {
+   "on": "An icon shows at the end of the toolbar before an alarm rings.",
+   "off": "No alarm icon is shown on the toolbar."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Alarm about to ring"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "acbabc1b1645",
+  "reasons": []
+ },
+ "setting:status_icon_alarm_minutes": {
+  "id": "setting:status_icon_alarm_minutes",
+  "title": "How long before the alarm",
+  "kind": "setting",
+  "summary": "Sets how many minutes before an alarm the alarm status icon starts showing on the toolbar.",
+  "tryIt": "Move the How long before the alarm slider, then set an alarm and check when its icon first appears.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the whole number status_icon_alarm_minutes, in minutes. It is clamped to a fixed range when read and when written, and only written when it changes. When it is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows a minutes slider limited to a fixed range; the range and default are not given.",
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "How long before the alarm"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "checked",
+  "sourceHash": "2d0d49ea7439",
+  "reasons": []
+ },
+ "setting:status_icon_chips": {
+  "id": "setting:status_icon_chips",
+  "title": "Show a chip first",
+  "kind": "setting",
+  "summary": "Changes how a toolbar status icon first appears: on, it is shown as a chip first.",
+  "tryIt": "Turn Show a chip first on, then wait for a status icon to appear at the end of the toolbar and compare it with the switch off.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean status_icon_chips, one of the toolbar status icon settings, and only written when it changes. It is an advanced row. When it is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which only shows the switch, its storage and that it is an advanced row; what the chip shows is not described.",
+  "onOff": {
+   "on": "A status icon is shown as a chip first.",
+   "off": "No chip is shown first."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Show a chip first"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "f86022bae15a",
+  "reasons": [
+   "The summary and onOff say a status icon itself first appears as a chip; the facts give only the title 'Show a chip first' and that it is an advanced status icon row, so what is shown as a chip, and before what, is not supported.",
+   "The summary mostly repeats the label back instead of saying what the person will notice."
+  ]
+ },
+ "setting:status_icon_clock": {
+  "id": "setting:status_icon_clock",
+  "title": "Timers and the stopwatch",
+  "kind": "setting",
+  "summary": "Shows a status icon on the toolbar while a timer or the stopwatch is running.",
+  "tryIt": "Turn Timers and the stopwatch on, start a timer in the Clock tool and look at the toolbar.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean status_icon_clock, one of the toolbar status icon settings read together with the alarm, special days, tasks and chip settings. When it is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows only where the switch is stored and that the Clock is a tool; no manual section describes it.",
+  "onOff": {
+   "on": "A running timer or stopwatch shows an icon on the toolbar.",
+   "off": "Timers and the stopwatch show no toolbar icon."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Timers and the stopwatch"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "320e51ee1a40",
+  "reasons": [
+   "The summary, tryIt and onOff place the icon on the toolbar, but this item's facts show only the stored key among the status icon preferences; nothing in them says where the icon appears.",
+   "'While a timer or the stopwatch is running' is inferred from the title alone; no fact says the icon tracks a running timer or stopwatch."
+  ]
+ },
+ "setting:status_icon_special_days": {
+  "id": "setting:status_icon_special_days",
+  "title": "Birthdays and countdowns today",
+  "kind": "setting",
+  "summary": "Shows a status icon on the toolbar on a day that has a birthday or a countdown.",
+  "tryIt": "Turn Birthdays and countdowns today on and look at the end of the toolbar on a day with a birthday or countdown.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean status_icon_special_days, one of the toolbar status icon settings, and only written when it changes. When it is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows only the switch and its storage among the status icon settings.",
+  "onOff": {
+   "on": "Today's birthdays and countdowns show an icon on the toolbar.",
+   "off": "No icon is shown for birthdays or countdowns."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Birthdays and countdowns today"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "9b5f43d8cb95",
+  "reasons": [
+   "The tryIt says to look at the end of the toolbar; this item's facts tie the setting to toolbar status icons but say nothing about the icon sitting at the end of the toolbar."
+  ]
+ },
+ "setting:status_icon_todo": {
+  "id": "setting:status_icon_todo",
+  "title": "Tasks that are due",
+  "kind": "setting",
+  "summary": "Shows a status icon on the toolbar when a task on your to-do list is due.",
+  "tryIt": "Turn Tasks that are due on, add a task due today and look at the end of the toolbar.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean status_icon_todo, one of the toolbar status icon settings. The tasks themselves are kept in their own store and go into a backup's to-do section. When the setting is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows the switch's storage and the to-do list's backup section; no manual section describes it.",
+  "onOff": {
+   "on": "Due tasks show an icon on the toolbar.",
+   "off": "Due tasks show no toolbar icon."
+  },
+  "path": [
+   "Appearance",
+   "Toolbar",
+   "Tasks that are due"
+  ],
+  "route": "appearance/toolbar",
+  "since": "0.6.8",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "b9c9139b8602",
+  "reasons": [
+   "The summary, tryIt and onOff place the icon on the toolbar, and the tryIt at its end; this item's facts show only the stored key among the status icon preferences, the to-do toolbar tool and its backup section, not where a status icon appears."
+  ]
+ },
+ "setting:typing_stats_enabled": {
+  "id": "setting:typing_stats_enabled",
+  "title": "Count typing statistics",
+  "kind": "setting",
+  "summary": "Lets the keyboard keep counts of your typing for the Statistics screen. Off, nothing new is counted.",
+  "tryIt": "Turn Count typing statistics on, type for a while, then come back to the Statistics screen to see the totals.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean typing_stats_enabled in the app's settings preferences. A separate whole number, stats_version, is kept beside it and raised by one when the statistics change version. When the switch is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title and the source excerpt, which shows the switch at the top of the Statistics screen; the default is not given.",
+  "onOff": {
+   "on": "Typing is counted for the statistics.",
+   "off": "Typing is not counted."
+  },
+  "path": [
+   "Count typing statistics"
+  ],
+  "route": null,
+  "since": null,
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "ef638aec299c",
+  "reasons": [
+   "The technical text says stats_version is raised by one 'when the statistics change version'; the excerpt shows only that bumpStatsVersion adds one, not when or why it is called."
+  ]
+ },
+ "setting:verify_checksums": {
+  "id": "setting:verify_checksums",
+  "title": "Verify downloaded files",
+  "kind": "setting",
+  "summary": "Checks each downloaded file against its published checksum before it is used, so a damaged or altered download is caught. Turning it off asks you to confirm first.",
+  "tryIt": "Turn Verify downloaded files off and read the confirmation it asks for, then leave it on.",
+  "values": [],
+  "options": [],
+  "technical": "Stored as the boolean verify_checksums in the app's settings preferences. Turning it on is written at once; turning it off opens a confirmation before anything is written. When it is missing the built-in default is used.",
+  "depends": [],
+  "affects": [],
+  "confirmed": false,
+  "basis": "Inferred from the app title, the source excerpt showing the confirmation on turning it off, and the glossary's definition of a checksum; no manual section describes it.",
+  "onOff": {
+   "on": "Downloaded files are checked against their checksum.",
+   "off": "Downloads are not checked; the row's subtitle changes to say so."
+  },
+  "path": [
+   "Privacy",
+   "Verify downloaded files"
+  ],
+  "route": "privacy",
+  "since": "0.6.0",
+  "manual": [],
+  "shots": [],
+  "status": "flagged",
+  "sourceHash": "c393e5a5cceb",
+  "reasons": [
+   "The summary says each downloaded file is checked against its published checksum; the glossary says a checksum is optional for every addon type except plugins, and an addon from a manifest with no checksum is installed unverified, so not every download has a checksum to check.",
+   "'Before it is used' is not stated in the facts."
+  ]
+ }
+}
