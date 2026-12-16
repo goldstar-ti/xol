@@ -1,0 +1,12 @@
+/* The context menu: one box of entry rows in groups, the keys right-aligned in mono. Tokens only; no vertical margins. */
+:root { --wb-ctx-w: 240px; }
+.xo-ctx { position: fixed; z-index: calc(var(--xo-panel-z) + 250); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--wb-gap-xs); min-width: var(--wb-ctx-w); max-width: var(--wb-help-tip-w); overflow-y: auto; padding: var(--wb-gap-xs); border: var(--wb-border) solid var(--wb-ink); border-radius: var(--wb-radius); background: var(--wb-panel); box-shadow: var(--wb-shadow); color: var(--wb-text); font: var(--wb-fs) / 1.3 var(--wb-sans); }
+.xo-ctx:not([data-placed]) { visibility: hidden; }
+.xo-ctx-group { display: flex; flex-direction: column; }
+.xo-ctx-group + .xo-ctx-group { padding-top: var(--wb-gap-xs); border-top: var(--wb-rule-w) solid var(--wb-rule); }
+.xo-ctx-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--wb-gap); padding: var(--wb-gap-xs) var(--wb-pad-s); border-radius: var(--wb-radius-xs); outline: none; }
+.xo-ctx-item:focus { background: var(--wb-sel); }
+.xo-ctx-item[aria-disabled] { color: var(--wb-faint); }
+.xo-ctx-label { flex: 1 1 auto; min-width: 0; }
+.xo-ctx-keys { flex: none; font-family: var(--wb-mono); font-size: var(--wb-fs-cap); color: var(--wb-mute); }
+.xo-ctx-why { flex: 1 1 100%; font-size: var(--wb-fs-cap); }

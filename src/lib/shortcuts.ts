@@ -1,6 +1,7 @@
 // file: src/lib/shortcuts.ts
 // One table of keyboard shortcuts and the one window listener that runs it.
 import { useDisplay } from './display';
+import type { Rect } from './helpplace';
 import { useHelp } from './helpstate';
 import { useStore } from './store';
 
@@ -9,7 +10,7 @@ type Press = { code: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean
 
 const d = () => useDisplay.getState();
 const st = () => useStore.getState();
-export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {}, help: () => {} };
+export const hooks = { save: () => {}, find: () => {}, sheet: () => {}, tidy: () => {}, theme: () => {}, wizards: () => {}, help: () => {}, helpFor: (() => {}) as (el: Element, avoid?: Rect) => void };
 
 export const SHORTCUTS: Shortcut[] = [
   { id: 'undo', keys: 'Ctrl Z', title: 'Undo', code: 'KeyZ', ctrl: true, shift: false, run: () => st().undo() },
