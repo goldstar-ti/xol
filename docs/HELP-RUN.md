@@ -380,3 +380,6 @@ Flagged (first reason):
 - `theme:keyIcons`: The technical field describes the JSON as 'a value that maps icon slots to the theme's glyphs'. No source or manual section gives this structure, so the storage format is invented; only 'a JSON value' is supported.
 - `theme:familyName`: tryIt says to type a family name and look at the card's label, but the facts say the group name is typed once a theme has two looks and a family card with its label is drawn only when Theme gallery style is Grouped; on a single-look theme the step shows nothing, and the entry does not state these conditions.
 
+End-to-end failures seen before shipping theme (not in the known list, pushed anyway as agreed with the interface session):
+- e2e/helpwin.spec.ts:43:1 › Follow sends the next help to the panel, Back returns, Lock holds it, and Stay opens a popover
+
