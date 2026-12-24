@@ -1,0 +1,8 @@
+{
+  "extends": ["../.oxlintrc.json"],
+  "rules": {
+    "react-hooks/exhaustive-deps": "off",
+    "react/exhaustive-deps": "off",
+    "react/set-state-in-effect": "off"
+  }
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# A stand-in for adb. FAKE holds "devices" (what adb lists), one folder of props per serial, and "log", where each call lands.
+[ "$(basename "$0")" = adb.exe ] && FAKE="$FAKE/win"
+s=""; [ "$1" = -s ] && { s="$2"; shift 2; }
+echo "$(basename "$0")|$s|$*" >> "$FAKE/log"
+p="$FAKE/$s"
+case "$*" in
+  devices) printf 'List of devices attached\n'; cat "$FAKE/devices" 2>/dev/null; printf '\n';;
+  "shell getprop "*) cat > /dev/null; cat "$p/$3" 2>/dev/null; echo;;
+  install*) if [ -f "$FAKE/fail" ] && ! { [ -f "$FAKE/gone" ] && grep -q UPDATE_INCOMPATIBLE "$FAKE/fail"; }; then cat "$FAKE/fail"; exit 1; fi; echo Success;;
+  uninstall*) touch "$FAKE/gone"; echo Success;;
+  "shell pidof "*) [ -f "$FAKE/crash" ] || echo 4242;;
+  "logcat "*) cat "$FAKE/crash" 2>/dev/null;;
+esac

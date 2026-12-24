@@ -1,0 +1,3 @@
+// CHROME names a browser to use instead of Playwright's own.
+import { chromium } from '@playwright/test';
+export const start = async (w = 500, h = 1083, extra = {}) => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'], headless: true }); const x = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...extra }); const p = await x.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => m.type() === 'error' && errs.push(m.text())); return { b, x, p, errs }; };

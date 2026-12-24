@@ -1,0 +1,36 @@
+// The Android side, or a stand-in when the same page runs in a browser.
+export type Info = { app: boolean; keyboard: string; version: string; folder: string; top: number; bottom: number };
+type Native = {
+  info(): string; open(): void; pickFolder(): void; refresh(): void; send(name: string, text: string): string; save(name: string, text: string): void;
+  ready(): void; put(text: string): void; get(): string; link(route: string): string; buzz(): void; take(id: string): string;
+};
+declare global { interface Window { Android?: Native; studio: { on(event: string, arg: string): void; back(): boolean } } }
+const A = () => window.Android;
+type Events = { file: (name: string, text: string) => void; error: (msg: string) => void; ime: (px: number) => void; bars: (top: number, bottom: number) => void; back: () => boolean; folder: () => void; };
+export const events: Partial<Events> = {};
+window.studio = { on(event, arg) {
+  if (event === 'file') { const { id, name } = JSON.parse(arg); events.file?.(name, A()!.take(id)); }
+  else if (event === 'ime') events.ime?.(+arg);
+  else if (event === 'bars') { const [t, b] = arg.split(',').map(Number); events.bars?.(t, b); }
+  else if (event === 'error') events.error?.(arg);
+  else if (event === 'folder') events.folder?.();
+}, back: () => events.back?.() ?? false };
+const KEY = 'studio.state';
+export const bridge = {
+  info: (): Info => (A() ? { app: true, ...JSON.parse(A()!.info()) } : { app: false, keyboard: '', version: '', folder: '', top: 0, bottom: 0 }),
+  open() {
+    if (A()) return A()!.open();
+    const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
+    i.onchange = async () => { const f = i.files?.[0]; if (f) events.file?.(f.name, await f.text()); };
+    i.click();
+  },
+  ready: () => A()?.ready(),
+  pickFolder: () => A()?.pickFolder(),
+  refresh: () => A()?.refresh(),
+  send: (name: string, text: string): string => (A() ? A()!.send(name, text) : 'web'),   // '' when WM Keyboard opened, else why not
+  save: (name: string, text: string) => A()?.save(name, text),
+  link: (route: string): string => (A() ? A()!.link(route) : 'web'),
+  buzz: () => { if (A()) A()!.buzz(); else try { navigator.vibrate?.(12); } catch { /* not allowed here */ } },
+  put(text: string) { if (A()) A()!.put(text); else try { localStorage.setItem(KEY, text); } catch { /* storage is off or full */ } },
+  get(): string { if (A()) return A()!.get(); try { return localStorage.getItem(KEY) ?? ''; } catch { return ''; } },
+};
