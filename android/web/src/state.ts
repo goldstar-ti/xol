@@ -5,20 +5,22 @@ import { useStore } from './core/store';
 import { fi, P } from './find';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
-export type Tab = 'keys' | 'theme' | 'size' | 'settings';
+export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings';
 export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions';
 type Ui = {
-  tab: Tab; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
-  ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; set(p: Partial<Ui>): void;
+  tab: Tab; was: Tab | ''; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
+  ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; zoom: { src: string; alt: string } | null; set(p: Partial<Ui>): void;
 };
 const info = bridge.info();
 export const useUi = create<Ui>(set => ({
-  tab: 'keys', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, ghost: null, drop: null, set,
+  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, ghost: null, drop: null, zoom: null, set,
 }));
 export const ui = () => useUi.getState();
 let timer = 0;
 export const toast = (t: string) => { ui().set({ toast: t }); clearTimeout(timer); timer = window.setTimeout(() => ui().set({ toast: '' }), 4200); };
 
+// Home remembers where you were, so it can offer the way back.
+export const show = (tab: Tab) => { const was = ui().tab; ui().set({ tab, multi: false, was: was === 'home' ? ui().was : was }); st().set({ sel: [] }); };
 export const st = () => useStore.getState();
 export const layoutNow = (d: Doc, id: string): Layout => { const all = allLayouts(d); return all.find(l => l.id === id) ?? all[0]; };
 export const themeNow = (d: Doc, id: string): Theme => { const all = allThemes(d); return all.find(t => t.id === id) ?? all[0]; };
@@ -41,7 +43,7 @@ export function openText(name: string, text: string) {
 let last: unknown, wait = 0;
 export function save() {
   const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, find: { part: fi().part, scene: fi().scene, fs: fi().fs } }));
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, find: { part: fi().part, scene: fi().scene, fs: fi().fs, last: fi().last, pins: fi().pins } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {

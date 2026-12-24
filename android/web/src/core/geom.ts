@@ -3,7 +3,7 @@ import type { Key, Layer, Obj, Pref, Theme } from './types';
 import { addr } from './ops';
 
 export type Rect = { a: string; r: number; i: number; x: number; y: number; w: number; h: number; key: Key };
-export type Metrics = { W: number; keyH: number; numH: number; gap: number; pad: number };
+export type Metrics = { W: number; keyH: number; numH: number; gap: number; pad: number; gv?: number; last?: number };
 // Galaxy S26 Ultra (SM-S948). It can report a minimum width of 500 dp. The height assumes a 1440 x 3120 panel.
 export const DEVICES: Obj = { portrait: { W: 500, H: 1083 }, landscape: { W: 1083, H: 500 } };
 
@@ -44,15 +44,15 @@ function gridWidth(rows: Key[][]) {
   return [...n].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] / 100 || 1;
 }
 export function place(l: Layer, m: Metrics): { rects: Rect[]; H: number } {
-  const grid = gridWidth(l.rows);
+  const grid = gridWidth(l.rows), foot = l.rows.length - 1;
   const rows: [number, Key[]][] = [...(l.numberRow?.length ? [[-1, l.numberRow] as [number, Key[]]] : []), ...l.rows.map((r, i) => [i, r] as [number, Key[]])];
-  const gv = (m.gap * GAP_V) / GAP_H;
+  const gv = m.gv ?? (m.gap * GAP_V) / GAP_H;
   const rects: Rect[] = []; let y = ROWS_PAD_V;
   for (const [r, keys] of rows) {
     const spaces = keys.filter(k => k.action.type === 'space'), slack = r >= 0 && spaces.length === 1 ? grid - sum(keys) : 0;
     const wOf = (k: Key) => k.width + (slack > 0.01 && k === spaces[0] ? slack : 0);
     const total = keys.reduce((s, k) => s + wOf(k), 0), u = (m.W - 2 * m.pad) / Math.max(grid, total);
-    const h = r < 0 ? m.numH : m.keyH; let x = m.pad + ((Math.max(grid, total) - total) * u) / 2;
+    const h = r < 0 ? m.numH : r === foot && m.last ? m.last : m.keyH; let x = m.pad + ((Math.max(grid, total) - total) * u) / 2;
     keys.forEach((key, i) => { const w = wOf(key) * u; rects.push({ a: addr(r, i), r, i, x: x + m.gap / 2, y: y + gv / 2, w: w - m.gap, h: (h + gv) * (key.rowSpan || 1) - gv, key }); x += w; });
     y += h + gv;
   }

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { bridge } from './bridge';
+import licence from './data/docs-licence.txt?raw';
 import { Btn, Icon } from './bits';
 import { allLayouts, changes, clone, outgoing, problems } from './core/doc';
 import { useStore } from './core/store';
@@ -37,6 +38,7 @@ export function GetSheet() {
         <ol><li>Turn on <b>Let other apps control the keyboard</b> and, under Allowed actions, <b>Export data</b>. Then pick an export folder.</li><li>Choose the same folder here.</li></ol>
         <p className="hint">While that switch is on, any app on the phone can send WM Keyboard the commands you allow.</p>
         <div className="row"><Btn icon="open" onClick={() => link('automation')}>Open that screen</Btn><Btn icon="file" onClick={() => (u.info.app ? bridge.pickFolder() : toast('In the app this asks you for the folder.'))}>Choose folder</Btn></div></>}
+    <details><summary>Licence for WM Keyboard’s guide, layouts and themes</summary><small style={{ whiteSpace: 'pre-wrap' }}>{licence}</small></details>
   </Sheet>;
 }
 export function LayoutsSheet() {

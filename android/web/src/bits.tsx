@@ -15,6 +15,7 @@ const P: Record<string, ReactNode> = {
   text: <path d="M5 6V4h14v2M12 4v16M9 20h6" />, space: <path d="M4 10v5h16v-5" />, tab: <path d="M3 12h13M11 7l5 5-5 5M20 5v14" />, clip: <><rect x="5" y="5" width="14" height="16" rx="2" /><path d="M9 3h6v4H9zM9 12h6M9 16h6" /></>,
   gear: <><path d="M10 3h4l.6 2.700 2 1.150 2.600-.850 2 3.400-2 1.900v1.400l2 1.900-2 3.400-2.600-.850-2 1.150L14 21h-4l-.6-2.700-2-1.150-2.600.850-2-3.400 2-1.900v-1.400l-2-1.900 2-3.400 2.600.850 2-1.150Z" /><circle cx="12" cy="12" r="2.800" /></>,
   grid: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>,
+  home: <path d="M3 11.500 12 4l9 7.500M5.500 9.500V20h13V9.500M10 20v-6h4v6" />,
   play: <path d="M7 4v16l13-8Z" fill="currentColor" />, check: <path d="m4 13 5 5L20 6" />, warn: <path d="M12 3 2 20h20ZM12 9v5M12 17h.01" />, file: <path d="M6 3h8l5 5v13H6ZM14 3v5h5" />, open: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />, search: <><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4.5 4.5" /></>,
 };
 export const has = (id: string) => id in P;

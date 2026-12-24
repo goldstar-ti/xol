@@ -1,17 +1,19 @@
 // The Settings tab: the list for the part of the keyboard you touched, or for the word you typed. The keyboard itself is in dock.tsx and touch.tsx.
 import { useEffect, useMemo, useRef, useState, type PointerEvent as PE, type ReactNode } from 'react';
 import { bridge } from './bridge';
+import guide from './data/help.json';
 import { Btn, Icon } from './bits';
 import { ROW, ROWS, type Row } from './core/doc';
 import { useStore } from './core/store';
 import type { Doc } from './core/types';
-import { ALLOF, changed, fi, GLYPH, go, hits, isMod, KI, languages, MO, NEAR, ofPart, otherLang, P, parents, resetRow, setRow, themed, unmet, useFind, valOf } from './find';
-import { save, toast, ui, type Tab } from './state';
+import { ALLOF, changed, few, fi, GLYPH, go, hits, isMod, languages, looksOf, MO, NEAR, ofPart, otherLang, P, parents, resetRow, setRow, themed, togglePin, unmet, useFind, valOf, type View } from './find';
+import { drawn } from './live';
+import { save, show, toast, type Tab, ui } from './state';
 
 export const Pic = ({ id, s = 23 }: { id: string; s?: number }) => <svg className="pic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GLYPH[id] ?? '' }} />;
 const open = (r: Row) => { const why = bridge.link(r.z ?? 'home'); if (why) toast(why === 'web' ? `In the app this opens ${r.w ?? r.n} in WM Keyboard.` : why); };
 const to = (part: string) => { const t = go(part); if (t) toast(t); };
-const say = (r: Row, v: unknown) => (r.u === 'b' ? (v ? 'On' : 'Off') : r.u === 'c' ? r.o!.find(o => o[0] === v)?.[1] ?? 'Set in WM Keyboard' : typeof v !== 'number' || v < r.r![0] ? 'Auto' : `${+v.toFixed(2)}${r.r![3] === 'x' ? '×' : r.r![3] && ` ${r.r![3]}`}`);
+export const say = (r: Row, v: unknown) => (r.u === 'b' ? (v ? 'On' : 'Off') : r.u === 'c' ? r.o!.find(o => o[0] === v)?.[1] ?? 'Set in WM Keyboard' : typeof v !== 'number' || v < r.r![0] ? 'Auto' : `${+v.toFixed(2)}${r.r![3] === 'x' ? '×' : r.r![3] && ` ${r.r![3]}`}`);
 
 // A slider thin enough for one line. It moves only once the finger has gone sideways, so scrolling past it changes nothing.
 function Slide({ name, value, range, onChange }: { name: string; value: number | undefined; range: Row['r']; onChange(v: number): void }) {
@@ -27,25 +29,41 @@ function Slide({ name, value, range, onChange }: { name: string; value: number |
 }
 
 const HERE: Record<string, [Tab, string]> = { looks: ['theme', 'Theme tab'], size: ['size', 'Size tab'], letters: ['keys', 'Keys tab'] };
-function Item({ r, part = '', tone = '' }: { r: Row; part?: string; tone?: string }) {
-  const s = useStore(), d = s.doc!, isOpen = useFind(f => f.open === r.k), v = valOf(d, r), mod = isMod(d, s.base!, r), away = r.h !== part, step = r.r?.[2] ?? 1;
+
+// WM Keyboard's own guide: the passage about a setting, and its picture when that passage has one.
+type Section = { t: string; page: string; b: string; s: string | null; same?: 1 };
+const GUIDE = guide as unknown as { sections: Section[]; map: Record<string, number>; shot: Record<string, string> };
+const SHOTS = import.meta.glob('./data/shots/**/*.webp', { eager: true, query: '?inline', import: 'default' }) as Record<string, string>;
+export const passage = (k: string) => { const sec = GUIDE.sections[GUIDE.map[k]] as Section | undefined, id = GUIDE.shot[k] ?? sec?.s, img = id ? SHOTS[`./data/shots/${id}.webp`] : undefined; return { sec, img }; };
+const Rich = ({ text }: { text: string }) => <>{text.split(/\n+/).map((l, i) => { const li = l.startsWith('- '), bits = (li ? l.slice(2) : l).split('**').map((t, j) => (j % 2 ? <b key={j}>{t}</b> : t)); return li ? <p key={i} className="li">{bits}</p> : <p key={i}>{bits}</p>; })}</>;
+function Guide({ r }: { r: Row }) {
+  const { sec, img } = passage(r.k), own = !sec || sec.same;
+  return <>{img && <button className="shot" aria-label={`Enlarge the picture: ${r.n}`} onClick={() => ui().set({ zoom: { src: img, alt: r.n } })}><img src={img} alt="" /><Icon id="search" s={20} /></button>}
+    {own ? r.i && <Rich text={r.i} /> : <Rich text={sec.b} />}</>;
+}
+/** One setting: its name, a line of help that is always there, and its control. The rest opens on a tap of the name. */
+export function Item({ r, part = '', tone = '' }: { r: Row; part?: string; tone?: string }) {
+  const s = useStore(), d = s.doc!, isOpen = useFind(f => f.open === r.k), lit = useFind(f => f.focus === r.k), pinned = useFind(f => f.pins.includes(r.k)), v = valOf(d, r), mod = isMod(d, s.base!, r), away = r.h !== part, step = r.r?.[2] ?? 1, live = drawn(r.k);
   const nudge = (n: number) => { bridge.buzz(); setRow(r, +Math.min(r.r![1], Math.max(r.r![0], (typeof v === 'number' ? v : r.r![0]) + n * step)).toFixed(3)); };
-  return <li className={`s ${tone}`} data-k={r.k}>
+  const over = themed(d, r);
+  return <li className={`s ${tone}${lit ? ' now' : ''}`} data-k={r.k}>
     <div className="top">
-      <button className="nm" aria-expanded={isOpen} onClick={() => fi().set({ open: isOpen ? '' : r.k })}>{mod && <i className="dot" />}<span>{r.n}{away && <small className="from"><Pic id={r.h} s={16} />{P[r.h].n}</small>}</span></button>
-      {mod && <button className="sq put" aria-label={`Put back: ${r.n}`} onClick={() => { bridge.buzz(); resetRow(r); }}><Pic id="_reset" /></button>}
+      <button className="nm" aria-expanded={isOpen} onClick={() => fi().set(isOpen ? { open: '' } : { open: r.k, focus: r.k })}>{mod && <i className="dot" />}<span>{r.n}{away && <small className="from"><Pic id={r.h} s={16} />{P[r.h].n}</small>}</span></button>
+      {(mod || r.u === 'n') && <button className="sq put" style={mod ? undefined : { visibility: 'hidden' }} aria-label={`Put back: ${r.n}`} onClick={() => { bridge.buzz(); resetRow(r); }}><Pic id="_reset" /></button>}
       {r.u === 'b' && <div className="onoff" role="group" aria-label={r.n}><button aria-pressed={v === true} onClick={() => { bridge.buzz(); setRow(r, true); }}>On</button><button aria-pressed={v === false} onClick={() => { bridge.buzz(); setRow(r, false); }}>Off</button></div>}
       {r.u === 'n' && <div className="slim"><Slide name={r.n} value={typeof v === 'number' ? v : undefined} range={r.r} onChange={x => setRow(r, x)} /><output>{say(r, v)}</output></div>}
       {r.u === 'o' && <button className="op" onClick={() => open(r)}><Pic id="_open" s={18} />Open</button>}
     </div>
     {r.u === 'c' && <div className="opts" role="group" aria-label={r.n}>{r.o!.map(([id, n]) => <button key={id} aria-pressed={v === id} onClick={() => { bridge.buzz(); setRow(r, id); }}>{n}</button>)}</div>}
+    <p className="help">{over ? <b>Your theme sets this itself, so it won’t show until the theme lets go.</b> : r.d}</p>
     {isOpen && <div className="more">
       {r.u === 'n' && <div className="row"><button className="sq" aria-label={`Less: ${r.n}`} onClick={() => nudge(-1)}><Icon id="minus" /></button><button className="sq" aria-label={`More: ${r.n}`} onClick={() => nudge(1)}><Icon id="plus" /></button><span>One step at a time</span></div>}
-      {themed(d, r) && <p><b>The theme in use sets this itself, so this won’t show.</b> Change it on the Size or Theme tab.</p>}
       {r.x && <p><b>WM Keyboard asks you something before it changes this, so change it there.</b></p>}
-      {r.d && <p>{r.d}</p>}{r.i && <p>{r.i}</p>}
+      {r.c === 'k' && !live && <p className="nolive"><Pic id="_x" s={18} />{r.u === 'o' ? 'No live preview: this one is set in WM Keyboard.' : 'No live preview: this one only shows on the phone.'}</p>}
+      {r.c !== 'k' && !live && r.u !== 'o' && <p className="nolive"><Pic id="_does" s={18} />No live preview: it changes what the keyboard does, not how it looks.</p>}
+      <Guide r={r} />
       <p className="w">{r.v !== undefined && r.u !== 'o' && `WM Keyboard’s own choice is ${say(r, r.v)}. `}{r.w && `WM Keyboard calls this “${r.w}”. `}{r.p && `It’s there under ${r.p}.`}</p>
-      <div className="row"><Btn small icon="open" onClick={() => open(r)}>In WM Keyboard</Btn>{[r.h, ...(r.a ?? [])].filter(p => p !== part).map(p => <button key={p} className="tag" onClick={() => to(p)}><Pic id={p} s={18} />{P[p].n}</button>)}</div>
+      <div className="row"><Btn small icon="open" onClick={() => open(r)}>In WM Keyboard</Btn><button className="tag" aria-pressed={pinned} onClick={() => togglePin(r.k)}><Pic id="_pin" s={18} />{pinned ? 'Pinned to Home' : 'Pin to Home'}</button>{[r.h, ...(r.a ?? [])].filter(p => p !== part).map(p => <button key={p} className="tag" onClick={() => to(p)}><Pic id={p} s={18} />{P[p].n}</button>)}</div>
     </div>}
   </li>;
 }
@@ -79,29 +97,42 @@ function Found({ langs }: { langs: string[] }) {
       <ul>{show.map(r => <Item key={r.k} r={r} part={p} />)}{show.length < top.length && <li><button className="fold" onClick={() => fi().set({ peek: { ...peek, [`f${p}`]: true } })}><span>{other ? `${top.length} only for ${[...new Set(rs.map(r => r.g))].slice(0, 2).join(' or ')}` : `${top.length - show.length} more`}</span><Icon id="down" s={20} /></button></li>}</ul></section>; })}</>;
 }
 
+const MOVES: Record<string, string> = { h: 'a hold', w: 'a swipe' };
+/** What a part opens on: four settings, then the ways further in. */
+function Few({ part, mo }: { part: string; mo: string }) {
+  const d = useStore(s => s.doc!), rows = few(d, part, mo), all = ofPart(part), here = mo ? all.filter(r => r.m === mo) : all, looks = mo ? [] : looksOf(part).filter(r => r.u !== 'o'), look = looks.length > 2, near = NEAR.find(x => x.includes(part))?.filter(p => p !== part), there = HERE[part], set = (view: View, m = '') => { bridge.buzz(); fi().set({ view, mo: m, open: '', focus: '' }); };
+  return <><ul>{rows.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
+    <div className="ways">
+      {look && <button onClick={() => set('look')}><Pic id="_looks" s={24} /><span>Tune how it looks</span><small>{looks.length}</small></button>}
+      {here.length > rows.length && (mo ? <button onClick={() => set('all', mo)}><Pic id="_more" s={24} /><span>More for {MOVES[mo] ?? 'this'}</span><small>{here.length - rows.length}</small></button> : <button onClick={() => set('all')}><Pic id="_more" s={24} /><span>Everything here</span><small>{all.length}</small></button>)}
+      {mo && <button onClick={() => fi().set({ mo: '' })}><Pic id={part} s={24} /><span>{P[part].n}</span></button>}
+    </div>
+    {!mo && (near || there) && <div className="near"><span>Nearby</span>{near?.map(p => <button key={p} className="tag" onClick={() => to(p)}><Pic id={p} s={18} />{P[p].n}</button>)}{there && <button className="tag" onClick={() => show(there[0])}><Icon id={there[0]} s={18} />{there[1]}</button>}</div>}</>;
+}
+/** A part's looks together, so they can be tuned in one go with the keyboard in view. */
+function Look({ part, d, base, langs }: { part: string; d: Doc; base: Doc; langs: string[] }) {
+  const rows = looksOf(part), can = rows.filter(r => r.u !== 'o' && !unmet(d, r) && !otherLang(langs, r)), first = can.slice(0, 6), rest = rows.filter(r => !first.includes(r)), on = useFind(f => !!f.peek[`look${part}`]);
+  return <><ul>{first.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
+    {rest.length > 0 && !on && <div className="ways"><button onClick={() => fi().set({ peek: { ...fi().peek, [`look${part}`]: true } })}><Pic id="_more" s={24} /><span>More looks</span><small>{rest.length}</small></button></div>}
+    {on && <Group rows={rest} part={part} d={d} base={base} langs={langs} whole />}</>;
+}
+
 export function SettingsPanel() {
-  const s = useStore(), d = s.doc!, base = s.base!, f = useFind(), { part, mo, kind, q, chg, fs } = f, list = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), [word, setWord] = useState(q ?? '');
-  const mods = useMemo(() => changed(d, base), [d, base]), langs = useMemo(() => languages(d), [d]), all = ofPart(part), near = NEAR.find(x => x.includes(part)), plain = q === null && !chg;
-  useEffect(() => { if (list.current) list.current.scrollTop = 0; }, [part, mo, kind, q, chg, f.jump]);
+  const s = useStore(), d = s.doc!, base = s.base!, f = useFind(), { part, mo, view, q, chg, fs } = f, list = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), [word, setWord] = useState(q ?? '');
+  const mods = useMemo(() => changed(d, base), [d, base]), langs = useMemo(() => languages(d), [d]), all = ofPart(part), whole = q === null && !chg && view === 'all';
+  useEffect(() => { if (list.current) list.current.scrollTop = 0; }, [part, mo, view, q, chg, f.jump]);
   useEffect(() => { setWord(q ?? ''); }, [q]);
   useEffect(() => { if (q === '') field.current?.focus({ preventScroll: true }); }, [q === null]);   // opening search opens the keyboard
   useEffect(() => { if (chg && !mods.length) fi().set({ chg: false }); }, [chg, mods.length]);
-  const rows = all.filter(r => (!mo || r.m === mo) && (!kind || r.c === kind)), n = (m: string) => all.filter(r => (!m || r.m === m) && (!kind || r.c === kind)).length, moments = MO.filter(([m]) => all.some(r => r.m === m)), kinds = KI.filter(([c]) => all.some(r => r.c === c)), there = HERE[part];
+  const moments = MO.filter(([m]) => all.some(r => r.m === m));
   return <div className="find-tab" style={{ '--fs': `${fs}px` } as React.CSSProperties}>
     {f.sizing && <div className="strip-row sizing"><b>Text size</b><Slide name="Text size" value={fs} range={[13, 24, 1, '']} onChange={x => { fi().set({ fs: x }); save(); }} /><output>{fs}</output><button className="sq" aria-label="Done" onClick={() => fi().set({ sizing: false })}><Icon id="check" /></button></div>}
-    {q !== null && <label className="find"><Icon id="search" /><input id="find" ref={field} type="search" enterKeyHint="search" placeholder="A word, such as space or buzz" value={word} onChange={e => { setWord(e.target.value); fi().set({ q: e.target.value, peek: {} }); }} onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()} autoCapitalize="off" autoComplete="off" /><button className="sq" aria-label="Close search" onClick={() => fi().set({ q: null })}><Icon id="close" /></button></label>}
-    {plain && <div className="rail" role="group" aria-label="When it acts"><button aria-pressed={!mo} onClick={() => f.set({ mo: '' })}><Pic id={part} />All<small>{n('')}</small></button>{moments.map(([m, t, icon]) => <button key={m} aria-pressed={mo === m} onClick={() => f.set({ mo: mo === m ? '' : m, open: '' })}><Pic id={icon} />{t}<small>{n(m)}</small></button>)}</div>}
-    {(plain && (near || kinds.length > 1 || there) || mods.length > 0) && <div className="strip-row">
-      {mods.length > 0 && <button className="tag lime" aria-pressed={chg} onClick={() => f.set({ chg: !chg, q: null })}><Pic id="_reset" s={18} />Changed <small>{mods.length}</small></button>}
-      {plain && near?.filter(p => p !== part).map(p => <button key={p} className="tag" onClick={() => to(p)}><Pic id={p} s={18} />{P[p].n}</button>)}
-      {plain && kinds.length > 1 && kinds.filter(([c]) => c === kind || all.some(r => r.c === c && (!mo || r.m === mo))).map(([c, t, icon]) => <button key={c} className="tag" aria-pressed={kind === c} onClick={() => f.set({ kind: kind === c ? '' : c })}><Pic id={icon} s={18} />{t} <small>{all.filter(r => r.c === c && (!mo || r.m === mo)).length}</small></button>)}
-      {plain && there && <button className="tag" onClick={() => ui().set({ tab: there[0] })}><Icon id={there[0]} s={18} />{there[1]}</button>}
-    </div>}
+    {q !== null && <label className="find"><Icon id="search" /><input id="find" ref={field} type="search" enterKeyHint="search" placeholder="A word, such as space or buzz" value={word} onChange={e => { setWord(e.target.value); fi().set({ q: e.target.value, peek: {}, open: '', focus: '' }); }} onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()} autoCapitalize="off" autoComplete="off" /><button className="sq" aria-label="Close search" onClick={() => fi().set({ q: null })}><Icon id="close" /></button></label>}
+    {whole && <div className="rail" role="group" aria-label="When it acts"><button aria-pressed={!mo} onClick={() => f.set({ mo: '' })}><Pic id={part} />All<small>{all.length}</small></button>{moments.map(([m, t, icon]) => <button key={m} aria-pressed={mo === m} onClick={() => f.set({ mo: mo === m ? '' : m, open: '', focus: '' })}><Pic id={icon} />{t}<small>{all.filter(r => r.m === m).length}</small></button>)}</div>}
     <div className="list" ref={list}>
-      {!d.extra.settingsKnown && <div className="unread"><span>WM Keyboard’s own choices, not yours yet</span><Btn small icon="get" onClick={() => ui().set({ sheet: 'get' })}>Get yours</Btn></div>}
-      {chg ? <ul>{mods.map(r => <Item key={r.k} r={r} />)}</ul> : q !== null ? <Found langs={langs} />
-        : (mo ? MO.filter(x => x[0] === mo) : moments).map(([m, t, icon, about]) => { const g = rows.filter(r => r.m === m); return g.length > 0 && <section key={m}><h2 className="mo"><Pic id={icon} s={20} />{t}<span>{about}</span></h2><Group rows={g} part={part} d={d} base={base} langs={langs} whole={!!mo && !!kind} /></section>; })}
+      {chg ? <ul>{mods.map(r => <Item key={r.k} r={r} />)}</ul> : q !== null ? <Found langs={langs} /> : view === 'main' ? <Few part={part} mo={mo} /> : view === 'look' ? <Look key={part} part={part} d={d} base={base} langs={langs} />
+        : (mo ? MO.filter(x => x[0] === mo) : moments).map(([m, t, icon, about]) => { const g = all.filter(r => r.m === m); return g.length > 0 && <section key={m}><h2 className="mo"><Pic id={icon} s={20} />{t}<span>{about}</span></h2><Group rows={g} part={part} d={d} base={base} langs={langs} whole={false} /></section>; })}
     </div>
   </div>;
 }
-export const partTitle = (part: string) => { const n = ofPart(part), pages = new Set(n.map(r => r.p)).size; return { n: P[part].n, sub: `${n.length} settings, ${pages} page${pages === 1 ? '' : 's'}` }; };
+export const partTitle = (part: string, view: View, mo: string) => { const m = MO.find(x => x[0] === mo)?.[1]; return { n: P[part].n, sub: view === 'look' ? 'How it looks' : view === 'all' ? `Everything${m ? `, ${m.toLowerCase()}` : ''}` : m ?? 'What it does' }; };

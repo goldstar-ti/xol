@@ -15,5 +15,8 @@ export async function app() {
   const open = (name, f) => p.evaluate(([n, t]) => { window.__files.a = t; window.studio.on('file', JSON.stringify({ id: 'a', name: n })); }, [name, fs.readFileSync(f, 'utf8')]);
   const box = async s => { const r = await p.locator(s).first().boundingBox(); return { ...r, cx: r.x + r.width / 2, cy: r.y + r.height / 2 }; };
   const send = async tag => { await p.click('.head >> text=Send'); const n = await p.locator('.file').count(); const list = await p.locator('.changes li').allInnerTexts(); for (let i = 0; i < n; i++) await p.locator('.file').nth(i).locator('.btn').first().click(); const s = await p.evaluate(() => window.__sent.splice(0)); s.forEach(([n, t]) => fs.writeFileSync(`${OUT}/${tag}-${n}`, t)); await p.click('text=Yes, it’s in'); await p.click('[aria-label=Close]'); console.log(tag, JSON.stringify(list), s.map(x => x[0])); return s; };
-  return { b, x, p, errs, open, box, send };
+  return { b, x, p, errs, open, box, send, to: t => to(p, t) };
 }
+// Home has doors, every other screen has the bar.
+const DOOR = { Looks: 'How it looks', Size: 'Size and spacing', Keys: 'Keys', Settings: 'What it does' };
+export const to = async (p, t) => { if (t === 'Home') return p.click('nav .to-home'); if (await p.locator('.doors').count()) return p.click(`.doors b:text-is("${DOOR[t]}")`); return p.click(`nav >> text=${t}`); };

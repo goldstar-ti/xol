@@ -137,6 +137,7 @@ export function changes(doc: Doc, base: Doc): Change[] {
     const name = k === 'active_layout_id' ? 'Layout in use' : k === 'keyboard_theme_id' ? 'Theme in use' : k === 'enabled_layout_ids' ? '' : ROW.get(k)?.n ?? k.replace(/_/g, ' ');
     if (!name || ROW.get(k) && ROW.get(k)!.k !== k && !same(base.settings[ROW.get(k)!.k]?.value, doc.settings[ROW.get(k)!.k]?.value)) continue;   // two keys behind one choice count once
     const pretty = (v: unknown) => k === 'active_layout_id' ? allLayouts(doc).find(l => l.id === v)?.name ?? 'another layout' : k === 'keyboard_theme_id' ? allThemes(doc).find(t => t.id === v)?.name ?? 'your own theme' : show(v, k);
+    if (k.startsWith('toolbar_') && ROW.get(k)?.k === 'toolbar_greedy') { const s = doc.settings; out.push({ kind: 'setting', name, note: `Now ${s.toolbar_scrollable?.value ? 'Scroll' : s.toolbar_greedy?.value === false ? 'Fixed size' : 'Spread out'}` }); continue; }
     out.push({ kind: 'setting', name, note: a === undefined ? `Now ${pretty(b)}` : `${pretty(a)} to ${pretty(b)}` });
   }
   return out;

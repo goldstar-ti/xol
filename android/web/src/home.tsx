@@ -1,0 +1,30 @@
+// The start screen: your keyboard, one search box, four doors, and what you were doing. And How it looks, the way into every setting you can judge by eye.
+import { bridge } from './bridge';
+import { Btn, Icon } from './bits';
+import { changes, ROW } from './core/doc';
+import { useStore } from './core/store';
+import { changed, fi, go, isMod, looksOf, P, useFind } from './find';
+import { Item, Pic, say } from './settings';
+import { save, show, ui, type Tab } from './state';
+
+/** Opens a part on the Settings tab, or only its looks. */
+export const toPart = (part: string, view: 'main' | 'look' = 'main', focus = '') => { go(part); fi().set({ view, focus }); show('settings'); };
+const DOORS: [Tab, string, string, string][] = [['look', 'How it looks', 'theme', 'Colours, toolbar, letters'], ['size', 'Size and spacing', 'size', 'Height, width, gaps'], ['keys', 'Keys', 'keys', 'Move, add and change keys'], ['settings', 'What it does', 'settings', 'Touch a key to see its settings']];
+export function HomePanel() {
+  const s = useStore(), d = s.doc!, b = s.base!, f = useFind(), n = changes(d, b).length, last = f.last ? ROW.get(f.last) : undefined, pins = f.pins.map(k => ROW.get(k)).filter(r => !!r);
+  return <div className="home">
+    <button className="ask" onClick={() => { go(f.part); fi().set({ q: '' }); show('settings'); }}><Icon id="search" s={26} />Find a setting</button>
+    <div className="doors">{DOORS.map(([t, name, i, sub]) => <button key={t} onClick={() => { bridge.buzz(); if (t === 'settings') fi().set({ view: 'main', q: null, chg: false, open: '', focus: '', mo: '' }); show(t); }}><Icon id={i} s={38} /><b>{name}</b><small>{sub}</small></button>)}</div>
+    {!d.extra.settingsKnown ? <div className="line"><Icon id="get" /><span>This is a stand-in until you get your own keyboard</span><Btn small onClick={() => ui().set({ sheet: 'get' })}>Get yours</Btn></div>
+      : last && isMod(d, b, last) && <button className="line" onClick={() => toPart(last.h, last.c === 'k' ? 'look' : 'main', last.k)}><Pic id={last.h} /><span>Carry on with <b>{last.n}</b></span><Icon id="right" /></button>}
+    {n > 0 && <div className="line lime"><button className="seen" disabled={!changed(d, b).length} onClick={() => { fi().set({ chg: true, q: null, open: '', focus: '' }); show('settings'); }}><b className="n">{n}</b><span>change{n === 1 ? '' : 's'} not sent yet</span></button><Btn small icon="undo" onClick={() => { bridge.buzz(); s.undo(); }}>Undo</Btn><Btn small icon="send" main onClick={() => ui().set({ sheet: 'send' })}>Send</Btn></div>}
+    {pins.length > 0 && <><h3><Pic id="_pin" s={20} />Pinned</h3><ul>{pins.map(r => <Item key={r.k} r={r} />)}</ul></>}
+  </div>;
+}
+const LOOKS = ['bar', 'strip', 'letters', 'size', 'space', 'nums', 'rows', 'bubble', 'popup', 'glide', 'emoji', 'clips', 'toolbox', 'float'];
+export function LookPanel() {
+  return <div className="looks"><button className="wide" onClick={() => show('theme')}><Icon id="theme" s={30} /><b>Colours and theme</b></button>
+    {LOOKS.map(p => <button key={p} onClick={() => { bridge.buzz(); toPart(p, 'look'); }}><Pic id={p} s={28} /><b>{P[p].n}</b></button>)}
+    <button onClick={() => { bridge.buzz(); toPart('looks', 'look'); }}><Pic id="access" s={28} /><b>Easier to see</b></button></div>;
+}
+export { looksOf, say, save };

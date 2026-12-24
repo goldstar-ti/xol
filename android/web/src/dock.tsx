@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'r
 import { bridge } from './bridge';
 import { Icon, has } from './bits';
 import { css } from './core/colour';
-import { layoutNow, themeNow, editLayer, put, ui, useUi, editTheme } from './state';
+import { layoutNow, themeNow, editLayer, put, show, ui, useUi, editTheme } from './state';
 import { num, on, view } from './core/doc';
 import { dropAt, metrics, place, type Rect } from './core/geom';
 import { move, pick } from './core/ops';
@@ -12,7 +12,8 @@ import { boardSkin, skin } from './core/shapes';
 import { useStore } from './core/store';
 import type { Key, Theme } from './core/types';
 import { actOf } from './data/demos';
-import { P, partOfKey, useFind } from './find';
+import { go as open, P, partOfKey, useFind } from './find';
+import { Live, useLive } from './stage';
 import { Above, Scenes, Shelf, Tiles, Tools, useFirst, useMarks, useTouch } from './touch';
 
 const LANG: Record<string, string> = { en: 'English', fr: 'French', de: 'German', es: 'Spanish' };
@@ -32,7 +33,7 @@ export function Dock({ width }: { width: number }) {
   const s = useStore(), d = s.doc!, u = useUi(), box = useRef<HTMLDivElement>(null);
   const lo = layoutNow(d, s.layoutId), t = themeNow(d, s.themeId), menu = u.tab === 'settings', layer = menu ? 'letters' : s.layer, v = useMemo(() => view(d, lo, layer), [d, lo, layer]);
   // On the Settings tab the keyboard is a menu: a little shorter, with the rest of its parts drawn round it.
-  const scene = useFind(f => f.scene), marks = useMarks(), touch = useTouch(menu && scene === 'keys'), [mapH, setMapH] = useState(330);
+  const scene = useFind(f => f.scene), live = useLive(), marks = useMarks(), touch = useTouch(menu && scene === 'keys'), [mapH, setMapH] = useState(330);
   const tall = Math.max(26, Math.round(window.innerHeight * 0.042 - 2)), real = useMetrics(width, t), m = useMemo(() => (menu ? { ...real, keyH: Math.min(real.keyH, 42, tall), numH: Math.min(real.numH, 36, tall) } : real), [real, menu, tall]), { rects, H } = useMemo(() => place(v.layer, m), [v, m]);
   const bar = barHeight(d, t), foot = num(d, 'bottom_padding'), fs = 23 * num(d, 'font_scale'), hs = 11 * num(d, 'hint_font_scale'), keys = u.tab === 'keys', first = useFirst(rects);
   const g = useRef<{ id: number; x: number; y: number; a?: string; mode: '' | 'none' | 'width' | 'lift' | 'paint'; timer: number; w0: number; unit: number; add: boolean } | null>(null);
@@ -78,6 +79,8 @@ export function Dock({ width }: { width: number }) {
   const setH = (h: number) => own ? editTheme(x => { x.keyHeightDp = h; }) : put('key_height', 'int', h);
   const bold = on(d, 'bold_key_labels', false), radius = t.keyCornerRadiusDp ?? d.settings.key_corner_radius?.value, tt = radius != null && t.keyCornerRadiusDp == null ? { ...t, keyCornerRadiusDp: radius } : t;
   useEffect(() => { if (menu && scene === 'keys' && touch.box.current) setMapH(touch.box.current.offsetHeight); }, [menu, scene, H]);
+  if (u.tab === 'home' || u.tab === 'look') return <div className="dock"><Live k="" width={width} touch={(p, m) => { open(p, m); show('settings'); }} /></div>;
+  if (menu && live !== null) return <div className="dock menu"><Live k={live} width={width} /></div>;
   if (menu && scene !== 'keys') return <div className="dock menu" style={{ paddingBottom: Math.min(foot, 8) }}><Scenes /><Tiles marks={marks} height={mapH} /></div>;
   return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...boardSkin(t), paddingBottom: menu ? Math.min(foot, 8) : foot }} aria-label="Your keyboard">
     {u.tab === 'size' && <div className="grip" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); grip.current = { y: e.clientY, h: m.keyH }; s.beginDrag(); }}

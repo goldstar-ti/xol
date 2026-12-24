@@ -50,7 +50,7 @@ export function Tiles({ marks, height }: { marks: Marks; height: number }) {
 }
 
 // Tap, hold (a ring fills) or swipe. A short swipe on the letters is a flick, a long or winding one is a glide.
-export function useTouch(on: boolean) {
+export function useTouch(on: boolean, tap?: (part: string, mo: string) => void) {
   const box = useRef<HTMLDivElement>(null), g = useRef<{ id: number; part: string; x: number; y: number; pts: [number, number][]; moved: boolean; timer: number } | null>(null), [ring, setRing] = useState<{ x: number; y: number } | null>(null), [trail, setTrail] = useState('');
   useEffect(() => () => clearTimeout(g.current?.timer), []);
   const at = (e: PE): [number, number] => { const b = box.current!.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
@@ -58,7 +58,7 @@ export function useTouch(on: boolean) {
   const find = (e: PE) => { const t = (e.target as Element).closest<HTMLElement>('[data-part]'); if (t) return t.dataset.part!; let best = '', far = 12;
     box.current!.querySelectorAll<HTMLElement>('[data-part]').forEach(k => { const r = k.getBoundingClientRect(), n = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); if (n < far) { far = n; best = k.dataset.part!; } }); return best; };
   const done = () => { clearTimeout(g.current?.timer); g.current = null; setRing(null); window.setTimeout(() => { if (!g.current) setTrail(''); }, 260); };
-  const show = (p: string, m = '') => { const t = go(p, m, true); if (t) toast(t); };
+  const show = (p: string, m = '') => { if (tap) return tap(p, m); const t = go(p, m, true); if (t) toast(t); };
   const props = !on ? {} : {
     onPointerDown: (e: PE) => { if (g.current) return; const p = find(e); if (!p) return; const [x, y] = at(e); e.currentTarget.setPointerCapture(e.pointerId); setTrail(''); setRing({ x, y });
       g.current = { id: e.pointerId, part: p, x, y, pts: [[x, y]], moved: false, timer: window.setTimeout(() => { done(); show(HOLD[p] ?? p, 'h'); }, 500) }; },

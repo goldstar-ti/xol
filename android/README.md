@@ -22,17 +22,31 @@ The build needs Node, a JDK, and an Android SDK with build tools and a platform,
 
 No key is in this repository. The first build makes one at `~/.config/wm-keyboard-studio/signing.keystore`, with its password beside it. Keep both private and back them up: only a build signed with the same key installs over the app on the phone. `STUDIO_KEYSTORE` names another place.
 
+## Home
+
+The app opens on your keyboard, a search box and four doors: How it looks, Size and spacing, Keys, What it does. Under them are the last setting you changed, what has not been sent yet, and anything you pin. Home sits in the middle of the bar on every screen and never loses a change. The phone's Back goes up a level at a time and ends there.
+
+## Looks, live
+
+Under How it looks, the keyboard at the foot of the screen is drawn at real size from your own settings, theme, layout and tools, and redraws on every step of a slider. What is changing is marked while it moves, then the mark goes so the look can be judged. Hold for before shows how it was.
+
+- Of the 289 appearance settings changed here, 135 are drawn to WM Keyboard's own measurements, 121 are sketches that show what changes but not exact sizes, and 33 have no picture. The bar above the keyboard says which one you are looking at, and a setting without a picture says so when opened. Another 71 are only set in WM Keyboard.
+- The measurements are from `KeyboardScreen.kt` and `KbTheme.kt` at 8fec630. Tool icons and letters are the app's own, so their shapes differ a little from the phone's.
+- `web/src/live.tsx` holds the drawings. `npm run e2e` fails if a setting that says it has a picture doesn't change it.
+
 ## Settings by touch
 
-The Settings tab is a drawn keyboard. Tap a part of it for everything WM Keyboard can change about that part. Hold it or swipe it for what happens when you hold or swipe the real one. Panels, Tools and Behind hold the parts with no key: the emoji and clipboard panels, the built-in tools, and things like privacy and power saving. Plugins are left out.
+What it does is a drawn keyboard. Tap a part of it for what WM Keyboard can change about that part. Hold it or swipe it for what happens when you hold or swipe the real one. Panels, Tools and Behind hold the parts with no key: the emoji and clipboard panels, the built-in tools, and things like privacy and power saving. Plugins are left out.
 
-- All 1,402 settings are there, on 1,367 rows, because WM Keyboard sometimes keeps one choice in two or three places. Each row has one home among 98 parts and also shows on any other part it affects.
-- Inside a part, rows are in order of when they act: at rest, tap, hold, swipe, by itself, after, set up. Finer settings, ones that wait for a switch and ones for languages you don't use fold away.
+- A part opens on four settings, each with a line of help. Tune how it looks and Everything here lead to the rest.
+- 1,401 settings are there, on 1,366 rows, because WM Keyboard sometimes keeps one choice in two or three places. One more is an internal note of WM Keyboard's and is left out. Each row has one home among 98 parts and also shows on any other part it affects.
+- Under Everything here, rows are in order of when they act: at rest, tap, hold, swipe, by itself, after, set up. Finer settings, ones that wait for a switch and ones for languages you don't use fold away.
+- Tapping a setting's name opens the passage about it from WM Keyboard's guide, with the guide's picture where that passage has one (104 settings). It all works offline.
 - Search answers in parts of the keyboard: the keys with an answer light up, with how many. "Everything on a hold" and nine more are ready to tap.
-- 1,081 rows are switches, choices and sliders you change here. The other 286 are lists, text and settings WM Keyboard asks you something about first, such as a permission. Open goes to that exact row in WM Keyboard.
-- Until you open a backup or refresh, the values are WM Keyboard's own choices rather than yours, and the list says so.
+- 1,081 rows are switches, choices and sliders you change here. The other 285 are lists, text and settings WM Keyboard asks you something about first, such as a permission. Open goes to that exact row in WM Keyboard.
+- Until you open a backup or refresh, the values are WM Keyboard's own choices rather than yours, and Home says so.
 
-Which setting belongs where is in `web/src/data/settings.json` (its fields are explained in `web/src/core/doc.ts`), sorted by hand from WM Keyboard's code at 8fec630. `parts.json` holds the parts and their icons, from Tabler Icons (MIT, © Paweł Kuna) plus four drawn for this.
+Which setting belongs where is in `web/src/data/settings.json` (its fields are explained in `web/src/core/doc.ts`), sorted by hand from WM Keyboard's code at 8fec630. `parts.json` holds the parts and their icons, from Tabler Icons (MIT, © Paweł Kuna) plus a few drawn for this. `help.json` and `shots/` are passages and pictures from WM Keyboard's guide, shortened (MIT, © 2026 Wasi Master, `docs-licence.txt`).
 
 ## Action demos
 
@@ -63,4 +77,4 @@ Nothing here is part of the hosted editor: `npm run build` at the top makes the 
 
 ## Not yet
 
-Version 0.1.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.3.0 has not run on a phone.
+Version 0.1.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.3.0 and 0.4.0 have not run on a phone.
