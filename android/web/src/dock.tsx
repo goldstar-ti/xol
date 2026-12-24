@@ -12,6 +12,8 @@ import { boardSkin, skin } from './core/shapes';
 import { useStore } from './core/store';
 import type { Key, Theme } from './core/types';
 import { actOf } from './data/demos';
+import { P, partOfKey, useFind } from './find';
+import { Above, Scenes, Shelf, Tiles, Tools, useFirst, useMarks, useTouch } from './touch';
 
 const LANG: Record<string, string> = { en: 'English', fr: 'French', de: 'German', es: 'Spanish' };
 const GLYPHS: Record<string, string> = { '⇧': 'shift', '⌫': 'delete', '⏎': 'enter', '🌐': 'language_switch', ' ': 'space' };
@@ -28,9 +30,11 @@ export const dock: { at(x: number, y: number): [number, number] | null } = { at:
 
 export function Dock({ width }: { width: number }) {
   const s = useStore(), d = s.doc!, u = useUi(), box = useRef<HTMLDivElement>(null);
-  const lo = layoutNow(d, s.layoutId), t = themeNow(d, s.themeId), v = useMemo(() => view(d, lo, s.layer), [d, lo, s.layer]);
-  const m = useMetrics(width, t), { rects, H } = useMemo(() => place(v.layer, m), [v, m]);
-  const bar = barHeight(d, t), foot = num(d, 'bottom_padding'), fs = 23 * num(d, 'font_scale'), hs = 11 * num(d, 'hint_font_scale'), keys = u.tab === 'keys';
+  const lo = layoutNow(d, s.layoutId), t = themeNow(d, s.themeId), menu = u.tab === 'settings', layer = menu ? 'letters' : s.layer, v = useMemo(() => view(d, lo, layer), [d, lo, layer]);
+  // On the Settings tab the keyboard is a menu: a little shorter, with the rest of its parts drawn round it.
+  const scene = useFind(f => f.scene), marks = useMarks(), touch = useTouch(menu && scene === 'keys'), [mapH, setMapH] = useState(330);
+  const tall = Math.max(26, Math.round(window.innerHeight * 0.042 - 2)), real = useMetrics(width, t), m = useMemo(() => (menu ? { ...real, keyH: Math.min(real.keyH, 42, tall), numH: Math.min(real.numH, 36, tall) } : real), [real, menu, tall]), { rects, H } = useMemo(() => place(v.layer, m), [v, m]);
+  const bar = barHeight(d, t), foot = num(d, 'bottom_padding'), fs = 23 * num(d, 'font_scale'), hs = 11 * num(d, 'hint_font_scale'), keys = u.tab === 'keys', first = useFirst(rects);
   const g = useRef<{ id: number; x: number; y: number; a?: string; mode: '' | 'none' | 'width' | 'lift' | 'paint'; timer: number; w0: number; unit: number; add: boolean } | null>(null);
   const [lift, setLift] = useState<{ x: number; y: number } | null>(null);
   const pt = (e: { clientX: number; clientY: number }) => { const b = box.current!.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
@@ -73,20 +77,25 @@ export function Dock({ width }: { width: number }) {
   const rows = v.layer.rows.length, grip = useRef<{ y: number; h: number } | null>(null), own = typeof t.keyHeightDp === 'number' && d.themes.some(x => x.id === t.id);
   const setH = (h: number) => own ? editTheme(x => { x.keyHeightDp = h; }) : put('key_height', 'int', h);
   const bold = on(d, 'bold_key_labels', false), radius = t.keyCornerRadiusDp ?? d.settings.key_corner_radius?.value, tt = radius != null && t.keyCornerRadiusDp == null ? { ...t, keyCornerRadiusDp: radius } : t;
-  return <div className="dock" style={{ ...boardSkin(t), paddingBottom: foot }} aria-label="Your keyboard">
+  useEffect(() => { if (menu && scene === 'keys' && touch.box.current) setMapH(touch.box.current.offsetHeight); }, [menu, scene, H]);
+  if (menu && scene !== 'keys') return <div className="dock menu" style={{ paddingBottom: Math.min(foot, 8) }}><Scenes /><Tiles marks={marks} height={mapH} /></div>;
+  return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...boardSkin(t), paddingBottom: menu ? Math.min(foot, 8) : foot }} aria-label="Your keyboard">
     {u.tab === 'size' && <div className="grip" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); grip.current = { y: e.clientY, h: m.keyH }; s.beginDrag(); }}
       onPointerMove={e => { const c = grip.current; if (c) { const h = Math.min(100, Math.max(24, Math.round(c.h + (c.y - e.clientY) / rows))); if (h !== m.keyH) setH(h); } }}
       onPointerUp={() => { grip.current = null; s.endDrag(); }} onPointerCancel={() => { grip.current = null; s.endDrag(); }}><Icon id="size" s={26} />Pull to resize</div>}
-    <div className="bar" style={{ height: bar, background: css(t.toolbarBackground) }} onClick={() => u.tab === 'theme' && u.set({ part: 'bar' })}>
-      {['grid', 'emoji', 'clip', 'gear'].map(i => <i key={i} style={{ background: css(t.toolCircleBackground), color: css(t.toolbarIcon ?? t.keyText) }}><Icon id={i} s={22} /></i>)}</div>
-    <div ref={box} className={`board tab-${u.tab}`} style={{ width: m.W, height: H + (u.drop && u.drop[0] >= rows ? 12 : 0), margin: '0 auto' }} onPointerDown={down} onPointerMove={go} onPointerUp={up} onPointerCancel={up}>
-      {rects.map((k: Rect) => { const sel = keys && s.sel.includes(k.a), st = skin(k.key, tt, false), lit = u.tab === 'theme' && u.colouring && partOf(k.key) === u.part;
-        return <div key={k.a} className={`key${sel ? ' sel' : ''}${lift && sel ? ' gone' : ''}${lit ? ' lit' : ''}`} data-a={k.a} style={{ ...st, left: k.x, top: k.y, width: k.w, height: k.h, fontSize: fs, fontWeight: bold ? 700 : 500, '--h': `${hs}px`, '--hc': css(t.hintText, 'inherit') } as React.CSSProperties}>
-          <Face k={k.key} lang={LANG[lo.langId] ?? lo.name} size={fs} digits={!!v.layer.numberRow} /></div>; })}
+    {menu && <Scenes />}
+    <div ref={touch.box} className={menu ? 'map' : undefined} {...touch.props}>
+    {menu ? <><Above marks={marks} /><Tools marks={marks} ink={css(t.toolbarIcon ?? t.keyText)} back={css(t.toolCircleBackground)} height={36} /></> : <div className="bar" style={{ height: bar, background: css(t.toolbarBackground) }} onClick={() => u.tab === 'theme' && u.set({ part: 'bar' })}>
+      {['grid', 'emoji', 'clip', 'gear'].map(i => <i key={i} style={{ background: css(t.toolCircleBackground), color: css(t.toolbarIcon ?? t.keyText) }}><Icon id={i} s={22} /></i>)}</div>}
+    <div ref={box} className={`board tab-${u.tab}`} style={{ width: m.W, height: H + (u.drop && u.drop[0] >= rows ? 12 : 0), margin: '0 auto' }} {...(menu ? {} : { onPointerDown: down, onPointerMove: go, onPointerUp: up, onPointerCancel: up })}>
+      {rects.map((k: Rect) => { const sel = keys && s.sel.includes(k.a), st = skin(k.key, tt, false), lit = u.tab === 'theme' && u.colouring && partOf(k.key) === u.part, id = menu ? partOfKey(k.key, k.r) : '', mk = menu ? marks(id, first.has(k.a)) : undefined;
+        return <div key={k.a} className={`key${sel ? ' sel' : ''}${lift && sel ? ' gone' : ''}${lit ? ' lit' : ''}${mk?.cls ?? ''}`} data-a={k.a} {...(menu ? { 'data-part': id, role: 'button', tabIndex: first.has(k.a) ? 0 : -1, 'aria-label': P[id].n } : {})} style={{ ...st, left: k.x, top: k.y, width: k.w, height: k.h, fontSize: fs, fontWeight: bold ? 700 : 500, '--h': `${hs}px`, '--hc': css(t.hintText, 'inherit') } as React.CSSProperties}>
+          <Face k={k.key} lang={LANG[lo.langId] ?? lo.name} size={fs} digits={!!v.layer.numberRow} />{mk?.mark}</div>; })}
       {one && !lift && <div className="pull" style={{ left: one.x + one.w - 11, top: one.y + one.h / 2 - 17 }} aria-hidden="true" />}
       {marker && <div className="mark" style={marker} />}
       {lift && <div className="lift" style={{ left: lift.x - 34, top: lift.y - 92 }}>{s.sel.length > 1 ? `${s.sel.length} keys` : (r => r && <Face k={r.key} size={28} hint={false} />)(rects.find(k => k.a === s.sel[0]))}</div>}
     </div>
+    {menu && <Shelf marks={marks} rects={rects} />}{touch.over}</div>
   </div>;
 }
 export function partOf(k?: Key) { if (!k) return 'board'; const a = k.action.type; return a === 'text' || a === 'space' ? 'key' : ['enter', 'newline', 'editor_action'].includes(a) ? 'enter' : 'mod'; }

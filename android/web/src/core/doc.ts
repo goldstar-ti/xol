@@ -13,9 +13,14 @@ import type { Doc, Key, Layer, Layout, Obj, Pref, Theme } from './types';
 
 export const BUILTIN = builtinLayouts as unknown as Layout[];
 export const THEMES = builtinThemes as unknown as Theme[];
-export type Row = { k: string; y: Pref['type']; t: 'b' | 'n' | 'open'; n: string; p: string[]; d?: string; r?: string };
-export const ROWS = settingRows as Row[];
-export const ROW = new Map(ROWS.map(r => [r.k, r]));
+// One line per choice a person can make. k is the key it is stored under and t its type; ks are other keys behind the same choice.
+// n clear name, w WM Keyboard's own name when it differs, p the page it is on there, z the link that opens it, d and i its help.
+// h the part of the keyboard it belongs to, a other parts it touches, m when it acts, c what it changes, l 2 for the finer ones, g the language it is for.
+// u the control (switch, choice, slider, or open it there), v WM Keyboard's default, r [min, max, step, unit], o [value, name], q what it needs: [key, value or 1 for on, 1 is or 0 is not], x WM Keyboard asks you something before it changes this one, so it is changed there.
+export type Row = { k: string; t: Pref['type']; u: 'b' | 'c' | 'n' | 'o'; ks?: [string, Pref['type']][]; n: string; w?: string; p: string; z?: string; d?: string; i?: string; h: string; a?: string[]; m: string; c: string; l?: number; g?: string; v?: string | number | boolean; r?: [number, number, number, string]; o?: [string, string][]; q?: [string, string | number, number][]; x?: 1 };
+export const ROWS = settingRows as unknown as Row[];
+export const ROW = new Map(ROWS.flatMap(r => [r.k, ...(r.ks ?? []).map(x => x[0])].map(k => [k, r] as const)));
+export const KEYS = ROW.size;
 export type Range = { min: number | null; max: number | null; step: number; unit: string; def: number | null };
 export const RANGE = ranges as unknown as Record<string, Range>;
 export const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -110,7 +115,7 @@ export function problems(l: Layout): string[] {
 // ---- changes
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 export type Change = { kind: 'layout' | 'theme' | 'setting'; name: string; note: string };
-const show = (v: unknown) => (v === true ? 'on' : v === false ? 'off' : v === undefined ? 'default' : String(v));
+const show = (v: unknown, k = '') => ROW.get(k)?.o?.find(o => o[0] === v)?.[1] ?? (v === true ? 'on' : v === false ? 'off' : v === undefined ? 'default' : String(v));
 export function changes(doc: Doc, base: Doc): Change[] {
   const out: Change[] = [];
   for (const l of doc.layouts) {
@@ -130,8 +135,8 @@ export function changes(doc: Doc, base: Doc): Change[] {
   for (const k of new Set([...Object.keys(doc.settings), ...Object.keys(base.settings)])) {
     const a = base.settings[k]?.value, b = doc.settings[k]?.value; if (same(a, b)) continue;
     const name = k === 'active_layout_id' ? 'Layout in use' : k === 'keyboard_theme_id' ? 'Theme in use' : k === 'enabled_layout_ids' ? '' : ROW.get(k)?.n ?? k.replace(/_/g, ' ');
-    if (!name) continue;
-    const pretty = (v: unknown) => k === 'active_layout_id' ? allLayouts(doc).find(l => l.id === v)?.name ?? 'another layout' : k === 'keyboard_theme_id' ? allThemes(doc).find(t => t.id === v)?.name ?? 'your own theme' : show(v);
+    if (!name || ROW.get(k) && ROW.get(k)!.k !== k && !same(base.settings[ROW.get(k)!.k]?.value, doc.settings[ROW.get(k)!.k]?.value)) continue;   // two keys behind one choice count once
+    const pretty = (v: unknown) => k === 'active_layout_id' ? allLayouts(doc).find(l => l.id === v)?.name ?? 'another layout' : k === 'keyboard_theme_id' ? allThemes(doc).find(t => t.id === v)?.name ?? 'your own theme' : show(v, k);
     out.push({ kind: 'setting', name, note: a === undefined ? `Now ${pretty(b)}` : `${pretty(a)} to ${pretty(b)}` });
   }
   return out;

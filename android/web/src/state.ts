@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { bridge, type Info } from './bridge';
 import { activeLayout, activeTheme, allLayouts, allThemes, clone, layerOf, merge, parse, starter, store as storeView, THEMES, view } from './core/doc';
 import { useStore } from './core/store';
+import { fi, P } from './find';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
 export type Tab = 'keys' | 'theme' | 'size' | 'settings';
@@ -40,12 +41,13 @@ export function openText(name: string, text: string) {
 let last: unknown, wait = 0;
 export function save() {
   const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt }));
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, find: { part: fi().part, scene: fi().scene, fs: fi().fs } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {
   try {
     const s = JSON.parse(bridge.get() || 'null');
+    if (s?.find && P[s.find.part]) fi().set(s.find);
     if (s?.v === 1 && s.doc && s.base) {
       load(s.base, s.source, s.readAt); useStore.setState({ doc: s.doc, base: s.base }); st().set({ layoutId: s.layoutId, themeId: s.themeId, layer: s.layer }); ui().set({ sentAt: s.sentAt ?? 0 }); return;
     }

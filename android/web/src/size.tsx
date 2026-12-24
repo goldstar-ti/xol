@@ -15,6 +15,6 @@ export function SizePanel({ width }: { width: number }) {
     <div className="cover"><div className="phone"><div style={{ height: `${part * 100}%`, background: 'var(--accent)' }}><b>{Math.round(part * 100)}%</b></div></div><p>{Math.round(H)} dp tall.<br />{Math.round(SCREEN - H)} dp left for the app.</p></div>
     <div>{LIST.map(([k, f]) => { const r = RANGE[k], fixed = f && typeof t[f] === 'number', v = fixed ? t[f!] : num(d, k);
       return <Slider key={k} name={ROW.get(k)?.n ?? k} min={r.min ?? 0} max={r.max ?? 100} step={r.step} unit={r.unit === 'x' ? '' : r.unit} fmt={r.unit === 'x' || k === 'key_gap_scale' ? x => `${Math.round(x * 100)}%` : undefined} value={v} note={fixed && !own ? 'Set by this theme' : undefined}
-        onChange={x => fixed ? editTheme(y => { y[f!] = x; }) : put(k, ROW.get(k)!.y, x)} begin={s.beginDrag} end={s.endDrag} />; })}</div>
+        onChange={x => fixed ? editTheme(y => { y[f!] = x; }) : put(k, ROW.get(k)!.t, x)} begin={s.beginDrag} end={s.endDrag} />; })}</div>
   </div>;
 }

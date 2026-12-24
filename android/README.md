@@ -22,6 +22,18 @@ The build needs Node, a JDK, and an Android SDK with build tools and a platform,
 
 No key is in this repository. The first build makes one at `~/.config/wm-keyboard-studio/signing.keystore`, with its password beside it. Keep both private and back them up: only a build signed with the same key installs over the app on the phone. `STUDIO_KEYSTORE` names another place.
 
+## Settings by touch
+
+The Settings tab is a drawn keyboard. Tap a part of it for everything WM Keyboard can change about that part. Hold it or swipe it for what happens when you hold or swipe the real one. Panels, Tools and Behind hold the parts with no key: the emoji and clipboard panels, the built-in tools, and things like privacy and power saving. Plugins are left out.
+
+- All 1,402 settings are there, on 1,367 rows, because WM Keyboard sometimes keeps one choice in two or three places. Each row has one home among 98 parts and also shows on any other part it affects.
+- Inside a part, rows are in order of when they act: at rest, tap, hold, swipe, by itself, after, set up. Finer settings, ones that wait for a switch and ones for languages you don't use fold away.
+- Search answers in parts of the keyboard: the keys with an answer light up, with how many. "Everything on a hold" and nine more are ready to tap.
+- 1,081 rows are switches, choices and sliders you change here. The other 286 are lists, text and settings WM Keyboard asks you something about first, such as a permission. Open goes to that exact row in WM Keyboard.
+- Until you open a backup or refresh, the values are WM Keyboard's own choices rather than yours, and the list says so.
+
+Which setting belongs where is in `web/src/data/settings.json` (its fields are explained in `web/src/core/doc.ts`), sorted by hand from WM Keyboard's code at 8fec630. `parts.json` holds the parts and their icons, from Tabler Icons (MIT, © Paweł Kuna) plus four drawn for this.
+
 ## Action demos
 
 Every action a key can have gets a short looping demo and one plain line: 193 of them, from WM Keyboard's own lists (its key actions, text-editing commands and tools), plus one each for holding and swiping. They are on a key's Does page, and in one list under See what keys can do. Tap a demo to pause it. With animations turned off on the phone, demos stand still and step with Next.
@@ -45,10 +57,10 @@ The keyboard you edit is drawn at real size at the foot of the screen, where the
 - `src/`, `res/`, `AndroidManifest.xml`: the Android shell, two Java files with no libraries.
 - `web/`: the screens (React), built into one page inside the app. They use the repository's own packages. `web/src/core` began as copies of XOL's layout, geometry, colour and undo code; `doc.ts` there reads and writes WM Keyboard's files.
 - `web/src/data/`: WM Keyboard's own built-in layouts, themes and settings list, MIT licensed, © 2026 Wasi Master.
-- `test/`: `make test` runs `push.sh` and `sign.sh` against a stand-in for adb. `npm run e2e` in `web/` drives the screens in a browser.
+- `test/`: `make test` runs `push.sh` and `sign.sh` against a stand-in for adb. `npm run e2e` in `web/` drives the screens in a browser. `CHROME` names one to use instead of Playwright's.
 
 Nothing here is part of the hosted editor: `npm run build` at the top makes the same site with or without this folder. `npm run check` there lints this folder too.
 
 ## Not yet
 
-Version 0.1.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. Settings that are lists or choices open in WM Keyboard instead.
+Version 0.1.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.3.0 has not run on a phone.
