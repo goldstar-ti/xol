@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { events, bridge } from './bridge';
+import { ActionsSheet } from './actions';
 import { Btn, Icon } from './bits';
 import { css } from './core/colour';
 import { changes } from './core/doc';
@@ -36,7 +37,7 @@ export function App() {
     <main>{u.tab === 'keys' ? <KeysPanel /> : theme ? <ThemePanel /> : u.tab === 'size' ? <SizePanel width={w} /> : <SettingsPanel />}</main>
     <nav aria-label="What to change">{TABS.map(([id, t, i]) => <button key={id} aria-current={u.tab === id ? 'page' : undefined} onClick={() => { u.set({ tab: id, multi: false }); s.set({ sel: [] }); }}><Icon id={i} s={26} />{t}</button>)}</nav>
     <div className="foot" style={{ height: foot, background: css(themeNow(d, s.themeId).boardBackground) }}><div ref={dockBox} style={{ visibility: typing ? 'hidden' : 'visible' }}><Dock width={w} /></div></div>
-    {u.sheet === 'send' && <SendSheet />}{u.sheet === 'get' && <GetSheet />}{u.sheet === 'layouts' && <LayoutsSheet />}{u.sheet === 'try' && <TrySheet />}
+    {u.sheet === 'send' && <SendSheet />}{u.sheet === 'get' && <GetSheet />}{u.sheet === 'layouts' && <LayoutsSheet />}{u.sheet === 'try' && <TrySheet />}{u.sheet === 'actions' && <ActionsSheet />}
     {u.ghost && <div className="ghost" style={{ left: u.ghost.x, top: u.ghost.y }}>{u.ghost.label}</div>}
     {u.toast && <div className="toast" role="status" onClick={() => u.set({ toast: '' })}>{u.toast}</div>}
   </div>;

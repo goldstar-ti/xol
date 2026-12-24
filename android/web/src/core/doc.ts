@@ -140,6 +140,8 @@ export function changes(doc: Doc, base: Doc): Change[] {
 // ---- files to hand to WM Keyboard, in order
 export type OutFile = { name: string; text: string; does: string; whole?: boolean };
 const stamp = (d: Date) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('') + '-' + [d.getHours(), d.getMinutes()].map(x => String(x).padStart(2, '0')).join('');
+// The keyboard refuses a whole layout over one key whose label is missing, so a key that shows nothing is written with an empty one.
+const labelled = (_: string, v: any) => (v && typeof v === 'object' && v.label === null && v.action && 'width' in v ? { ...v, label: '' } : v);
 export function outgoing(doc: Doc, base: Doc, now = new Date()): OutFile[] {
   const env = { version: 1, appVersion: doc.env.appVersion ?? 0, appVersionName: doc.env.appVersionName ?? '' }, files: OutFile[] = [];
   const settings: Record<string, Pref> = {};
@@ -148,14 +150,14 @@ export function outgoing(doc: Doc, base: Doc, now = new Date()): OutFile[] {
   const moved = !same(doc.layouts, base.layouts), layouts = moved && !!doc.extra.settingsKnown;
   const alone = moved && !layouts ? doc.layouts.filter(l => !same(l, base.layouts.find(x => x.id === l.id))) : [];
   if (alone.some(l => l.id === settings.active_layout_id?.value)) delete settings.active_layout_id;   // it gets a new id on the way in
-  if (layouts) settings.custom_layouts = { type: 'string', value: JSON.stringify(doc.layouts) };
+  if (layouts) settings.custom_layouts = { type: 'string', value: JSON.stringify(doc.layouts, labelled) };
   const themes = !same(doc.themes, base.themes), whole = themes && !!doc.extra.themesKnown;
   const loose = themes && !whole ? doc.themes.filter(t => !same(t, base.themes.find(x => x.id === t.id))) : [];
   if (loose.some(t => t.id === settings.keyboard_theme_id?.value)) delete settings.keyboard_theme_id;   // the keyboard gives a lone theme a new id and turns it on itself
   if (whole) files.push({ name: `studio-${stamp(now)}.wmconfig.json`, text: JSON.stringify({ format: 'wmkeyboard-config', ...env, sections: { ...(Object.keys(settings).length ? { settings } : {}), themes: doc.themes } }), does: 'Updates your layouts, themes and settings in place', whole: true });
   else if (Object.keys(settings).length) files.push({ name: `studio-${stamp(now)}.wmsettings.json`, text: JSON.stringify({ format: 'wmkeyboard-settings', ...env, settings }), does: layouts ? 'Updates your layouts and settings in place' : 'Updates these settings and leaves the rest alone', whole: layouts });
   const safe = (s: string, d: string) => s.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || d;
-  for (const l of alone) files.push({ name: `${safe(l.name, 'layout')}.wmlayout.json`, text: JSON.stringify({ format: 'wmkeyboard-layout', ...env, layout: l, icons: [] }), does: `Adds ${l.name} as a new layout, for you to turn on under Languages & layouts` });
+  for (const l of alone) files.push({ name: `${safe(l.name, 'layout')}.wmlayout.json`, text: JSON.stringify({ format: 'wmkeyboard-layout', ...env, layout: l, icons: [] }, labelled), does: `Adds ${l.name} as a new layout, for you to turn on under Languages & layouts` });
   for (const t of loose) files.push({ name: `${safe(t.name, 'theme')}.wmtheme.json`, text: JSON.stringify(t), does: `Adds the theme ${t.name} and turns it on` });
   return files;
 }

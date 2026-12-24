@@ -1,7 +1,7 @@
 // Runs push.sh and sign.sh against a stand-in for adb. `make test` runs it.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -86,6 +86,14 @@ test('a missing APK stops before the phone is touched', () => {
   const t = setup([s26]), r = t.run({ APK: '/nowhere/app.apk' });
   assert.notEqual(r.status, 0);
   assert.deepEqual(did(t.log(), 'install'), []);
+});
+test('finds the JDK and SDK in the usual home folders, newest first, and lets the environment win', () => {
+  const home = mkdtempSync(join(tmpdir(), 'tools-')), put = f => { mkdirSync(join(home, f, '..'), { recursive: true }); writeFileSync(join(home, f), '#!/bin/sh\n', { mode: 0o755 }); };
+  for (const f of ['android-sdk/build-tools/34.0.0/aapt2', 'android-sdk/build-tools/35.0.0/aapt2', 'jdk/jdk-9.0.1/bin/javac', 'jdk/jdk-17.0.21.1+2/bin/javac', 'other/bin/javac']) put(f);
+  const bare = join(home, 'bare'); mkdirSync(bare); for (const c of ['bash', 'ls', 'sort', 'tail']) symlinkSync(execFileSync('sh', ['-c', `command -v ${c}`], { encoding: 'utf8' }).trim(), join(bare, c));
+  const find = (env = {}) => execFileSync('/bin/bash', ['-c', `. "${join(HERE, '../tools.sh')}"; command -v aapt2; command -v javac; echo "$ANDROID_HOME"`], { encoding: 'utf8', env: { PATH: bare, HOME: home, ...env } }).trim().split('\n').map(x => x.replace(home, '~'));
+  assert.deepEqual(find(), ['~/android-sdk/build-tools/35.0.0/aapt2', '~/jdk/jdk-17.0.21.1+2/bin/javac', '~/android-sdk']);
+  assert.equal(find({ JAVA_HOME: join(home, 'other') })[1], '~/other/bin/javac');
 });
 test('the signing key is made once, outside the repository, and readable only by its owner', { skip: !has('apksigner') || !has('keytool') || !has('aapt2') }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'sign-')), key = join(dir, 'key/signing.keystore'), env = { ...process.env, HOME: dir, STUDIO_KEYSTORE: key }, jar = process.env.RES_JAR || process.env.ANDROID_JAR;

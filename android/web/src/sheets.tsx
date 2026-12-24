@@ -5,8 +5,8 @@ import { allLayouts, changes, clone, outgoing, problems } from './core/doc';
 import { useStore } from './core/store';
 import { layoutNow, save, toast, ui, useLayout as turnOn, useUi } from './state';
 
-const Sheet = ({ title, children }: { title: string; children: ReactNode }) => <div className="shade" onClick={e => e.target === e.currentTarget && ui().set({ sheet: '' })}>
-  <section className="sheet" role="dialog" aria-label={title}><header><h2>{title}</h2><button className="sq" aria-label="Close" onClick={() => ui().set({ sheet: '' })}><Icon id="close" /></button></header>{children}</section></div>;
+export const Sheet = ({ title, tall, children }: { title: string; tall?: boolean; children: ReactNode }) => <div className="shade" onClick={e => e.target === e.currentTarget && ui().set({ sheet: '' })}>
+  <section className={`sheet${tall ? ' tall' : ''}`} role="dialog" aria-label={title}><header><h2>{title}</h2><button className="sq" aria-label="Close" onClick={() => ui().set({ sheet: '' })}><Icon id="close" /></button></header>{children}</section></div>;
 const when = (t: number) => new Date(t).toLocaleString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
 export function SendSheet() {

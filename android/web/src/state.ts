@@ -5,7 +5,7 @@ import { useStore } from './core/store';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
 export type Tab = 'keys' | 'theme' | 'size' | 'settings';
-export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try';
+export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions';
 type Ui = {
   tab: Tab; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
   ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; set(p: Partial<Ui>): void;

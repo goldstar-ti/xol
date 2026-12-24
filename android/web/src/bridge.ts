@@ -1,5 +1,5 @@
 // The Android side, or a stand-in when the same page runs in a browser.
-export type Info = { app: boolean; keyboard: string; version: string; folder: string; top: number; bottom: number };
+export type Info = { app: boolean; keyboard: string; version: string; folder: string; top: number; bottom: number; still?: boolean };
 type Native = {
   info(): string; open(): void; pickFolder(): void; refresh(): void; send(name: string, text: string): string; save(name: string, text: string): void;
   ready(): void; put(text: string): void; get(): string; link(route: string): string; buzz(): void; take(id: string): string;

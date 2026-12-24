@@ -11,12 +11,13 @@ import { move, pick } from './core/ops';
 import { boardSkin, skin } from './core/shapes';
 import { useStore } from './core/store';
 import type { Key, Theme } from './core/types';
+import { actOf } from './data/demos';
 
 const LANG: Record<string, string> = { en: 'English', fr: 'French', de: 'German', es: 'Spanish' };
 const GLYPHS: Record<string, string> = { '⇧': 'shift', '⌫': 'delete', '⏎': 'enter', '🌐': 'language_switch', ' ': 'space' };
-export const iconOf = (k: Key) => (k.label == null ? (has(k.action.type) ? k.action.type : '') : GLYPHS[k.label] ?? '');
+export const iconOf = (k: Key) => (k.label ? GLYPHS[k.label] ?? '' : has(k.action.type) ? k.action.type : '');
 export function Face({ k, lang = '', size = 23, hint = true, digits = false }: { k: Key; lang?: string; size?: number; hint?: boolean; digits?: boolean }) {
-  const ic = iconOf(k), t = k.label ?? '', h = k.hideHint ? '' : k.hint ?? k.longPress[0] ?? '', word = [...t].length > 2;
+  const ic = iconOf(k), t = k.label || (k.action.type === 'text' ? '' : actOf(k.action)?.face ?? ''), h = k.hideHint ? '' : k.hint ?? k.longPress[0] ?? '', word = [...t].length > 2;
   return <>{hint && h && !(digits && /^\d$/.test(h)) && <small>{[...h].slice(0, 3).join('')}</small>}
     {k.action.type === 'space' ? <span className="lang">{lang && `‹ ${lang} ›`}</span> : ic ? <Icon id={ic} s={size + 1} /> : <span style={{ fontSize: (word ? size * 0.72 : size) * (k.labelScale ?? 1) }}>{t || (k.action.type === 'none' ? '' : k.action.type.replace(/_/g, ' '))}</span>}</>;
 }

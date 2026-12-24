@@ -16,11 +16,17 @@ make push         # build, install on the S26 Ultra, open
 - `APK=file.apk` installs a ready-made file, for a computer without the build tools.
 - `FRESH=1` removes a copy signed with another key first. That clears what the app has stored, so send any changes to the keyboard before using it.
 
-The build needs a JDK, Node, and an Android SDK (build tools and a platform, API 30 or newer) at `ANDROID_HOME` or `~/Android/Sdk`. It names anything missing. There is no Gradle.
+The build needs Node, a JDK, and an Android SDK with build tools and a platform, API 30 or newer. It looks in the usual home folders (`~/android-sdk`, `~/Android/Sdk`, `~/jdk/*`), `ANDROID_HOME` and `JAVA_HOME` win when set, and it names anything missing. There is no Gradle.
 
 ## Signing key
 
 No key is in this repository. The first build makes one at `~/.config/wm-keyboard-studio/signing.keystore`, with its password beside it. Keep both private and back them up: only a build signed with the same key installs over the app on the phone. `STUDIO_KEYSTORE` names another place.
+
+## Action demos
+
+Every action a key can have gets a short looping demo and one plain line: 193 of them, from WM Keyboard's own lists (its key actions, text-editing commands and tools), plus one each for holding and swiping. They are on a key's Does page, and in one list under See what keys can do. Tap a demo to pause it. With animations turned off on the phone, demos stand still and step with Next.
+
+They are pictures drawn from what the keyboard's code does, not recordings, and names and results in them are made up. Seven actions need one more choice that only WM Keyboard's own layout editor offers (which layout, mode, plugin or keyboard, a braille dot, a signal's name, a list of commands), so they can be seen here but not set. `web/src/data/demos.tsx` holds them and `web/src/demo.tsx` plays them.
 
 ## How changes travel
 
@@ -45,4 +51,4 @@ Nothing here is part of the hosted editor: `npm run build` at the top makes the 
 
 ## Not yet
 
-Not run on a phone as of 24 December 2026. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. Settings that are lists or choices open in WM Keyboard instead.
+Version 0.1.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. Settings that are lists or choices open in WM Keyboard instead.

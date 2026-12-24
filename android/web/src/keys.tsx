@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { ActionPick, Gesture } from './actions';
 import { bridge } from './bridge';
 import { Btn, Icon, Seg } from './bits';
 import { layerNames, on, problems, view } from './core/doc';
@@ -20,11 +21,10 @@ const TRAY: T[] = [
   { name: 'Delete', icon: 'delete', key: { label: '⌫', width: 1.5, action: { type: 'delete' } } }, { name: 'Enter', icon: 'enter', key: { label: '⏎', width: 1.5, action: { type: 'enter' } } },
   { name: 'Globe', icon: 'language_switch', key: { label: '🌐', width: 1, action: { type: 'language_switch' } } },
 ];
-const ACTIONS: T[] = [{ name: 'Types text', icon: 'text', key: { action: { type: 'text' } } }, ...TRAY.slice(1), { name: '?123', show: '?123', key: { label: '?123', action: { type: 'symbols' } } }];
 
 function Chip({ t }: { t: T }) {
   const go = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const add = (to: [number, number] | null) => editLayer(l => { const [r, i] = to ?? [Math.max(0, l.rows.length - 1), l.rows[l.rows.length - 1]?.length ?? 0]; return insertKey(l, r, i, t.key); });
+  const add = (to: [number, number] | null) => editLayer(l => { const [r, i] = to ?? [Math.max(0, l.rows.length - 1), l.rows[l.rows.length - 1]?.length ?? 0]; return insertKey(l, r, i, { ...t.key, label: t.key.label ?? '' }); });
   return <button className="chip" onContextMenu={e => e.preventDefault()}
     onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); go.current = { x: e.clientX, y: e.clientY, moved: false }; }}
     onPointerMove={e => { const c = go.current; if (!c) return; if (!c.moved && Math.hypot(e.clientX - c.x, e.clientY - c.y) < 9) return; if (!c.moved) { c.moved = true; bridge.buzz(); } ui().set({ ghost: { x: e.clientX, y: e.clientY, label: t.name }, drop: dock.at(e.clientX, e.clientY) }); }}
@@ -61,12 +61,12 @@ export function KeysPanel() {
       <div><Seg label="Parts of this key" value={page} onPick={setPage} items={[['key', 'Key'], ['hold', 'Hold'], ['swipe', 'Swipe'], ['does', 'Does']]} />
         <div className="row"><Btn small icon="left" aria-label="Move left" onClick={() => editLayer(l => slide(l, live, -1))} /><Btn small icon="right" aria-label="Move right" onClick={() => editLayer(l => slide(l, live, 1))} /><Btn small icon="copy" onClick={() => editLayer(l => { duplicate(l, live); })}>Copy</Btn><Btn small icon="trash" danger onClick={() => { editLayer(l => { remove(l, live); return []; }); }}>Delete</Btn></div></div></div>
     {page === 'key' && <>
-      <label className="field">Shows{['text', 'none'].includes(k.action.type) ? ' and types' : ''}<input id="key-label" value={k.label ?? ''} onChange={e => set({ label: e.target.value || null })} autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} /></label>
+      <label className="field">Shows{['text', 'none'].includes(k.action.type) ? ' and types' : ''}<input id="key-label" value={k.label ?? ''} onChange={e => set({ label: e.target.value })} autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} /></label>
       {k.action.type === 'text' && <label className="field">Types something else<input id="key-output" value={k.output ?? ''} placeholder="Same as it shows" onChange={e => set({ output: e.target.value || null })} autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} /></label>}
       <div className="field">Width<div className="row"><Btn small icon="minus" aria-label="Narrower" onClick={() => editLayer(l => nudge(l, live, -0.25))} /><output className="big">{k.width}</output><Btn small icon="plus" aria-label="Wider" onClick={() => editLayer(l => nudge(l, live, 0.25))} /><span className="hint">or pull the lime handle</span></div></div></>}
-    {page === 'hold' && <Holds key={live[0]} k={k} />}
-    {page === 'swipe' && <Swipes k={k} />}
-    {page === 'does' && <div className="chips">{ACTIONS.map(a => { const now = k.action.type === a.key.action!.type && (a.key.action!.type !== 'send_key' || k.action.keyCode === a.key.action!.keyCode); return <button key={a.name} className="chip" aria-pressed={now} onClick={() => set({ action: a.key.action, ...(a.key.label !== undefined ? { label: a.key.label } : {}) })}><i>{a.icon ? <Icon id={a.icon} s={26} /> : a.show}</i>{a.name}</button>; })}</div>}
+    {page === 'hold' && <><Holds key={live[0]} k={k} /><Gesture id="gesture:hold" /></>}
+    {page === 'swipe' && <><Swipes k={k} /><Gesture id="gesture:swipe" /></>}
+    {page === 'does' && <ActionPick k={k} />}
   </div>;
   if (u.multi) return <div className="panel">
     <div className="row spread"><h2>{live.length ? `${live.length} key${live.length > 1 ? 's' : ''} picked` : 'Tap keys, or drag across them'}</h2>{several}</div>
@@ -82,7 +82,7 @@ export function KeysPanel() {
     <h2>Tap a key to change it</h2>
     <p className="hint">Hold a key and drag to move it. Drag one of these down to add it.</p>
     <div className="chips">{TRAY.map(x => <Chip key={x.name} t={x} />)}</div>
-    <div className="row"><Btn icon="plus" onClick={() => editLayer(l => addRow(l))} disabled={v.layer.rows.length >= 8}>New row</Btn><Btn on={numRow} onClick={() => put('number_row', 'boolean', !numRow)}>Number row {numRow ? 'on' : 'off'}</Btn></div>
+    <div className="row"><Btn icon="play" main onClick={() => u.set({ sheet: 'actions' })}>See what keys can do</Btn><Btn icon="plus" onClick={() => editLayer(l => addRow(l))} disabled={v.layer.rows.length >= 8}>New row</Btn><Btn on={numRow} onClick={() => put('number_row', 'boolean', !numRow)}>Number row {numRow ? 'on' : 'off'}</Btn></div>
     {bad.length > 0 && <p className="warn"><Icon id="warn" />{bad.join('. ')}. {bad.some(b => !b.includes('shift')) ? 'WM Keyboard will add it back or refuse the layout.' : 'You can still use it.'}</p>}
   </div>;
 }

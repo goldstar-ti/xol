@@ -225,7 +225,8 @@ public final class MainActivity extends Activity {
     /** What the page may ask for. Only the page packed in this app is ever loaded, so nothing else can call it. */
     private final class Page {
         @JavascriptInterface public String info() throws JSONException {
-            JSONObject o = new JSONObject().put("keyboard", "").put("version", "").put("folder", "").put("top", top).put("bottom", bottom);
+            JSONObject o = new JSONObject().put("keyboard", "").put("version", "").put("folder", "").put("top", top).put("bottom", bottom)
+                .put("still", android.provider.Settings.Global.getFloat(getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f);
             try { PackageInfo p = getPackageManager().getPackageInfo(KEYBOARD, 0); o.put("keyboard", KEYBOARD).put("version", p.versionName); } catch (PackageManager.NameNotFoundException e) { /* not installed */ }
             Uri f = folder();
             if (f != null) { String id = DocumentsContract.getTreeDocumentId(f); o.put("folder", id.substring(id.indexOf(':') + 1).isEmpty() ? "the folder you chose" : id.substring(id.indexOf(':') + 1)); }
