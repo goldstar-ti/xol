@@ -1,0 +1,6 @@
+build/
+web/dist/
+web/test/out/
+*.keystore
+*.keystore.pass
+*.apk
