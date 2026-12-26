@@ -81,6 +81,7 @@ public final class MainActivity extends Activity {
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
                 Insets bars = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()), ime = in.getInsets(WindowInsets.Type.ime());
+                v.setPadding(bars.left, 0, bars.right, 0);   // held sideways, the camera and the buttons are at the ends
                 top = Math.round(bars.top / density);
                 bottom = Math.round(bars.bottom / density);
                 tell("bars", top + "," + bottom);

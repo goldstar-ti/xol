@@ -5,10 +5,16 @@ import guide from './data/help.json';
 import { Btn, Icon } from './bits';
 import { ROW, ROWS, type Row } from './core/doc';
 import { useStore } from './core/store';
-import type { Doc } from './core/types';
-import { ALLOF, changed, few, fi, GLYPH, go, hits, isMod, languages, looksOf, MO, NEAR, ofPart, otherLang, P, parents, resetRow, setRow, themed, togglePin, unmet, useFind, valOf, type View } from './find';
+import type { Doc, Key } from './core/types';
+import { addr, at, nudge, pick } from './core/ops';
+import { skin } from './core/shapes';
+import { actOf } from './data/demos';
+import { Face, partOf } from './dock';
+import { ALLOF, changed, EMPTIES, fi, GLYPH, go, groupFor, grouped, hits, isMod, languages, looksOf, NEAR, ofPart, otherLang, P, partOfKey, resetRow, setRow, type Spot, themed, togglePin, unmet, useFind, valOf, type View } from './find';
+import { Acts, acts, BARS, keyOf, layerNow, nameOf, rowName, titleOf } from './hold';
+import { Holds } from './keys';
 import { drawn } from './live';
-import { rowScale, show, toast, type Tab, ui, useUi } from './state';
+import { editLayer, rowScale, show, themeNow, toast, ui, useUi } from './state';
 
 export const Pic = ({ id, s = 23 }: { id: string; s?: number }) => <svg className="pic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GLYPH[id] ?? '' }} />;
 const open = (r: Row) => { const why = bridge.link(r.z ?? 'home'); if (why) toast(why === 'web' ? `In the app this opens ${r.w ?? r.n} in WM Keyboard.` : why); };
@@ -28,8 +34,6 @@ export function Slide({ name, value, range, onChange }: { name: string; value: n
     onPointerMove={e => { const c = g.current; if (!c) return; if (!c.on && Math.abs(e.clientX - c.x) > 5) { c.on = true; e.currentTarget.setPointerCapture(e.pointerId); s.beginDrag(); } if (c.on) at(e); }}
     onPointerUp={end} onPointerCancel={end} onKeyDown={e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); onChange(fix(x + d * step)); } }}><i style={{ width: pct }} /><u style={{ left: pct }} /></div>;
 }
-
-const HERE: Record<string, [Tab, string]> = { looks: ['theme', 'Theme tab'], size: ['size', 'Size tab'], letters: ['keys', 'Keys tab'] };
 
 // WM Keyboard's own guide: the passage about a setting, and its picture when that passage has one.
 type Section = { t: string; page: string; b: string; s: string | null; same?: 1 };
@@ -73,14 +77,11 @@ function Fold({ id, icon, children, items, part, tone }: { id: string; icon: str
   const on = useFind(f => !!f.peek[id] || items.some(r => r.k === f.reveal));
   return <><li><button className="fold" aria-expanded={on} onClick={() => fi().set({ peek: { ...fi().peek, [id]: !on } })}><Pic id={icon} s={20} /><span>{children}</span><Icon id="down" s={20} /></button></li>{on && items.map(r => <Item key={r.k} r={r} part={part} tone={tone} />)}</>;
 }
-// One moment of one part: the part's own settings first, then what they switch on. Finer ones, ones that can't act yet and ones for other languages fold away.
-function Group({ rows, part, d, base, langs, whole }: { rows: Row[]; part: string; d: Doc; base: Doc; langs: string[]; whole: boolean }) {
-  const lang = rows.filter(r => otherLang(langs, r) && !isMod(d, base, r)), main = rows.filter(r => !lang.includes(r)), live = main.filter(r => !unmet(d, r)), wait: Record<string, Row[]> = {}, key = part + rows[0]?.m;
+// One group of a part. What can't act yet and what is for other languages folds away, with how many.
+function Group({ rows, part, id, d, base, langs }: { rows: Row[]; part: string; id: string; d: Doc; base: Doc; langs: string[] }) {
+  const lang = rows.filter(r => otherLang(langs, r) && !isMod(d, base, r)), main = rows.filter(r => !lang.includes(r)), live = main.filter(r => !unmet(d, r)), wait: Record<string, Row[]> = {}, key = part + id;
   for (const r of main) { const u = unmet(d, r); if (u) (wait[u.join()] ??= []).push(r); }
-  live.sort((a, b) => +(b.h === part) - +(a.h === part) || +parents.has(b.k) - +parents.has(a.k) || (a.l ?? 0) - (b.l ?? 0));
-  let fine = whole ? [] : live.filter(r => r.l === 2 && !isMod(d, base, r) && !parents.has(r.k)); if (fine.length < 4 || live.length - fine.length < 2) fine = [];
-  return <ul>{live.filter(r => !fine.includes(r)).map(r => <Item key={r.k} r={r} part={part} />)}
-    {fine.length > 0 && <Fold id={`${key}fine`} icon="_more" items={fine} part={part} tone="in">{fine.length} finer settings</Fold>}
+  return <ul>{live.map(r => <Item key={r.k} r={r} part={part} />)}
     {Object.entries(wait).map(([w, g]) => { const [k, v, yes] = unmet(d, g[0])!, p = ROW.get(k)!, want = v === 1 ? (yes ? 'on' : 'off') : `${yes ? '' : 'not '}${p.o?.find(o => o[0] === v)?.[1] ?? v}`;
       return <Fold key={w} id={key + w} icon="_wait" items={live.includes(p) ? g : [p, ...g]} part={part} tone="in">{g.length} more need{g.length === 1 ? 's' : ''} <b>{p.n}</b> {v === 1 ? want : `set to ${want}`}</Fold>; })}
     {lang.length > 0 && <Fold id={`${key}lang`} icon="lang" items={lang} part={part} tone="in">{lang.length} only for {[...new Set(lang.map(r => r.g))].slice(0, 2).join(' or ')}{new Set(lang.map(r => r.g)).size > 2 ? ' and others' : ''}</Fold>}
@@ -98,8 +99,8 @@ function Found({ langs }: { langs: string[] }) {
       <ul>{show.map(r => <Item key={r.k} r={r} part={p} />)}{show.length < top.length && <li><button className="fold" onClick={() => fi().set({ peek: { ...peek, [`f${p}`]: true } })}><span>{other ? `${top.length} only for ${[...new Set(rs.map(r => r.g))].slice(0, 2).join(' or ')}` : `${top.length - show.length} more`}</span><Icon id="down" s={20} /></button></li>}</ul></section>; })}</>;
 }
 
-// Four settings is the calm way to open a part. Once you have made the app smaller you want to see more, so it opens on as many as fit.
-function useRoom(box: React.RefObject<HTMLUListElement | null>, at: string, least = 4): number {
+// The looks page opens on as many as fit, and never fewer than six.
+function useRoom(box: React.RefObject<HTMLUListElement | null>, at: string, least: number): number {
   const fit = useUi(u => u.fit), tight = rowScale(fit) < 0.85, [n, setN] = useState(least), [high, setHigh] = useState(0);
   useEffect(() => { const list = box.current!.closest('.list')!, o = new ResizeObserver(() => setHigh(list.clientHeight)); o.observe(list); return () => o.disconnect(); }, []);
   useLayoutEffect(() => setN(least), [fit, at, tight, high]);
@@ -107,41 +108,65 @@ function useRoom(box: React.RefObject<HTMLUListElement | null>, at: string, leas
   useLayoutEffect(() => { const ul = box.current!, list = ul.closest('.list')!, all = ul.children.length; if (!tight || all < n || n > 40) return; const used = [...list.children].reduce((h, e) => h + e.getBoundingClientRect().height, 0); if (used + ul.offsetHeight / all < list.clientHeight) setN(n + 1); }, [n, fit, at, tight, high]);
   return n;
 }
-const MOVES: Record<string, string> = { h: 'a hold', w: 'a swipe' };
-/** What a part opens on: four settings, then the ways further in. */
-function Few({ part, mo }: { part: string; mo: string }) {
-  const d = useStore(s => s.doc!), box = useRef<HTMLUListElement>(null), rows = few(d, part, mo, useRoom(box, part + mo)), all = ofPart(part), here = mo ? all.filter(r => r.m === mo) : all, looks = mo ? [] : looksOf(part).filter(r => r.u !== 'o'), look = looks.length > 2, near = NEAR.find(x => x.includes(part))?.filter(p => p !== part), there = HERE[part], set = (view: View, m = '') => { bridge.buzz(); fi().set({ view, mo: m, open: '', focus: '' }); };
-  return <><ul ref={box}>{rows.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
-    <div className="ways">
-      {look && <button onClick={() => set('look')}><Pic id="_looks" s={24} /><span>Tune how it looks</span><small>{looks.length}</small></button>}
-      {here.length > rows.length && (mo ? <button onClick={() => set('all', mo)}><Pic id="_more" s={24} /><span>More for {MOVES[mo] ?? 'this'}</span><small>{here.length - rows.length}</small></button> : <button onClick={() => set('all')}><Pic id="_more" s={24} /><span>Everything here</span><small>{all.length}</small></button>)}
-      {mo && <button onClick={() => fi().set({ mo: '' })}><Pic id={part} s={24} /><span>{P[part].n}</span></button>}
-    </div>
-    {!mo && (near || there) && <div className="near"><span>Nearby</span>{near?.map(p => <button key={p} className="tag" onClick={() => to(p)}><Pic id={p} s={18} />{P[p].n}</button>)}{there && <button className="tag" onClick={() => show(there[0])}><Icon id={there[0]} s={18} />{there[1]}</button>}</div>}</>;
+const THEME_PART = (part: string, k?: Key) => (k ? partOf(k) : BARS.includes(part) || part === 'room' ? 'bar' : 'board');
+/** The places round the one you touched, so a tap that landed a little off is one tap from right, and its colours. */
+function Around({ part }: { part: string }) {
+  const { spot } = useFind(), sel = useStore(s => s.sel[0]), l = layerNow(), k = spot.a ? keyOf(l, sel) : undefined, r = k ? at(sel)[0] : spot.row ?? spot.to?.[0], keys = spot.by ?? [], n = r === undefined ? 0 : ((r < 0 ? l.numberRow : l.rows[r]) ?? []).length;
+  const near = [...new Set(NEAR.filter(x => x.includes(part)).flat())].filter(p => p !== part && !(r !== undefined && (p === 'ends' || p === 'gap'))), tap = (p: string, spot = {}) => () => { const t = go(p, '', true, spot); if (t) toast(t); };
+  return <div className="near" aria-label="Close by">
+    {keys.map(a => { const x = keyOf(l, a); return x && <button key={a} className="tag" onClick={tap(partOfKey(x, at(a)[0]), { a })}><Icon id="keys" s={16} />{nameOf(x)}</button>; })}
+    {k && r !== undefined && <button className="tag" onClick={tap('gap', n > 1 ? { by: at(sel)[1] ? [addr(r, at(sel)[1] - 1), sel] : [sel, addr(r, 1)], to: [r, at(sel)[1] || 1] } : { to: [r, 1] })}><Pic id="gap" s={16} />Space beside it</button>}
+    {r !== undefined && part !== 'ends' && <button className="tag" onClick={tap('ends', { row: r })}><Pic id="ends" s={16} />{rowName(r)}</button>}
+    {near.map(p => <button key={p} className="tag" onClick={() => to(p)}><Pic id={p} s={16} />{p === 'size' ? 'Whole keyboard' : p === 'ends' ? 'Rows' : P[p].n}</button>)}
+    {P[part].s === 'keys' && <button className="tag" onClick={() => { ui().set({ part: THEME_PART(part, k) }); show('theme'); }}><Icon id="theme" s={16} />Colours</button>}
+  </div>;
+}
+/** What belongs to the one key you touched: what it shows, types, holds and swipes. */
+function OneKey({ k }: { k: Key }) {
+  const s = useStore(), sel = s.sel, [more, setMore] = useState(false), t = themeNow(s.doc!, s.themeId), set = (p: Partial<Key>) => editLayer(l => pick(l, sel).forEach(x => Object.assign(x, p))), text = ['text', 'none'].includes(k.action.type), act = actOf(k.action), swipes = ['up', 'left', 'right', 'down'] as const, box = { autoCapitalize: 'off', autoComplete: 'off', autoCorrect: 'off', spellCheck: false } as const;
+  return <section className="onekey" id="g-key"><h2 className="mo"><Icon id="keys" s={17} />This key<span>Only this one changes</span></h2>
+    <div className="k-top"><div className="k-face" style={{ ...skin(k, t, false), position: 'relative' }}><Face k={k} size={24} /></div>
+      <label>Shows<input id="key-label" value={k.label ?? ''} onChange={e => set({ label: e.target.value })} {...box} /></label>
+      {text ? <label>Types<input id="key-output" value={k.output ?? ''} placeholder={k.label ?? ''} onChange={e => set({ output: e.target.value || null })} {...box} /></label> : <span />}
+      <div className="k-w"><button className="sq" aria-label="Narrower" onClick={() => { bridge.buzz(); editLayer(l => nudge(l, sel, -0.25)); }}><Icon id="minus" /></button><label>Width<output>{k.width}</output></label><button className="sq" aria-label="Wider" onClick={() => { bridge.buzz(); editLayer(l => nudge(l, sel, 0.25)); }}><Icon id="plus" /></button></div></div>
+    <div className="k-two"><button className="k-row" aria-expanded={more} onClick={() => setMore(!more)}><span>Hold</span><b>{k.longPress.length ? k.longPress.join('  ') : 'None'}</b><Icon id="down" s={18} /></button>
+      <button className="k-row" onClick={() => ui().set({ sheet: 'actions' })}><span>Does</span><b>{k.action.type === 'text' ? 'Types' : act?.name ?? k.action.type.replace(/_/g, ' ')}</b><Icon id="right" s={18} /></button></div>
+    {more && <div className="k-more"><Holds key={sel[0]} k={k} /></div>}
+    <div className="k-row k-swipe"><span>Swipe</span>{swipes.map(d => <label key={d} aria-label={`Swipe ${d}`}><Icon id={d === 'down' ? 'dn' : d} s={15} /><input id={`flick-${d}`} value={typeof k.flick?.[d] === 'string' ? k.flick[d] : ''} onChange={e => { const f = { ...k.flick }; if (e.target.value) f[d] = e.target.value; else delete f[d]; set({ flick: f }); }} {...box} /></label>)}</div>
+  </section>;
+}
+/** Every option for the place you touched, in groups, with the group names along the top. */
+function Every({ part, d, base, langs }: { part: string; d: Doc; base: Doc; langs: string[] }) {
+  const { spot } = useFind(), sel = useStore(s => s.sel[0]), k = spot.a ? keyOf(layerNow(), sel) : undefined, gs = useMemo(() => grouped(part), [part]), hand = !k && acts(part, spot).length > 0 && (EMPTIES.includes(part) || part === 'rows');
+  return <><Around part={part} />
+    {k && <OneKey key={sel} k={k} />}
+    {hand && <section id="g-here"><h2 className="mo"><Icon id="plus" s={17} />Do it here<span>{part === 'gap' || part === 'ends' ? 'Hold the same place to drag it instead' : 'Add or change by hand'}</span></h2><Acts part={part} spot={spot} /></section>}
+    {gs.map(g => <section key={g.id} id={`g-${g.id}`}><h2 className="mo"><Pic id={g.icon} s={17} />{g.t === 'Auto' ? 'By itself' : g.t === 'Main' ? 'Most used' : g.t}<span>{g.about}</span></h2><Group rows={g.rows} part={part} id={g.id} d={d} base={base} langs={langs} /></section>)}</>;
 }
 /** A part's looks together, so they can be tuned in one go with the keyboard in view. */
 function Look({ part, d, base, langs }: { part: string; d: Doc; base: Doc; langs: string[] }) {
   const rows = looksOf(part), can = rows.filter(r => r.u !== 'o' && !unmet(d, r) && !otherLang(langs, r)), box = useRef<HTMLUListElement>(null), first = can.slice(0, useRoom(box, part, 6)), rest = rows.filter(r => !first.includes(r)), on = useFind(f => !!f.peek[`look${part}`]);
   return <><ul ref={box}>{first.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
     {rest.length > 0 && !on && <div className="ways"><button onClick={() => fi().set({ peek: { ...fi().peek, [`look${part}`]: true } })}><Pic id="_more" s={24} /><span>More looks</span><small>{rest.length}</small></button></div>}
-    {on && <Group rows={rest} part={part} d={d} base={base} langs={langs} whole />}</>;
+    {on && <Group rows={rest} part={part} id="look" d={d} base={base} langs={langs} />}</>;
 }
 
 export function SettingsPanel() {
-  const s = useStore(), d = s.doc!, base = s.base!, f = useFind(), { part, mo, view, q, chg } = f, list = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), [word, setWord] = useState(q ?? '');
-  const mods = useMemo(() => changed(d, base), [d, base]), langs = useMemo(() => languages(d), [d]), all = ofPart(part), whole = q === null && !chg && view === 'all';
-  useEffect(() => { if (list.current) list.current.scrollTop = 0; }, [part, mo, view, q, chg, f.jump]);
+  const s = useStore(), d = s.doc!, base = s.base!, f = useFind(), { part, mo, view, q, chg } = f, list = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), [word, setWord] = useState(q ?? ''), [near, setNear] = useState('');
+  const mods = useMemo(() => changed(d, base), [d, base]), langs = useMemo(() => languages(d), [d]), whole = q === null && !chg && view === 'main', gs = useMemo(() => grouped(part), [part]);
+  // A swipe opens the page at what swiping does. Everything else opens it at the top.
+  useLayoutEffect(() => { const l = list.current!, g = whole && mo ? groupFor(part, mo) : undefined, e = g && l.querySelector<HTMLElement>(`#g-${g.id}`); l.scrollTop = e ? e.offsetTop : 0; setNear(g?.id ?? gs[0]?.id ?? ''); }, [part, mo, view, q, chg, f.jump]);
   useEffect(() => { setWord(q ?? ''); }, [q]);
   useEffect(() => { if (q === '') field.current?.focus({ preventScroll: true }); }, [q === null]);   // opening search opens the keyboard
   useEffect(() => { if (chg && !mods.length) fi().set({ chg: false }); }, [chg, mods.length]);
-  const moments = MO.filter(([m]) => all.some(r => r.m === m));
+  const see = () => { if (!whole) return; const l = list.current!, end = l.scrollTop + l.clientHeight >= l.scrollHeight - 4 && l.scrollTop > 0; let at = gs[0]?.id ?? ''; for (const g of gs) { const e = l.querySelector<HTMLElement>(`#g-${g.id}`); if (e && (e.offsetTop <= l.scrollTop + 8 || end && e.offsetTop < l.scrollTop + l.clientHeight * 0.4)) at = g.id; } if (at !== near) setNear(at); };
+  const jump = (id: string) => { bridge.buzz(); const l = list.current!, e = l.querySelector<HTMLElement>(`#g-${id}`); if (e) { l.scrollTop = e.offsetTop; setNear(id); } };
   return <div className="find-tab">
     {q !== null && <label className="find"><Icon id="search" /><input id="find" ref={field} type="search" enterKeyHint="search" placeholder="A word, such as space or buzz" value={word} onChange={e => { setWord(e.target.value); fi().set({ q: e.target.value, peek: {}, open: '', focus: '' }); }} onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()} autoCapitalize="off" autoComplete="off" /><button className="sq" aria-label="Close search" onClick={() => fi().set({ q: null })}><Icon id="close" /></button></label>}
-    {whole && <div className="rail" role="group" aria-label="When it acts"><button aria-pressed={!mo} onClick={() => f.set({ mo: '' })}><Pic id={part} />All<small>{all.length}</small></button>{moments.map(([m, t, icon]) => <button key={m} aria-pressed={mo === m} onClick={() => f.set({ mo: mo === m ? '' : m, open: '', focus: '' })}><Pic id={icon} />{t}<small>{all.filter(r => r.m === m).length}</small></button>)}</div>}
-    <div className="list" ref={list}>
-      {chg ? <ul>{mods.map(r => <Item key={r.k} r={r} />)}</ul> : q !== null ? <Found langs={langs} /> : view === 'main' ? <Few part={part} mo={mo} /> : view === 'look' ? <Look key={part} part={part} d={d} base={base} langs={langs} />
-        : (mo ? MO.filter(x => x[0] === mo) : moments).map(([m, t, icon, about]) => { const g = all.filter(r => r.m === m); return g.length > 0 && <section key={m}><h2 className="mo"><Pic id={icon} s={20} />{t}<span>{about}</span></h2><Group rows={g} part={part} d={d} base={base} langs={langs} whole={false} /></section>; })}
+    {whole && gs.length > 1 && <div className="rail" role="group" aria-label="Go to a group">{gs.map(g => <button key={g.id} aria-pressed={near === g.id} onClick={() => jump(g.id)}><Pic id={g.icon} s={19} />{g.t}<small>{g.rows.length}</small></button>)}</div>}
+    <div className="list" ref={list} onScroll={see}>
+      {chg ? <ul>{mods.map(r => <Item key={r.k} r={r} />)}</ul> : q !== null ? <Found langs={langs} /> : view === 'look' ? <Look key={part} part={part} d={d} base={base} langs={langs} /> : <Every key={part} part={part} d={d} base={base} langs={langs} />}
     </div>
   </div>;
 }
-export const partTitle = (part: string, view: View, mo: string) => { const m = MO.find(x => x[0] === mo)?.[1]; return { n: P[part].n, sub: view === 'look' ? 'How it looks' : view === 'all' ? `Everything${m ? `, ${m.toLowerCase()}` : ''}` : m ?? 'What it does' }; };
+export const partTitle = (part: string, view: View, spot: Spot, sel: string[]) => ({ n: titleOf(part, spot, layerNow(), sel), sub: view === 'look' ? 'How it looks' : `${titleOf(part, spot, layerNow(), sel).startsWith('The ') ? `${P[part].n}, ` : ''}${ofPart(part).length} options` });

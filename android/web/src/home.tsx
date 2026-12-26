@@ -8,14 +8,16 @@ import { Item, Pic, say } from './settings';
 import { save, show, ui, type Tab } from './state';
 
 /** Opens a part on the Settings tab, or only its looks. */
-export const toPart = (part: string, view: 'main' | 'look' = 'main', focus = '') => { go(part); fi().set({ view, focus }); show('settings'); };
-const DOORS: [Tab, string, string, string][] = [['look', 'How it looks', 'theme', 'Colours, toolbar, letters'], ['size', 'Size and spacing', 'size', 'Height, width, gaps'], ['keys', 'Keys', 'keys', 'Move, add and change keys'], ['settings', 'What it does', 'settings', 'Touch a key to see its settings']];
+export const toPart = (part: string, view: 'main' | 'look' = 'main', focus = '') => { show('settings'); go(part); fi().set({ view, focus }); };
+const DOORS: [Tab, string, string, string][] = [['look', 'How it looks', 'theme', 'Colours, toolbar, letters'], ['size', 'Size and spacing', 'size', 'Height, width, gaps'], ['keys', 'Keys', 'keys', 'Move, add and change keys'], ['settings', 'What it does', 'settings', 'Touch any spot for its options']];
 export function HomePanel() {
   const s = useStore(), d = s.doc!, b = s.base!, f = useFind(), n = changes(d, b).length, last = f.last ? ROW.get(f.last) : undefined, pins = f.pins.map(k => ROW.get(k)).filter(r => !!r);
   return <div className="home">
     <button className="ask" onClick={() => { go(f.part); fi().set({ q: '' }); show('settings'); }}><Icon id="search" s={26} />Find a setting</button>
     <button className="ask how" onClick={() => ui().set({ sheet: 'ask' })}><Pic id="_help" s={26} />Ask how, or have it done</button>
     <div className="doors">{DOORS.map(([t, name, i, sub]) => <button key={t} onClick={() => { bridge.buzz(); if (t === 'settings') fi().set({ view: 'main', q: null, chg: false, open: '', focus: '', mo: '' }); show(t); }}><Icon id={i} s={38} /><b>{name}</b><small>{sub}</small></button>)}</div>
+    <button className="line go" onClick={() => { bridge.buzz(); show('packs'); }}><Pic id="ai" /><span><b>Packages</b><small>The best models and settings, set up together</small></span><Icon id="right" s={20} /></button>
+    <button className="line go" onClick={() => { bridge.buzz(); show('live'); }}><Icon id="text" /><span><b>Live keyboard</b><small>Type on it, then tap Edit</small></span><Icon id="right" s={20} /></button>
     {!d.extra.settingsKnown ? <div className="line"><Icon id="get" /><span>This is a stand-in until you get your own keyboard</span><Btn small onClick={() => ui().set({ sheet: 'get' })}>Get yours</Btn></div>
       : last && isMod(d, b, last) && <button className="line" onClick={() => toPart(last.h, last.c === 'k' ? 'look' : 'main', last.k)}><Pic id={last.h} /><span>Carry on with <b>{last.n}</b></span><Icon id="right" /></button>}
     {n > 0 && <div className="line lime"><button className="seen" disabled={!changed(d, b).length} onClick={() => { fi().set({ chg: true, q: null, open: '', focus: '' }); show('settings'); }}><b className="n">{n}</b><span>change{n === 1 ? '' : 's'} not sent yet</span></button><Btn small icon="undo" onClick={() => { bridge.buzz(); s.undo(); }}>Undo</Btn><Btn small icon="send" main onClick={() => ui().set({ sheet: 'send' })}>Send</Btn></div>}

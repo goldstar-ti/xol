@@ -6,7 +6,7 @@ import { Btn } from './bits';
 import { hex } from './core/colour';
 import { layerNames, ROW, view } from './core/doc';
 import type { Key } from './core/types';
-import { fi, few, go, P } from './find';
+import { fi, go, P } from './find';
 import { already, actOfId, findKey, keyAt, must, nowLayer, run, tell, type KeySpec, type Move } from './plan';
 import { say as sayValue } from './settings';
 import { layoutNow, st, themeNow, toast, ui, type Tab } from './state';
@@ -24,7 +24,7 @@ const text = (box: string, t: string) => () => [...document.querySelectorAll(`${
 const type = (id: string, v: string) => () => { const i = document.querySelector<HTMLInputElement>(id); if (!i) return; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(i, v); i.dispatchEvent(new Event('input', { bubbles: true })); };
 
 // ---- the way to each place
-const NAME: Record<Tab, string> = { home: 'Home', look: 'Looks', size: 'Size', keys: 'Keys', settings: 'Settings', theme: 'Colours and theme' }, DOOR: Partial<Record<Tab, string>> = { look: 'How it looks', size: 'Size and spacing', keys: 'Keys', settings: 'What it does' };
+const NAME: Record<Tab, string> = { home: 'Home', look: 'Looks', size: 'Size', keys: 'Keys', settings: 'Settings', theme: 'Colours and theme', live: 'Live keyboard', packs: 'Packages' }, DOOR: Partial<Record<Tab, string>> = { look: 'How it looks', size: 'Size and spacing', keys: 'Keys', settings: 'What it does' };
 const tab = (t: Tab): Step[] => t === 'theme' ? [...tab('look').map(s => ({ ...s, done: () => ['look', 'theme'].includes(ui().tab) })), { say: 'Tap Colours and theme', find: '.looks .wide', done: () => ui().tab === 'theme' }]
   : [{ say: `Tap ${NAME[t]}`, find: () => (ui().tab === 'home' ? [...document.querySelectorAll('.doors button')].find(b => b.querySelector('b')?.textContent === DOOR[t]) : text('nav', NAME[t])()), done: () => ui().tab === t }];
 const layer = (id = 'letters'): Step[] => { const n = layerNames(layoutNow(st().doc!, st().layoutId)).find(l => l[0] === id)?.[1] ?? id; return [{ say: `Tap ${n}`, more: 'That is the set of keys to change.', find: text('.panel .seg', n), ready: () => st().set({ sel: [] }), done: () => st().layer === id }]; };
@@ -34,8 +34,7 @@ function setting(k: string): Step[] {
   const onKeys = P[p].s === 'keys';
   return [...tab('settings'),
     ...(onKeys ? [] : [{ say: `Tap ${SCENE[P[p].s]}`, find: text('.scenes', SCENE[P[p].s]), ready: calm, done: () => fi().scene === P[p].s }]),
-    { say: `Tap ${P[p].n}`, more: onKeys ? 'It’s on the keyboard below.' : undefined, find: () => document.querySelector(`.dock [data-part="${p}"]`), ready: () => { if (onKeys && fi().scene !== 'keys') fi().set({ scene: 'keys' }); calm(); }, act: () => { go(p); }, done: there },
-    { say: 'Tap Everything here', more: 'This one is further in.', find: text('.ways', 'Everything here'), act: () => fi().set({ view: 'all' }), done: () => fi().view === 'all' || !!document.querySelector(`.s[data-k="${r.k}"]`) || few(st().doc!, p).includes(r) }];
+    { say: `Tap ${P[p].n}`, more: onKeys ? 'It’s on the keyboard below.' : undefined, find: () => document.querySelector(`.dock [data-part="${p}"]`), ready: () => { if (onKeys && fi().scene !== 'keys') fi().set({ scene: 'keys' }); calm(); }, act: () => { go(p); }, done: there }];
 }
 const key = (name: string): Step => { let a = ''; return { say: `Tap the ${name.trim() || 'blank'} key`, find: () => { a = findKey(nowLayer(), name) ?? a; return document.querySelector(`.board [data-a="${a}"]`); }, ready: () => { if (ui().multi) ui().set({ multi: false }); }, act: () => st().set({ sel: [must(nowLayer(), name)] }), done: () => st().sel.length === 1 && st().sel[0] === findKey(nowLayer(), name) }; };
 const picked = (): ReturnType<typeof keyAt> => { const a = st().sel[0]; return a ? keyAt(nowLayer(), a) : undefined; };

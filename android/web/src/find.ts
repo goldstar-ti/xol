@@ -9,23 +9,34 @@ import data from './data/parts.json';
 export type Scene = 'keys' | 'panels' | 'tools' | 'back';
 export type Part = { id: string; s: Scene; n: string };
 export const PARTS: Part[] = data.parts.map(([id, s, n]) => ({ id, s: s as Scene, n }));
-export const P = Object.fromEntries(PARTS.map(p => [p.id, p])) as Record<string, Part>;
-export const GLYPH = data.icons as Record<string, string>;
+// The empty places. They hold no settings of their own, so each borrows the ones that change it.
+const EMPTY: [string, string, string, string][] = [
+  ['gap', 'Space between keys', '<path d="M3 5h6v14H3ZM15 5h6v14h-6ZM12 9v6"/>', 'key_gap_scale key_gap_column_scale key_gap_row_scale key_height smart_hit_detection autopilot_strength autopilot_show_effect autopilot_outline key_debounce_ms key_corner_radius key_outlines split_keyboard split_gap_percent split_gap_see_through split_left_width split_right_width split_only_large_screens'],
+  ['ends', 'Row', '<path d="M8 8h8v8H8ZM5 8v8M2 8v8M19 8v8M22 8v8"/>', 'keyboard_width_percent side_pad_left_scale side_pad_right_scale extend_edge_keys keyboard_alignment one_handed_mode one_handed_layout one_handed_portrait_only key_height number_row_height bottom_row_height arrow_row_height symbol_row_height key_gap_row_scale full_width_bars number_row'],
+  ['under', 'Space under the keys', '<path d="M4 4h16v9H4ZM4 17h16M4 21h16"/>', 'bottom_padding bottom_row_height extend_edge_keys hide_system_keyboard_bar board_corner_bottom arrow_row arrow_row_height arrow_row_on_top arrow_row_order floating_dock_press full_height_ime_window persistent_keyboard back_hides_keyboard_first floating_keyboard'],
+  ['room', 'Space round the toolbar', '<path d="M3 9h5v6H3ZM16 9h5v6h-5ZM11 12h2"/>', 'toolbar_greedy toolbar_tools_at_end toolbar_strip_tool_gap toolbar_height toolbar_padding_top toolbar_padding_bottom toolbar_second_row toolbar_second_row_height toolbar_placement toolbar_enabled toolbar_tools toolbar_show_strip toolbar_strip_only_with_words full_width_bars suggestion_chip_padding suggestion_slot_count suggestion_fixed_slots emoji_bar_mode symbol_row_enabled recent_word_bar dictionary_bar_enabled board_corner_top toolbar_swipe_down_hide toolbar_drag_rearrange'],
+];
+export const EMPTIES = EMPTY.map(e => e[0]);
+export const P = Object.fromEntries([...PARTS, ...EMPTY.map(([id, n]): Part => ({ id, s: 'keys', n }))].map(p => [p.id, p])) as Record<string, Part>;
+export const GLYPH = { ...data.icons, ...Object.fromEntries(EMPTY.map(e => [e[0], e[2]])) } as Record<string, string>;
 export const MO: [string, string, string, string][] = [['s', 'At rest', '_rest', 'How it looks before you touch it'], ['t', 'Tap', '_tap', 'When you tap or open it'], ['h', 'Hold', '_hold', 'When you press and hold'], ['w', 'Swipe', '_swipe', 'When you swipe or slide'], ['a', 'By itself', '_auto', 'What it does without being asked'], ['l', 'After', '_after', 'What it does, keeps or undoes later'], ['u', 'Set up', '_setup', 'What you choose once']];
 export const KI: [string, string, string][] = [['k', 'Looks', '_looks'], ['f', 'Feel', '_feel'], ['d', 'Does', '_does'], ['p', 'Keeps or sends', '_keep']];
 // Parts that share one place on the keyboard.
-export const NEAR = [['letters', 'bubble', 'popup', 'glide', 'flick', 'octo'], ['strip', 'chips'], ['bar', 'toolbox', 'box'], ['globe', 'lang'], ['text', 'snip', 'grammar'], ['nums', 'sym', 'rows']];
+export const NEAR = [['gap', 'ends', 'under', 'size'], ['room', 'bar', 'strip'], ['letters', 'bubble', 'popup', 'glide', 'flick', 'octo'], ['strip', 'chips'], ['bar', 'toolbox', 'box'], ['globe', 'lang'], ['text', 'snip', 'grammar'], ['nums', 'sym', 'rows']];
 
-// view: the few main settings of a part, only how it looks, or all of it. focus: the setting being changed, which the drawn keyboard shows.
-export type View = 'main' | 'look' | 'all';
-type Find = { scene: Scene; part: string; mo: string; view: View; open: string; focus: string; last: string; pins: string[]; peek: Record<string, boolean>; q: string | null; chg: boolean; reveal: string; jump: number; set(p: Partial<Find>): void };
-export const useFind = create<Find>(set => ({ scene: 'keys', part: 'strip', mo: '', view: 'main', open: '', focus: '', last: '', pins: [], peek: {}, q: null, chg: false, reveal: '', jump: 0, set }));
+// The very place on the drawn keyboard: a key, a row and which of its ends, or the keys beside a gap and where a new one would go.
+export type Spot = { a?: string; row?: number; end?: 'left' | 'right'; by?: string[]; to?: [number, number] };
+// view: every option of a part, or only how it looks. mo: the group to start at. focus: the setting being changed, which the drawn keyboard shows.
+export type View = 'main' | 'look';
+type Find = { scene: Scene; part: string; spot: Spot; mo: string; view: View; open: string; focus: string; last: string; pins: string[]; peek: Record<string, boolean>; q: string | null; chg: boolean; reveal: string; jump: number; set(p: Partial<Find>): void };
+export const useFind = create<Find>(set => ({ scene: 'keys', part: 'strip', spot: {}, mo: '', view: 'main', open: '', focus: '', last: '', pins: [], peek: {}, q: null, chg: false, reveal: '', jump: 0, set }));
 export const fi = () => useFind.getState();
 
 const all: Record<string, Row[]> = {};
 for (const r of ROWS) for (const p of new Set([r.h, ...(r.a ?? [])])) (all[p] ??= []).push(r);
+for (const [id, , , ks] of EMPTY) all[id] = ks.split(' ').map(k => ROW.get(k)!).filter(Boolean);
 export const ofPart = (p: string) => all[p] ?? [];
-export const parents = new Set(ROWS.flatMap(r => (r.q ?? []).map(q => q[0])));
+const parents = new Set(ROWS.flatMap(r => (r.q ?? []).map(q => q[0])));
 
 // ---- values: yours, or WM Keyboard's own choice when yours is not set
 // The bubble's height is kept twice, once for each place the bubble can sit.
@@ -39,8 +50,9 @@ export const valOf = (d: Doc, r: Row): unknown => { if (MIX[r.k]) return MIX[r.k
 const keys = (r: Row) => [r.k, ...(r.ks ?? []).map(x => x[0])];
 export const isMod = (d: Doc, b: Doc, r: Row) => keys(r).some(k => d.settings[k] !== b.settings[k] && d.settings[k]?.value !== b.settings[k]?.value);
 export const changed = (d: Doc, b: Doc) => (d.settings === b.settings ? [] : ROWS.filter(r => isMod(d, b, r)));
-export function setRow(r: Row, value: unknown) {
-  const b = st().base!; fi().set({ focus: r.k, last: r.k });
+/** `quiet` leaves the drawn keyboard as it is, for a change made on it by hand. */
+export function setRow(r: Row, value: unknown, quiet = false) {
+  const b = st().base!; fi().set(quiet ? { last: r.k } : { focus: r.k, last: r.k });
   st().edit(d => {
     const mix = MIX[r.k]; if (mix) { for (const [k, v] of Object.entries(mix.write[value as string])) if (d.extra.settingsKnown && !b.settings[k] && v === mix.own[k]) delete d.settings[k]; else d.settings[k] = { type: 'boolean', value: v }; return; }
     const k = keyOf(d as Doc, r);
@@ -102,20 +114,38 @@ export function few(d: Doc, part: string, mo = '', n = 4): Row[] {
   const langs = languages(d), rows = ofPart(part).filter(r => (!mo || r.m === mo) && !otherLang(langs, r)), can = rows.filter(r => !unmet(d, r)), list = sorted(part, can.length ? can : rows, mo ? '' : MAINS[part]).slice(0, n);
   return list;
 }
+
+// ---- every option of a part, in groups that follow what you want to change
+export const GROUPS: [string, string, string, string][] = [['main', 'Main', '_pin', 'The ones most people change'], ['size', 'Size', '_size', 'Size and spacing'], ['look', 'Looks', '_looks', 'How it looks'], ['tap', 'Tap', '_tap', 'What a tap does'], ['hold', 'Hold', '_hold', 'What a hold does'], ['swipe', 'Swipe', '_swipe', 'What a swipe or slide does'],
+  ['works', 'Works', '_does', 'How it works'], ['auto', 'Auto', '_auto', 'What it does without being asked'], ['after', 'After', '_after', 'What it does, or undoes, later'], ['ai', 'AI', 'ai', 'With help from AI'], ['feel', 'Feel', '_feel', 'Sound and buzz'], ['keep', 'Keeps', '_keep', 'What it keeps or sends'], ['setup', 'Set up', '_setup', 'What you choose once']];
+const SIZED = /height|width|gap|padding|_pad_|scale|size|offset|spacing|columns|percent|radius|_dp$|_sp$/, MO_GROUP: Record<string, string> = { t: 'tap', h: 'hold', w: 'swipe', a: 'auto', l: 'after', s: 'works' };
+const groupOf = (r: Row) => (/^ai_|_ai_/.test(r.k) ? 'ai' : r.c === 'f' ? 'feel' : r.c === 'p' ? 'keep' : r.m === 'u' ? 'setup' : r.c === 'k' ? (SIZED.test(r.k) ? 'size' : 'look') : MO_GROUP[r.m]);
+export type Grouped = { id: string; t: string; icon: string; about: string; rows: Row[] };
+export function grouped(part: string): Grouped[] {
+  const rows = ofPart(part), first = (MAINS[part] ?? '').split(' '), small = rows.length < 27, by: Record<string, Row[]> = {}, sole = new Set(rows.map(groupOf)).size === 1;
+  // A small part doesn't need its size kept from its looks, or what it does now from what it does later.
+  for (const r of rows) { const g = first.includes(r.k) && rows.length > 8 ? 'main' : sole ? (r.c === 'f' ? MO_GROUP[r.m] ?? 'setup' : groupOf(r)) : groupOf(r); (by[small && g === 'size' && !EMPTIES.includes(part) ? 'look' : small && (g === 'works' || g === 'after') ? 'auto' : g] ??= []).push(r); }
+  by.main?.sort((a, b) => first.indexOf(a.k) - first.indexOf(b.k));
+  const tune = `${MAINS[part] ?? ''} ${TUNE[part] ?? ''}`;
+  return GROUPS.filter(([id]) => by[id]).map(([id, t, icon, about]) => ({ id, t, icon, about: small && id === 'look' && !by.size ? 'How it looks, and its size' : small && id === 'auto' ? 'What it does without being asked, and after' : about, rows: id === 'main' ? by.main : sorted(part, by[id], tune) }));
+}
+/** The group a hold or a swipe leads to. */
+export const groupFor = (part: string, mo: string) => { const id = MO_GROUP[mo]; return grouped(part).find(g => g.id === id) ?? grouped(part).find(g => g.rows.some(r => r.m === mo)); };
 export const looksOf = (part: string) => sorted(part, ofPart(part).filter(r => r.c === 'k'), TUNE[part]);
 export const togglePin = (k: string) => { const p = fi().pins; fi().set({ pins: p.includes(k) ? p.filter(x => x !== k) : [...p, k].slice(-6) }); save(); };
 
 // ---- moving about
-export function go(part: string, mo = '', stay = false): string {
+export function go(part: string, mo = '', stay = false, spot: Spot = {}): string {
   const f = fi(), scene = stay || P[part].s === f.scene ? f.scene : P[part].s, none = !!mo && !ofPart(part).some(r => r.m === mo);
-  f.set({ part, mo: none ? '' : mo, view: 'main', open: '', focus: '', peek: {}, q: null, chg: false, reveal: '', scene, jump: f.jump + 1 });
+  st().set(spot.a ? { layer: 'letters', sel: [spot.a] } : { sel: [] });
+  f.set({ part, spot, mo: none ? '' : mo, view: 'main', open: '', focus: '', peek: {}, q: null, chg: false, reveal: '', scene, jump: f.jump + 1 });
   bridge.buzz(); save();
   return none ? `${P[part].n} has nothing to set for a ${MO.find(m => m[0] === mo)![1].toLowerCase()}, so here is everything.` : '';
 }
 // Steps back once, for the phone's Back. True when there was somewhere to go.
 export function back(): boolean {
   const f = fi();
-  if (f.q !== null) f.set({ q: null }); else if (f.chg) f.set({ chg: false }); else if (f.open || f.focus) f.set({ open: '', focus: '' }); else if (f.view !== 'main') f.set({ view: 'main', mo: '' }); else if (f.mo) f.set({ mo: '' }); else return false;
+  if (f.q !== null) f.set({ q: null }); else if (f.chg) f.set({ chg: false }); else if (f.open || f.focus) f.set({ open: '', focus: '' }); else if (f.view !== 'main') f.set({ view: 'main', mo: '' }); else return false;
   return true;
 }
 

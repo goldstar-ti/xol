@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { bridge, type Info } from './bridge';
 import { activeLayout, activeTheme, allLayouts, allThemes, clone, layerOf, merge, parse, starter, store as storeView, THEMES, view } from './core/doc';
@@ -5,32 +6,39 @@ import { useStore } from './core/store';
 import { fi, P } from './find';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
-export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings';
+export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings' | 'live' | 'packs';
 export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions' | 'ask';
 /** How big this app draws itself: text size, padding inside buttons, space between things, and whether settings show their line of help. */
 export type Fit = { text: number; pad: number; gap: number; help: boolean };
-export const FITS: [string, Fit][] = [['Roomy', { text: 19, pad: 12, gap: 10, help: true }], ['Normal', { text: 17, pad: 10, gap: 8, help: true }], ['Compact', { text: 15, pad: 5, gap: 5, help: true }], ['Dense', { text: 13, pad: 1, gap: 3, help: true }]];
+export const FITS: [string, Fit][] = [['Roomy', { text: 19, pad: 12, gap: 10, help: true }], ['Normal', { text: 17, pad: 10, gap: 8, help: true }], ['Compact', { text: 15, pad: 5, gap: 7, help: true }], ['Dense', { text: 13, pad: 2, gap: 6, help: true }]];
+// What the two small sizes were in 0.6, when their buttons ran into each other.
+const WAS: Record<string, number> = { '13,1,3': 3, '15,5,5': 2 };
 export const LIMITS = { text: [11, 24], pad: [0, 16], gap: [0, 16] } as const;
 /** The height of a button, and so of a row, beside the normal one. */
 export const rowScale = (f: Fit) => (f.text * 1.3 + 2 * f.pad + 4) / 46.1;
-export const paintFit = (f: Fit) => { const s = document.documentElement.style; for (const [k, v] of [['t', f.text / 17], ['p', f.pad / 10], ['x', 0.3 + f.pad * 0.07], ['g', f.gap / 8], ['h', rowScale(f)]] as const) s.setProperty(`--${k}`, v.toFixed(3)); };
-const goodFit = (f: any): Fit => { const o = { ...FITS[3][1] }; for (const k of ['text', 'pad', 'gap'] as const) if (typeof f?.[k] === 'number' && isFinite(f[k])) o[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], f[k])); if (typeof f?.help === 'boolean') o.help = f.help; return o; };
+export const paintFit = (f: Fit) => { const s = document.documentElement.style; for (const [k, v] of [['t', f.text / 17], ['p', f.pad / 10], ['x', 0.6 + f.pad * 0.04], ['g', f.gap / 8], ['h', rowScale(f)]] as const) s.setProperty(`--${k}`, v.toFixed(3)); };
+const goodFit = (f: any): Fit => { const was = WAS[[f?.text, f?.pad, f?.gap].join()]; if (was) return { ...FITS[was][1], help: f.help !== false }; const o = { ...FITS[3][1] }; for (const k of ['text', 'pad', 'gap'] as const) if (typeof f?.[k] === 'number' && isFinite(f[k])) o[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], f[k])); if (typeof f?.help === 'boolean') o.help = f.help; return o; };
 type Ui = {
   tab: Tab; was: Tab | ''; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
   fit: Fit; fitting: boolean; folded: boolean;
+  /** The buttons after a hold are showing. */ quick: boolean;
+  /** Edit was turned on from the live keyboard, so Done goes back to typing. */ editing: boolean; typed: string; /** Models you have said are on the phone. */ got: string[];
   ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; zoom: { src: string; alt: string } | null; set(p: Partial<Ui>): void;
 };
 const info = bridge.info();
 export const useUi = create<Ui>(set => ({
-  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, ghost: null, drop: null, zoom: null, set,
+  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, quick: false, editing: false, typed: '', got: [], ghost: null, drop: null, zoom: null, set,
 }));
+/** The phone held sideways: the keyboard on the left, everything else beside it. */
+const side = window.matchMedia('(orientation: landscape) and (max-height: 620px)');
+export const useSide = () => useSyncExternalStore(f => { side.addEventListener('change', f); return () => side.removeEventListener('change', f); }, () => side.matches);
 export const ui = () => useUi.getState();
 export const setFit = (p: Partial<Fit>) => { const fit = { ...ui().fit, ...p }; paintFit(fit); ui().set({ fit }); clearTimeout(wait); wait = window.setTimeout(save, 500); };
 let timer = 0;
 export const toast = (t: string) => { ui().set({ toast: t }); clearTimeout(timer); timer = window.setTimeout(() => ui().set({ toast: '' }), 4200); };
 
 // Home remembers where you were, so it can offer the way back.
-export const show = (tab: Tab) => { const was = ui().tab; ui().set({ tab, multi: false, was: was === 'home' ? ui().was : was }); st().set({ sel: [] }); };
+export const show = (tab: Tab) => { const was = ui().tab; ui().set({ tab, multi: false, quick: false, editing: ui().editing && tab === 'settings', was: was === 'home' ? ui().was : was }); st().set({ sel: [] }); };
 export const st = () => useStore.getState();
 export const layoutNow = (d: Doc, id: string): Layout => { const all = allLayouts(d); return all.find(l => l.id === id) ?? all[0]; };
 export const themeNow = (d: Doc, id: string): Theme => { const all = allThemes(d); return all.find(t => t.id === id) ?? all[0]; };
@@ -59,15 +67,15 @@ useStore.subscribe((s, was) => {
 });
 let last: unknown, wait = 0;
 export function save() {
-  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit, folded } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
+  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit, folded, got } = ui();
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, got, find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {
   try {
     const s = JSON.parse(bridge.get() || 'null');
     // 0.3 and 0.4 kept one text size, for the settings list only.
-    const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit, folded: s?.folded === true });
+    const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit, folded: s?.folded === true, got: Array.isArray(s?.got) ? s.got.filter((x: unknown) => typeof x === 'string') : [] });
     if (s?.find && P[s.find.part]) { const { part, scene, last, pins } = s.find; fi().set({ part, scene, last, pins }); }
     if (s?.v === 1 && s.doc && s.base) {
       load(s.base, s.source, s.readAt); useStore.setState({ doc: s.doc, base: s.base }); st().set({ layoutId: s.layoutId, themeId: s.themeId, layer: s.layer }); ui().set({ sentAt: s.sentAt ?? 0 }); return;

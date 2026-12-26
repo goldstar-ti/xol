@@ -32,7 +32,7 @@ export function AskSheet() {
   const hand = async (t: string) => { const text = prompt(t, past(), false); setAway(t); const why = await bridge.ask(text); if (why) toast(why); };
   const take = (text: string) => { try { put({ q: away, a: read(text) }); setAway(''); setPaste(''); } catch (e) { toast((e as Error).message); } };
   const claudeBtn = (t: string) => direct ? <Btn icon="send" onClick={() => void far(t)}>Ask Claude</Btn> : <Btn icon="open" onClick={() => void hand(t)}>Ask Claude</Btn>;
-  return <Sheet title="Ask" tall>
+  return <Sheet title="Ask" tall={!!now}>
     <form className="askbox" onSubmit={e => { e.preventDefault(); ask(q); }}><input id="ask" value={q} onChange={e => setQ(e.target.value)} placeholder={now ? 'Ask something else' : 'How do I add a new row?'} aria-label="Your question" enterKeyHint="send" autoComplete="off" /><Btn main icon="send" aria-label="Ask" disabled={!q.trim() || busy} /></form>
     <div className="said-list">
       {!now && <><p>Ask how to do something, or say what you want. You choose whether it’s done for you or shown step by step.</p><div className="q-chips">{EXAMPLES.map(e => <button key={e} className="tag" onClick={() => ask(e)}>{e}</button>)}</div></>}

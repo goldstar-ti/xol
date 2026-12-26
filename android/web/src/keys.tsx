@@ -9,9 +9,9 @@ import type { Key } from './core/types';
 import { skin } from './core/shapes';
 import { TEMPLATES } from './data/key.fields';
 import { dock, Face } from './dock';
-import { few } from './find';
+import { few, fi, go, partOfKey } from './find';
 import { Item } from './settings';
-import { editLayer, layoutNow, put, themeNow, ui, useUi } from './state';
+import { editLayer, layoutNow, put, show, themeNow, ui, useUi } from './state';
 
 const text = (c: string): Partial<Key> => ({ label: c, output: null, width: 1, action: { type: 'text' } });
 type T = { name: string; icon?: string; show?: string; key: Partial<Key> };
@@ -35,7 +35,7 @@ function Chip({ t }: { t: T }) {
     <i>{t.icon ? <Icon id={t.icon} s={26} /> : t.show}</i>{t.name}</button>;
 }
 
-function Holds({ k }: { k: Key }) {
+export function Holds({ k }: { k: Key }) {
   const [sel, setSel] = useState(-1), [draft, setDraft] = useState(''), list = k.longPress, set = (n: string[]) => editLayer(l => pick(l, useStore.getState().sel).forEach(x => { x.longPress = n; }));
   const shift = (d: number) => { const n = [...list], [x] = n.splice(sel, 1); n.splice(sel + d, 0, x); set(n); setSel(sel + d); };
   const add = () => { const n = draft.trim().split(/\s+/).filter(Boolean); if (n.length) set([...new Set([...list, ...n])]); setDraft(''); };
@@ -62,6 +62,7 @@ export function KeysPanel() {
     <div className="keyhead"><div className="bigkey" style={{ ...skin(k, t, false), position: 'relative' }}><Face k={k} size={38} /></div>
       <div><Seg label="Parts of this key" value={page} onPick={setPage} items={[['key', 'Key'], ['hold', 'Hold'], ['swipe', 'Swipe'], ['does', 'Does']]} />
         <div className="row"><Btn small icon="left" aria-label="Move left" onClick={() => editLayer(l => slide(l, live, -1))} /><Btn small icon="right" aria-label="Move right" onClick={() => editLayer(l => slide(l, live, 1))} /><Btn small icon="copy" onClick={() => editLayer(l => { duplicate(l, live); })}>Copy</Btn><Btn small icon="trash" danger onClick={() => { editLayer(l => { remove(l, live); return []; }); }}>Delete</Btn></div></div></div>
+    {s.layer === 'letters' && live.length === 1 && <button className="line go" onClick={() => { const a = live[0]; show('settings'); fi().set({ scene: 'keys' }); go(partOfKey(k, at(a)[0]), '', false, { a }); }}><Icon id="settings" /><span>Every option for this key</span><Icon id="right" s={20} /></button>}
     {page === 'key' && <>
       <label className="field">Shows{['text', 'none'].includes(k.action.type) ? ' and types' : ''}<input id="key-label" value={k.label ?? ''} onChange={e => set({ label: e.target.value })} autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} /></label>
       {k.action.type === 'text' && <label className="field">Types something else<input id="key-output" value={k.output ?? ''} placeholder="Same as it shows" onChange={e => set({ output: e.target.value || null })} autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} /></label>}

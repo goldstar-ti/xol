@@ -55,15 +55,27 @@ Under How it looks, the keyboard at the foot of the screen is drawn at real size
 
 ## Settings by touch
 
-What it does is a drawn keyboard. Tap a part of it for what WM Keyboard can change about that part. Hold it or swipe it for what happens when you hold or swipe the real one. Panels, Tools and Behind hold the parts with no key: the emoji and clipboard panels, the built-in tools, and things like privacy and power saving. Plugins are left out.
+What it does is a drawn keyboard. Tap any spot for every option that belongs to it: a key, a bar, the space between two keys, the end of a row, or the space under the keys. Options come in groups (Most used, Size, Looks, Tap, Hold, Swipe and more), and the names along the top jump between them. Tap one key and its own label, hold, swipes and width come first. Panels, Tools and Behind hold the parts with no key.
 
-- At the normal size a part opens on four settings, each with a line of help. Tune how it looks and Everything here lead to the rest.
-- 1,401 settings are there, on 1,366 rows, because WM Keyboard sometimes keeps one choice in two or three places. One more is an internal note of WM Keyboard's and is left out. Each row has one home among 98 parts and also shows on any other part it affects.
-- Under Everything here, rows are in order of when they act: at rest, tap, hold, swipe, by itself, after, set up. Finer settings, ones that wait for a switch and ones for languages you don't use fold away.
+Hold a spot to work on it by hand. Let go for buttons such as Wider, Copy and Add beside. Drag instead and a key moves, a gap changes the spacing, a row's end moves the row or changes the keyboard's width, the space under the keys sets the padding, and a bar changes its height. Each is one Undo.
+
+Live keyboard, on Home, types as usual. Edit on its toolbar turns the same keyboard into the editor, and Done turns it back.
+
+- 1,401 settings are there, on 1,366 rows, because WM Keyboard sometimes keeps one choice in two or three places. One more is an internal note of WM Keyboard's and is left out.
 - Tapping a setting's name opens the passage about it from WM Keyboard's guide, with the guide's picture where that passage has one (104 settings). It all works offline.
-- Search answers in parts of the keyboard: the keys with an answer light up, with how many. "Everything on a hold" and nine more are ready to tap.
+- Search answers in parts of the keyboard: the keys with an answer light up, with how many.
 - 1,081 rows are switches, choices and sliders you change here. The other 285 are lists, text and settings WM Keyboard asks you something about first, such as a permission. Open goes to that exact row in WM Keyboard.
 - Until you open a backup or refresh, the values are WM Keyboard's own choices rather than yours, and Home says so.
+
+`test/touch.mjs` taps 2,565 points across the keyboard and fails if one opens no options. Android moves a tap to the nearest button, so the page asks what is really under the finger (`where` in `dock.tsx`).
+
+## Packages
+
+Settings and models chosen to go together: Best (online first, the phone takes over when the internet drops), Big fingers, Phone only and Light. Each line says what it changes and why, and can be left out. Use applies the settings as one Undo, and never lowers a number you have already set higher. Get opens the model's page in WM Keyboard, where the download is yours to start. Online services need your own account. `web/src/packs.ts` holds the lists; its figures come from WM Keyboard's source.
+
+## Sideways
+
+Turned sideways, the keyboard keeps its real width on the left and the options run in two columns beside it. `useSide` in `state.ts` decides, and the rules are the `.lying` ones in `style.css`.
 
 Which setting belongs where is in `web/src/data/settings.json` (its fields are explained in `web/src/core/doc.ts`), sorted by hand from WM Keyboard's code at 8fec630. `parts.json` holds the parts and their icons, from Tabler Icons (MIT, © Paweł Kuna) plus a few drawn for this. `help.json` and `shots/` are passages and pictures from WM Keyboard's guide, shortened (MIT, © 2026 Wasi Master, `docs-licence.txt`).
 
@@ -96,4 +108,4 @@ Nothing here is part of the hosted editor: `npm run build` at the top makes the 
 
 ## Not yet
 
-Versions 0.1.0, 0.2.0 and 0.5.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.5.0 is the newest version that has run on a phone. Handing a question to the Claude app is untested on one.
+Versions 0.1.0, 0.2.0 and 0.5.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.5.0 is the newest version that has run on a phone. Handing a question to the Claude app is untested on one.
