@@ -7,20 +7,21 @@ import { useStore } from './core/store';
 import { setRow } from './find';
 import { already, now, PACKS, size, type Get, type Pack, type Set as Line } from './packs';
 import { Pic, say } from './settings';
-import { st, toast, ui, useUi } from './state';
+import { save, st, toast, ui, useUi } from './state';
 
 const Tick = ({ on, set, name, off }: { on: boolean; set(v: boolean): void; name: string; off?: boolean }) => <button className="tick" role="checkbox" aria-checked={on} aria-label={name} disabled={off} onClick={() => { bridge.buzz(); set(!on); }}>{on && <Icon id="check" s={16} />}</button>;
 export function PacksPanel() {
-  const d = useStore(s => s.doc!), got = useUi(u => u.got), [id, setId] = useState(PACKS[0].id), [flip, setFlip] = useState<Record<string, boolean>>({}), p = PACKS.find(x => x.id === id)!;
+  const d = useStore(s => s.doc!), got = useUi(u => u.got), mine = useUi(u => u.pack), [id, setId] = useState(() => (PACKS.find(x => x.id === mine) ?? PACKS[0]).id), [flip, setFlip] = useState<Record<string, boolean>>({}), p = PACKS.find(x => x.id === id)!;
   const on = (k: string, off?: boolean) => flip[id + k] ?? !off, set = (k: string) => (v: boolean) => setFlip({ ...flip, [id + k]: v });
   const sets = useMemo(() => p.parts.flatMap(x => x.sets ?? []), [p]), gets = p.parts.flatMap(x => x.gets ?? []), todo = sets.filter(s => on(s.k, s.off) && !already(d, s)), want = gets.filter(g => on(g.id, g.off)), left = want.filter(g => !got.includes(g.id)), mb = left.reduce((a, g) => a + g.mb, 0);
-  const use = () => { bridge.buzz(); const s = st(); s.beginGroup(); for (const x of todo) setRow(ROW.get(x.k)!, x.v, true); s.endGroup(); toast(todo.length > 1 ? `${todo.length} settings changed. Undo takes them all back.` : 'One setting changed. Undo takes it back.'); };
+  const use = () => { bridge.buzz(); const s = st(); s.beginGroup(); for (const x of todo) setRow(ROW.get(x.k)!, x.v, true); s.endGroup(); choose(); toast(todo.length > 1 ? `${todo.length} settings changed. Undo takes them all back.` : 'One setting changed. Undo takes it back.'); };
+  const choose = () => { ui().set({ pack: id }); save(); };
   const open = (g: Get) => { const why = bridge.link(g.at); if (why) toast(why === 'web' ? 'In the app this opens its page in WM Keyboard.' : why); };
   const have = (g: Get) => ui().set({ got: got.includes(g.id) ? got.filter(x => x !== g.id) : [...got, g.id] });
   return <div className="packs">
-    <div className="pk-tabs" role="group" aria-label="Packages">{PACKS.map(x => <button key={x.id} aria-pressed={x.id === id} onClick={() => { bridge.buzz(); setId(x.id); }}><Pic id={x.icon} s={20} />{x.n}</button>)}</div>
+    <div className="pk-tabs" role="group" aria-label="Packages">{PACKS.map(x => <button key={x.id} aria-pressed={x.id === id} onClick={() => { bridge.buzz(); setId(x.id); }}><Pic id={x.icon} s={20} />{x.n}{x.id === mine && <Icon id="check" s={15} />}</button>)}</div>
     <div className="list">
-      <div className="pk-top"><p>{p.line}</p><ul className="jobs">{p.jobs.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul><p className="pk-net"><Pic id="data" s={18} />{p.net}</p></div>
+      <div className="pk-top">{id === mine ? <p className="mine"><Icon id="check" s={16} />Your package</p> : <button className="link" onClick={() => { bridge.buzz(); choose(); }}>Make this your package</button>}<p>{p.line}</p><ul className="jobs">{p.jobs.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul><p className="pk-net"><Pic id="data" s={18} />{p.net}</p></div>
       {p.parts.map(x => <section key={x.t}><h2 className="mo"><Pic id={x.icon} s={17} />{x.t}<span>{x.about}</span></h2>
         {x.sets?.map(s => <Change key={s.k} s={s} on={on(s.k, s.off)} set={set(s.k)} />)}
         {x.gets?.map(g => { const is = got.includes(g.id); return <div key={g.id} className={`pk${is ? ' same' : ''}`}><Tick on={on(g.id, g.off)} set={set(g.id)} name={g.n} /><div><b>{g.n}</b><em>{g.where === 'online' ? 'Online' : !g.mb ? 'A layout' : `${g.id === 'trans' ? 'about ' : ''}${size(g.mb)}`}</em><p>{g.why}</p>{g.need && <p className="need"><Icon id="warn" s={15} />{g.need}</p>}</div>
