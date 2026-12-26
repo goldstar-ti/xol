@@ -7,7 +7,7 @@ ok('it opens on your package, Best', (await p.locator('.pk-top .mine').innerText
 await p.click('.packs button:text-is("Light")'); await p.click('.pk-top >> text=Make this your package'); ok('another can be made yours', await p.locator('.pk-top .mine').count() === 1); await p.click('.packs button:text-is("Best")'); await p.click('.pk-top >> text=Make this your package');
 ok('Best backs up dictation with Whisper Small, and leaves Turbo to you', await p.locator('.pk', { hasText: 'Whisper Small' }).locator('[aria-checked=true]').count() === 1 && await p.locator('.pk', { hasText: 'Whisper Turbo' }).locator('[aria-checked=false]').count() === 1);
 ok('and turns smart punctuation on, not only its model', await p.locator('.pk', { hasText: 'The full stop key turns into' }).count() === 1);
-// AI writing off, dictation as spoken, English to Sinhala one tap away, and your own words
+// Every tool on, dictation as spoken, English to Sinhala one tap away, and your own words
 const pk = t => p.locator('.pk', { hasText: t });
 ok('Best leaves the big writing model off, and downloads 933 MB in all', await pk('Gemma').locator('[aria-checked=false]').count() === 1 && /933 MB/.test(await p.locator('.packs').innerText()));
 ok('Gemini’s free tier note is where you add the key', (await pk('Gemini dictation').innerText()).includes('Google may use what you say'));
@@ -24,5 +24,5 @@ for (const n of ['Best', 'Big fingers', 'Phone only', 'Light']) {
 await p.click('.packs button:text-is("Best")'); const n0 = parseInt(await bar()); await p.locator('.pk input[type=checkbox], .pk [role=checkbox]').first().click(); ok('a tick taken off is left out', parseInt(await bar()) === n0 - 1);
 await p.click('.pk-bar .btn'); const sent = await send('packs'); console.log(JSON.stringify(sent).slice(0, 700));
 const kept = JSON.parse(sent.at(-1).find(x => x.startsWith('{'))).settings;
-ok('Best’s settings go out: Sinhala, the toolbar with Translate added, and the AI tools off', kept.translate_target_lang.value === 'si' && kept.toolbar_tools.value === 'EMOJI,CLIPBOARD,SETTINGS,TRANSLATE' && kept.disabled_tools.value === 'AI,AI_REPLY');
+ok('Best’s settings go out: Sinhala, the toolbar with Translate added, and every tool on', kept.translate_target_lang.value === 'si' && kept.toolbar_tools.value === 'EMOJI,CLIPBOARD,SETTINGS,TRANSLATE' && kept.disabled_tools.value === '' && kept.extensions_enabled.value.length === 25);
 ok('no page errors', !errs.length); if (errs.length) console.log(errs.slice(0, 4)); await b.close();

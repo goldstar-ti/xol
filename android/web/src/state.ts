@@ -4,9 +4,10 @@ import { bridge, type Info } from './bridge';
 import { activeLayout, activeTheme, allLayouts, allThemes, clone, layerOf, merge, parse, starter, store as storeView, THEMES, view } from './core/doc';
 import { useStore } from './core/store';
 import { fi, P } from './find';
+import type { Has } from './addons';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
-export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings' | 'live' | 'packs' | 'make';
+export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings' | 'live' | 'packs' | 'make' | 'all' | 'boards';
 export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions' | 'ask';
 /** How big this app draws itself: text size, padding inside buttons, space between things, and whether settings show their line of help. */
 export type Fit = { text: number; pad: number; gap: number; help: boolean };
@@ -18,7 +19,10 @@ export const LIMITS = { text: [11, 24], pad: [0, 16], gap: [0, 16] } as const;
 export const rowScale = (f: Fit) => (f.text * 1.3 + 2 * f.pad + 4) / 46.1;
 export const paintFit = (f: Fit) => { const s = document.documentElement.style; for (const [k, v] of [['t', f.text / 17], ['p', f.pad / 10], ['x', 0.6 + f.pad * 0.04], ['g', f.gap / 8], ['h', rowScale(f)]] as const) s.setProperty(`--${k}`, v.toFixed(3)); };
 const goodFit = (f: any): Fit => { const was = WAS[[f?.text, f?.pad, f?.gap].join()]; if (was) return { ...FITS[was][1], help: f.help !== false }; const o = { ...FITS[3][1] }; for (const k of ['text', 'pad', 'gap'] as const) if (typeof f?.[k] === 'number' && isFinite(f[k])) o[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], f[k])); if (typeof f?.help === 'boolean') o.help = f.help; return o; };
+/** A keyboard put away under a name: its settings, layouts and themes, and which add-ons were on. No passwords or keys are in it. */
+export type Board = { id: string; name: string; at: number; settings: Record<string, Pref>; layouts: Layout[]; themes: Theme[]; on: string[] };
 type Ui = {
+  /** How each add-on stands. */ add: Record<string, Has>; /** Downloading would use mobile data, so the page asks first. */ addAsk: boolean; boards: Board[]; board: string;
   tab: Tab; was: Tab | ''; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
   fit: Fit; fitting: boolean; folded: boolean;
   /** The buttons after a hold are showing. */ quick: boolean;
@@ -27,7 +31,7 @@ type Ui = {
 };
 const info = bridge.info();
 export const useUi = create<Ui>(set => ({
-  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, quick: false, editing: false, typed: '', got: [], pack: 'best', draft: null, ghost: null, drop: null, zoom: null, set,
+  add: {}, addAsk: false, boards: [], board: '', tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, quick: false, editing: false, typed: '', got: [], pack: 'best', draft: null, ghost: null, drop: null, zoom: null, set,
 }));
 /** The phone held sideways: the keyboard on the left, everything else beside it. */
 const side = window.matchMedia('(orientation: landscape) and (max-height: 620px)');
@@ -70,8 +74,8 @@ export const making = { recipe: (): unknown => null, recall: (_: unknown) => { /
 const keepMake = () => making.recipe();
 let last: unknown, wait = 0;
 export function save() {
-  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit, folded, got, pack } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, got, pack, make: keepMake(), find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
+  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit, folded, got, pack, boards, board } = ui();
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, got, pack, boards, board, make: keepMake(), find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {
@@ -79,6 +83,7 @@ export function boot() {
     const s = JSON.parse(bridge.get() || 'null');
     // 0.3 and 0.4 kept one text size, for the settings list only.
     const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit, folded: s?.folded === true, got: Array.isArray(s?.got) ? s.got.filter((x: unknown) => typeof x === 'string') : [], ...(typeof s?.pack === 'string' ? { pack: s.pack } : {}) });
+    if (Array.isArray(s?.boards)) ui().set({ boards: s.boards.filter((b: any) => b?.id && b.settings && Array.isArray(b.layouts) && Array.isArray(b.themes)), board: String(s.board ?? '') });
     if (s?.make) making.recall(s.make);
     if (s?.find && P[s.find.part]) { const { part, scene, last, pins } = s.find; fi().set({ part, scene, last, pins }); }
     if (s?.v === 1 && s.doc && s.base) {

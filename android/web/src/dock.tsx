@@ -103,8 +103,8 @@ export function Dock({ width }: { width: number }) {
   const setH = (h: number) => own ? editTheme(x => { x.keyHeightDp = h; }) : put('key_height', 'int', h);
   const bold = on(d, 'bold_key_labels', false), radius = t.keyCornerRadiusDp ?? d.settings.key_corner_radius?.value, tt = radius != null && t.keyCornerRadiusDp == null ? { ...t, keyCornerRadiusDp: radius } : t;
   useEffect(() => { if (menu && scene === 'keys' && touch.box.current) setMapH(touch.box.current.offsetHeight); }, [menu, scene, H]);
-  if (u.tab === 'packs' && !side) return null;
-  if (u.tab === 'home' || u.tab === 'packs' || u.tab === 'look') return <div className="dock"><Live k="" width={width} touch={(x, mo) => { show('settings'); useFind.setState({ scene: 'keys' }); open(x.part, mo, false, x.spot); }} /></div>;
+  if ((u.tab === 'packs' || u.tab === 'all') && !side) return null;
+  if (u.tab === 'home' || u.tab === 'packs' || u.tab === 'look' || u.tab === 'all' || u.tab === 'boards') return <div className="dock"><Live k="" width={width} touch={(x, mo) => { show('settings'); useFind.setState({ scene: 'keys' }); open(x.part, mo, false, x.spot); }} /></div>;
   const top = <>{u.editing && <EditOn />}<Scenes /></>;
   if (menu && live !== null) return <div className="dock menu">{u.editing && <EditOn />}<Live k={live} width={width} folded={u.folded} /></div>;
   if (menu && u.folded) return <div className="dock menu">{top}</div>;

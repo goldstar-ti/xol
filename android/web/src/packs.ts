@@ -66,20 +66,24 @@ const VOICE: Set[] = [
   { k: 'voice_engine_picker', v: true, why: 'A button on the voice panel swaps the engine and its model, so you can try each on your own voice.' },
 ];
 const NOAI: Part = { t: 'AI writing stays off', icon: '_x', about: 'Turn it on by hand any time', sets: [
-  { k: 'disabled_tools', v: 'AI,AI_REPLY', add: true, own: '', n: 'AI writing and AI reply tools', to: 'Off', why: 'Takes out the tools that write, rewrite and summarise, and Ask AI on selected text. Tools in WM Keyboard turns them back on.' },
+  { k: 'disabled_tools', v: 'AI,AI_REPLY', add: true, own: '', n: 'AI writing and AI reply tools', to: 'Off', why: 'Takes out the tools that write, rewrite and summarise, and Ask AI on selected text. Everything, on Home, turns them back on.' },
   { k: 'ai_strip_suggest', v: false, why: 'Keeps the suggestion strip to the phone’s own words.' },
+], gets: [opt(GET.gemma)] };
+const TOOLS: Part = { t: 'Every tool on, to go through', icon: 'toolbox', about: 'Everything, on Home, switches them off', sets: [
+  { k: 'disabled_tools', v: '', n: 'All 108 tools', to: 'On', why: 'Each has a button to try. Switch off the ones you don’t want on the Everything screen.' },
+  { k: 'ai_strip_suggest', v: false, why: 'Keeps the suggestion strip to the phone’s own words, and your typing stays here.' },
 ], gets: [opt(GET.gemma)] };
 
 export const PACKS: Pack[] = [
-  { id: 'best', n: 'Best', icon: '_looks', line: 'The strongest model for typing, swiping, dictation and English to Sinhala. AI writing stays off.', net: 'If the internet drops, dictation and translation switch to the phone. Studio Keyboard also does it at Gemini’s free limit. Typing never needs the internet.',
-    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Gemini, then Whisper'], ['Translate', 'English to Sinhala'], ['AI writing', 'Off']],
+  { id: 'best', n: 'Best', icon: '_looks', line: 'The strongest model for typing, swiping, dictation and English to Sinhala, with every tool on to try.', net: 'If the internet drops, dictation and translation switch to the phone. Studio Keyboard also does it at Gemini’s free limit. Typing never needs the internet.',
+    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Gemini, then Whisper'], ['Translate', 'English to Sinhala'], ['Tools', 'All on']],
     parts: [FINGERS, CORRECT,
       { t: 'Models for typing', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks] },
       { ...SINHALA, sets: [...SINHALA.sets!, ONLINE], gets: [GET.nllb] },
       { t: 'Dictation, to try', icon: 'voice', about: 'Word for word', words: true, sets: [...VOICE,
         { k: 'offline_fallback', v: true, why: 'The phone takes over when Gemini can’t be reached. In Studio Keyboard, also at its free limit.' },
         { k: 'power_saving_drop_on_device_models', v: false, why: 'Keeps that backup ready in battery saver too.' },
-      ], gets: [GET.gemini, GET.whisper, GET.points, opt(GET.turbo), opt(GET.parakeet)] }, NOAI, TRY],
+      ], gets: [GET.gemini, GET.whisper, GET.points, opt(GET.turbo), opt(GET.parakeet)] }, TOOLS, TRY],
     not: [['Eager fixes', 'They catch more, and they turn names and slang into other words.'], ['Trying the next service', 'It would send your words to one you didn’t pick.']] },
   { id: 'touch', n: 'Big fingers', icon: 'letters', line: 'Only the touch and correction settings. Nearly all of it works straight away.', net: 'It never needs the internet once the three small models are in.',
     jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'As you have it'], ['Translate', 'As you have it'], ['AI writing', 'As you have it']],

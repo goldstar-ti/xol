@@ -136,9 +136,10 @@ export function changes(doc: Doc, base: Doc): Change[] {
   for (const t of base.themes) if (!doc.themes.some(x => x.id === t.id)) out.push({ kind: 'theme', name: t.name, note: 'Deleted' });
   for (const k of new Set([...Object.keys(doc.settings), ...Object.keys(base.settings)])) {
     const a = base.settings[k]?.value, b = doc.settings[k]?.value; if (same(a, b)) continue;
-    const name = k === 'active_layout_id' ? 'Layout in use' : k === 'keyboard_theme_id' ? 'Theme in use' : k === 'enabled_layout_ids' ? '' : ROW.get(k)?.n ?? OWN[k] ?? k.replace(/_/g, ' ');
+    const name = k === 'extensions_enabled' ? '' : k === 'disabled_tools' ? 'Tools' : k === 'active_layout_id' ? 'Layout in use' : k === 'keyboard_theme_id' ? 'Theme in use' : k === 'enabled_layout_ids' ? '' : ROW.get(k)?.n ?? OWN[k] ?? k.replace(/_/g, ' ');
     if (!name || ROW.get(k) && ROW.get(k)!.k !== k && !same(base.settings[ROW.get(k)!.k]?.value, doc.settings[ROW.get(k)!.k]?.value)) continue;   // two keys behind one choice count once
     const pretty = (v: unknown) => k === 'translate_target_lang' && v === 'si' ? 'Sinhala' : k === 'active_layout_id' ? allLayouts(doc).find(l => l.id === v)?.name ?? 'another layout' : k === 'keyboard_theme_id' ? allThemes(doc).find(t => t.id === v)?.name ?? 'your own theme' : show(v, k);
+    if (k === 'disabled_tools') { const c = String(b ?? '').split(',').filter(Boolean).length; out.push({ kind: 'setting', name, note: c ? `${c} off` : 'All on' }); continue; }
     if (k.startsWith('toolbar_') && ROW.get(k)?.k === 'toolbar_greedy') { const s = doc.settings; out.push({ kind: 'setting', name, note: `Now ${s.toolbar_scrollable?.value ? 'Scroll' : s.toolbar_greedy?.value === false ? 'Fixed size' : 'Spread out'}` }); continue; }
     out.push({ kind: 'setting', name, note: a === undefined ? `Now ${pretty(b)}` : `${pretty(a)} to ${pretty(b)}` });
   }

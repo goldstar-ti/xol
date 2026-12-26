@@ -85,6 +85,12 @@ Looks, then Make a theme. A theme is worked out from three colours: the backdrop
 
 `test/make.mjs` measures 252 mixes for contrast.
 
+## Everything, and Keyboards
+
+Everything lists the add-ons in the three repositories WM Keyboard comes with, its vocabulary packs and its two English dictionaries, with sizes, and all 108 tools. Tools are settings (`disabled_tools`, `extensions_enabled`) and switch here. Add-ons are fetched by the keyboard, so their downloads and switches show only when the page is part of it (`addons`, `addonsStop` and `addonsSet` in `bridge.ts`). `data/addons.json` is made from the repositories' own manifests.
+
+Keyboards puts the settings, layouts and themes you have away under a name and starts a plain set. The list is written down and read back before anything changes. Passwords and keys are never in it.
+
 ## Sideways
 
 Turned sideways, the keyboard keeps its real width on the left and the options run in two columns beside it. `useSide` in `state.ts` decides, and the rules are the `.lying` ones in `style.css`.

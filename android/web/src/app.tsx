@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { events, bridge } from './bridge';
 import { ActionsSheet } from './actions';
+import { AllPanel } from './all';
 import { AskSheet } from './ask';
 import { Btn, Icon } from './bits';
+import { BoardsPanel } from './boards';
 import { css } from './core/colour';
 import { boardSkin } from './core/shapes';
 import { changes, KEYS } from './core/doc';
@@ -22,12 +24,13 @@ import { ThemePanel } from './theme';
 import { doneEditing, TypePanel } from './type';
 import { layoutNow, openText, rowScale, show, themeNow, toast, ui, useSide, useUi, type Tab } from './state';
 
-const TABS: [Tab, string, string][] = [['look', 'Looks', 'theme'], ['size', 'Size', 'size'], ['home', 'Home', 'home'], ['keys', 'Keys', 'keys'], ['settings', 'Settings', 'settings']], NAMES: Partial<Record<Tab, string>> = { look: 'How it looks', theme: 'Theme', size: 'Size and spacing', keys: 'Keys', live: 'Live keyboard', packs: 'Packages', make: 'Make a theme' };
+const TABS: [Tab, string, string][] = [['look', 'Looks', 'theme'], ['size', 'Size', 'size'], ['home', 'Home', 'home'], ['keys', 'Keys', 'keys'], ['settings', 'Settings', 'settings']], NAMES: Partial<Record<Tab, string>> = { look: 'How it looks', theme: 'Theme', size: 'Size and spacing', keys: 'Keys', live: 'Live keyboard', packs: 'Packages', make: 'Make a theme', all: 'Everything', boards: 'Keyboards' };
 export function App() {
   const s = useStore(), u = useUi(), side = useSide(), root = useRef<HTMLDivElement>(null), dockBox = useRef<HTMLDivElement>(null), footBox = useRef<HTMLDivElement>(null), [w, setW] = useState(500), [dh, setDh] = useState(334);
   useLayoutEffect(() => { const o = new ResizeObserver(() => { { const f = footBox.current; if (f?.clientWidth) setW(f.clientWidth); else if (!f) setW(root.current!.clientWidth); } if (dockBox.current) setDh(dockBox.current.offsetHeight); }); o.observe(root.current!); if (dockBox.current) o.observe(dockBox.current); if (footBox.current) o.observe(footBox.current); return () => o.disconnect(); }, []);
   useEffect(() => {
     events.file = openText; events.error = toast; events.ime = ime => u.set({ ime }); events.bars = (top, bottom) => u.set({ top, bottom });
+    events.addons = add => u.set({ add }); events.metered = () => u.set({ addAsk: true });
     events.folder = () => { u.set({ info: bridge.info() }); toast('Folder chosen. Tap Refresh now.'); };
     // Back goes up one level, ends at Home, and only then leaves the app.
     events.back = () => {
@@ -52,7 +55,7 @@ export function App() {
       <button className="sq" aria-label="Redo" disabled={!s.future.length} onClick={() => { bridge.buzz(); s.redo(); }}><Icon id="redo" /></button></>}
       {home ? <Btn icon="get" onClick={() => u.set({ sheet: 'get' })}>Get</Btn> : <Btn icon="send" main={n > 0} onClick={() => u.set({ sheet: 'send' })}>Send{n > 0 && <em>{n}</em>}</Btn>}
     </header>
-    <main className={menu || u.tab === 'packs' || u.tab === 'make' ? 'fixed' : undefined}>{u.tab === 'keys' ? <KeysPanel /> : theme ? <ThemePanel /> : u.tab === 'size' ? <SizePanel width={w} /> : home ? <HomePanel /> : u.tab === 'look' ? <LookPanel /> : u.tab === 'live' ? <TypePanel /> : u.tab === 'make' ? <MakePanel /> : u.tab === 'packs' ? <PacksPanel /> : <SettingsPanel />}</main>
+    <main className={menu || ['packs', 'make', 'all'].includes(u.tab) ? 'fixed' : undefined}>{u.tab === 'keys' ? <KeysPanel /> : theme ? <ThemePanel /> : u.tab === 'size' ? <SizePanel width={w} /> : home ? <HomePanel /> : u.tab === 'look' ? <LookPanel /> : u.tab === 'live' ? <TypePanel /> : u.tab === 'all' ? <AllPanel /> : u.tab === 'boards' ? <BoardsPanel /> : u.tab === 'make' ? <MakePanel /> : u.tab === 'packs' ? <PacksPanel /> : <SettingsPanel />}</main>
     <nav aria-label="Where to go" className={home ? 'at-home' : ''}>{home ? !u.was ? <span /> : <button className="was" onClick={() => show(u.was as Tab)}><Icon id="left" s={26} />Back to {back2}</button> : TABS.slice(0, 2).map(tab)}{tab(TABS[2])}{home ? <span /> : TABS.slice(3).map(tab)}</nav>
     <div className="foot" ref={footBox} style={{ height: side ? undefined : foot, ...(!side && ['make', 'theme', 'keys', 'size'].includes(u.tab) ? boardSkin(themeNow(d, s.themeId)) : { background: css(((themeNow(d, s.themeId).boardBackground as number) | 0xff000000) >>> 0) }) }}><div ref={dockBox} style={{ visibility: typing && !side ? 'hidden' : 'visible' }}><Dock width={w} /></div></div>
     {u.sheet === 'send' && <SendSheet />}{u.sheet === 'get' && <GetSheet />}{u.sheet === 'layouts' && <LayoutsSheet />}{u.sheet === 'try' && <TrySheet />}{u.sheet === 'actions' && <ActionsSheet />}{u.sheet === 'ask' && <AskSheet />}<Guide />

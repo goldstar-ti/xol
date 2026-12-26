@@ -1,16 +1,19 @@
+import type { Has } from './addons';
 // The Android side, or a stand-in when the same page runs in a browser.
 export type Info = { app: boolean; keyboard: string; version: string; folder: string; top: number; bottom: number; still?: boolean };
 type Native = {
   info(): string; open(): void; pickFolder(): void; refresh(): void; send(name: string, text: string): string; save(name: string, text: string): void;
-  ready(): void; put(text: string): void; get(): string; ask(text: string): string; clip(): string; link(route: string): string; buzz(): void; take(id: string): string; picture?(): void;
+  ready(): void; put(text: string): void; get(): string; ask(text: string): string; clip(): string; link(route: string): string; buzz(): void; take(id: string): string; picture?(): void; addons?(ids: string, sure: boolean): void; addonsStop?(): void; addonsSet?(ids: string, on: boolean): void;
 };
 declare global { interface Window { Android?: Native; studio: { on(event: string, arg: string): void; back(): boolean } } }
 const A = () => window.Android;
-type Events = { file: (name: string, text: string) => void; error: (msg: string) => void; ime: (px: number) => void; bars: (top: number, bottom: number) => void; back: () => boolean; folder: () => void; /** A picture chosen on the phone, as a data address. */ picture: (src: string) => void; };
+type Events = { file: (name: string, text: string) => void; error: (msg: string) => void; ime: (px: number) => void; bars: (top: number, bottom: number) => void; back: () => boolean; folder: () => void; /** How the add-ons stand. */ addons: (all: Record<string, Has>) => void; /** They would use mobile data. */ metered: () => void; /** A picture chosen on the phone, as a data address. */ picture: (src: string) => void; };
 export const events: Partial<Events> = {};
 window.studio = { on(event, arg) {
   if (event === 'file') { const { id, name } = JSON.parse(arg); events.file?.(name, A()!.take(id)); }
   else if (event === 'picture') events.picture?.(A()!.take(arg));
+  else if (event === 'addons') events.addons?.(JSON.parse(arg));
+  else if (event === 'addonsMetered') events.metered?.();
   else if (event === 'ime') events.ime?.(+arg);
   else if (event === 'bars') { const [t, b] = arg.split(',').map(Number); events.bars?.(t, b); }
   else if (event === 'error') events.error?.(arg);
@@ -32,6 +35,13 @@ export const bridge = {
     i.onchange = () => { const f = i.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => events.picture?.(r.result as string); r.readAsDataURL(f); };
     i.click();
   },
+  /** Add-ons are fetched by the keyboard itself, so only when this page is part of it. */
+  canFetch: () => !!A()?.addons,
+  fetchAll: (ids: string[], sure = false) => A()?.addons?.(JSON.stringify(ids), sure),
+  fetchStop: () => A()?.addonsStop?.(),
+  fetchSet: (ids: string[], on: boolean) => A()?.addonsSet?.(JSON.stringify(ids), on),
+  /** This page writes every setting of the keyboard as it changes, so one it takes away is really gone. */
+  whole: false,
   ready: () => A()?.ready(),
   pickFolder: () => A()?.pickFolder(),
   refresh: () => A()?.refresh(),

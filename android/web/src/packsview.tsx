@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { bridge } from './bridge';
 import { Btn, Icon } from './bits';
 import { ROW } from './core/doc';
+import { settle } from './addons';
 import { useStore } from './core/store';
 import { setRow } from './find';
 import { already, next, now, PACKS, size, type Get, type Pack, type Set as Line } from './packs';
@@ -15,7 +16,7 @@ export function PacksPanel() {
   const d = useStore(s => s.doc!), got = useUi(u => u.got), mine = useUi(u => u.pack), [id, setId] = useState(() => (PACKS.find(x => x.id === mine) ?? PACKS[0]).id), [flip, setFlip] = useState<Record<string, boolean>>({}), p = PACKS.find(x => x.id === id)!;
   const on = (k: string, off?: boolean) => flip[id + k] ?? !off, set = (k: string) => (v: boolean) => setFlip({ ...flip, [id + k]: v });
   const sets = useMemo(() => p.parts.flatMap(x => x.sets ?? []), [p]), gets = p.parts.flatMap(x => x.gets ?? []), todo = sets.filter(s => on(s.k, s.off) && !already(d, s)), want = gets.filter(g => on(g.id, g.off)), left = want.filter(g => !got.includes(g.id)), mb = left.reduce((a, g) => a + g.mb, 0);
-  const use = () => { bridge.buzz(); const s = st(); s.beginGroup(); for (const x of todo) { const r = ROW.get(x.k), v = next(d, x); if (r) setRow(r, v, true); else s.edit(q => { q.settings[x.k] = { type: typeof v === 'boolean' ? 'boolean' : 'string', value: v }; }); } s.endGroup(); choose(); toast(todo.length > 1 ? `${todo.length} settings changed. Undo takes them all back.` : 'One setting changed. Undo takes it back.'); };
+  const use = () => { bridge.buzz(); const s = st(); s.beginGroup(); for (const x of todo) { const r = ROW.get(x.k), v = next(d, x); if (r) setRow(r, v, true); else s.edit(q => { q.settings[x.k] = { type: typeof v === 'boolean' ? 'boolean' : 'string', value: v }; }); } if (todo.some(x => x.k === 'disabled_tools' && x.v === '')) s.edit(q => { Object.assign(q.settings, settle([])); }); s.endGroup(); choose(); toast(todo.length > 1 ? `${todo.length} settings changed. Undo takes them all back.` : 'One setting changed. Undo takes it back.'); };
   const choose = () => { ui().set({ pack: id }); save(); };
   const open = (g: Get) => { const why = bridge.link(g.at); if (why) toast(why === 'web' ? 'In the app this opens its page in WM Keyboard.' : why); };
   const have = (g: Get) => ui().set({ got: got.includes(g.id) ? got.filter(x => x !== g.id) : [...got, g.id] });
