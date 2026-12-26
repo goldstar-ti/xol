@@ -80,7 +80,7 @@ Looks, then Make a theme. A theme is worked out from three colours: the backdrop
 - `core/mix.ts` does the colour sums in OKLCH: harmonies, shades, labels and picture colours. Labels are at least 7 to 1 on flat keys, and a picture is dimmed until its letters reach 4.5 to 1.
 - `core/art.ts` draws ten flat backdrops as SVG in the theme's own colours. They are saved into the theme as a WebP picture.
 - A picture is chosen with the phone's own picker, made smaller, and read on the phone. Nothing is uploaded.
-- Find a photo shows drawings as stand-ins. WM Keyboard has its own Unsplash search, with your key and the photographer's name, and a page inside the keyboard can use that.
+- Find a photo shows drawings as stand-ins, since the stand-alone app has no internet access. A page inside the keyboard asks it instead (`photos` and `photo` in `bridge.ts`), and WM Keyboard's own search answers with your Unsplash key and each photographer's name.
 - Keep can make the matching light or dark one too, and have the two take turns by day and night.
 
 `test/make.mjs` measures 252 mixes for contrast.

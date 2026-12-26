@@ -18,16 +18,19 @@ await p.evaluate(() => { const c = window.__calls = []; Object.assign(window.And
 await tab('Words'); await p.click('text=Download all'); await p.waitForSelector('.al-ask'); ok('mobile data asks first, with the size', (await p.locator('.al-ask').innerText()).includes('205 MB')); await p.click('text=Use mobile data');
 let c = await p.evaluate(() => window.__calls); ok('then all 191 are asked for', c[1][0] === 'get' && c[1][1] === 191 && c[1][2] === true);
 await tell({ '0/texting-shortcuts': { s: 'here', on: true }, 'd/wiktionary': { s: 'going', p: 40 }, 'd/oewn': { s: 'waiting' } }); ok('progress shows', (await p.locator('.al-row', { hasText: 'Wiktionary' }).innerText()).includes('40%') && await p.locator('.al-bar').count() === 1);
+await tell({ 'd/oewn': { s: 'waiting' }, '*': { s: 'waiting', why: 'Waiting for Wi-Fi' } }); ok('and what it waits for', (await top()).includes('Waiting for Wi-Fi'));
 await p.click('.al-sum >> text=Pause'); await tell({ '0/texting-shortcuts': { s: 'here', on: true }, 'd/wiktionary': { s: 'failed', p: 40, why: 'The connection dropped at 40%' }, 'v/b333': { s: 'here', on: false } });
 ok('a dropped one says why, and Carry on is there', (await p.locator('.al-row', { hasText: 'Wiktionary' }).innerText()).includes('dropped') && await p.locator('.al-sum button >> text=Carry on').count() === 1);
 await p.click('[aria-label="Texting Shortcuts"]'); c = await p.evaluate(() => window.__calls); ok('a switch turns one off', JSON.stringify(c.at(-1)) === '["set",["0/texting-shortcuts"],false]');
+
+await tab('Looks'); const inUse = { '0/texting-shortcuts': { s: 'here', on: true }, '0/arcade-cabinet': { s: 'here', on: true }, '0/sakura-breeze': { s: 'here', on: false } }; await tell(inUse); ok('a theme says it is in use', (await p.locator('.al-row', { hasText: 'Arcade Cabinet' }).innerText()).includes('In use'));
 
 // New, and back again
 await p.waitForTimeout(900); const before = (await state()).doc; await to('Home'); await p.click('.pair >> text=Keyboards'); await p.click('.bd-new'); await p.fill('.bd-make input >> nth=0', 'Work'); await p.fill('.bd-make input >> nth=1', 'Trial'); await p.click('text=Save and start fresh'); await p.waitForSelector('.bd-one >> nth=1'); await p.waitForTimeout(1000);
 s = await state(); const old = s.boards.find(x => x.name === 'Work');
 ok('the old one is saved, whole', JSON.stringify(old.settings) === JSON.stringify(before.settings) && JSON.stringify(old.layouts) === JSON.stringify(before.layouts) && JSON.stringify(old.themes) === JSON.stringify(before.themes) && old.on.join() === '0/texting-shortcuts');
 ok('the new one has every tool off but Settings', s.doc.settings.disabled_tools.value.split(',').length === 107 && !s.doc.settings.disabled_tools.value.split(',').includes('SETTINGS'));
-c = await p.evaluate(() => window.__calls); ok('and add-ons off, none removed', c.at(-1)[0] === 'set' && c.at(-1)[2] === false);
+c = await p.evaluate(() => window.__calls); ok('and add-ons off, none removed: a theme goes with the settings', JSON.stringify(c.at(-1)) === '["set",["0/texting-shortcuts"],false]');
 ok('own layouts and themes are still there to pick', s.doc.layouts.length === before.layouts.length && s.doc.themes.length === before.themes.length);
 await to('Size'); await p.locator('.sl-row .sq').last().click(); await p.click('nav .to-home'); await p.click('.pair >> text=Keyboards');
 await p.locator('.bd-one', { hasText: 'Work' }).locator('text=Use').click(); await p.waitForTimeout(1300); s = await state();

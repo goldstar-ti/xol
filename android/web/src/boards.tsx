@@ -1,6 +1,6 @@
 // Keyboards: each one is a whole set of settings, keys and looks with a name. New keeps the one you have and starts a plain one.
 import { useState } from 'react';
-import { HOME_TOOL, settle, TOOLS, toolsOff } from './addons';
+import { apart, HOME_TOOL, settle, TOOLS, toolsOff } from './addons';
 import { bridge } from './bridge';
 import { Btn, Icon } from './bits';
 import { activeLayout, activeTheme, allThemes, clone, ROW } from './core/doc';
@@ -17,7 +17,8 @@ export function fresh(s: Record<string, Pref>): Record<string, Pref> {
   for (const [k, p] of Object.entries(s)) { if (YOURS.test(k)) out[k] = p; else if (!bridge.whole) { const v = ROW.get(k)?.k === k ? ROW.get(k)!.v : undefined; out[k] = v === undefined ? p : { type: p.type, value: v }; } }
   return { ...out, ...settle(TOOLS.map(t => t[0]).filter(t => t !== HOME_TOOL)) };
 }
-const on = () => Object.entries(ui().add).filter(([, h]) => h.on).map(([id]) => id);
+/** Which add-ons are on, of those that are not a setting: a theme or a font in use is saved with the settings. */
+const on = () => Object.entries(ui().add).filter(([id, h]) => h.on && apart(id)).map(([id]) => id);
 const shot = (): Pick<Board, 'settings' | 'layouts' | 'themes' | 'on' | 'at'> => { const d = st().doc!; return clone({ settings: d.settings, layouts: d.layouts, themes: d.themes, on: on(), at: Date.now() }); };
 export const HERE = (): Board => ({ id: 'first', name: 'My keyboard', ...shot() });
 /** The list with the keyboard in use brought up to date. */
@@ -33,7 +34,7 @@ async function written(list: Board[]): Promise<boolean> {
 function wear(b: Pick<Board, 'settings' | 'layouts' | 'themes' | 'on'>) {
   const by = <T extends { id: string }>(mine: T[], now: T[]) => [...clone(mine), ...now.filter(x => !mine.some(y => y.id === x.id))];
   st().edit((d: Doc) => { d.settings = clone(b.settings); d.layouts = by(b.layouts, d.layouts); d.themes = by(b.themes, d.themes); });
-  const was = new Set(on()), next = new Set(b.on), all = [...was].filter(i => !next.has(i)), add = [...next].filter(i => !was.has(i));
+  const was = new Set(on()), next = new Set(b.on.filter(apart)), all = [...was].filter(i => !next.has(i)), add = [...next].filter(i => !was.has(i));
   if (all.length) bridge.fetchSet(all, false); if (add.length) bridge.fetchSet(add, true);
   const d = st().doc!; st().set({ layoutId: activeLayout(d), themeId: activeTheme(d), sel: [], past: [], future: [] });
 }

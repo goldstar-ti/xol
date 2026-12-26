@@ -1,7 +1,7 @@
 // Make a theme: choose one, two or three colours, or a picture, and the rest is worked out. The keyboard at the foot of the screen wears it as you go.
 import { useEffect, useMemo, useState } from 'react';
 import { create } from 'zustand';
-import { bridge, events } from './bridge';
+import { bridge, events, type Credit, type Found } from './bridge';
 import { Btn, Icon, Seg, Slider } from './bits';
 import { ARTS, draw, H, url, W } from './core/art';
 import { css, hex } from './core/colour';
@@ -14,7 +14,8 @@ import { Pic } from './settings';
 import { making, save, show, st, toast, ui } from './state';
 import { Picker, SHAPES } from './theme';
 
-type Photo = { src: string; by?: string; page?: string; colours: number[] };
+type Photo = { src: string; credit?: Credit; colours: number[] };
+const SOURCES: Record<string, string> = { unsplash: 'Unsplash', pexels: 'Pexels', commons: 'Wikimedia Commons' };
 type View = 'blend' | 'colour' | 'back' | 'keys';
 export type Recipe = { picks: Picks; mix: string; dark: boolean; power: number; seed: number; art: string; turn: number; photo: Photo | null; blur: number; dim: number; up: number; make: Make };
 type S = Recipe & { view: View; role: Role; past: Recipe[]; finding: boolean; keeping: boolean; set(p: Partial<S>): void; step(p: Partial<Recipe>): void };
@@ -41,15 +42,16 @@ export async function shoot(src: string, blur: number, up: number): Promise<Shot
   if (shots.size > 12) shots.delete(shots.keys().next().value!); shots.set(key, out); return out;
 }
 /** A picture from the phone, made small enough to keep, with its colours. */
-export async function takePhoto(src: string, by?: string, page?: string) {
+export async function takePhoto(src: string, credit?: Credit) {
   try {
     const i = await load(src), k = Math.min(1, 1500 / Math.max(i.naturalWidth, i.naturalHeight)), [c, g] = paper(Math.round(i.naturalWidth * k), Math.round(i.naturalHeight * k)); g.drawImage(i, 0, 0, c.width, c.height);
     const q = Math.min(1, 90 / Math.max(c.width, c.height)), [t, s] = paper(Math.max(1, Math.round(c.width * q)), Math.max(1, Math.round(c.height * q))); s.drawImage(c, 0, 0, t.width, t.height);
     const colours = fromPixels(s.getImageData(0, 0, t.width, t.height).data), mean = colours.slice(0, 3).reduce((a, x) => a + lch(x)[0], 0) / Math.max(1, Math.min(3, colours.length)), dark = mean < 0.5;
-    mk().step({ photo: { src: c.toDataURL('image/jpeg', 0.88), by, page, colours }, art: 'photo', dark, picks: castOf(colours, dark), make: { ...mk().make, body: Math.min(mk().make.body, 0.85) } }); mk().set({ finding: false, view: 'back' });
+    mk().step({ photo: { src: c.toDataURL('image/jpeg', 0.88), credit, colours }, art: 'photo', dark, picks: castOf(colours, dark), make: { ...mk().make, body: Math.min(mk().make.body, 0.85) } }); mk().set({ finding: false, view: 'back' });
   } catch (e) { toast((e as Error).message); }
 }
 events.picture = src => { void takePhoto(src); };
+events.photo = r => { void takePhoto(r.src, r.credit); };
 
 const lookOf = (r: Recipe, dark = r.dark): Look => ({ dark, power: r.power });
 /** Dims the backdrop as far as the letters and the toolbar need, starting from what was asked for. */
@@ -101,7 +103,7 @@ export function MakePanel() {
         <button aria-pressed={photo} onClick={() => { bridge.buzz(); if (m.photo) m.step({ art: 'photo' }); else bridge.picture(); }}><i style={m.photo ? { background: `url("${m.photo.src}") center/cover` } : { display: 'grid', placeItems: 'center' }}>{!m.photo && <Pic id="gallery" s={24} />}</i>Picture</button></div>
       {photo ? <>
         <div className="mk-row"><Btn small icon="open" onClick={() => bridge.picture()}>Another picture</Btn><Btn small icon="search" onClick={() => m.set({ finding: true })}>Find a photo</Btn><Btn small onClick={() => m.step({ picks: castOf(m.photo!.colours, m.dark) })}>Use its colours</Btn></div>
-        {m.photo!.by && <p className="hint">Photo by {m.photo!.by} on Unsplash</p>}
+        {m.photo!.credit && <p className="hint">Photo by {m.photo!.credit.photographer} on {SOURCES[m.photo!.credit.provider] ?? m.photo!.credit.provider}</p>}
         <Slider name="Blur" min={0} max={30} step={2} value={m.blur} fmt={v => (v ? `${v}` : 'Sharp')} onChange={blur => m.set({ blur })} />
         <Slider name="Dim" min={0} max={0.9} step={0.05} value={m.dim} fmt={v => `${Math.round(v * 100)}%`} onChange={dim => m.set({ dim })} />
         <Slider name="Up or down" min={0} max={1} step={0.05} value={m.up} fmt={v => (v < 0.35 ? 'Top' : v > 0.65 ? 'Bottom' : 'Middle')} onChange={up => m.set({ up })} />
@@ -127,7 +129,7 @@ function Keep({ w, h, shot }: { w: ReturnType<typeof wear>; h: Harmony; shot: Sh
   const photo = m.art === 'photo' && !!m.photo, flat = async (x: ReturnType<typeof wear>) => (photo ? shot?.body : x.art ? (await shoot(url(x.art), 0, 0.5)).body : undefined);
   const keep = async () => {
     bridge.buzz(); const now = Date.now(), n = name.trim() || title(w.t), list = both ? [w, twin] : [w], word = (dark: boolean) => (both ? `${n} ${dark ? 'dark' : 'light'}` : n), made: Theme[] = [];
-    for (const [i, x] of list.entries()) { const pic = await flat(x); made.push({ ...x.made.theme, id: `custom_${now + i}`, name: word(i ? !m.dark : m.dark), ...(pic ? { backgroundImageBase64: pic } : {}), ...(photo && m.photo!.by ? { backgroundPhoto: { provider: 'UNSPLASH', photoId: '', photographer: m.photo!.by, photoUrl: m.photo!.page ?? '' } } : {}) } as Theme); }
+    for (const [i, x] of list.entries()) { const pic = await flat(x); made.push({ ...x.made.theme, id: `custom_${now + i}`, name: word(i ? !m.dark : m.dark), ...(pic ? { backgroundImageBase64: pic } : {}), ...(photo && m.photo!.credit ? { backgroundPhoto: m.photo!.credit } : {}) } as Theme); }
     const [day, night] = m.dark ? [made[1], made[0]] : [made[0], made[1]];
     st().edit(q => { q.themes.push(...made); q.settings.keyboard_theme_id = { type: 'string', value: made[0].id }; if (both && turns) { q.settings.auto_theme_enabled = { type: 'boolean', value: true }; q.settings.auto_theme_light_id = { type: 'string', value: day.id }; q.settings.auto_theme_dark_id = { type: 'string', value: night.id }; } });
     st().set({ themeId: made[0].id }); m.set({ keeping: false }); save(); show('theme'); toast(both ? `${n} is on, with its ${m.dark ? 'light' : 'dark'} twin beside it.` : `${n} is on.`);
@@ -143,14 +145,33 @@ function Keep({ w, h, shot }: { w: ReturnType<typeof wear>; h: Harmony; shot: Sh
 const WORDS: [string, number | null, string][] = [['Any colour', null, ''], ['White', -1, 'white'], ['Black', -2, 'black'], ['Red', 25, 'red'], ['Orange', 58, 'orange'], ['Yellow', 98, 'yellow'], ['Green', 145, 'green'], ['Teal', 190, 'teal'], ['Blue', 258, 'blue'], ['Purple', 305, 'purple'], ['Magenta', 345, 'magenta']];
 export const wordFor = (c: number) => { const [l, k, h] = lch(c); if (k < 0.02) return l > 0.6 ? 'white' : 'black'; return WORDS.filter(x => (x[1] ?? -1) >= 0).sort((a, b) => Math.abs(((a[1]! - h + 540) % 360) - 180) - Math.abs(((b[1]! - h + 540) % 360) - 180))[0][2]; };
 const IDEAS = ['minimal', 'paper', 'sky', 'dunes', 'leaves', 'water', 'gradient', 'geometric'];
+type Hits = { items: NonNullable<Found['items']>; page: number; more: boolean; why: string; own: boolean; busy: boolean };
+const NONE: Hits = { items: [], page: 0, more: false, why: '', own: true, busy: true };
 function Find({ t }: { t: Trio }) {
-  const m = useMake(), [q, setQ] = useState('minimal'), [col, setCol] = useState(wordFor(t.back)), hue = WORDS.find(x => x[2] === col)?.[1] ?? null;
-  // Stand-ins until this page sits inside Studio Keyboard, which does the searching.
-  const base = hue === null ? t : trio({}, HARMONIES[1], { dark: hue === -2, power: hue < 0 ? 0 : 2 }, hue < 0 ? 200 : hue), show2 = ['hills', 'sun', 'waves', 'leaves', 'arches', 'slopes'].map((a, i) => ({ a, svg: draw(a, base, hue === -2, 2, i + q.length * 7).svg }));
+  const m = useMake(), can = bridge.canFind(), [q, setQ] = useState('minimal'), [col, setCol] = useState(wordFor(t.back)), [hits, setHits] = useState(NONE), [coming, setComing] = useState('');
+  useEffect(() => {
+    if (!can) return;
+    events.photos = r => setHits(h => ({ items: r.page > 1 ? [...h.items, ...(r.items ?? []).filter(x => !h.items.some(y => y.id === x.id))] : r.items ?? [], page: r.page, more: !!r.more, why: r.why ?? '', own: r.own ?? true, busy: false }));
+    return () => { events.photos = undefined; };
+  }, [can]);
+  useEffect(() => { if (!can) return; const x = setTimeout(() => { setHits(NONE); bridge.find(q, col, 1); }, 450); return () => clearTimeout(x); }, [can, q, col]);   // a search is one of fifty an hour, so wait until the typing stops
+  const more = () => { bridge.buzz(); setHits(h => ({ ...h, busy: true, why: '' })); bridge.find(q, col, hits.page + 1); }, take = (id: string) => { bridge.buzz(); setComing(id); bridge.photo(id); setTimeout(() => setComing(c => (c === id ? '' : c)), 12000); };
   return <div className="mk finder"><div className="mk-row"><button className="sq" aria-label="Back to the theme" onClick={() => m.set({ finding: false })}><Icon id="left" /></button><input aria-label="What to look for" value={q} onChange={e => setQ(e.target.value)} /></div>
     <div className="mk-ideas">{IDEAS.map(x => <button key={x} aria-pressed={x === q} onClick={() => setQ(x)}>{x}</button>)}</div>
     <div className="mk-ideas cols">{WORDS.map(([n, , id]) => <button key={n} aria-pressed={id === col} onClick={() => setCol(id)}>{id && <i style={{ background: id === 'white' ? '#fff' : id }} />}{n}</button>)}</div>
-    <div className="mk-body"><p className="note"><Icon id="search" />Drawings stand in for photos here. In Studio Keyboard these come from Unsplash, through the free access key you put in the keyboard’s own settings, and each keeps its photographer’s name.</p>
-      <div className="mk-shots">{show2.map(x => <button key={x.a} onClick={() => { bridge.buzz(); void takePhoto(url(x.svg)); }}><i style={{ background: `url("${url(x.svg)}") center/cover` }} /><small>Photographer’s name</small></button>)}</div>
+    <div className="mk-body">{!can ? <Drawn t={t} q={q} col={col} /> : <>
+      {hits.why === 'key' ? <div className="mk-key"><p>Unsplash gives each person a free key of their own. Put yours in under Photos, and searches start working here.</p><Btn small main onClick={() => { bridge.buzz(); const why = bridge.link('photos'); if (why) toast(why); }}>Open Photos</Btn></div>
+        : hits.why ? <div className="mk-key"><p>{hits.why}</p><Btn small onClick={() => { setHits(NONE); bridge.find(q, col, 1); }}>Try again</Btn></div>
+        : !hits.own && hits.items.length > 0 && <div className="mk-key"><p>These come from the photo services already set up. With your own Unsplash key, its photos show here too.</p><Btn small onClick={() => { bridge.buzz(); const why = bridge.link('photos'); if (why) toast(why); }}>Open Photos</Btn></div>}
+      <div className="mk-shots">{hits.items.map(x => <button key={x.id} disabled={!!coming} aria-label={`${x.alt || 'Photo'}, by ${x.by}`} onClick={() => take(x.id)}><i style={{ background: `${x.colour || '#ddd'} url("${x.thumb.replace(/["\\\n]/g, '')}") center/cover` }}>{coming === x.id && <b>Coming</b>}</i><small>{x.by}</small></button>)}
+        {hits.busy && !hits.items.length && Array.from({ length: 6 }, (_, i) => <span key={i} className="mk-wait"><i /><small /></span>)}</div>
+      {!hits.busy && !hits.why && !hits.items.length && <p className="hint">No photos for that. Try another word, or any colour.</p>}
+      {hits.more && <Btn small disabled={hits.busy} onClick={more}>{hits.busy ? 'Looking' : 'More photos'}</Btn>}</>}
       <p className="hint">A picture saved from Backdrops or anywhere else opens with Use a picture.</p></div></div>;
+}
+/** Stand-ins where the page is by itself. Inside Studio Keyboard the keyboard does the searching. */
+function Drawn({ t, q, col }: { t: Trio; q: string; col: string }) {
+  const hue = WORDS.find(x => x[2] === col)?.[1] ?? null, base = hue === null ? t : trio({}, HARMONIES[1], { dark: hue === -2, power: hue < 0 ? 0 : 2 }, hue < 0 ? 200 : hue), list = ['hills', 'sun', 'waves', 'leaves', 'arches', 'slopes'].map((a, i) => ({ a, svg: draw(a, base, hue === -2, 2, i + q.length * 7).svg }));
+  return <><p className="note"><Icon id="search" />Drawings stand in for photos here. In Studio Keyboard these come from Unsplash, through the free access key you put in the keyboard’s own settings, and each keeps its photographer’s name.</p>
+    <div className="mk-shots">{list.map(x => <button key={x.a} onClick={() => { bridge.buzz(); void takePhoto(url(x.svg)); }}><i style={{ background: `url("${url(x.svg)}") center/cover` }} /><small>Photographer’s name</small></button>)}</div></>;
 }
