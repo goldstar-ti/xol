@@ -11,6 +11,9 @@ import { save, st, toast, ui, useUi, type Board } from './state';
 
 /** Not part of a look or a way of typing: your own words, the language you translate into, and the services you set up. */
 const YOURS = /^(voice_bias_words|translate_target_lang)$|server|endpoint|_url$|_host$|account|provider/;
+/** Never swapped, only carried along: the app lock, first-time screens already seen, backups, paired devices, what was used lately, and WM Keyboard's own counters. */
+const HELD = /^(app_lock|onboarding|auto_backup|ha|kde)_|_(version|done|recents)$|^(recent_layout_ids|globe_recent_order|translate_recent_langs|gif_recent|clipboard_pinned_last|toolbox_hint_dismissed|spd_last_result)$/;
+const only = (s: Record<string, Pref>, held: boolean) => Object.fromEntries(Object.entries(s).filter(([k]) => HELD.test(k) === held));
 /** A plain keyboard's settings. Inside the keyboard a setting that is taken away goes back to its own default; a file sent to it has to say the default. */
 export function fresh(s: Record<string, Pref>): Record<string, Pref> {
   const out: Record<string, Pref> = {};
@@ -33,7 +36,7 @@ async function written(list: Board[]): Promise<boolean> {
 /** Puts a set on the keyboard. Layouts and themes made since stay in the lists, ready to pick. */
 function wear(b: Pick<Board, 'settings' | 'layouts' | 'themes' | 'on'>) {
   const by = <T extends { id: string }>(mine: T[], now: T[]) => [...clone(mine), ...now.filter(x => !mine.some(y => y.id === x.id))];
-  st().edit((d: Doc) => { d.settings = clone(b.settings); d.layouts = by(b.layouts, d.layouts); d.themes = by(b.themes, d.themes); });
+  st().edit((d: Doc) => { d.settings = clone({ ...only(b.settings, false), ...only(d.settings, true) }); d.layouts = by(b.layouts, d.layouts); d.themes = by(b.themes, d.themes); });
   const was = new Set(on()), next = new Set(b.on.filter(apart)), all = [...was].filter(i => !next.has(i)), add = [...next].filter(i => !was.has(i));
   if (all.length) bridge.fetchSet(all, false); if (add.length) bridge.fetchSet(add, true);
   const d = st().doc!; st().set({ layoutId: activeLayout(d), themeId: activeTheme(d), sel: [], past: [], future: [] });

@@ -1,4 +1,5 @@
 // Everything, and New: the list adds up, downloads show how they stand, tools switch, and a keyboard put away comes back as it was.
+import fs from 'fs';
 import { app, ok, MINI } from './lib.mjs';
 const { b, p, errs, open, to } = await app();
 const state = () => p.evaluate(() => JSON.parse(window.__state)), tab = t => p.click(`.al-tabs >> text=${t}`), tell = s => p.evaluate(x => window.studio.on('addons', JSON.stringify(x)), s);
@@ -36,6 +37,10 @@ await to('Size'); await p.locator('.sl-row .sq').last().click(); await p.click('
 await p.locator('.bd-one', { hasText: 'Work' }).locator('text=Use').click(); await p.waitForTimeout(1300); s = await state();
 ok('Use puts the old one back exactly', JSON.stringify(s.doc.settings) === JSON.stringify(before.settings) && JSON.stringify(s.doc.layouts) === JSON.stringify(before.layouts)); ok('and the new one kept its change', s.boards.find(x => x.name === 'Trial') && s.board === old.id);
 await p.locator('.bd-one', { hasText: 'Trial' }).locator('text=Delete').click(); ok('delete asks once more', (await state()).boards.length === 2); await p.locator('.bd-one', { hasText: 'Trial' }).locator('text=Delete it').click(); await p.waitForTimeout(900); ok('then it goes', (await state()).boards.length === 1);
+
+// What is not part of a keyboard stays as it is now, whichever one is in use.
+const lock = { type: 'boolean', value: true }; await p.evaluate(([f, l]) => { const j = JSON.parse(f); j.sections.settings.app_lock_enabled = l; j.sections.settings.onboarding_done = l; window.__files.l = JSON.stringify(j); window.studio.on('file', JSON.stringify({ id: 'l', name: 'locked' })); }, [fs.readFileSync(MINI, 'utf8'), lock]); await p.waitForTimeout(300); await to('Home'); await p.click('.pair >> text=Keyboards'); await p.click('.bd-new'); await p.click('text=Save and start fresh'); await p.waitForTimeout(1200); s = await state();
+ok('the app lock and first-time screens are left alone', s.doc.settings.app_lock_enabled?.value === true && s.doc.settings.onboarding_done?.value === true);
 
 // A save that can't be read back changes nothing.
 await p.evaluate(() => { window.Android.get = () => '{"boards":[]}'; }); const same = JSON.stringify((await state()).doc); await p.click('.bd-new'); await p.click('text=Save and start fresh'); await p.waitForSelector('text=could not be read back'); ok('a save that fails leaves the keyboard alone', JSON.stringify((await state()).doc) === same);
