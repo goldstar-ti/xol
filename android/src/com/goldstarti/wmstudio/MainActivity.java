@@ -2,6 +2,8 @@ package com.goldstarti.wmstudio;
 
 import android.app.Activity;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -46,7 +48,7 @@ import org.json.JSONObject;
  * No lambdas in this file. The dex tool used by build.sh does not rewrite them, and Android cannot run them as they are.
  */
 public final class MainActivity extends Activity {
-    private static final String KEYBOARD = "com.wasimaster.wmkeyboard", EXPORT = "wm-keyboard-export.json";
+    private static final String KEYBOARD = "com.wasimaster.wmkeyboard", CLAUDE = "com.anthropic.claude", EXPORT = "wm-keyboard-export.json";
     private static final int OPEN = 1, FOLDER = 2, SAVE = 3, LIMIT = 64 * 1024 * 1024;
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -150,7 +152,7 @@ public final class MainActivity extends Activity {
         return "file.json";
     }
 
-    private void ask(Intent i, int code) {
+    private void request(Intent i, int code) {
         try { startActivityForResult(i, code); } catch (RuntimeException e) { tell("error", "This phone has no file picker for that."); }
     }
     @Override protected void onActivityResult(int code, int result, Intent data) {
@@ -236,12 +238,12 @@ public final class MainActivity extends Activity {
             main.post(new Runnable() { @Override public void run() { ready = true; for (String js : waiting) web.evaluateJavascript(js, null); waiting.clear(); } });
         }
         @JavascriptInterface public String take(String id) { String t = texts.remove(id); return t == null ? "" : t; }
-        @JavascriptInterface public void open() { ask(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN); }
-        @JavascriptInterface public void pickFolder() { ask(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER); }
+        @JavascriptInterface public void open() { request(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN); }
+        @JavascriptInterface public void pickFolder() { request(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER); }
         @JavascriptInterface public void refresh() { MainActivity.this.refresh(); }
         @JavascriptInterface public void save(String name, String text) {
             toSave = text;
-            ask(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, name), SAVE);
+            request(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, name), SAVE);
         }
         /** Opens WM Keyboard's own import screen on the file. Returns why not, or nothing. */
         @JavascriptInterface public String send(String name, String text) {
@@ -257,6 +259,24 @@ public final class MainActivity extends Activity {
                 return "";
             } catch (IOException e) { return "The file could not be made."; }
             catch (RuntimeException e) { return "WM Keyboard did not open. Check that it is installed, or use Save file and open that in WM Keyboard."; }
+        }
+        /** Copies a question and hands it to the Claude app, or to the share list when that is not installed. Returns why not, or nothing. */
+        @JavascriptInterface public String ask(String text) {
+            try {
+                getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Question for Claude", text));
+                Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+                Intent c = new Intent(i).setPackage(CLAUDE);
+                startActivity(c.resolveActivity(getPackageManager()) != null ? c : Intent.createChooser(i, "Ask Claude"));
+                return "";
+            } catch (RuntimeException e) { return "Claude did not open. Your question is copied, so you can paste it there."; }
+        }
+        /** The text last copied. Read only when the paste button is pressed. */
+        @JavascriptInterface public String clip() {
+            try {
+                ClipData d = getSystemService(ClipboardManager.class).getPrimaryClip();
+                CharSequence t = d == null || d.getItemCount() == 0 ? null : d.getItemAt(0).coerceToText(MainActivity.this);
+                return t == null || t.length() > 200000 ? "" : t.toString();
+            } catch (RuntimeException e) { return ""; }
         }
         @JavascriptInterface public String link(String route) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("wmkeyboard://settings/" + route)).setPackage(KEYBOARD)); return ""; }

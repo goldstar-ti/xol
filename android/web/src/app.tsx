@@ -1,12 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { events, bridge } from './bridge';
 import { ActionsSheet } from './actions';
+import { AskSheet } from './ask';
 import { Btn, Icon } from './bits';
 import { css } from './core/colour';
 import { changes, KEYS } from './core/doc';
 import { useStore } from './core/store';
 import { Dock } from './dock';
 import { KeysPanel } from './keys';
+import { FitBar } from './fit';
+import { Guide, stop, useTour } from './guide';
 import { back, fi, P, useFind } from './find';
 import { HomePanel, LookPanel } from './home';
 import { partTitle, Pic, SettingsPanel } from './settings';
@@ -24,7 +27,7 @@ export function App() {
     events.folder = () => { u.set({ info: bridge.info() }); toast('Folder chosen. Tap Refresh now.'); };
     // Back goes up one level, ends at Home, and only then leaves the app.
     events.back = () => {
-      if (ui().zoom) u.set({ zoom: null }); else if (ui().sheet) u.set({ sheet: '' }); else if (ui().multi || useStore.getState().sel.length) { u.set({ multi: false }); useStore.getState().set({ sel: [] }); }
+      if (useTour.getState().steps.length) stop(); else if (ui().zoom) u.set({ zoom: null }); else if (ui().sheet) u.set({ sheet: '' }); else if (ui().fitting) u.set({ fitting: false }); else if (ui().multi || useStore.getState().sel.length) { u.set({ multi: false }); useStore.getState().set({ sel: [] }); }
       else if (ui().tab === 'settings' && back()) { /* up a level inside a part */ } else if (ui().tab === 'theme') show('look'); else if (ui().tab !== 'home') show('home'); else return false;
       return true;
     };
@@ -35,10 +38,12 @@ export function App() {
   // Typing in the settings search is the exception: the list needs the room more.
   const foot = menu && typing ? u.ime : Math.max(typing ? u.ime : 0, dh + u.bottom);
   const tab = ([id, t, i]: [Tab, string, string]) => <button key={id} className={id === 'home' ? 'to-home' : ''} aria-current={at === id ? 'page' : undefined} onClick={() => { bridge.buzz(); if (id === 'settings' && u.tab === 'settings') fi().set({ view: 'main', q: null, chg: false, open: '', focus: '', mo: '' }); show(id); }}><Icon id={i} s={26} />{t}</button>;
-  return <div ref={root} className="app" style={{ paddingTop: u.top, '--top': `${u.top}px`, '--over': `${foot + 64}px` } as React.CSSProperties}>
+  return <div ref={root} className={`app${u.fit.help ? '' : ' nohelp'}`} style={{ paddingTop: u.top, '--top': `${u.top}px`, '--over': `${foot + 64}px` } as React.CSSProperties}>
+    {u.fitting && <FitBar />}
     <header className="head">
       {u.tab === 'keys' ? <button className="name" onClick={() => u.set({ sheet: 'layouts' })}><b>{name}</b><Icon id="down" s={20} /></button> : title ? <div className="name part"><Pic id={find.q !== null ? '_search' : find.chg ? '_reset' : find.part} s={26} /><b>{find.q !== null ? 'Find by word' : find.chg ? 'Your changes' : title.n}<small>{find.q !== null || find.chg ? `${KEYS.toLocaleString('en-AU')} settings` : title.sub}</small></b></div> : <b className="name">{name}</b>}
-      {menu && !find.sizing && <><button className="sq" aria-label="Find a setting" onClick={() => fi().set({ q: find.q === null ? '' : null, chg: false })}><Icon id="search" /></button></>}
+      {!home && <button className="sq" aria-label="Ask" onClick={() => { stop(); u.set({ sheet: 'ask' }); }}><Pic id="_help" s={24} /></button>}
+      {home && <button className="sq" aria-label="Size of this app" aria-pressed={u.fitting} onClick={() => u.set({ fitting: !u.fitting })}><Pic id="_size" s={24} /></button>}
       {!home && <><button className="sq" aria-label="Undo" disabled={!s.past.length} onClick={() => { bridge.buzz(); s.undo(); }}><Icon id="undo" /></button>
       <button className="sq" aria-label="Redo" disabled={!s.future.length} onClick={() => { bridge.buzz(); s.redo(); }}><Icon id="redo" /></button></>}
       {home ? <Btn icon="get" onClick={() => u.set({ sheet: 'get' })}>Get</Btn> : <Btn icon="send" main={n > 0} onClick={() => u.set({ sheet: 'send' })}>Send{n > 0 && <em>{n}</em>}</Btn>}
@@ -46,7 +51,7 @@ export function App() {
     <main className={menu ? 'fixed' : undefined}>{u.tab === 'keys' ? <KeysPanel /> : theme ? <ThemePanel /> : u.tab === 'size' ? <SizePanel width={w} /> : home ? <HomePanel /> : u.tab === 'look' ? <LookPanel /> : <SettingsPanel />}</main>
     <nav aria-label="Where to go" className={home ? 'at-home' : ''}>{home ? !u.was ? <span /> : <button className="was" onClick={() => show(u.was as Tab)}><Icon id="left" s={26} />Back to {back2}</button> : TABS.slice(0, 2).map(tab)}{tab(TABS[2])}{home ? <span /> : TABS.slice(3).map(tab)}</nav>
     <div className="foot" style={{ height: foot, background: css(themeNow(d, s.themeId).boardBackground) }}><div ref={dockBox} style={{ visibility: typing ? 'hidden' : 'visible' }}><Dock width={w} /></div></div>
-    {u.sheet === 'send' && <SendSheet />}{u.sheet === 'get' && <GetSheet />}{u.sheet === 'layouts' && <LayoutsSheet />}{u.sheet === 'try' && <TrySheet />}{u.sheet === 'actions' && <ActionsSheet />}
+    {u.sheet === 'send' && <SendSheet />}{u.sheet === 'get' && <GetSheet />}{u.sheet === 'layouts' && <LayoutsSheet />}{u.sheet === 'try' && <TrySheet />}{u.sheet === 'actions' && <ActionsSheet />}{u.sheet === 'ask' && <AskSheet />}<Guide />
     {u.ghost && <div className="ghost" style={{ left: u.ghost.x, top: u.ghost.y }}>{u.ghost.label}</div>}
     {u.zoom && <div className="zoom" role="dialog" aria-label={u.zoom.alt} onClick={() => u.set({ zoom: null })}><img src={u.zoom.src} alt={u.zoom.alt} /><button className="btn main"><Icon id="close" /><span>Close</span></button><small>From WM Keyboard’s own guide, © 2026 Wasi Master</small></div>}
     {u.toast && <div className="toast" role="status" onClick={() => u.set({ toast: '' })}>{u.toast}</div>}

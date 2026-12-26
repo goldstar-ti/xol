@@ -6,16 +6,26 @@ import { fi, P } from './find';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
 export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings';
-export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions';
+export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions' | 'ask';
+/** How big this app draws itself: text size, padding inside buttons, space between things, and whether settings show their line of help. */
+export type Fit = { text: number; pad: number; gap: number; help: boolean };
+export const FITS: [string, Fit][] = [['Roomy', { text: 19, pad: 12, gap: 10, help: true }], ['Normal', { text: 17, pad: 10, gap: 8, help: true }], ['Compact', { text: 15, pad: 5, gap: 5, help: true }], ['Dense', { text: 13, pad: 1, gap: 3, help: true }]];
+export const LIMITS = { text: [11, 24], pad: [0, 16], gap: [0, 16] } as const;
+/** The height of a button, and so of a row, beside the normal one. */
+export const rowScale = (f: Fit) => (f.text * 1.3 + 2 * f.pad + 4) / 46.1;
+export const paintFit = (f: Fit) => { const s = document.documentElement.style; for (const [k, v] of [['t', f.text / 17], ['p', f.pad / 10], ['x', 0.3 + f.pad * 0.07], ['g', f.gap / 8], ['h', rowScale(f)]] as const) s.setProperty(`--${k}`, v.toFixed(3)); };
+const goodFit = (f: any): Fit => { const o = { ...FITS[1][1] }; for (const k of ['text', 'pad', 'gap'] as const) if (typeof f?.[k] === 'number' && isFinite(f[k])) o[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], f[k])); if (typeof f?.help === 'boolean') o.help = f.help; return o; };
 type Ui = {
   tab: Tab; was: Tab | ''; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
+  fit: Fit; fitting: boolean;
   ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; zoom: { src: string; alt: string } | null; set(p: Partial<Ui>): void;
 };
 const info = bridge.info();
 export const useUi = create<Ui>(set => ({
-  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, ghost: null, drop: null, zoom: null, set,
+  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[1][1], fitting: false, ghost: null, drop: null, zoom: null, set,
 }));
 export const ui = () => useUi.getState();
+export const setFit = (p: Partial<Fit>) => { const fit = { ...ui().fit, ...p }; paintFit(fit); ui().set({ fit }); clearTimeout(wait); wait = window.setTimeout(save, 500); };
 let timer = 0;
 export const toast = (t: string) => { ui().set({ toast: t }); clearTimeout(timer); timer = window.setTimeout(() => ui().set({ toast: '' }), 4200); };
 
@@ -40,16 +50,25 @@ export function openText(name: string, text: string) {
 }
 
 // Everything needed to carry on where you left off, kept in the app's own storage.
+// The theme and layout on show follow the ones in use, so Undo of a new theme shows the old one again.
+useStore.subscribe((s, was) => {
+  if (!s.doc || !was.doc || s.doc.settings === was.doc.settings) return;
+  const id = (k: string, d: Doc) => d.settings[k]?.value;
+  if (id('keyboard_theme_id', s.doc) !== id('keyboard_theme_id', was.doc)) s.set({ themeId: activeTheme(s.doc) });
+  if (id('active_layout_id', s.doc) !== id('active_layout_id', was.doc)) s.set({ layoutId: activeLayout(s.doc), sel: [] });
+});
 let last: unknown, wait = 0;
 export function save() {
-  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, find: { part: fi().part, scene: fi().scene, fs: fi().fs, last: fi().last, pins: fi().pins } }));
+  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit } = ui();
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {
   try {
     const s = JSON.parse(bridge.get() || 'null');
-    if (s?.find && P[s.find.part]) fi().set(s.find);
+    // 0.3 and 0.4 kept one text size, for the settings list only.
+    const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit });
+    if (s?.find && P[s.find.part]) { const { part, scene, last, pins } = s.find; fi().set({ part, scene, last, pins }); }
     if (s?.v === 1 && s.doc && s.base) {
       load(s.base, s.source, s.readAt); useStore.setState({ doc: s.doc, base: s.base }); st().set({ layoutId: s.layoutId, themeId: s.themeId, layer: s.layer }); ui().set({ sentAt: s.sentAt ?? 0 }); return;
     }

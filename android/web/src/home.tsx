@@ -14,6 +14,7 @@ export function HomePanel() {
   const s = useStore(), d = s.doc!, b = s.base!, f = useFind(), n = changes(d, b).length, last = f.last ? ROW.get(f.last) : undefined, pins = f.pins.map(k => ROW.get(k)).filter(r => !!r);
   return <div className="home">
     <button className="ask" onClick={() => { go(f.part); fi().set({ q: '' }); show('settings'); }}><Icon id="search" s={26} />Find a setting</button>
+    <button className="ask how" onClick={() => ui().set({ sheet: 'ask' })}><Pic id="_help" s={26} />Ask how, or have it done</button>
     <div className="doors">{DOORS.map(([t, name, i, sub]) => <button key={t} onClick={() => { bridge.buzz(); if (t === 'settings') fi().set({ view: 'main', q: null, chg: false, open: '', focus: '', mo: '' }); show(t); }}><Icon id={i} s={38} /><b>{name}</b><small>{sub}</small></button>)}</div>
     {!d.extra.settingsKnown ? <div className="line"><Icon id="get" /><span>This is a stand-in until you get your own keyboard</span><Btn small onClick={() => ui().set({ sheet: 'get' })}>Get yours</Btn></div>
       : last && isMod(d, b, last) && <button className="line" onClick={() => toPart(last.h, last.c === 'k' ? 'look' : 'main', last.k)}><Pic id={last.h} /><span>Carry on with <b>{last.n}</b></span><Icon id="right" /></button>}

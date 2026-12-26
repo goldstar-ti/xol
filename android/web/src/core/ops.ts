@@ -86,10 +86,9 @@ export function slide(l: Layer, sel: string[], d: -1 | 1): string[] {
 }
 
 const blank = (): Key => clone(BLANK_KEY);
-// Insert a key at (r, i). It is a copy of a neighbour with its label, long press and flick cleared, then `template` laid over it. Returns the new selection.
+// Insert a key at (r, i): a blank one with `template` laid over it, so it never picks up a neighbour's icon or role. Returns the new selection.
 export function insertKey(l: Layer, r: number, i: number, template: Partial<Key> = {}): string[] {
-  const target = row(l, r), near = target[i - 1] ?? target[i] ?? l.rows[Math.max(0, r - 1)]?.[0] ?? l.rows[0]?.[0];
-  const k: Key = { ...(near ? clone(near) : blank()), label: null, longPress: [], flick: {}, ...clone(template) };
+  const target = row(l, r), k: Key = { ...blank(), ...clone(template) };
   const n = Math.min(i, target.length);
   target.splice(n, 0, k);
   return [addr(r < 0 ? -1 : l.rows.indexOf(target), n)];

@@ -1,5 +1,5 @@
 // The Settings tab: the list for the part of the keyboard you touched, or for the word you typed. The keyboard itself is in dock.tsx and touch.tsx.
-import { useEffect, useMemo, useRef, useState, type PointerEvent as PE, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE, type ReactNode } from 'react';
 import { bridge } from './bridge';
 import guide from './data/help.json';
 import { Btn, Icon } from './bits';
@@ -8,7 +8,7 @@ import { useStore } from './core/store';
 import type { Doc } from './core/types';
 import { ALLOF, changed, few, fi, GLYPH, go, hits, isMod, languages, looksOf, MO, NEAR, ofPart, otherLang, P, parents, resetRow, setRow, themed, togglePin, unmet, useFind, valOf, type View } from './find';
 import { drawn } from './live';
-import { save, show, toast, type Tab, ui } from './state';
+import { rowScale, show, toast, type Tab, ui, useUi } from './state';
 
 export const Pic = ({ id, s = 23 }: { id: string; s?: number }) => <svg className="pic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GLYPH[id] ?? '' }} />;
 const open = (r: Row) => { const why = bridge.link(r.z ?? 'home'); if (why) toast(why === 'web' ? `In the app this opens ${r.w ?? r.n} in WM Keyboard.` : why); };
@@ -16,7 +16,7 @@ const to = (part: string) => { const t = go(part); if (t) toast(t); };
 export const say = (r: Row, v: unknown) => (r.u === 'b' ? (v ? 'On' : 'Off') : r.u === 'c' ? r.o!.find(o => o[0] === v)?.[1] ?? 'Set in WM Keyboard' : typeof v !== 'number' || v < r.r![0] ? 'Auto' : `${+v.toFixed(2)}${r.r![3] === 'x' ? '×' : r.r![3] && ` ${r.r![3]}`}`);
 
 // A slider thin enough for one line. It moves only once the finger has gone sideways, so scrolling past it changes nothing.
-function Slide({ name, value, range, onChange }: { name: string; value: number | undefined; range: Row['r']; onChange(v: number): void }) {
+export function Slide({ name, value, range, onChange }: { name: string; value: number | undefined; range: Row['r']; onChange(v: number): void }) {
   const [a, z, step] = range!, s = useStore(), g = useRef<{ x: number; on: boolean; last: number } | null>(null), box = useRef<HTMLDivElement>(null);
   const x = value === undefined ? a : Math.min(z, Math.max(a, value)), pct = `${((x - a) / (z - a)) * 100}%`;
   const fix = (v: number) => +Math.min(z, Math.max(a, a + Math.round((v - a) / step) * step)).toFixed(3);
@@ -55,7 +55,7 @@ export function Item({ r, part = '', tone = '' }: { r: Row; part?: string; tone?
       {r.u === 'o' && <button className="op" onClick={() => open(r)}><Pic id="_open" s={18} />Open</button>}
     </div>
     {r.u === 'c' && <div className="opts" role="group" aria-label={r.n}>{r.o!.map(([id, n]) => <button key={id} aria-pressed={v === id} onClick={() => { bridge.buzz(); setRow(r, id); }}>{n}</button>)}</div>}
-    <p className="help">{over ? <b>Your theme sets this itself, so it won’t show until the theme lets go.</b> : r.d}</p>
+    <p className={`help${over ? ' must' : ''}`}>{over ? <b>Your theme sets this itself, so it won’t show until the theme lets go.</b> : r.d}</p>
     {isOpen && <div className="more">
       {r.u === 'n' && <div className="row"><button className="sq" aria-label={`Less: ${r.n}`} onClick={() => nudge(-1)}><Icon id="minus" /></button><button className="sq" aria-label={`More: ${r.n}`} onClick={() => nudge(1)}><Icon id="plus" /></button><span>One step at a time</span></div>}
       {r.x && <p><b>WM Keyboard asks you something before it changes this, so change it there.</b></p>}
@@ -69,7 +69,7 @@ export function Item({ r, part = '', tone = '' }: { r: Row; part?: string; tone?
 }
 
 function Fold({ id, icon, children, items, part, tone }: { id: string; icon: string; children: ReactNode; items: Row[]; part: string; tone: string }) {
-  const on = useFind(f => !!f.peek[id]);
+  const on = useFind(f => !!f.peek[id] || items.some(r => r.k === f.reveal));
   return <><li><button className="fold" aria-expanded={on} onClick={() => fi().set({ peek: { ...fi().peek, [id]: !on } })}><Pic id={icon} s={20} /><span>{children}</span><Icon id="down" s={20} /></button></li>{on && items.map(r => <Item key={r.k} r={r} part={part} tone={tone} />)}</>;
 }
 // One moment of one part: the part's own settings first, then what they switch on. Finer ones, ones that can't act yet and ones for other languages fold away.
@@ -97,11 +97,20 @@ function Found({ langs }: { langs: string[] }) {
       <ul>{show.map(r => <Item key={r.k} r={r} part={p} />)}{show.length < top.length && <li><button className="fold" onClick={() => fi().set({ peek: { ...peek, [`f${p}`]: true } })}><span>{other ? `${top.length} only for ${[...new Set(rs.map(r => r.g))].slice(0, 2).join(' or ')}` : `${top.length - show.length} more`}</span><Icon id="down" s={20} /></button></li>}</ul></section>; })}</>;
 }
 
+// Four settings is the calm way to open a part. Once you have made the app smaller you want to see more, so it opens on as many as fit.
+function useRoom(box: React.RefObject<HTMLUListElement | null>, at: string): number {
+  const fit = useUi(u => u.fit), tight = rowScale(fit) < 0.85, [n, setN] = useState(4), [high, setHigh] = useState(0);
+  useEffect(() => { const list = box.current!.closest('.list')!, o = new ResizeObserver(() => setHigh(list.clientHeight)); o.observe(list); return () => o.disconnect(); }, []);
+  useLayoutEffect(() => setN(4), [fit, at, tight, high]);
+  // One more at a time while there is still room for one.
+  useLayoutEffect(() => { const ul = box.current!, list = ul.closest('.list')!, all = ul.children.length; if (!tight || all < n || n > 40) return; const used = [...list.children].reduce((h, e) => h + e.getBoundingClientRect().height, 0); if (used + ul.offsetHeight / all < list.clientHeight) setN(n + 1); }, [n, fit, at, tight, high]);
+  return n;
+}
 const MOVES: Record<string, string> = { h: 'a hold', w: 'a swipe' };
 /** What a part opens on: four settings, then the ways further in. */
 function Few({ part, mo }: { part: string; mo: string }) {
-  const d = useStore(s => s.doc!), rows = few(d, part, mo), all = ofPart(part), here = mo ? all.filter(r => r.m === mo) : all, looks = mo ? [] : looksOf(part).filter(r => r.u !== 'o'), look = looks.length > 2, near = NEAR.find(x => x.includes(part))?.filter(p => p !== part), there = HERE[part], set = (view: View, m = '') => { bridge.buzz(); fi().set({ view, mo: m, open: '', focus: '' }); };
-  return <><ul>{rows.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
+  const d = useStore(s => s.doc!), box = useRef<HTMLUListElement>(null), rows = few(d, part, mo, useRoom(box, part + mo)), all = ofPart(part), here = mo ? all.filter(r => r.m === mo) : all, looks = mo ? [] : looksOf(part).filter(r => r.u !== 'o'), look = looks.length > 2, near = NEAR.find(x => x.includes(part))?.filter(p => p !== part), there = HERE[part], set = (view: View, m = '') => { bridge.buzz(); fi().set({ view, mo: m, open: '', focus: '' }); };
+  return <><ul ref={box}>{rows.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
     <div className="ways">
       {look && <button onClick={() => set('look')}><Pic id="_looks" s={24} /><span>Tune how it looks</span><small>{looks.length}</small></button>}
       {here.length > rows.length && (mo ? <button onClick={() => set('all', mo)}><Pic id="_more" s={24} /><span>More for {MOVES[mo] ?? 'this'}</span><small>{here.length - rows.length}</small></button> : <button onClick={() => set('all')}><Pic id="_more" s={24} /><span>Everything here</span><small>{all.length}</small></button>)}
@@ -118,15 +127,14 @@ function Look({ part, d, base, langs }: { part: string; d: Doc; base: Doc; langs
 }
 
 export function SettingsPanel() {
-  const s = useStore(), d = s.doc!, base = s.base!, f = useFind(), { part, mo, view, q, chg, fs } = f, list = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), [word, setWord] = useState(q ?? '');
+  const s = useStore(), d = s.doc!, base = s.base!, f = useFind(), { part, mo, view, q, chg } = f, list = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), [word, setWord] = useState(q ?? '');
   const mods = useMemo(() => changed(d, base), [d, base]), langs = useMemo(() => languages(d), [d]), all = ofPart(part), whole = q === null && !chg && view === 'all';
   useEffect(() => { if (list.current) list.current.scrollTop = 0; }, [part, mo, view, q, chg, f.jump]);
   useEffect(() => { setWord(q ?? ''); }, [q]);
   useEffect(() => { if (q === '') field.current?.focus({ preventScroll: true }); }, [q === null]);   // opening search opens the keyboard
   useEffect(() => { if (chg && !mods.length) fi().set({ chg: false }); }, [chg, mods.length]);
   const moments = MO.filter(([m]) => all.some(r => r.m === m));
-  return <div className="find-tab" style={{ '--fs': `${fs}px` } as React.CSSProperties}>
-    {f.sizing && <div className="strip-row sizing"><b>Text size</b><Slide name="Text size" value={fs} range={[13, 24, 1, '']} onChange={x => { fi().set({ fs: x }); save(); }} /><output>{fs}</output><button className="sq" aria-label="Done" onClick={() => fi().set({ sizing: false })}><Icon id="check" /></button></div>}
+  return <div className="find-tab">
     {q !== null && <label className="find"><Icon id="search" /><input id="find" ref={field} type="search" enterKeyHint="search" placeholder="A word, such as space or buzz" value={word} onChange={e => { setWord(e.target.value); fi().set({ q: e.target.value, peek: {}, open: '', focus: '' }); }} onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()} autoCapitalize="off" autoComplete="off" /><button className="sq" aria-label="Close search" onClick={() => fi().set({ q: null })}><Icon id="close" /></button></label>}
     {whole && <div className="rail" role="group" aria-label="When it acts"><button aria-pressed={!mo} onClick={() => f.set({ mo: '' })}><Pic id={part} />All<small>{all.length}</small></button>{moments.map(([m, t, icon]) => <button key={m} aria-pressed={mo === m} onClick={() => f.set({ mo: mo === m ? '' : m, open: '', focus: '' })}><Pic id={icon} />{t}<small>{all.filter(r => r.m === m).length}</small></button>)}</div>}
     <div className="list" ref={list}>

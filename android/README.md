@@ -24,7 +24,24 @@ No key is in this repository. The first build makes one at `~/.config/wm-keyboar
 
 ## Home
 
-The app opens on your keyboard, a search box and four doors: How it looks, Size and spacing, Keys, What it does. Under them are the last setting you changed, what has not been sent yet, and anything you pin. Home sits in the middle of the bar on every screen and never loses a change. The phone's Back goes up a level at a time and ends there.
+The app opens on your keyboard, a search box and four doors: How it looks, Size and spacing, Keys, What it does. A line above the doors opens Ask. Under them are the last setting you changed, what has not been sent yet, and anything you pin. Home sits in the middle of the bar on every screen and never loses a change. The phone's Back goes up a level at a time and ends there.
+
+## Fit more on a page
+
+The two letters at the top of Home, and beside search in Settings, open a bar for the size of this app itself. Roomy, Normal, Compact and Dense set everything at once. Three sliders set text size, button padding and spacing on their own, and the line of help under each setting can be turned off. The bar counts how many settings are in view while you change it. In Compact and Dense a part opens on as many settings as fit, up from four. The drawn keyboard always keeps its real size. The choice is kept.
+
+Sizes are CSS variables set by `paintFit` in `web/src/state.ts`, so new styles should use them.
+
+## Ask
+
+Type what you want, such as "How do I add a new row?". Each answer has two buttons. Do it for me makes the change as one step, which one Undo takes back. Show me how puts a ring round each real button in turn and moves on as you press it. Either way your keyboard stays as it is until you press Send.
+
+- Common questions are answered inside the app, offline: rows, keys, holds, sizes, gaps, toolbar, themes, and any setting switched on or off. Anything else lists the settings that match your words.
+- Ask Claude goes further, on your own Claude plan. In the app it copies the question, opens the Claude app (or the share list) with it, and you paste the reply back. The app itself still has no internet access. On a claude.ai page, Claude answers on the page.
+- What goes to Claude: your question, the names of the keys on this layout, your theme names, and the settings that match with their values now. Your clipboard is read only when you press Paste the reply.
+- Claude's answer is a short list of changes from a fixed set (`Move` in `web/src/plan.ts`). Each is checked against the settings and keys that exist, numbers are kept in range, and an answer with anything else in it is not offered.
+
+`web/src/answers.ts` holds the built-in answers and the question to Claude, `guide.tsx` the steps. `test/ask.mjs` does every built-in answer both ways and fails if they end differently.
 
 ## Looks, live
 
@@ -38,7 +55,7 @@ Under How it looks, the keyboard at the foot of the screen is drawn at real size
 
 What it does is a drawn keyboard. Tap a part of it for what WM Keyboard can change about that part. Hold it or swipe it for what happens when you hold or swipe the real one. Panels, Tools and Behind hold the parts with no key: the emoji and clipboard panels, the built-in tools, and things like privacy and power saving. Plugins are left out.
 
-- A part opens on four settings, each with a line of help. Tune how it looks and Everything here lead to the rest.
+- At the normal size a part opens on four settings, each with a line of help. Tune how it looks and Everything here lead to the rest.
 - 1,401 settings are there, on 1,366 rows, because WM Keyboard sometimes keeps one choice in two or three places. One more is an internal note of WM Keyboard's and is left out. Each row has one home among 98 parts and also shows on any other part it affects.
 - Under Everything here, rows are in order of when they act: at rest, tap, hold, swipe, by itself, after, set up. Finer settings, ones that wait for a switch and ones for languages you don't use fold away.
 - Tapping a setting's name opens the passage about it from WM Keyboard's guide, with the guide's picture where that passage has one (104 settings). It all works offline.
@@ -77,4 +94,4 @@ Nothing here is part of the hosted editor: `npm run build` at the top makes the 
 
 ## Not yet
 
-Version 0.1.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.3.0 and 0.4.0 have not run on a phone.
+Versions 0.1.0 and 0.2.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.2.0 is the newest version that has run on a phone. Handing a question to the Claude app is untested on one.

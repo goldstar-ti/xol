@@ -2,7 +2,7 @@
 export type Info = { app: boolean; keyboard: string; version: string; folder: string; top: number; bottom: number; still?: boolean };
 type Native = {
   info(): string; open(): void; pickFolder(): void; refresh(): void; send(name: string, text: string): string; save(name: string, text: string): void;
-  ready(): void; put(text: string): void; get(): string; link(route: string): string; buzz(): void; take(id: string): string;
+  ready(): void; put(text: string): void; get(): string; ask(text: string): string; clip(): string; link(route: string): string; buzz(): void; take(id: string): string;
 };
 declare global { interface Window { Android?: Native; studio: { on(event: string, arg: string): void; back(): boolean } } }
 const A = () => window.Android;
@@ -30,6 +30,9 @@ export const bridge = {
   send: (name: string, text: string): string => (A() ? A()!.send(name, text) : 'web'),   // '' when WM Keyboard opened, else why not
   save: (name: string, text: string) => A()?.save(name, text),
   link: (route: string): string => (A() ? A()!.link(route) : 'web'),
+  /** Copies a question and opens the share list, for the Claude app. '' when that worked. */
+  async ask(text: string): Promise<string> { if (A()) return A()!.ask(text); try { await navigator.clipboard.writeText(text); return ''; } catch { return 'Copying is not allowed here. Try this in the app.'; } },
+  clip: (): string => A()?.clip() ?? '',
   buzz: () => { if (A()) A()!.buzz(); else try { navigator.vibrate?.(12); } catch { /* not allowed here */ } },
   put(text: string) { if (A()) A()!.put(text); else try { localStorage.setItem(KEY, text); } catch { /* storage is off or full */ } },
   get(): string { if (A()) return A()!.get(); try { return localStorage.getItem(KEY) ?? ''; } catch { return ''; } },

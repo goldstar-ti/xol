@@ -1,7 +1,7 @@
 // The start screen, the way back to it, and the keyboard that redraws while a look is tuned.
 import { app, ok, to } from './lib.mjs';
 const { b, p, errs, box, send } = await app(), back = () => p.evaluate(() => window.studio.back?.() ?? window.studio.on('back', '')), tabs = async () => p.locator('nav [aria-current]').innerText();
-ok('it opens on Home, with four doors and one search', await p.locator('.doors button').count() === 4 && await p.locator('.ask').count() === 1 && await tabs() === 'Home');
+ok('it opens on Home, with four doors, one search and the ask', await p.locator('.doors button').count() === 4 && await p.locator('.ask:not(.how)').count() === 1 && await p.locator('.how').count() === 1 && await tabs() === 'Home');
 const at = []; for (const t of ['Looks', 'Size', 'Keys', 'Settings']) { const h = await box('nav .to-home'); at.push(`${h.x | 0},${h.y + h.height | 0}`); await to(p, t); at.push(`${(await box('nav .to-home')).x | 0}`); await p.click('nav .to-home'); }
 ok(`Home never moves sideways, and is on every screen (${[...new Set(at.map(x => x.split(',')[0]))]})`, new Set(at.map(x => x.split(',')[0])).size === 1);
 await p.tap('.live [data-part=del]'); ok('touching a key on Home opens it', (await p.locator('.part b').innerText()).startsWith('Delete'));
