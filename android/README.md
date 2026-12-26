@@ -71,7 +71,7 @@ Live keyboard, on Home, types as usual. Edit on its toolbar turns the same keybo
 
 ## Packages
 
-Settings and models chosen to go together: Best (online first, the phone takes over when the internet drops), Big fingers, Phone only and Light. Each line says what it changes and why, and can be left out. Use applies the settings as one Undo, and never lowers a number you have already set higher. Get opens the model's page in WM Keyboard, where the download is yours to start. Online services need your own account. `web/src/packs.ts` holds the lists; its figures come from WM Keyboard's source.
+Settings and models chosen to go together: Best (online first, the phone takes over when the internet drops), Big fingers, Phone only and Light. Each line says what it changes and why, and can be left out. Use applies the settings as one Undo, and never lowers a number you have already set higher. Get opens the model's page in WM Keyboard, where the download is yours to start. Online services need your own account. `web/src/packs.ts` holds the lists; its figures come from WM Keyboard's source. Best also puts English to Sinhala on the toolbar through Google Translate, lines up Gemini's free tier for dictation, and turns the AI writing tools off. Your words, on Packages and on the Voice page, is a list of names and terms for dictation to listen for.
 
 ## Sideways
 

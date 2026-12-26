@@ -1,6 +1,7 @@
 // The Settings tab: the list for the part of the keyboard you touched, or for the word you typed. The keyboard itself is in dock.tsx and touch.tsx.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE, type ReactNode } from 'react';
 import { bridge } from './bridge';
+import { Words } from './words';
 import guide from './data/help.json';
 import { Btn, Icon } from './bits';
 import { ROW, ROWS, type Row } from './core/doc';
@@ -141,6 +142,7 @@ function Every({ part, d, base, langs }: { part: string; d: Doc; base: Doc; lang
   return <><Around part={part} />
     {k && <OneKey key={sel} k={k} />}
     {hand && <section id="g-here"><h2 className="mo"><Icon id="plus" s={17} />Do it here<span>{part === 'gap' || part === 'ends' ? 'Hold the same place to drag it instead' : 'Add or change by hand'}</span></h2><Acts part={part} spot={spot} /></section>}
+    {part === 'voice' && <Words />}
     {gs.map(g => <section key={g.id} id={`g-${g.id}`}><h2 className="mo"><Pic id={g.icon} s={17} />{g.t === 'Auto' ? 'By itself' : g.t === 'Main' ? 'Most used' : g.t}<span>{g.about}</span></h2><Group rows={g.rows} part={part} id={g.id} d={d} base={base} langs={langs} /></section>)}</>;
 }
 /** A part's looks together, so they can be tuned in one go with the keyboard in view. */

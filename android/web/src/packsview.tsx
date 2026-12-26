@@ -5,8 +5,9 @@ import { Btn, Icon } from './bits';
 import { ROW } from './core/doc';
 import { useStore } from './core/store';
 import { setRow } from './find';
-import { already, now, PACKS, size, type Get, type Pack, type Set as Line } from './packs';
+import { already, next, now, PACKS, size, type Get, type Pack, type Set as Line } from './packs';
 import { Pic, say } from './settings';
+import { Words } from './words';
 import { save, st, toast, ui, useUi } from './state';
 
 const Tick = ({ on, set, name, off }: { on: boolean; set(v: boolean): void; name: string; off?: boolean }) => <button className="tick" role="checkbox" aria-checked={on} aria-label={name} disabled={off} onClick={() => { bridge.buzz(); set(!on); }}>{on && <Icon id="check" s={16} />}</button>;
@@ -14,7 +15,7 @@ export function PacksPanel() {
   const d = useStore(s => s.doc!), got = useUi(u => u.got), mine = useUi(u => u.pack), [id, setId] = useState(() => (PACKS.find(x => x.id === mine) ?? PACKS[0]).id), [flip, setFlip] = useState<Record<string, boolean>>({}), p = PACKS.find(x => x.id === id)!;
   const on = (k: string, off?: boolean) => flip[id + k] ?? !off, set = (k: string) => (v: boolean) => setFlip({ ...flip, [id + k]: v });
   const sets = useMemo(() => p.parts.flatMap(x => x.sets ?? []), [p]), gets = p.parts.flatMap(x => x.gets ?? []), todo = sets.filter(s => on(s.k, s.off) && !already(d, s)), want = gets.filter(g => on(g.id, g.off)), left = want.filter(g => !got.includes(g.id)), mb = left.reduce((a, g) => a + g.mb, 0);
-  const use = () => { bridge.buzz(); const s = st(); s.beginGroup(); for (const x of todo) setRow(ROW.get(x.k)!, x.v, true); s.endGroup(); choose(); toast(todo.length > 1 ? `${todo.length} settings changed. Undo takes them all back.` : 'One setting changed. Undo takes it back.'); };
+  const use = () => { bridge.buzz(); const s = st(); s.beginGroup(); for (const x of todo) { const r = ROW.get(x.k), v = next(d, x); if (r) setRow(r, v, true); else s.edit(q => { q.settings[x.k] = { type: typeof v === 'boolean' ? 'boolean' : 'string', value: v }; }); } s.endGroup(); choose(); toast(todo.length > 1 ? `${todo.length} settings changed. Undo takes them all back.` : 'One setting changed. Undo takes it back.'); };
   const choose = () => { ui().set({ pack: id }); save(); };
   const open = (g: Get) => { const why = bridge.link(g.at); if (why) toast(why === 'web' ? 'In the app this opens its page in WM Keyboard.' : why); };
   const have = (g: Get) => ui().set({ got: got.includes(g.id) ? got.filter(x => x !== g.id) : [...got, g.id] });
@@ -23,6 +24,7 @@ export function PacksPanel() {
     <div className="list">
       <div className="pk-top">{id === mine ? <p className="mine"><Icon id="check" s={16} />Your package</p> : <button className="link" onClick={() => { bridge.buzz(); choose(); }}>Make this your package</button>}<p>{p.line}</p><ul className="jobs">{p.jobs.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul><p className="pk-net"><Pic id="data" s={18} />{p.net}</p></div>
       {p.parts.map(x => <section key={x.t}><h2 className="mo"><Pic id={x.icon} s={17} />{x.t}<span>{x.about}</span></h2>
+        {x.words && <Words />}
         {x.sets?.map(s => <Change key={s.k} s={s} on={on(s.k, s.off)} set={set(s.k)} />)}
         {x.gets?.map(g => { const is = got.includes(g.id); return <div key={g.id} className={`pk${is ? ' same' : ''}`}><Tick on={on(g.id, g.off)} set={set(g.id)} name={g.n} /><div><b>{g.n}</b><em>{g.where === 'online' ? 'Online' : !g.mb ? 'A layout' : `${g.id === 'trans' ? 'about ' : ''}${size(g.mb)}`}</em><p>{g.why}</p>{g.need && <p className="need"><Icon id="warn" s={15} />{g.need}</p>}</div>
           {is ? <button className="tag" onClick={() => have(g)}><Icon id="check" s={16} />Have it</button> : on(g.id, g.off) && <div className="pk-go"><button className="tag" onClick={() => open(g)}><Pic id="_open" s={16} />Get</button><button className="link" onClick={() => have(g)}>I have it</button></div>}</div>; })}
@@ -33,7 +35,7 @@ export function PacksPanel() {
   </div>;
 }
 function Change({ s, on, set }: { s: Line; on: boolean; set(v: boolean): void }) {
-  const d = useStore(x => x.doc!), r = ROW.get(s.k)!, same = already(d, s);
-  return <div className={`pk${same ? ' same' : ''}`}>{same ? <i className="tick" aria-label="Already set"><Icon id="check" s={16} /></i> : <Tick on={on} set={set} name={r.n} />}<div><b>{r.n}</b><em>{same ? `${say(r, now(d, s))} already` : <>{say(r, now(d, s))} <Icon id="right" s={13} /> <u>{say(r, s.v)}</u></>}</em><p>{s.why}</p></div></div>;
+  const d = useStore(x => x.doc!), r = ROW.get(s.k), same = already(d, s), name = s.n ?? r!.n;
+  return <div className={`pk${same ? ' same' : ''}`}>{same ? <i className="tick" aria-label="Already set"><Icon id="check" s={16} /></i> : <Tick on={on} set={set} name={name} />}<div><b>{name}</b><em>{same ? `${s.to ?? say(r!, now(d, s))} already` : s.to ? <u>{s.to}</u> : <>{say(r!, now(d, s))} <Icon id="right" s={13} /> <u>{say(r!, s.v)}</u></>}</em><p>{s.why}</p></div></div>;
 }
 export type { Pack };

@@ -1,14 +1,16 @@
 // Packages: settings and models chosen to go together. Each says what it is for, what it changes and why, and what it leaves alone.
 // Figures come from WM Keyboard's own source: its model lists, and the tests its authors ran.
-import { num, ROW } from './core/doc';
+import { num } from './core/doc';
 import type { Doc } from './core/types';
 import { val } from './find';
 
 /** `least` only ever raises a number, so a keyboard you have already made bigger stays that way. */
-export type Set = { k: string; v: string | number | boolean; why: string; least?: true; off?: true };
+export type Set = { k: string; v: string | number | boolean; why: string; least?: true; off?: true;
+  /** v is names to have in a list WM Keyboard keeps as one line, whose own list is `own`. */ add?: true; own?: string;
+  /** What the line says, where a setting has no row or its stored word says little. */ n?: string; to?: string };
 /** where: runs on the phone, or online. need: what only you can do first. */
 export type Get = { id: string; n: string; mb: number; why: string; where: 'phone' | 'online'; at: string; need?: string; off?: true };
-export type Part = { t: string; icon: string; about: string; sets?: Set[]; gets?: Get[] };
+export type Part = { t: string; icon: string; about: string; sets?: Set[]; gets?: Get[]; /** Has the box for your own words. */ words?: true };
 export type Pack = { id: string; n: string; icon: string; line: string; net: string; parts: Part[]; not: [string, string][]; jobs: [string, string][] };
 
 const FINGERS: Part = { t: 'Room for big fingers', icon: 'letters', about: 'Works offline', sets: [
@@ -38,48 +40,69 @@ const GET = {
   context: { id: 'context', n: 'Larger sentence model', mb: 17, why: 'Guesses the next word right first time a little more often than the 11 MB one, 21.4% against 20.3%.', where: 'phone', at: 'typing/corrections?setting=typing_neural_context_title' },
   swipe: { id: 'swipe', n: 'FUTO swipe typing', mb: 4, why: 'Got 96% of 5,000 test swipes right first time. The built-in one got 80%.', where: 'phone', at: 'typing/gestures/glide?setting=typing_glide_engine_title', need: 'Read its licence and accept it' },
   marks: { id: 'marks', n: 'Smart punctuation, large', mb: 10, why: 'Works out which mark the sentence is heading for.', where: 'phone', at: 'typing/writing?setting=typing_smart_punctuation_title' },
-  whisper: { id: 'whisper', n: 'Whisper Small', mb: 264, why: 'WM Keyboard’s own pick: the best accuracy that still runs well on a phone. It finishes a phrase you had already spoken when the internet dropped.', where: 'phone', at: 'provider/voice/whisper' },
+  whisper: { id: 'whisper', n: 'Whisper Small', mb: 264, why: 'The backup on the phone, and WM Keyboard’s own pick. It also finishes a phrase you had already spoken when the internet dropped.', where: 'phone', at: 'provider/voice/whisper' },
   turbo: { id: 'turbo', n: 'Whisper Turbo', mb: 574, why: 'More accurate, but each phrase takes several seconds.', where: 'phone', at: 'provider/voice/whisper' },
   parakeet: { id: 'parakeet', n: 'Parakeet Ultra', mb: 719, why: 'Shows the words as you speak, with punctuation. One of the most accurate for its size. Add it as a voice engine and put it first.', where: 'phone', at: 'provider/voice/parakeet' },
   base: { id: 'base', n: 'Whisper Base', mb: 82, why: 'Quick and light. Fine for short messages.', where: 'phone', at: 'provider/voice/whisper' },
+  points: { id: 'points', n: 'Dictation punctuation, English', mb: 8, why: 'Adds full stops, commas and capitals when dictation comes back as bare words. It changes no word.', where: 'phone', at: 'voice?setting=voice_punctuation_choice_title' },
   gemma: { id: 'gemma', n: 'Gemma 4 E4B', mb: 3660, why: 'The best writer in the phone list, and it can read pictures.', where: 'phone', at: 'provider/ai/on_device_ai', need: 'A phone with 8 GB of memory or more' },
-  small: { id: 'small', n: 'Qwen 3 0.6B', mb: 347, why: 'Small enough for quick fixes. Weak at long writing.', where: 'phone', at: 'provider/ai/on_device_ai' },
-  trans: { id: 'trans', n: 'Languages for Translate', mb: 30, why: 'About 30 MB each. Pick only the ones you translate.', where: 'phone', at: 'tool/TRANSLATE?setting=tooldetail_translate_engine_title' },
-  cloudai: { id: 'cloudai', n: 'An online AI service', mb: 0, why: 'Gemini, Claude, OpenAI and others. The best writing, reading and answers.', where: 'online', at: 'ai', need: 'Your own account with the service. It may charge you' },
-  cloudvoice: { id: 'cloudvoice', n: 'An online dictation service', mb: 0, why: 'Gemini, on the same key as its AI, or Groq. Put it first in the list of voice engines.', where: 'online', at: 'voice', need: 'Your own account with the service. It may charge you' },
+  trans: { id: 'trans', n: 'Languages for Translate', mb: 30, why: 'About 30 MB each. Sinhala isn’t among them.', where: 'phone', at: 'tool/TRANSLATE?setting=tooldetail_translate_engine_title' },
+  nllb: { id: 'nllb', n: 'Sinhala without the internet', mb: 630, why: 'NLLB, the one translator here that knows Sinhala and runs on the phone. Each sentence takes seconds, and it fills about 620 MB of memory as it works.', where: 'phone', at: 'tool/TRANSLATE?setting=tooldetail_translate_engine_title', need: 'Its licence is for non-commercial use, and yours to accept' },
+  gemini: { id: 'gemini', n: 'Gemini dictation, free tier', mb: 0, why: 'About 300 phrases a day. Paste your own key from Google AI Studio into this row, then move the row to the top of the voice list.', where: 'online', at: 'provider/voice/gemini_transcribe', need: 'On the free tier Google may use what you say to improve its products' },
   compact: { id: 'compact', n: 'Compact QWERTY', mb: 0, why: 'Two letters share a key, so keys are twice as wide, and the keyboard works out which one you meant. In WM Keyboard’s own test the right word went in 97.8% of the time. Add it under your language and switch to it when you like.', where: 'phone', at: 'languages', need: 'It takes some getting used to' },
 } satisfies Record<string, Get>;
 const opt = (g: Get): Get => ({ ...g, off: true });
 const TRY: Part = { t: 'Worth a try', icon: 'rows', about: 'A different keyboard', gets: [opt(GET.compact)] };
 
+const SINHALA: Part = { t: 'English to Sinhala', icon: '_lang', about: 'One tap from the toolbar', sets: [
+  { k: 'translate_target_lang', v: 'si', n: 'Translate into', to: 'Sinhala', why: 'Type English and Sinhala comes out. It works out the English by itself.' },
+  { k: 'toolbar_tools', v: 'TRANSLATE', add: true, own: 'EMOJI,CLIPBOARD,SETTINGS', n: 'Translate on the toolbar', to: 'Added', why: 'One tap opens it, with your English above the Sinhala.' },
+] };
+const ONLINE: Set = { k: 'translate_engine', v: 'ONLINE', n: 'Where translation comes from', to: 'Online', why: 'Google Translate, which needs no key. The text you translate goes to Google.' };
+const VOICE: Set[] = [
+  { k: 'voice_ai_tidy', v: false, why: 'Studio Keyboard then types what you said, word for word. Turn it on and AI takes out the ums and rewords.' },
+  { k: 'voice_punctuate', v: true, why: 'Full stops, commas and capitals still go in.' },
+  { k: 'voice_bias_personal_words', v: true, why: 'Sends the names and words you type with each phrase, so they’re heard as you spell them.' },
+  { k: 'voice_engine_picker', v: true, why: 'A button on the voice panel swaps the engine and its model, so you can try each on your own voice.' },
+];
+const NOAI: Part = { t: 'AI writing stays off', icon: '_x', about: 'Turn it on by hand any time', sets: [
+  { k: 'disabled_tools', v: 'AI,AI_REPLY', add: true, own: '', n: 'AI writing and AI reply tools', to: 'Off', why: 'Takes out the tools that write, rewrite and summarise, and Ask AI on selected text. Tools in WM Keyboard turns them back on.' },
+  { k: 'ai_strip_suggest', v: false, why: 'Keeps the suggestion strip to the phone’s own words.' },
+], gets: [opt(GET.gemma)] };
+
 export const PACKS: Pack[] = [
-  { id: 'best', n: 'Best', icon: '_looks', line: 'The strongest model for each job. Online first, with the phone ready to take over.', net: 'If the internet drops, typing carries on as normal, and dictation, AI and Translate switch to the phone.',
-    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Online, then Whisper'], ['Writing', 'Online, then Gemma'], ['Translate', 'Online, then phone']],
+  { id: 'best', n: 'Best', icon: '_looks', line: 'The strongest model for typing, swiping, dictation and English to Sinhala. AI writing stays off.', net: 'If the internet drops, dictation switches to the phone. Studio Keyboard also does it at Gemini’s free limit. Typing never needs the internet.',
+    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Gemini, then Whisper'], ['Translate', 'English to Sinhala'], ['AI writing', 'Off']],
     parts: [FINGERS, CORRECT,
-      { t: 'When the internet drops', icon: 'data', about: 'The phone takes over', sets: [
-        { k: 'offline_fallback', v: true, why: 'Dictation, AI and Translate use the model on your phone when a service doesn’t answer.' },
-        { k: 'power_saving_drop_on_device_models', v: false, why: 'Keeps those models ready in battery saver too.' },
-      ] },
-      { t: 'Models to download', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks, GET.whisper, GET.gemma, opt(GET.turbo), opt(GET.trans)] },
-      { t: 'Online services', icon: 'privacy', about: 'These receive the text or speech you give them', gets: [GET.cloudai, GET.cloudvoice] }, TRY],
-    not: [['Eager fixes', 'They catch more, and they turn names and slang into other words.'], ['AI on the suggestion strip', 'It would send what you type to a service all day.'], ['Trying the next service', 'It would send your text to one you didn’t pick for that request.']] },
+      { t: 'Models for typing', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks] },
+      { ...SINHALA, sets: [...SINHALA.sets!, ONLINE], gets: [opt(GET.nllb)] },
+      { t: 'Dictation, to try', icon: 'voice', about: 'Word for word', words: true, sets: [...VOICE,
+        { k: 'offline_fallback', v: true, why: 'The phone takes over when Gemini can’t be reached. In Studio Keyboard, also at its free limit.' },
+        { k: 'power_saving_drop_on_device_models', v: false, why: 'Keeps that backup ready in battery saver too.' },
+      ], gets: [GET.gemini, GET.whisper, GET.points, opt(GET.turbo), opt(GET.parakeet)] }, NOAI, TRY],
+    not: [['Eager fixes', 'They catch more, and they turn names and slang into other words.'], ['Trying the next service', 'It would send your words to one you didn’t pick.']] },
   { id: 'touch', n: 'Big fingers', icon: 'letters', line: 'Only the touch and correction settings. Nearly all of it works straight away.', net: 'It never needs the internet once the three small models are in.',
-    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'As you have it'], ['Writing', 'As you have it'], ['Translate', 'As you have it']],
+    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'As you have it'], ['Translate', 'As you have it'], ['AI writing', 'As you have it']],
     parts: [FINGERS, CORRECT, { t: 'Models to download', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks] }, TRY], not: [['Eager fixes', 'They catch more, and they turn names and slang into other words.']] },
   { id: 'phone', n: 'Phone only', icon: 'privacy', line: 'The best that runs on the phone. Your words stay on it.', net: 'Works the same with or without the internet.',
-    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Phone, Parakeet'], ['Writing', 'Phone, Gemma'], ['Translate', 'Phone']],
-    parts: [FINGERS, CORRECT, { t: 'Keep it on the phone', icon: 'privacy', about: 'Turns off what sends text out', sets: [
-      { k: 'voice_system_on_device', v: true, why: 'Android’s own dictation stays on the phone too.' }, { k: 'ai_tool_web_search', v: false, why: 'The AI doesn’t search the web with your words.' }, { k: 'ai_tool_web_fetch', v: false, why: 'Or open web pages.' }, { k: 'ai_memory_cloud', v: false, why: 'Saved facts stay with the phone’s own model.' }, { k: 'power_saving_drop_on_device_models', v: false, why: 'Keeps the models ready in battery saver.' },
-    ] }, { t: 'Models to download', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks, GET.parakeet, GET.gemma, GET.trans] }],
-    not: [['Your online services', 'They stay in the list. Pick the phone’s model in AI, Dictation and Translate.']] },
+    jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Phone, Parakeet'], ['Translate', 'Phone, slower'], ['AI writing', 'Off']],
+    parts: [FINGERS, CORRECT, { ...SINHALA, sets: [...SINHALA.sets!, { ...ONLINE, v: 'ON_DEVICE', to: 'This phone', why: 'Nothing you translate leaves it.' }], gets: [GET.nllb, opt(GET.trans)] },
+      { t: 'Dictation, to try', icon: 'voice', about: 'Word for word', words: true, sets: [...VOICE, { k: 'voice_system_on_device', v: true, why: 'Android’s own dictation stays on the phone too.' }, { k: 'power_saving_drop_on_device_models', v: false, why: 'Keeps the models ready in battery saver.' }], gets: [GET.parakeet, opt(GET.whisper)] },
+      { t: 'Models for typing', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks] }, NOAI],
+    not: [['Your online services', 'They stay in the list. Pick the phone’s model for dictation.']] },
   { id: 'light', n: 'Light', icon: 'battery', line: 'Good typing with little battery, memory or waiting.', net: 'Typing and short dictation work offline.',
-    jobs: [['Typing', 'Phone, standard model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Phone, Whisper Base'], ['Writing', 'Phone, small model'], ['Translate', 'As you have it']],
+    jobs: [['Typing', 'Phone, standard model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Phone, Whisper Base'], ['Translate', 'As you have it'], ['AI writing', 'As you have it']],
     parts: [FINGERS, CORRECT, { t: 'Go easy on the battery', icon: 'battery', about: 'Small savings', sets: [{ k: 'power_saving_drop_warm_models', v: true, why: 'Lets go of models 15 seconds after the keyboard hides.' }, { k: 'power_saving_drop_on_device_models', v: true, why: 'Rests them in battery saver.' }] },
-      { t: 'Models to download', icon: 'ai', about: 'On the phone', gets: [GET.swipe, GET.base, opt(GET.small)] }], not: [['The larger models', 'They cost battery and memory each time they load.']] },
+      { t: 'Models to download', icon: 'ai', about: 'On the phone', gets: [GET.swipe, GET.base] }], not: [['The larger models', 'They cost battery and memory each time they load.']] },
 ];
 
+const names = (v: unknown) => String(v ?? '').split(',').filter(Boolean);
 /** What a line would do now: nothing when it's already so, or already further along. */
-export const now = (d: Doc, s: Set): unknown => { const v = val(d, s.k); return v === undefined && typeof s.v === 'number' ? num(d, s.k) : v; };
-export const already = (d: Doc, s: Set) => { const v = now(d, s); return s.least ? typeof v === 'number' && v >= (s.v as number) : v === s.v; };
-export const known = (s: Set) => ROW.has(s.k);
+export const now = (d: Doc, s: Set): unknown => { const v = val(d, s.k); return s.add ? v ?? s.own : v === undefined && typeof s.v === 'number' ? num(d, s.k) : v; };
+export const already = (d: Doc, s: Set) => { const v = now(d, s); return s.add ? names(s.v).every(x => names(v).includes(x)) : s.least ? typeof v === 'number' && v >= (s.v as number) : v === s.v; };
+/** What goes into the setting: a list keeps what it had. */
+export const next = (d: Doc, s: Set) => (s.add ? [...names(now(d, s)), ...names(s.v).filter(x => !names(now(d, s)).includes(x))].join(',') : s.v);
+/** The words you want dictation to listen for, as WM Keyboard keeps them: one line, with commas. */
+export const WORDS = 'voice_bias_words';
+export const wordsOf = (t: string) => t.split(/[,\n]/).map(x => x.trim()).filter(Boolean);
 export const size = (mb: number) => (mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${mb} MB`);
