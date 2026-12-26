@@ -3,7 +3,7 @@ import { bridge } from './bridge';
 import { Btn, Icon } from './bits';
 import { changes, ROW } from './core/doc';
 import { useStore } from './core/store';
-import { changed, fi, go, isMod, looksOf, P, useFind } from './find';
+import { changed, fi, go, isMod, looksOf, ofPart, P, useFind } from './find';
 import { Item, Pic, say } from './settings';
 import { save, show, ui, type Tab } from './state';
 
@@ -25,6 +25,8 @@ export function HomePanel() {
   </div>;
 }
 const LOOKS = ['bar', 'strip', 'letters', 'size', 'space', 'nums', 'rows', 'bubble', 'popup', 'glide', 'emoji', 'clips', 'toolbox', 'float'];
+/** From a tab to every option of its part, since the tab shows only the main ones. */
+export const AllOf = ({ part, name }: { part: string; name: string }) => <button className="all-of" onClick={() => { bridge.buzz(); toPart(part); }}><Pic id={part} s={22} />{name}<small>{ofPart(part).length}</small><Icon id="right" s={18} /></button>;
 export function LookPanel() {
   return <div className="looks"><button className="wide" onClick={() => show('theme')}><Icon id="theme" s={30} /><b>Colours and theme</b></button>
     {LOOKS.map(p => <button key={p} onClick={() => { bridge.buzz(); toPart(p, 'look'); }}><Pic id={p} s={28} /><b>{P[p].n}</b></button>)}

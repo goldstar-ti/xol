@@ -16,7 +16,7 @@ import { go as open, P, partOfKey, type Spot, useFind } from './find';
 import { nameOf, onAim, Quick, type Target, useHold } from './hold';
 import { Pic } from './settings';
 import { Live, useLive } from './stage';
-import { Above, Extra, Scenes, Shelf, Tiles, Tools, useFirst, useMarks, useTouch } from './touch';
+import { Above, Extra, Scenes, Tiles, Tools, useFirst, useMarks, useTouch } from './touch';
 import { EditOn, startEditing, type } from './type';
 
 const LANG: Record<string, string> = { en: 'English', fr: 'French', de: 'German', es: 'Spanish' };
@@ -41,7 +41,7 @@ export function Dock({ width }: { width: number }) {
   // On the Settings tab the keyboard is a menu: a little shorter, with the rest of its parts drawn round it.
   const scene = useFind(f => f.scene), live = useLive(), marks = useMarks(), [mapH, setMapH] = useState(330);
   const side = useSide(), tall = side ? Math.max(24, Math.min(42, Math.floor((window.innerHeight - u.top - u.bottom - 250 - (u.editing ? 50 : 0)) / 5) - 2)) : Math.max(26, Math.round(window.innerHeight * 0.042 - 2)), real = useMetrics(width, t), m = useMemo(() => (menu ? { ...real, keyH: Math.min(real.keyH, 42, tall), numH: Math.min(real.numH, 36, tall) } : real), [real, menu, tall]), { rects, H } = useMemo(() => place(v.layer, m), [v, m]);
-  const bar = barHeight(d, t), foot = num(d, 'bottom_padding'), fs = 23 * num(d, 'font_scale'), hs = 11 * num(d, 'hint_font_scale'), keys = u.tab === 'keys', first = useFirst(rects);
+  const bar = barHeight(d, t), foot = Math.max(num(d, 'bottom_padding'), 10 - u.bottom), fs = 23 * num(d, 'font_scale'), hs = 11 * num(d, 'hint_font_scale'), keys = u.tab === 'keys', first = useFirst(rects);
   const g = useRef<{ id: number; x: number; y: number; a?: string; mode: '' | 'none' | 'width' | 'lift' | 'paint'; timer: number; w0: number; unit: number; add: boolean } | null>(null);
   const [lift, setLift] = useState<{ x: number; y: number } | null>(null);
   const spot = useFind(f => f.spot), part = useFind(f => f.part);
@@ -107,13 +107,13 @@ export function Dock({ width }: { width: number }) {
   if (menu && live !== null) return <div className="dock menu">{u.editing && <EditOn />}<Live k={live} width={width} folded={u.folded} /></div>;
   if (menu && u.folded) return <div className="dock menu">{top}</div>;
   if (menu && scene !== 'keys') return <div className="dock menu" style={{ paddingBottom: Math.min(foot, 8) }}>{top}<Tiles marks={marks} height={mapH} /></div>;
-  return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...boardSkin(t), paddingBottom: menu ? Math.min(foot, 8) : foot }} aria-label="Your keyboard">
+  return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...boardSkin(t), paddingBottom: menu ? 0 : foot }} aria-label="Your keyboard">
     {u.tab === 'size' && <div className="grip" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); grip.current = { y: e.clientY, h: m.keyH }; s.beginDrag(); }}
       onPointerMove={e => { const c = grip.current; if (c) { const h = Math.min(100, Math.max(24, Math.round(c.h + (c.y - e.clientY) / rows))); if (h !== m.keyH) setH(h); } }}
       onPointerUp={() => { grip.current = null; s.endDrag(); }} onPointerCancel={() => { grip.current = null; s.endDrag(); }}><Icon id="size" s={26} />Pull to resize</div>}
     {menu && top}
     <div ref={touch.box} className={menu ? 'map' : undefined} {...touch.props}>
-    {menu ? <><Above marks={marks} /><Extra marks={marks} at="above" /><Tools marks={marks} ink={css(t.toolbarIcon ?? t.keyText)} back={css(t.toolCircleBackground)} height={Math.min(60, Math.max(24, Math.round((bar - 9.6) * 0.82)))} /><Extra marks={marks} at="top" /></> : <div className="bar" style={{ height: bar, background: css(t.toolbarBackground) }} onClick={() => u.tab === 'theme' && u.set({ part: 'bar' })}>
+    {menu ? <><Above marks={marks} rects={rects} /><Extra marks={marks} at="above" /><Tools marks={marks} ink={css(t.toolbarIcon ?? t.keyText)} back={css(t.toolCircleBackground)} height={Math.min(60, Math.max(24, Math.round((bar - 9.6) * 0.82)))} /><Extra marks={marks} at="top" /></> : <div className="bar" style={{ height: bar, background: css(t.toolbarBackground) }} onClick={() => u.tab === 'theme' && u.set({ part: 'bar' })}>
       {u.tab === 'live' && <button className="edit" onClick={e => { e.stopPropagation(); startEditing(); }}><Pic id="_draw" s={18} />Edit</button>}
       {['grid', 'emoji', 'clip', 'gear'].map(i => <i key={i} style={{ background: css(t.toolCircleBackground), color: css(t.toolbarIcon ?? t.keyText) }}><Icon id={i} s={22} /></i>)}</div>}
     <div ref={box} className={`board tab-${u.tab}`} style={{ width: m.W, height: H + (u.drop && u.drop[0] >= rows ? 12 : 0), margin: '0 auto' }} {...(menu ? {} : { onPointerDown: down, onPointerMove: go, onPointerUp: up, onPointerCancel: up })}>
@@ -127,7 +127,7 @@ export function Dock({ width }: { width: number }) {
       {held?.lift && (r => r && <div className="lift" style={{ left: held.lift!.x - 34, top: held.lift!.y - 92 }}><Face k={r.key} size={28} hint={false} /></div>)(rects.find(k => k.a === s.sel[0]))}
       {lift && <div className="lift" style={{ left: lift.x - 34, top: lift.y - 92 }}>{s.sel.length > 1 ? `${s.sel.length} keys` : (r => r && <Face k={r.key} size={28} hint={false} />)(rects.find(k => k.a === s.sel[0]))}</div>}
     </div>
-    {menu && <><Extra marks={marks} at="below" /><div data-part="under" role="button" tabIndex={0} aria-label={P.under.n} className={`under${part === 'under' ? ' hit' : ''}`} style={{ height: 9 + Math.min(foot, 60) / 5 }} /><Shelf marks={marks} rects={rects} /></>}{touch.over}
+    {menu && <><Extra marks={marks} at="below" /><div data-part="under" role="button" tabIndex={0} aria-label={P.under.n} className={`under${part === 'under' ? ' hit' : ''}`} style={{ height: foot, '--low': `${-u.bottom}px` } as React.CSSProperties} /></>}{touch.over}
       {held?.note && <div className="held" role="status">{held.note}</div>}{menu && u.quick && <Quick part={part} spot={spot} low={low} />}</div>
   </div>;
 }

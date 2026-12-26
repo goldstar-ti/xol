@@ -4,6 +4,7 @@ import { alpha, argb, css, hex } from './core/colour';
 import { allThemes } from './core/doc';
 import { boardSkin, skin } from './core/shapes';
 import { useStore } from './core/store';
+import { AllOf } from './home';
 import type { Key, Theme } from './core/types';
 import { BLANK_KEY } from './data/key.fields';
 import { bridge } from './bridge';
@@ -65,5 +66,6 @@ export function ThemePanel() {
       <div className="chips four">{SHAPES.map(([id, n]) => <button key={id} className="chip" aria-pressed={t.keyShape === id} onClick={() => { bridge.buzz(); editTheme(x => { x.keyShape = id; }); }}><i className="shape" style={{ ...skin({ ...BLANK_KEY, label: 'a' }, { ...t, keyShape: id }, false) }}>a</i>{n}</button>)}</div>
       <Slider name="Rounded corners" min={0} max={28} step={1} unit="dp" value={t.keyCornerRadiusDp ?? 8} onChange={x => editTheme(y => { y.keyCornerRadiusDp = x; })} begin={s.beginDrag} end={s.endDrag} />
       <Slider name="Edge thickness" min={0} max={4} step={0.5} unit="dp" value={t.keyBorderWidthDp ?? 0} onChange={x => editTheme(y => { y.keyBorderWidthDp = x; if (y.keyBorderColor == null) y.keyBorderColor = y.keyText; })} begin={s.beginDrag} end={s.endDrag} /></>}
+    <AllOf part="looks" name="Every colour and theme option" />
   </div>;
 }

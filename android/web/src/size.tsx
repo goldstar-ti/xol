@@ -3,6 +3,7 @@ import { num, RANGE, ROW, view } from './core/doc';
 import { place, metrics } from './core/geom';
 import { useStore } from './core/store';
 import { barHeight } from './dock';
+import { AllOf } from './home';
 import { editTheme, layoutNow, put, themeNow } from './state';
 
 // Each setting, and the theme field that wins over it when the theme sets one.
@@ -16,5 +17,6 @@ export function SizePanel({ width }: { width: number }) {
     <div>{LIST.map(([k, f]) => { const r = RANGE[k], fixed = f && typeof t[f] === 'number', v = fixed ? t[f!] : num(d, k);
       return <Slider key={k} name={ROW.get(k)?.n ?? k} min={r.min ?? 0} max={r.max ?? 100} step={r.step} unit={r.unit === 'x' ? '' : r.unit} fmt={r.unit === 'x' || k === 'key_gap_scale' ? x => `${Math.round(x * 100)}%` : undefined} value={v} note={fixed && !own ? 'Set by this theme' : undefined}
         onChange={x => fixed ? editTheme(y => { y[f!] = x; }) : put(k, ROW.get(k)!.t, x)} begin={s.beginDrag} end={s.endDrag} />; })}</div>
+    <AllOf part="size" name="Every size option" />
   </div>;
 }

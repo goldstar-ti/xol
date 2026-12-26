@@ -38,14 +38,15 @@ export const useFirst = (rects: Rect[]) => useMemo(() => firstOf(rects), [rects]
 
 const part = (id: string) => ({ 'data-part': id, role: 'button', tabIndex: 0, 'aria-label': P[id].n });
 type Marks = ReturnType<typeof useMarks>;
-export const Above = ({ marks }: { marks: Marks }) => { const t = marks('text'), s = marks('strip'), c = marks('chips');
-  return <><div {...part('text')} className={`said${t.cls}`}>See you at <u />{t.mark}</div>
+export const Above = ({ marks, rects }: { marks: Marks; rects: Rect[] }) => { const t = marks('text'), s = marks('strip'), c = marks('chips');
+  return <><div className="over-keys"><div {...part('text')} className={`said${t.cls}`}>See you at <u />{t.mark}</div><Shelf marks={marks} rects={rects} /></div>
     <div className="sugg"><div {...part('strip')} className={`w${s.cls}`}><span>the</span><b>home</b><span>work</span>{s.mark}</div><div {...part('chips')} className={`c${c.cls}`}><Pic id="chips" s={18} />2+4 = 6{c.mark}</div></div></>; };
 export const Tools = ({ marks, ink, back, height }: { marks: Marks; ink: string; back: string; height: number }) => <div className="tbar" style={{ height, color: ink }}>{(['toolbox', 'bar', 'clips', 'voice'] as const).map(id => { const m = marks(id); return <div key={id} {...part(id)} className={id + m.cls} style={{ background: back }}>{id === 'bar' ? ['notes', 'cal', 'gifs', 'trans'].map(x => <Pic key={x} id={x} />) : <Pic id={id} />}{m.mark}</div>; })}</div>;
-// Size, colours, sound and rows have no key of their own. Any part your layout has no key for joins them.
-export const Shelf = ({ marks, rects }: { marks: Marks; rects: Rect[] }) => {
+// Sound and rows have no key of their own, and any part your layout has no key for joins them. They stand beside the text
+// box, above the keyboard: the real one sits flush at the foot of the screen, with nothing under it. Size and colours have tabs.
+const Shelf = ({ marks, rects }: { marks: Marks; rects: Rect[] }) => {
   const here = new Set(rects.map(k => partOfKey(k.key, k.r))), gone = ['nums', 'shift', 'del', 'sym', 'comma', 'emojikey', 'globe', 'enter', 'space'].filter(p => !here.has(p));
-  return <div className="shelf">{([['size', 'Size'], ['looks', 'Colours'], ['feel', 'Sound'], ['rows', 'Rows'], ...gone.map(p => [p, ''])]).map(([id, n]) => { const m = marks(id); return <div key={id} {...part(id)} className={`${m.cls}${n ? '' : ' bare'}`}><Pic id={id} s={20} />{n}{m.mark}</div>; })}</div>;
+  return <div className="shelf">{([['feel', 'Sound'], ['rows', 'Rows'], ...gone.map(p => [p, ''])]).map(([id, n]) => { const m = marks(id); return <div key={id} {...part(id)} className={`${m.cls}${n ? '' : ' bare'}`}><Pic id={id} s={20} />{n}{m.mark}</div>; })}</div>;
 };
 /** The rows that are switched on and have no keys of their own in the layout, thin, so they can be touched too. */
 export const Extra = ({ marks, at }: { marks: Marks; at: 'above' | 'top' | 'below' }) => {
