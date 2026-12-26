@@ -47,7 +47,7 @@ const GET = {
   points: { id: 'points', n: 'Dictation punctuation, English', mb: 8, why: 'Adds full stops, commas and capitals when dictation comes back as bare words. It changes no word.', where: 'phone', at: 'voice?setting=voice_punctuation_choice_title' },
   gemma: { id: 'gemma', n: 'Gemma 4 E4B', mb: 3660, why: 'The best writer in the phone list, and it can read pictures.', where: 'phone', at: 'provider/ai/on_device_ai', need: 'A phone with 8 GB of memory or more' },
   trans: { id: 'trans', n: 'Languages for Translate', mb: 30, why: 'About 30 MB each. Sinhala isn’t among them.', where: 'phone', at: 'tool/TRANSLATE?setting=tooldetail_translate_engine_title' },
-  nllb: { id: 'nllb', n: 'Sinhala without the internet', mb: 630, why: 'NLLB, the one translator here that knows Sinhala and runs on the phone. Each sentence takes seconds, and it fills about 620 MB of memory as it works.', where: 'phone', at: 'tool/TRANSLATE?setting=tooldetail_translate_engine_title', need: 'Its licence is for non-commercial use, and yours to accept' },
+  nllb: { id: 'nllb', n: 'Sinhala without the internet', mb: 630, why: 'Takes over when the internet drops. NLLB is the one translator here that knows Sinhala and runs on the phone. Each sentence takes seconds, and it needs about 1 GB of memory while Translate is open.', where: 'phone', at: 'tool/TRANSLATE?setting=tooldetail_translate_engine_title', need: 'Its licence allows non-commercial use only, and is yours to accept' },
   gemini: { id: 'gemini', n: 'Gemini dictation, free tier', mb: 0, why: 'About 300 phrases a day. Paste your own key from Google AI Studio into this row, then move the row to the top of the voice list.', where: 'online', at: 'provider/voice/gemini_transcribe', need: 'On the free tier Google may use what you say to improve its products' },
   compact: { id: 'compact', n: 'Compact QWERTY', mb: 0, why: 'Two letters share a key, so keys are twice as wide, and the keyboard works out which one you meant. In WM Keyboard’s own test the right word went in 97.8% of the time. Add it under your language and switch to it when you like.', where: 'phone', at: 'languages', need: 'It takes some getting used to' },
 } satisfies Record<string, Get>;
@@ -56,7 +56,7 @@ const TRY: Part = { t: 'Worth a try', icon: 'rows', about: 'A different keyboard
 
 const SINHALA: Part = { t: 'English to Sinhala', icon: '_lang', about: 'One tap from the toolbar', sets: [
   { k: 'translate_target_lang', v: 'si', n: 'Translate into', to: 'Sinhala', why: 'Type English and Sinhala comes out. It works out the English by itself.' },
-  { k: 'toolbar_tools', v: 'TRANSLATE', add: true, own: 'EMOJI,CLIPBOARD,SETTINGS', n: 'Translate on the toolbar', to: 'Added', why: 'One tap opens it, with your English above the Sinhala.' },
+  { k: 'toolbar_tools', v: 'TRANSLATE', add: true, own: 'EMOJI,CLIPBOARD,SETTINGS', n: 'Translate on the toolbar', to: 'Added', why: 'One tap opens it, with your English above. Studio Keyboard also spells the Sinhala out in English letters below.' },
 ] };
 const ONLINE: Set = { k: 'translate_engine', v: 'ONLINE', n: 'Where translation comes from', to: 'Online', why: 'Google Translate, which needs no key. The text you translate goes to Google.' };
 const VOICE: Set[] = [
@@ -71,11 +71,11 @@ const NOAI: Part = { t: 'AI writing stays off', icon: '_x', about: 'Turn it on b
 ], gets: [opt(GET.gemma)] };
 
 export const PACKS: Pack[] = [
-  { id: 'best', n: 'Best', icon: '_looks', line: 'The strongest model for typing, swiping, dictation and English to Sinhala. AI writing stays off.', net: 'If the internet drops, dictation switches to the phone. Studio Keyboard also does it at Gemini’s free limit. Typing never needs the internet.',
+  { id: 'best', n: 'Best', icon: '_looks', line: 'The strongest model for typing, swiping, dictation and English to Sinhala. AI writing stays off.', net: 'If the internet drops, dictation and translation switch to the phone. Studio Keyboard also does it at Gemini’s free limit. Typing never needs the internet.',
     jobs: [['Typing', 'Phone, larger model'], ['Swipes', 'Phone, FUTO'], ['Dictation', 'Gemini, then Whisper'], ['Translate', 'English to Sinhala'], ['AI writing', 'Off']],
     parts: [FINGERS, CORRECT,
       { t: 'Models for typing', icon: 'ai', about: 'On the phone', gets: [GET.context, GET.swipe, GET.marks] },
-      { ...SINHALA, sets: [...SINHALA.sets!, ONLINE], gets: [opt(GET.nllb)] },
+      { ...SINHALA, sets: [...SINHALA.sets!, ONLINE], gets: [GET.nllb] },
       { t: 'Dictation, to try', icon: 'voice', about: 'Word for word', words: true, sets: [...VOICE,
         { k: 'offline_fallback', v: true, why: 'The phone takes over when Gemini can’t be reached. In Studio Keyboard, also at its free limit.' },
         { k: 'power_saving_drop_on_device_models', v: false, why: 'Keeps that backup ready in battery saver too.' },

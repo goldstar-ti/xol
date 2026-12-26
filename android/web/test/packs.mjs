@@ -9,9 +9,9 @@ ok('Best backs up dictation with Whisper Small, and leaves Turbo to you', await 
 ok('and turns smart punctuation on, not only its model', await p.locator('.pk', { hasText: 'The full stop key turns into' }).count() === 1);
 // AI writing off, dictation as spoken, English to Sinhala one tap away, and your own words
 const pk = t => p.locator('.pk', { hasText: t });
-ok('Best leaves the big writing model off, and downloads about 300 MB', await pk('Gemma').locator('[aria-checked=false]').count() === 1 && /30[0-9] MB/.test(await p.locator('.packs').innerText()));
+ok('Best leaves the big writing model off, and downloads 933 MB in all', await pk('Gemma').locator('[aria-checked=false]').count() === 1 && /933 MB/.test(await p.locator('.packs').innerText()));
 ok('Gemini’s free tier note is where you add the key', (await pk('Gemini dictation').innerText()).includes('Google may use what you say'));
-ok('Sinhala needs no key, and the offline one is yours to pick', (await pk('Where translation comes from').innerText()).includes('no key') && await pk('Sinhala without the internet').locator('[aria-checked=false]').count() === 1);
+ok('Sinhala needs no key, and the offline one shows its licence', (await pk('Where translation comes from').innerText()).includes('no key') && await pk('Sinhala without the internet').locator('[aria-checked=true]').count() === 1 && (await pk('Sinhala without the internet').innerText()).includes('non-commercial use only'));
 await p.fill('#my-words', 'Anaya, Dalwallinu,, demurrage\n'); await p.locator('#my-words').blur(); ok('your words are kept tidy', await p.inputValue('#my-words') === 'Anaya, Dalwallinu, demurrage');
 await p.click('.head [aria-label=Undo]'); ok('and Undo takes them back', await p.inputValue('#my-words') === '');
 const undo = '.head [aria-label=Undo]', bar = () => p.locator('.pk-bar').innerText();
