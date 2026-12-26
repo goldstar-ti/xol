@@ -1,5 +1,6 @@
 // The keyboard as a menu. On the Settings tab, what you do to a part of the drawn keyboard opens the settings for doing that to the real one.
 import { useEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
+import { bridge } from './bridge';
 import { Icon } from './bits';
 import { ROW } from './core/doc';
 import type { Rect } from './core/geom';
@@ -12,10 +13,12 @@ const HOLD: Record<string, string> = { letters: 'popup' };
 const SCENES: [Scene, string, string][] = [['keys', 'Keyboard', ''], ['panels', 'Panels', 'panel'], ['tools', 'Tools', '_tool'], ['back', 'Behind', '_flip']];
 export function Scenes() {
   const { scene, q, jump, set } = useFind(), fitting = useUi(u => u.fitting), n = useMemo(() => { const c: Record<string, number> = {}; for (const r of hits(q)) c[P[r.h].s] = (c[P[r.h].s] ?? 0) + 1; return c; }, [q]);
-  return <div className="scenes"><div role="group" aria-label="Where to look">{SCENES.map(([id, t, i]) => <button key={id} aria-pressed={scene === id} onClick={() => set({ scene: id, jump: jump + 1 })}>{i ? <Pic id={i} /> : <Icon id="keys" s={22} />}{t}{n[id] > 0 && <small>{n[id]}</small>}</button>)}</div>
+  return <div className="scenes"><div role="group" aria-label="Where to look">{SCENES.map(([id, t, i]) => <button key={id} aria-pressed={scene === id} onClick={() => { ui().set({ folded: false }); set({ scene: id, jump: jump + 1 }); }}>{i ? <Pic id={i} /> : <Icon id="keys" s={22} />}{t}{n[id] > 0 && <small>{n[id]}</small>}</button>)}</div>
     <button aria-label="Find by word" aria-pressed={q !== null} onClick={() => set({ q: q === null ? '' : null, chg: false })}><Icon id="search" /></button>
-    <button aria-label="Size of this app" aria-pressed={fitting} onClick={() => ui().set({ fitting: !fitting })}><Pic id="_size" /></button></div>;
+    <button aria-label="Size of this app" aria-pressed={fitting} onClick={() => ui().set({ fitting: !fitting })}><Pic id="_size" /></button><FoldBtn /></div>;
 }
+/** Puts the drawn keyboard away so the settings get its room, and brings it back. In the same corner of both bars. */
+export const FoldBtn = () => { const f = useUi(u => u.folded); return <button className="fold-kb" aria-label={f ? 'Show the keyboard' : 'Hide the keyboard'} aria-expanded={!f} onClick={() => { bridge.buzz(); ui().set({ folded: !f }); }}><Icon id="down" s={22} />{f ? 'Show' : 'Hide'}</button>; };
 
 // What the list says back to the keyboard: the part it is showing, the parts an open setting touches, how many answers a search has here, and where something has changed.
 export function useMarks() {

@@ -9,6 +9,8 @@ import type { Key } from './core/types';
 import { skin } from './core/shapes';
 import { TEMPLATES } from './data/key.fields';
 import { dock, Face } from './dock';
+import { few } from './find';
+import { Item } from './settings';
 import { editLayer, layoutNow, put, themeNow, ui, useUi } from './state';
 
 const text = (c: string): Partial<Key> => ({ label: c, output: null, width: 1, action: { type: 'text' } });
@@ -75,14 +77,16 @@ export function KeysPanel() {
     <div className="row"><Btn icon="left" disabled={!live.length} onClick={() => editLayer(l => slide(l, live, -1))}>Left</Btn><Btn icon="right" disabled={!live.length} onClick={() => editLayer(l => slide(l, live, 1))}>Right</Btn><Btn icon="trash" danger disabled={!live.length} onClick={() => editLayer(l => { remove(l, live); return []; })}>Delete</Btn></div>
     <p className="hint">Hold a picked key and drag to move them all.</p>
   </div>;
+  const about = ['nums', 'rows', 'letters'].flatMap(p => few(d, p, '', 4)).filter(r => r.k !== 'number_row' && r.u !== 'o');
   const bad = problems(lo), numRow = on(d, 'number_row', true);
   return <div className="panel">
     <div className="row spread"><Seg label="Layer" value={s.layer} onPick={layer => s.set({ layer, sel: [] })} items={layerNames(lo)} />{several}</div>
     {!!d.extra.starter && !s.past.length && <p className="note"><Icon id="get" />This is the standard layout. Tap Get to bring in your own.</p>}
     <h2>Tap a key to change it</h2>
     <p className="hint">Hold a key and drag to move it. Drag one of these down to add it.</p>
-    <div className="chips">{TRAY.map(x => <Chip key={x.name} t={x} />)}</div>
+    <div className="chips tray">{TRAY.map(x => <Chip key={x.name} t={x} />)}</div>
     <div className="row"><Btn icon="play" main onClick={() => u.set({ sheet: 'actions' })}>See what keys can do</Btn><Btn icon="plus" onClick={() => editLayer(l => addRow(l))} disabled={v.layer.rows.length >= 8}>New row</Btn><Btn on={numRow} onClick={() => put('number_row', 'boolean', !numRow)}>Number row {numRow ? 'on' : 'off'}</Btn></div>
     {bad.length > 0 && <p className="warn"><Icon id="warn" />{bad.join('. ')}. {bad.some(b => !b.includes('shift')) ? 'WM Keyboard will add it back or refuse the layout.' : 'You can still use it.'}</p>}
+    <h2 className="sub">Settings for keys and rows</h2><ul className="answers find-list">{about.map(r => <Item key={r.k} r={r} />)}</ul>
   </div>;
 }

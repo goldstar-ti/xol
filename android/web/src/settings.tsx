@@ -13,7 +13,8 @@ import { rowScale, show, toast, type Tab, ui, useUi } from './state';
 export const Pic = ({ id, s = 23 }: { id: string; s?: number }) => <svg className="pic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GLYPH[id] ?? '' }} />;
 const open = (r: Row) => { const why = bridge.link(r.z ?? 'home'); if (why) toast(why === 'web' ? `In the app this opens ${r.w ?? r.n} in WM Keyboard.` : why); };
 const to = (part: string) => { const t = go(part); if (t) toast(t); };
-export const say = (r: Row, v: unknown) => (r.u === 'b' ? (v ? 'On' : 'Off') : r.u === 'c' ? r.o!.find(o => o[0] === v)?.[1] ?? 'Set in WM Keyboard' : typeof v !== 'number' || v < r.r![0] ? 'Auto' : `${+v.toFixed(2)}${r.r![3] === 'x' ? '×' : r.r![3] && ` ${r.r![3]}`}`);
+const clock = (m: number) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+export const say = (r: Row, v: unknown) => (r.u === 'b' ? (v ? 'On' : 'Off') : r.u === 'c' ? r.o!.find(o => o[0] === v)?.[1] ?? 'Set in WM Keyboard' : typeof v !== 'number' || v < r.r![0] ? 'Auto' : r.r![3] === 'time' ? clock(v) : `${+v.toFixed(2)}${r.r![3] === 'x' ? '×' : r.r![3] && ` ${r.r![3]}`}`);
 
 // A slider thin enough for one line. It moves only once the finger has gone sideways, so scrolling past it changes nothing.
 export function Slide({ name, value, range, onChange }: { name: string; value: number | undefined; range: Row['r']; onChange(v: number): void }) {
@@ -98,10 +99,10 @@ function Found({ langs }: { langs: string[] }) {
 }
 
 // Four settings is the calm way to open a part. Once you have made the app smaller you want to see more, so it opens on as many as fit.
-function useRoom(box: React.RefObject<HTMLUListElement | null>, at: string): number {
-  const fit = useUi(u => u.fit), tight = rowScale(fit) < 0.85, [n, setN] = useState(4), [high, setHigh] = useState(0);
+function useRoom(box: React.RefObject<HTMLUListElement | null>, at: string, least = 4): number {
+  const fit = useUi(u => u.fit), tight = rowScale(fit) < 0.85, [n, setN] = useState(least), [high, setHigh] = useState(0);
   useEffect(() => { const list = box.current!.closest('.list')!, o = new ResizeObserver(() => setHigh(list.clientHeight)); o.observe(list); return () => o.disconnect(); }, []);
-  useLayoutEffect(() => setN(4), [fit, at, tight, high]);
+  useLayoutEffect(() => setN(least), [fit, at, tight, high]);
   // One more at a time while there is still room for one.
   useLayoutEffect(() => { const ul = box.current!, list = ul.closest('.list')!, all = ul.children.length; if (!tight || all < n || n > 40) return; const used = [...list.children].reduce((h, e) => h + e.getBoundingClientRect().height, 0); if (used + ul.offsetHeight / all < list.clientHeight) setN(n + 1); }, [n, fit, at, tight, high]);
   return n;
@@ -120,8 +121,8 @@ function Few({ part, mo }: { part: string; mo: string }) {
 }
 /** A part's looks together, so they can be tuned in one go with the keyboard in view. */
 function Look({ part, d, base, langs }: { part: string; d: Doc; base: Doc; langs: string[] }) {
-  const rows = looksOf(part), can = rows.filter(r => r.u !== 'o' && !unmet(d, r) && !otherLang(langs, r)), first = can.slice(0, 6), rest = rows.filter(r => !first.includes(r)), on = useFind(f => !!f.peek[`look${part}`]);
-  return <><ul>{first.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
+  const rows = looksOf(part), can = rows.filter(r => r.u !== 'o' && !unmet(d, r) && !otherLang(langs, r)), box = useRef<HTMLUListElement>(null), first = can.slice(0, useRoom(box, part, 6)), rest = rows.filter(r => !first.includes(r)), on = useFind(f => !!f.peek[`look${part}`]);
+  return <><ul ref={box}>{first.map(r => <Item key={r.k} r={r} part={part} />)}</ul>
     {rest.length > 0 && !on && <div className="ways"><button onClick={() => fi().set({ peek: { ...fi().peek, [`look${part}`]: true } })}><Pic id="_more" s={24} /><span>More looks</span><small>{rest.length}</small></button></div>}
     {on && <Group rows={rest} part={part} d={d} base={base} langs={langs} whole />}</>;
 }

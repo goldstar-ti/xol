@@ -14,15 +14,15 @@ export const LIMITS = { text: [11, 24], pad: [0, 16], gap: [0, 16] } as const;
 /** The height of a button, and so of a row, beside the normal one. */
 export const rowScale = (f: Fit) => (f.text * 1.3 + 2 * f.pad + 4) / 46.1;
 export const paintFit = (f: Fit) => { const s = document.documentElement.style; for (const [k, v] of [['t', f.text / 17], ['p', f.pad / 10], ['x', 0.3 + f.pad * 0.07], ['g', f.gap / 8], ['h', rowScale(f)]] as const) s.setProperty(`--${k}`, v.toFixed(3)); };
-const goodFit = (f: any): Fit => { const o = { ...FITS[1][1] }; for (const k of ['text', 'pad', 'gap'] as const) if (typeof f?.[k] === 'number' && isFinite(f[k])) o[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], f[k])); if (typeof f?.help === 'boolean') o.help = f.help; return o; };
+const goodFit = (f: any): Fit => { const o = { ...FITS[3][1] }; for (const k of ['text', 'pad', 'gap'] as const) if (typeof f?.[k] === 'number' && isFinite(f[k])) o[k] = Math.min(LIMITS[k][1], Math.max(LIMITS[k][0], f[k])); if (typeof f?.help === 'boolean') o.help = f.help; return o; };
 type Ui = {
   tab: Tab; was: Tab | ''; sheet: Sheet; multi: boolean; part: string; colouring: boolean; ime: number; top: number; bottom: number; toast: string; info: Info; source: string; readAt: number; sentAt: number;
-  fit: Fit; fitting: boolean;
+  fit: Fit; fitting: boolean; folded: boolean;
   ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; zoom: { src: string; alt: string } | null; set(p: Partial<Ui>): void;
 };
 const info = bridge.info();
 export const useUi = create<Ui>(set => ({
-  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[1][1], fitting: false, ghost: null, drop: null, zoom: null, set,
+  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, ghost: null, drop: null, zoom: null, set,
 }));
 export const ui = () => useUi.getState();
 export const setFit = (p: Partial<Fit>) => { const fit = { ...ui().fit, ...p }; paintFit(fit); ui().set({ fit }); clearTimeout(wait); wait = window.setTimeout(save, 500); };
@@ -59,15 +59,15 @@ useStore.subscribe((s, was) => {
 });
 let last: unknown, wait = 0;
 export function save() {
-  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
+  const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit, folded } = ui();
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {
   try {
     const s = JSON.parse(bridge.get() || 'null');
     // 0.3 and 0.4 kept one text size, for the settings list only.
-    const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit });
+    const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit, folded: s?.folded === true });
     if (s?.find && P[s.find.part]) { const { part, scene, last, pins } = s.find; fi().set({ part, scene, last, pins }); }
     if (s?.v === 1 && s.doc && s.base) {
       load(s.base, s.source, s.readAt); useStore.setState({ doc: s.doc, base: s.base }); st().set({ layoutId: s.layoutId, themeId: s.themeId, layer: s.layer }); ui().set({ sentAt: s.sentAt ?? 0 }); return;

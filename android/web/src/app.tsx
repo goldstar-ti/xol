@@ -16,7 +16,7 @@ import { partTitle, Pic, SettingsPanel } from './settings';
 import { GetSheet, LayoutsSheet, SendSheet, TrySheet } from './sheets';
 import { SizePanel } from './size';
 import { ThemePanel } from './theme';
-import { layoutNow, openText, show, themeNow, toast, ui, useUi, type Tab } from './state';
+import { layoutNow, openText, rowScale, show, themeNow, toast, ui, useUi, type Tab } from './state';
 
 const TABS: [Tab, string, string][] = [['look', 'Looks', 'theme'], ['size', 'Size', 'size'], ['home', 'Home', 'home'], ['keys', 'Keys', 'keys'], ['settings', 'Settings', 'settings']], NAMES: Partial<Record<Tab, string>> = { look: 'How it looks', theme: 'Theme', size: 'Size and spacing', keys: 'Keys' };
 export function App() {
@@ -38,7 +38,7 @@ export function App() {
   // Typing in the settings search is the exception: the list needs the room more.
   const foot = menu && typing ? u.ime : Math.max(typing ? u.ime : 0, dh + u.bottom);
   const tab = ([id, t, i]: [Tab, string, string]) => <button key={id} className={id === 'home' ? 'to-home' : ''} aria-current={at === id ? 'page' : undefined} onClick={() => { bridge.buzz(); if (id === 'settings' && u.tab === 'settings') fi().set({ view: 'main', q: null, chg: false, open: '', focus: '', mo: '' }); show(id); }}><Icon id={i} s={26} />{t}</button>;
-  return <div ref={root} className={`app${u.fit.help ? '' : ' nohelp'}`} style={{ paddingTop: u.top, '--top': `${u.top}px`, '--over': `${foot + 64}px` } as React.CSSProperties}>
+  return <div ref={root} className={`app${u.fit.help ? '' : ' nohelp'}${rowScale(u.fit) < 0.85 ? ' tight' : ''}`} style={{ paddingTop: u.top, '--top': `${u.top}px`, '--over': `${foot + 64}px` } as React.CSSProperties}>
     {u.fitting && <FitBar />}
     <header className="head">
       {u.tab === 'keys' ? <button className="name" onClick={() => u.set({ sheet: 'layouts' })}><b>{name}</b><Icon id="down" s={20} /></button> : title ? <div className="name part"><Pic id={find.q !== null ? '_search' : find.chg ? '_reset' : find.part} s={26} /><b>{find.q !== null ? 'Find by word' : find.chg ? 'Your changes' : title.n}<small>{find.q !== null || find.chg ? `${KEYS.toLocaleString('en-AU')} settings` : title.sub}</small></b></div> : <b className="name">{name}</b>}

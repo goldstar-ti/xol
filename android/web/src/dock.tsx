@@ -80,7 +80,8 @@ export function Dock({ width }: { width: number }) {
   const bold = on(d, 'bold_key_labels', false), radius = t.keyCornerRadiusDp ?? d.settings.key_corner_radius?.value, tt = radius != null && t.keyCornerRadiusDp == null ? { ...t, keyCornerRadiusDp: radius } : t;
   useEffect(() => { if (menu && scene === 'keys' && touch.box.current) setMapH(touch.box.current.offsetHeight); }, [menu, scene, H]);
   if (u.tab === 'home' || u.tab === 'look') return <div className="dock"><Live k="" width={width} touch={(p, m) => { open(p, m); show('settings'); }} /></div>;
-  if (menu && live !== null) return <div className="dock menu"><Live k={live} width={width} /></div>;
+  if (menu && live !== null) return <div className="dock menu"><Live k={live} width={width} folded={u.folded} /></div>;
+  if (menu && u.folded) return <div className="dock menu"><Scenes /></div>;
   if (menu && scene !== 'keys') return <div className="dock menu" style={{ paddingBottom: Math.min(foot, 8) }}><Scenes /><Tiles marks={marks} height={mapH} /></div>;
   return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...boardSkin(t), paddingBottom: menu ? Math.min(foot, 8) : foot }} aria-label="Your keyboard">
     {u.tab === 'size' && <div className="grip" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); grip.current = { y: e.clientY, h: m.keyH }; s.beginDrag(); }}

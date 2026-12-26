@@ -28,7 +28,9 @@ The app opens on your keyboard, a search box and four doors: How it looks, Size 
 
 ## Fit more on a page
 
-The two letters at the top of Home, and beside search in Settings, open a bar for the size of this app itself. Roomy, Normal, Compact and Dense set everything at once. Three sliders set text size, button padding and spacing on their own, and the line of help under each setting can be turned off. The bar counts how many settings are in view while you change it. In Compact and Dense a part opens on as many settings as fit, up from four. The drawn keyboard always keeps its real size. The choice is kept.
+The two letters at the top of Home, and beside search in Settings, open a bar for the size of this app itself. Roomy, Normal, Compact and Dense set everything at once. Three sliders set text size, button padding and spacing on their own, and the line of help under each setting can be turned off. The bar counts how many settings are in view while you change it. In Compact and Dense a part opens on as many settings as fit, up from four. The drawn keyboard always keeps its real size. The app starts on Dense, and the choice is kept.
+
+Hide, at the end of the bar above the drawn keyboard, folds the keyboard away and gives its room to the settings. On a screen of 500 by 1,002 that takes the Colours list from 9 settings in view to 20. Show, or any button on the bar, brings it back. In Compact and Dense the Keys page puts its twelve add buttons on one line, with the settings for keys and rows under them.
 
 Sizes are CSS variables set by `paintFit` in `web/src/state.ts`, so new styles should use them.
 
@@ -94,4 +96,4 @@ Nothing here is part of the hosted editor: `npm run build` at the top makes the 
 
 ## Not yet
 
-Versions 0.1.0 and 0.2.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.2.0 is the newest version that has run on a phone. Handing a question to the Claude app is untested on one.
+Versions 0.1.0, 0.2.0 and 0.5.0 opened on an S26 Ultra on 24 December 2026; editing and sending are not yet proven there. Landscape, background photos and key effects, shift labels and other rare key fields, diagonal swipes and named versions are in XOL but not here. 0.5.0 is the newest version that has run on a phone. Handing a question to the Claude app is untested on one.
