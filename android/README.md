@@ -73,6 +73,18 @@ Live keyboard, on Home, types as usual. Edit on its toolbar turns the same keybo
 
 Settings and models chosen to go together: Best (online first, the phone takes over when the internet drops), Big fingers, Phone only and Light. Each line says what it changes and why, and can be left out. Use applies the settings as one Undo, and never lowers a number you have already set higher. Get opens the model's page in WM Keyboard, where the download is yours to start. Online services need your own account. `web/src/packs.ts` holds the lists; its figures come from WM Keyboard's source. Best also puts English to Sinhala on the toolbar through Google Translate, lines up Gemini's free tier for dictation, and turns the AI writing tools off. Your words, on Packages and on the Voice page, is a list of names and terms for dictation to listen for.
 
+## Make a theme
+
+Looks, then Make a theme. A theme is worked out from three colours: the backdrop, the keys and the accent. Keep one or two you like and a harmony fills in the rest, shown as six small keyboards and worn by the big one at the foot of the screen. Shuffle leaves kept colours alone.
+
+- `core/mix.ts` does the colour sums in OKLCH: harmonies, shades, labels and picture colours. Labels are at least 7 to 1 on flat keys, and a picture is dimmed until its letters reach 4.5 to 1.
+- `core/art.ts` draws ten flat backdrops as SVG in the theme's own colours. They are saved into the theme as a WebP picture.
+- A picture is chosen with the phone's own picker, made smaller, and read on the phone. Nothing is uploaded.
+- Find a photo shows drawings as stand-ins. WM Keyboard has its own Unsplash search, with your key and the photographer's name, and a page inside the keyboard can use that.
+- Keep can make the matching light or dark one too, and have the two take turns by day and night.
+
+`test/make.mjs` measures 252 mixes for contrast.
+
 ## Sideways
 
 Turned sideways, the keyboard keeps its real width on the left and the options run in two columns beside it. `useSide` in `state.ts` decides, and the rules are the `.lying` ones in `style.css`.

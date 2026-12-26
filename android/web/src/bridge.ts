@@ -2,14 +2,15 @@
 export type Info = { app: boolean; keyboard: string; version: string; folder: string; top: number; bottom: number; still?: boolean };
 type Native = {
   info(): string; open(): void; pickFolder(): void; refresh(): void; send(name: string, text: string): string; save(name: string, text: string): void;
-  ready(): void; put(text: string): void; get(): string; ask(text: string): string; clip(): string; link(route: string): string; buzz(): void; take(id: string): string;
+  ready(): void; put(text: string): void; get(): string; ask(text: string): string; clip(): string; link(route: string): string; buzz(): void; take(id: string): string; picture?(): void;
 };
 declare global { interface Window { Android?: Native; studio: { on(event: string, arg: string): void; back(): boolean } } }
 const A = () => window.Android;
-type Events = { file: (name: string, text: string) => void; error: (msg: string) => void; ime: (px: number) => void; bars: (top: number, bottom: number) => void; back: () => boolean; folder: () => void; };
+type Events = { file: (name: string, text: string) => void; error: (msg: string) => void; ime: (px: number) => void; bars: (top: number, bottom: number) => void; back: () => boolean; folder: () => void; /** A picture chosen on the phone, as a data address. */ picture: (src: string) => void; };
 export const events: Partial<Events> = {};
 window.studio = { on(event, arg) {
   if (event === 'file') { const { id, name } = JSON.parse(arg); events.file?.(name, A()!.take(id)); }
+  else if (event === 'picture') events.picture?.(A()!.take(arg));
   else if (event === 'ime') events.ime?.(+arg);
   else if (event === 'bars') { const [t, b] = arg.split(',').map(Number); events.bars?.(t, b); }
   else if (event === 'error') events.error?.(arg);
@@ -22,6 +23,13 @@ export const bridge = {
     if (A()) return A()!.open();
     const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
     i.onchange = async () => { const f = i.files?.[0]; if (f) events.file?.(f.name, await f.text()); };
+    i.click();
+  },
+  /** Chooses a picture from the phone. It stays on the phone. */
+  picture() {
+    if (A()?.picture) return A()!.picture!();
+    const i = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' });
+    i.onchange = () => { const f = i.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => events.picture?.(r.result as string); r.readAsDataURL(f); };
     i.click();
   },
   ready: () => A()?.ready(),

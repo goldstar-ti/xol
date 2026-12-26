@@ -6,7 +6,7 @@ import { useStore } from './core/store';
 import { fi, P } from './find';
 import type { Doc, Layer, Layout, Pref, Theme } from './core/types';
 
-export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings' | 'live' | 'packs';
+export type Tab = 'home' | 'look' | 'keys' | 'theme' | 'size' | 'settings' | 'live' | 'packs' | 'make';
 export type Sheet = '' | 'send' | 'get' | 'layouts' | 'try' | 'actions' | 'ask';
 /** How big this app draws itself: text size, padding inside buttons, space between things, and whether settings show their line of help. */
 export type Fit = { text: number; pad: number; gap: number; help: boolean };
@@ -23,11 +23,11 @@ type Ui = {
   fit: Fit; fitting: boolean; folded: boolean;
   /** The buttons after a hold are showing. */ quick: boolean;
   /** Edit was turned on from the live keyboard, so Done goes back to typing. */ editing: boolean; typed: string; /** Models you have said are on the phone. */ got: string[]; /** The package you chose, which the Packages tab opens on. */ pack: string;
-  ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; zoom: { src: string; alt: string } | null; set(p: Partial<Ui>): void;
+  /** The theme being made, worn by the keyboard while its screen is open. */ draft: Theme | null; ghost: { x: number; y: number; label: string } | null; drop: [number, number] | null; zoom: { src: string; alt: string } | null; set(p: Partial<Ui>): void;
 };
 const info = bridge.info();
 export const useUi = create<Ui>(set => ({
-  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, quick: false, editing: false, typed: '', got: [], pack: 'best', ghost: null, drop: null, zoom: null, set,
+  tab: 'home', was: '', sheet: '', multi: false, part: 'key', colouring: false, ime: 0, top: info.top, bottom: info.bottom, toast: '', info, source: '', readAt: 0, sentAt: 0, fit: FITS[3][1], fitting: false, folded: false, quick: false, editing: false, typed: '', got: [], pack: 'best', draft: null, ghost: null, drop: null, zoom: null, set,
 }));
 /** The phone held sideways: the keyboard on the left, everything else beside it. */
 const side = window.matchMedia('(orientation: landscape) and (max-height: 620px)');
@@ -41,7 +41,7 @@ export const toast = (t: string) => { ui().set({ toast: t }); clearTimeout(timer
 export const show = (tab: Tab) => { const was = ui().tab; ui().set({ tab, multi: false, quick: false, editing: ui().editing && tab === 'settings', was: was === 'home' ? ui().was : was }); st().set({ sel: [] }); };
 export const st = () => useStore.getState();
 export const layoutNow = (d: Doc, id: string): Layout => { const all = allLayouts(d); return all.find(l => l.id === id) ?? all[0]; };
-export const themeNow = (d: Doc, id: string): Theme => { const all = allThemes(d); return all.find(t => t.id === id) ?? all[0]; };
+export const themeNow = (d: Doc, id: string): Theme => { const { draft, tab } = ui(); if (draft && tab === 'make') return draft; const all = allThemes(d); return all.find(t => t.id === id) ?? all[0]; };
 
 export function load(doc: Doc, source: string, readAt = Date.now()) {
   st().open(doc, source);
@@ -65,10 +65,13 @@ useStore.subscribe((s, was) => {
   if (id('keyboard_theme_id', s.doc) !== id('keyboard_theme_id', was.doc)) s.set({ themeId: activeTheme(s.doc) });
   if (id('active_layout_id', s.doc) !== id('active_layout_id', was.doc)) s.set({ layoutId: activeLayout(s.doc), sel: [] });
 });
+/** The theme being made, kept between visits. Its screen fills these in, since it reads this file. */
+export const making = { recipe: (): unknown => null, recall: (_: unknown) => { /* set by the screen */ } };
+const keepMake = () => making.recipe();
 let last: unknown, wait = 0;
 export function save() {
   const { doc, base, layoutId, themeId, layer } = st(), { source, readAt, sentAt, fit, folded, got, pack } = ui();
-  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, got, pack, find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
+  bridge.put(JSON.stringify({ v: 1, doc, base, layoutId, themeId, layer, source, readAt, sentAt, fit, folded, got, pack, make: keepMake(), find: { part: fi().part, scene: fi().scene, last: fi().last, pins: fi().pins } }));
 }
 useStore.subscribe(s => { if (s.doc === last || s.drag) return; last = s.doc; clearTimeout(wait); wait = window.setTimeout(save, 800); });
 export function boot() {
@@ -76,6 +79,7 @@ export function boot() {
     const s = JSON.parse(bridge.get() || 'null');
     // 0.3 and 0.4 kept one text size, for the settings list only.
     const fit = goodFit(s?.fit ?? (typeof s?.find?.fs === 'number' && s.find.fs !== 16 ? { text: s.find.fs + 1 } : null)); paintFit(fit); ui().set({ fit, folded: s?.folded === true, got: Array.isArray(s?.got) ? s.got.filter((x: unknown) => typeof x === 'string') : [], ...(typeof s?.pack === 'string' ? { pack: s.pack } : {}) });
+    if (s?.make) making.recall(s.make);
     if (s?.find && P[s.find.part]) { const { part, scene, last, pins } = s.find; fi().set({ part, scene, last, pins }); }
     if (s?.v === 1 && s.doc && s.base) {
       load(s.base, s.source, s.readAt); useStore.setState({ doc: s.doc, base: s.base }); st().set({ layoutId: s.layoutId, themeId: s.themeId, layer: s.layer }); ui().set({ sentAt: s.sentAt ?? 0 }); return;

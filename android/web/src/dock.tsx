@@ -14,6 +14,7 @@ import type { Key, Theme } from './core/types';
 import { actOf } from './data/demos';
 import { go as open, P, partOfKey, type Spot, useFind } from './find';
 import { nameOf, onAim, Quick, type Target, useHold } from './hold';
+import { useMake } from './make';
 import { Pic } from './settings';
 import { Live, useLive } from './stage';
 import { Above, Extra, Scenes, Tiles, Tools, useFirst, useMarks, useTouch } from './touch';
@@ -87,6 +88,7 @@ export function Dock({ width }: { width: number }) {
     if (c.mode === 'lift') { const drop = ui().drop; setLift(null); ui().set({ drop: null }); if (drop) editLayer(l => move(l, useStore.getState().sel, drop[0], drop[1])); return; }
     if (c.mode) return;
     if (u.tab === 'live') return c.a ? type(rects.find(k => k.a === c.a)!.key) : undefined;
+    if (u.tab === 'make') { const p = partOf(c.a ? rects.find(k => k.a === c.a)!.key : undefined); useMake.getState().set({ view: 'colour', role: p === 'enter' ? 'accent' : p === 'key' ? 'keys' : 'back' }); return; }
     if (u.tab === 'theme') return ui().set({ part: partOf(c.a ? rects.find(k => k.a === c.a)!.key : undefined) });
     if (!keys) return;
     if (!c.a) return s.set({ sel: [] });
@@ -107,7 +109,7 @@ export function Dock({ width }: { width: number }) {
   if (menu && live !== null) return <div className="dock menu">{u.editing && <EditOn />}<Live k={live} width={width} folded={u.folded} /></div>;
   if (menu && u.folded) return <div className="dock menu">{top}</div>;
   if (menu && scene !== 'keys') return <div className="dock menu" style={{ paddingBottom: Math.min(foot, 8) }}>{top}<Tiles marks={marks} height={mapH} /></div>;
-  return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...boardSkin(t), paddingBottom: menu ? 0 : foot }} aria-label="Your keyboard">
+  return <div className={`dock${menu ? ' menu' : ''}`} style={{ ...(!side && ['make', 'theme', 'keys', 'size'].includes(u.tab) ? {} : boardSkin(t)), paddingBottom: menu ? 0 : foot }} aria-label="Your keyboard">
     {u.tab === 'size' && <div className="grip" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); grip.current = { y: e.clientY, h: m.keyH }; s.beginDrag(); }}
       onPointerMove={e => { const c = grip.current; if (c) { const h = Math.min(100, Math.max(24, Math.round(c.h + (c.y - e.clientY) / rows))); if (h !== m.keyH) setH(h); } }}
       onPointerUp={() => { grip.current = null; s.endDrag(); }} onPointerCancel={() => { grip.current = null; s.endDrag(); }}><Icon id="size" s={26} />Pull to resize</div>}

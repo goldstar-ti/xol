@@ -30,7 +30,7 @@ const LOOKS = ['bar', 'strip', 'letters', 'size', 'space', 'nums', 'rows', 'bubb
 /** From a tab to every option of its part, since the tab shows only the main ones. */
 export const AllOf = ({ part, name }: { part: string; name: string }) => <button className="all-of" onClick={() => { bridge.buzz(); toPart(part); }}><Pic id={part} s={22} />{name}<small>{ofPart(part).length}</small><Icon id="right" s={18} /></button>;
 export function LookPanel() {
-  return <div className="looks"><button className="wide" onClick={() => show('theme')}><Icon id="theme" s={30} /><b>Colours and theme</b></button>
+  return <div className="looks"><button className="wide" onClick={() => show('theme')}><Icon id="theme" s={30} /><b>Colours and theme</b></button><button className="wide" onClick={() => show('make')}><Pic id="looks" s={30} /><b>Make a theme</b></button>
     {LOOKS.map(p => <button key={p} onClick={() => { bridge.buzz(); toPart(p, 'look'); }}><Pic id={p} s={28} /><b>{P[p].n}</b></button>)}
     <button onClick={() => { bridge.buzz(); toPart('looks', 'look'); }}><Pic id="access" s={28} /><b>Easier to see</b></button></div>;
 }

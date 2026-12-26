@@ -54,7 +54,11 @@ export function skin(k: Key, t: Theme | undefined, on: boolean): CSSProperties {
   };
 }
 
-export const boardSkin = (t: Theme | undefined): CSSProperties => ({ background: css(t?.boardBackground, 'var(--wb-panel)'), backgroundImage: gradient(t?.boardGradient) });
+export const boardSkin = (t: Theme | undefined): CSSProperties => {
+  // A picture lies over the board's own colour at full strength, and the board's colour again over that, as see-through as the theme says: it dims the picture.
+  const pic = t?.previewImage ?? (t?.backgroundImageBase64 ? `data:image/webp;base64,${t.backgroundImageBase64}` : ''), c = css(t?.boardBackground, 'var(--wb-panel)');
+  return pic ? { backgroundColor: css(((t!.boardBackground as number) | 0xff000000) >>> 0), backgroundImage: `linear-gradient(${c},${c}),url("${pic}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: c, backgroundImage: gradient(t?.boardGradient) };
+};
 
 export const ICON: Record<string, string> = { delete: 'backspace', enter: 'arrow-elbow-down-left', shift: 'arrow-fat-up', language_switch: 'globe' };
 export const GLYPH: Record<string, string> = { delete: '⌫', enter: '↵', shift: '⇧', space: '', symbols: '?123', letters: 'ABC', language_switch: 'lang' };

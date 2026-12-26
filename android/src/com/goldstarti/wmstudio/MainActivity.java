@@ -9,6 +9,8 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.ImageDecoder;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +18,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
+import android.util.Base64;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
@@ -49,7 +52,7 @@ import org.json.JSONObject;
  */
 public final class MainActivity extends Activity {
     private static final String KEYBOARD = "com.wasimaster.wmkeyboard", CLAUDE = "com.anthropic.claude", EXPORT = "wm-keyboard-export.json";
-    private static final int OPEN = 1, FOLDER = 2, SAVE = 3, LIMIT = 64 * 1024 * 1024;
+    private static final int OPEN = 1, FOLDER = 2, SAVE = 3, PICTURE = 4, SIDE = 1600, LIMIT = 64 * 1024 * 1024;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Map<String, String> texts = new ConcurrentHashMap<>();
@@ -129,6 +132,23 @@ public final class MainActivity extends Activity {
             catch (IOException | RuntimeException e) { tell("error", "That file could not be read."); }
         } }.start();
     }
+    private void picture(final Uri u) {
+        new Thread() { @Override public void run() {
+            try {
+                Bitmap b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), u), new ImageDecoder.OnHeaderDecodedListener() {
+                    @Override public void onHeaderDecoded(ImageDecoder d, ImageDecoder.ImageInfo i, ImageDecoder.Source s) {
+                        int w = i.getSize().getWidth(), h = i.getSize().getHeight(); float k = Math.min(1f, (float) SIDE / Math.max(w, h));
+                        d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE); d.setTargetSize(Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)));
+                    }
+                });
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                b.compress(Bitmap.CompressFormat.JPEG, 90, out); b.recycle();
+                String id = String.valueOf(ids.incrementAndGet());
+                texts.put(id, "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+                tell("picture", id);
+            } catch (IOException | RuntimeException e) { tell("error", "That picture could not be read. Try another."); }
+        } }.start();
+    }
     private void hand(String name, String text) {
         String id = String.valueOf(ids.incrementAndGet());
         texts.put(id, text);
@@ -161,6 +181,7 @@ public final class MainActivity extends Activity {
         final Uri u = result == RESULT_OK && data != null ? data.getData() : null;
         if (u == null) return;
         if (code == OPEN) read(u, nameOf(u));
+        if (code == PICTURE) picture(u);
         if (code == FOLDER) {
             getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION);
             getPreferences(MODE_PRIVATE).edit().putString("folder", u.toString()).apply();
@@ -240,6 +261,8 @@ public final class MainActivity extends Activity {
         }
         @JavascriptInterface public String take(String id) { String t = texts.remove(id); return t == null ? "" : t; }
         @JavascriptInterface public void open() { request(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN); }
+        /** A picture for a theme. It is made smaller here and handed to the page, and goes nowhere else. */
+        @JavascriptInterface public void picture() { request(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), PICTURE); }
         @JavascriptInterface public void pickFolder() { request(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER); }
         @JavascriptInterface public void refresh() { MainActivity.this.refresh(); }
         @JavascriptInterface public void save(String name, String text) {
