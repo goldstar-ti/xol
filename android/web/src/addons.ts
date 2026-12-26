@@ -6,6 +6,9 @@ import data from './data/addons.json';
 export type Addon = [id: string, group: string, name: string, about: string, kb: number];
 export type Tool = [id: string, group: string, name: string, bundle: string];
 export const ADDONS = data.addons as unknown as Addon[], TOOLS = data.tools as unknown as Tool[], BUNDLES = data.bundles;
+/** Theme packs to pick by hand, and never part of Download all: a list of hundreds of themes is slow to scroll. [id, name, what is in it, size in kB, themes] */
+export type More = [id: string, name: string, about: string, kb: number, n: number];
+export const MORE = data.more as unknown as More[];
 /** How an add-on stands on the phone. s: none, waiting, going, here or failed. on: in use. */
 export type Has = { s: 'none' | 'waiting' | 'going' | 'here' | 'failed'; p?: number; on?: boolean; why?: string };
 /** one: only one can be in use at a time. types: it changes what you type, so it is shown first. */

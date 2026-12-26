@@ -26,6 +26,10 @@ await p.click('[aria-label="Texting Shortcuts"]'); c = await p.evaluate(() => wi
 
 await tab('Looks'); const inUse = { '0/texting-shortcuts': { s: 'here', on: true }, '0/arcade-cabinet': { s: 'here', on: true }, '0/sakura-breeze': { s: 'here', on: false } }; await tell(inUse); ok('a theme says it is in use', (await p.locator('.al-row', { hasText: 'Arcade Cabinet' }).innerText()).includes('In use'));
 
+await p.locator('.al-more header').locator('text=Show').click(); ok('475 more themes, in packs', (await p.locator('.al-more').innerText()).includes('475') && await p.locator('.al-more .al-row').count() === 42);
+await p.locator('.al-more .al-row', { hasText: 'Gradients' }).locator('text=Get').click(); ok('one pack is asked for by itself, with its own size', JSON.stringify((await p.evaluate(() => window.__calls)).at(-1)) === '["get",1,false]' && (await p.locator('.al-ask').innerText()).includes('4.3 MB')); await p.click('text=Wait for Wi-Fi');
+await tell({ ...inUse, 'r/Gradients': { s: 'here', on: false } }); await p.locator('.al-more .al-row', { hasText: 'Gradients' }).locator('text=Remove').click(); ok('and it can be taken out again', JSON.stringify((await p.evaluate(() => window.__calls)).at(-1)) === '["set",["r/Gradients"],false]'); ok('packs are not counted among the 191', /of 191/.test(await top())); await tell(inUse);
+
 // New, and back again
 await p.waitForTimeout(900); const before = (await state()).doc; await to('Home'); await p.click('.pair >> text=Keyboards'); await p.click('.bd-new'); await p.fill('.bd-make input >> nth=0', 'Work'); await p.fill('.bd-make input >> nth=1', 'Trial'); await p.click('text=Save and start fresh'); await p.waitForSelector('.bd-one >> nth=1'); await p.waitForTimeout(1000);
 s = await state(); const old = s.boards.find(x => x.name === 'Work');
